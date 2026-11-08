@@ -1,6 +1,6 @@
 # Interface: SyntaxEntry
 
-Defined in: [index.ts:1520](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1520)
+Defined in: [index.ts:1520](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1520)
 
 One available syntax contribution as the kernel hands it to the editor (`EditorHost.setSyntax`).
 
@@ -14,7 +14,7 @@ One available syntax contribution as the kernel hands it to the editor (`EditorH
 
 > **id**: `string`
 
-Defined in: [index.ts:1467](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1467)
+Defined in: [index.ts:1467](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1467)
 
 The full contribution ID, `<pluginId>:<name>`.
 
@@ -28,7 +28,7 @@ The full contribution ID, `<pluginId>:<name>`.
 
 > **kind**: `"inline"` \| `"line"` \| `"block"`
 
-Defined in: [index.ts:1468](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1468)
+Defined in: [index.ts:1468](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1468)
 
 #### Inherited from
 
@@ -40,7 +40,7 @@ Defined in: [index.ts:1468](https://github.com/eristoddle/veneer/blob/1e8bbc12ee
 
 > `optional` **pattern?**: `string`
 
-Defined in: [index.ts:1470](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1470)
+Defined in: [index.ts:1470](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1470)
 
 A JavaScript regular expression source; the opening pattern for a `block`. Not needed with `callout`.
 
@@ -54,7 +54,7 @@ A JavaScript regular expression source; the opening pattern for a `block`. Not n
 
 > `optional` **end?**: `string`
 
-Defined in: [index.ts:1472](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1472)
+Defined in: [index.ts:1472](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1472)
 
 The closing pattern of a `block`.
 
@@ -68,7 +68,7 @@ The closing pattern of a `block`.
 
 > `optional` **hide?**: `number`[]
 
-Defined in: [index.ts:1474](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1474)
+Defined in: [index.ts:1474](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1474)
 
 Capture groups to hide off the caret line.
 
@@ -82,7 +82,7 @@ Capture groups to hide off the caret line.
 
 > `optional` **token?**: `string`
 
-Defined in: [index.ts:1476](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1476)
+Defined in: [index.ts:1476](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1476)
 
 A `--vn-*` or `--vnp-<pluginId>-*` color token for the match.
 
@@ -96,7 +96,7 @@ A `--vn-*` or `--vnp-<pluginId>-*` color token for the match.
 
 > `optional` **look?**: [`SyntaxLook`](../type-aliases/SyntaxLook.md)
 
-Defined in: [index.ts:1477](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1477)
+Defined in: [index.ts:1477](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1477)
 
 #### Inherited from
 
@@ -108,7 +108,7 @@ Defined in: [index.ts:1477](https://github.com/eristoddle/veneer/blob/1e8bbc12ee
 
 > `optional` **callout?**: `object`
 
-Defined in: [index.ts:1481](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1481)
+Defined in: [index.ts:1481](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1481)
 
 A callout kind the core draws: its lower-case name, its label, and a `--vn-kind-*` tint token.
 
@@ -134,7 +134,7 @@ A callout kind the core draws: its lower-case name, its label, and a `--vn-kind-
 
 > `optional` **render?**: `boolean`
 
-Defined in: [index.ts:1521](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1521)
+Defined in: [index.ts:1521](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1521)
 
 True when the plugin draws the match through `api.editor.onRenderSyntax`.
 
@@ -148,7 +148,7 @@ True when the plugin draws the match through `api.editor.onRenderSyntax`.
 
 > `optional` **renderer?**: [`SyntaxRenderer`](../type-aliases/SyntaxRenderer.md)
 
-Defined in: [index.ts:1522](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1522)
+Defined in: [index.ts:1522](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1522)
 
 ***
 
@@ -156,7 +156,7 @@ Defined in: [index.ts:1522](https://github.com/eristoddle/veneer/blob/1e8bbc12ee
 
 > `optional` **onClick?**: [`SyntaxClickHandler`](../type-aliases/SyntaxClickHandler.md)
 
-Defined in: [index.ts:1523](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1523)
+Defined in: [index.ts:1523](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1523)
 
 ## Methods
 
@@ -164,7 +164,7 @@ Defined in: [index.ts:1523](https://github.com/eristoddle/veneer/blob/1e8bbc12ee
 
 > **report**(`err`): `void`
 
-Defined in: [index.ts:1525](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1525)
+Defined in: [index.ts:1525](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1525)
 
 Called at most once per contribution per session with a failure; the kernel raises the notice.
 

@@ -1,6 +1,6 @@
 # Interface: SavedImage
 
-Defined in: [index.ts:3420](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L3420)
+Defined in: [index.ts:3432](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3432)
 
 What `api.vault.saveImage` resolves to: the pieces of `![alt](link)`.
 
@@ -10,7 +10,7 @@ What `api.vault.saveImage` resolves to: the pieces of `![alt](link)`.
 
 > **link**: `string`
 
-Defined in: [index.ts:3422](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L3422)
+Defined in: [index.ts:3434](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3434)
 
 Relative to the document, `/` separators, percent-encoded: ready for `(...)`.
 
@@ -20,6 +20,6 @@ Relative to the document, `/` separators, percent-encoded: ready for `(...)`.
 
 > **alt**: `string`
 
-Defined in: [index.ts:3424](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L3424)
+Defined in: [index.ts:3436](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3436)
 
 The file's stem, escaped for `[...]`.

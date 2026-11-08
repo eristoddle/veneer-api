@@ -2,7 +2,7 @@
 
 > **parseDatePattern**(`pattern`, `path`): `string` \| `null`
 
-Defined in: [index.ts:909](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L909)
+Defined in: [index.ts:909](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L909)
 
 Reads the date a path stands for: the inverse of writing `pattern` (parts like
 `{{date:YYYY}}/{{date:YYYY-MM-DD}}.md`) with `formatDatePattern`. Resolves an ISO date

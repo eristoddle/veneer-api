@@ -1,6 +1,6 @@
 # Interface: SecretsApi
 
-Defined in: [index.ts:4710](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4710)
+Defined in: [index.ts:4744](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4744)
 
 Secret storage for a plugin (Story 9.8, AD-11): a service token, an API key. Values live in the
 system keychain under this plugin's own ID, so no other plugin can read them, and main never
@@ -13,7 +13,7 @@ value is up to 8,192 characters. Removing the plugin removes its secrets.
 
 > **get**(`name`): `Promise`\<`string` \| `null`\>
 
-Defined in: [index.ts:4720](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4720)
+Defined in: [index.ts:4754](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4754)
 
 The secret stored under `name`, or null.
 
@@ -40,7 +40,7 @@ if (token === null) console.log('Ask the writer for a token first')
 
 > **set**(`name`, `value`): `Promise`\<`void`\>
 
-Defined in: [index.ts:4731](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4731)
+Defined in: [index.ts:4765](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4765)
 
 Stores or replaces a secret. Rejects `secrets/invalid` for a bad name or value, and
 `secrets/keychain-unavailable` when the keychain refuses.
@@ -72,7 +72,7 @@ await api.secrets.set('service-token', tokenTheWriterTyped)
 
 > **delete**(`name`): `Promise`\<`void`\>
 
-Defined in: [index.ts:4740](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4740)
+Defined in: [index.ts:4774](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4774)
 
 Removes a secret; one that isn't stored is ignored.
 

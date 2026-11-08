@@ -50,7 +50,7 @@
  * document), and `setSelection`, or `workspace.open` with `select` (origin `find`), fires
  * `editor.onSelectionChanged` listeners while a document is open.
  */
-import { type ChatOpenOptions, type ChatSessionEndedEvent, type ObsidianDailyNotes, type PageLook, type TypingKind, type NetRequest, type NetResponse, type PluginCompletion, type ModelToolArgs, type PluginImageRequest, type DiffAction, type FormValue, type Mark, type ReorderEvent, type EditorHost, type BlockRenderer, type SyntaxClickHandler, type SyntaxRenderer, type EditingModeExtension, type ExportFile, type AskOptions, type PickedImage, type HistoryCommit, type HistorySyncOptions, type HistorySyncResult, type PluginApi, type PluginEntry, type PaletteItem, type PluginManifest, type ProjectSwitchedEvent, type SelectionOrigin, type SettingValue, type SurfaceView, type TextChange, type ToolReport, type ToolInput, type ToolResult, type VeneerEvent, type ResolvedProjectType, type ImageDestination, type ImageDestinationRequest, type TextReplacement, type WorkspaceProject } from './index.js';
+import { type ChatOpenOptions, type ChatSessionEndedEvent, type ObsidianDailyNotes, type PageLook, type TypingKind, type NetRequest, type NetPermission, type NetResponse, type PluginCompletion, type ModelToolArgs, type PluginImageRequest, type DiffAction, type FormValue, type Mark, type ReorderEvent, type EditorHost, type BlockRenderer, type SyntaxClickHandler, type SyntaxRenderer, type EditingModeExtension, type ExportFile, type AskOptions, type PickedImage, type HistoryCommit, type HistorySyncOptions, type HistorySyncResult, type PluginApi, type PluginEntry, type PaletteItem, type PluginManifest, type ProjectSwitchedEvent, type SelectionOrigin, type SettingValue, type SurfaceView, type TextChange, type ToolReport, type ToolInput, type ToolResult, type VeneerEvent, type ResolvedProjectType, type ImageDestination, type ImageDestinationRequest, type TextReplacement, type WorkspaceProject } from './index.js';
 export interface FakeHostOptions {
     /** Other plugins `api.plugins` reports besides this one (Epic 35), as installed and on. */
     installedPlugins?: PluginManifest[];
@@ -115,6 +115,12 @@ export interface FakeHostOptions {
      * The fake does not gate by tool: the real host refuses read-only tools and asks the writer.
      */
     netReplies?: (string | Partial<NetResponse>)[];
+    /**
+     * What `api.net.permission` answers (default `'allowed'`): one answer for every address, or a
+     * map from host (`example.com` or `localhost:8080`) to an answer; an address not in the map is
+     * `'allowed'`.
+     */
+    netPermission?: NetPermission | Record<string, NetPermission>;
 }
 /** One `api.vault.saveAttachment` call, as the fake host recorded it. */
 export interface FakeSavedAttachment {

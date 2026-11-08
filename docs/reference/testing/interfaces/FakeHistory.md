@@ -1,6 +1,6 @@
 # Interface: FakeHistory
 
-Defined in: [testing.ts:261](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L261)
+Defined in: [testing.ts:268](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L268)
 
 The fake `api.history` (Story 9.13): one branch, `main`, held in memory.
 
@@ -10,7 +10,7 @@ The fake `api.history` (Story 9.13): one branch, `main`, held in memory.
 
 > **repository**: `boolean`
 
-Defined in: [testing.ts:263](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L263)
+Defined in: [testing.ts:270](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L270)
 
 Whether `init` ran (or the test set it).
 
@@ -20,7 +20,7 @@ Whether `init` ran (or the test set it).
 
 > `readonly` **commits**: [`FakeHistoryCommit`](FakeHistoryCommit.md)[]
 
-Defined in: [testing.ts:265](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L265)
+Defined in: [testing.ts:272](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L272)
 
 Every commit on every branch, oldest first, each with the files as of it.
 
@@ -30,7 +30,7 @@ Every commit on every branch, oldest first, each with the files as of it.
 
 > `readonly` **branches**: `Map`\<`string`, `string` \| `null`\>
 
-Defined in: [testing.ts:267](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L267)
+Defined in: [testing.ts:274](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L274)
 
 Branch names to their newest commit ID (null before the first commit); starts with `main`.
 
@@ -40,7 +40,7 @@ Branch names to their newest commit ID (null before the first commit); starts wi
 
 > **current**: `string`
 
-Defined in: [testing.ts:269](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L269)
+Defined in: [testing.ts:276](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L276)
 
 The branch the project's files are on.
 
@@ -50,7 +50,7 @@ The branch the project's files are on.
 
 > `readonly` **tags**: `Map`\<`string`, \{ `commit`: `string`; `message`: `string`; \}\>
 
-Defined in: [testing.ts:271](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L271)
+Defined in: [testing.ts:278](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L278)
 
 Tag names to the commit they name and their message.
 
@@ -60,7 +60,7 @@ Tag names to the commit they name and their message.
 
 > `readonly` **remotes**: `Map`\<`string`, `string`\>
 
-Defined in: [testing.ts:273](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L273)
+Defined in: [testing.ts:280](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L280)
 
 Remote names to addresses (`setRemote`).
 
@@ -70,7 +70,7 @@ Remote names to addresses (`setRemote`).
 
 > `readonly` **syncs**: [`HistorySyncOptions`](../../index/interfaces/HistorySyncOptions.md)[]
 
-Defined in: [testing.ts:275](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L275)
+Defined in: [testing.ts:282](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L282)
 
 Every `sync` call, in order (the fake has no network: a sync only records).
 
@@ -80,6 +80,6 @@ Every `sync` call, in order (the fake has no network: a sync only records).
 
 > `optional` **syncResult?**: [`HistorySyncResult`](../../index/interfaces/HistorySyncResult.md)
 
-Defined in: [testing.ts:277](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L277)
+Defined in: [testing.ts:284](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L284)
 
 What the next `sync` resolves with; by default it reports a push.

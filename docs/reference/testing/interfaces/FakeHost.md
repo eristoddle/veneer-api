@@ -1,6 +1,6 @@
 # Interface: FakeHost
 
-Defined in: [testing.ts:280](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L280)
+Defined in: [testing.ts:287](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L287)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [testing.ts:280](https://github.com/eristoddle/veneer/blob/1e8bbc12e
 
 > `readonly` **history**: [`FakeHistory`](FakeHistory.md)
 
-Defined in: [testing.ts:282](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L282)
+Defined in: [testing.ts:289](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L289)
 
 The in-memory history `api.history` reads and writes (Story 9.13).
 
@@ -18,7 +18,7 @@ The in-memory history `api.history` reads and writes (Story 9.13).
 
 > `readonly` **notices**: `object`[]
 
-Defined in: [testing.ts:284](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L284)
+Defined in: [testing.ts:291](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L291)
 
 The notices `api.notify` let through (at most `NOTICE_LIMIT_PER_MINUTE` a minute), in order (Story 9.20).
 
@@ -44,7 +44,7 @@ The notices `api.notify` let through (at most `NOTICE_LIMIT_PER_MINUTE` a minute
 
 > `readonly` **projectData**: `Map`\<`string`, `string`\>
 
-Defined in: [testing.ts:286](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L286)
+Defined in: [testing.ts:293](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L293)
 
 The JSON text `api.projectData` holds for this plugin, by key (Story 9.26).
 
@@ -54,7 +54,7 @@ The JSON text `api.projectData` holds for this plugin, by key (Story 9.26).
 
 > `readonly` **netRequests**: [`NetRequest`](../../index/interfaces/NetRequest.md)[]
 
-Defined in: [testing.ts:290](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L290)
+Defined in: [testing.ts:297](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L297)
 
 Every `api.net.fetch` request that was allowed through, in order.
 
@@ -64,7 +64,7 @@ Every `api.net.fetch` request that was allowed through, in order.
 
 > `readonly` **secrets**: `Map`\<`string`, `string`\>
 
-Defined in: [testing.ts:292](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L292)
+Defined in: [testing.ts:299](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L299)
 
 The secrets `api.secrets` holds for this plugin, by name (Story 9.8).
 
@@ -74,7 +74,7 @@ The secrets `api.secrets` holds for this plugin, by name (Story 9.8).
 
 > `readonly` **exported**: [`ExportFile`](../../index/interfaces/ExportFile.md)[]
 
-Defined in: [testing.ts:294](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L294)
+Defined in: [testing.ts:301](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L301)
 
 Every file `api.export.saveAs` was given, in order; the fake "writer" always saves (Story 9.8).
 
@@ -84,7 +84,7 @@ Every file `api.export.saveAs` was given, in order; the fake "writer" always sav
 
 > `readonly` **clipboard**: `object`
 
-Defined in: [testing.ts:299](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L299)
+Defined in: [testing.ts:306](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L306)
 
 What `api.clipboard` holds (Story 11.2): set `text` or `html` to seed a read; a write or
 `writeImage` replaces it. `image` is the project path last given to `writeImage`.
@@ -107,7 +107,7 @@ What `api.clipboard` holds (Story 11.2): set `text` or `html` to seed a read; a 
 
 > `readonly` **pickedImages**: [`PickedImage`](../../index/interfaces/PickedImage.md)[][]
 
-Defined in: [testing.ts:301](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L301)
+Defined in: [testing.ts:308](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L308)
 
 What `api.workspace.pickImages` resolves next, in order (Story 11.13); empty is a cancel.
 
@@ -117,7 +117,7 @@ What `api.workspace.pickImages` resolves next, in order (Story 11.13); empty is 
 
 > `readonly` **revealed**: `string`[]
 
-Defined in: [testing.ts:303](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L303)
+Defined in: [testing.ts:310](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L310)
 
 Every path `api.workspace.revealImage` was given, in order (Story 11.13).
 
@@ -127,7 +127,7 @@ Every path `api.workspace.revealImage` was given, in order (Story 11.13).
 
 > `readonly` **revealedEntries**: `string`[]
 
-Defined in: [testing.ts:305](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L305)
+Defined in: [testing.ts:312](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L312)
 
 Every path `api.workspace.reveal` was given, in order (Story 18.1).
 
@@ -137,7 +137,7 @@ Every path `api.workspace.reveal` was given, in order (Story 18.1).
 
 > `readonly` **openedFolders**: `object`[]
 
-Defined in: [testing.ts:307](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L307)
+Defined in: [testing.ts:314](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L314)
 
 Every folder `api.workspace.openFolder` opened, in order (Story 18.1).
 
@@ -155,7 +155,7 @@ Every folder `api.workspace.openFolder` opened, in order (Story 18.1).
 
 > `readonly` **openedInNewWindow**: `string`[]
 
-Defined in: [testing.ts:309](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L309)
+Defined in: [testing.ts:316](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L316)
 
 Every document `api.workspace.open(path, { newWindow: true })` opened (Story 18.1).
 
@@ -165,7 +165,7 @@ Every document `api.workspace.open(path, { newWindow: true })` opened (Story 18.
 
 > `readonly` **lazyPages**: `object`[]
 
-Defined in: [testing.ts:311](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L311)
+Defined in: [testing.ts:318](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L318)
 
 Pages `createFromTemplate` opened with `lazy: true`: shown, nothing written (0.55.0).
 
@@ -183,7 +183,7 @@ Pages `createFromTemplate` opened with `lazy: true`: shown, nothing written (0.5
 
 > `readonly` **sounds**: `object`[]
 
-Defined in: [testing.ts:313](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L313)
+Defined in: [testing.ts:320](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L320)
 
 Every `api.sound.play` and `api.sound.loop` in order; a loop is `loop: true` (0.55.0).
 
@@ -209,7 +209,7 @@ Every `api.sound.play` and `api.sound.loop` in order; a loop is `loop: true` (0.
 
 > `readonly` **pageLook**: [`PageLook`](../../index/interfaces/PageLook.md) \| `null`
 
-Defined in: [testing.ts:315](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L315)
+Defined in: [testing.ts:322](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L322)
 
 The plugin's current page look, or null (0.55.0).
 
@@ -219,7 +219,7 @@ The plugin's current page look, or null (0.55.0).
 
 > `readonly` **commandsRun**: `string`[]
 
-Defined in: [testing.ts:319](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L319)
+Defined in: [testing.ts:326](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L326)
 
 The IDs of other commands `api.commands.run` was asked to run, in order (0.55.0).
 
@@ -229,7 +229,7 @@ The IDs of other commands `api.commands.run` was asked to run, in order (0.55.0)
 
 > `readonly` **gridAnswers**: (\{ `rows`: `number`; `cols`: `number`; \} \| `null`)[]
 
-Defined in: [testing.ts:321](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L321)
+Defined in: [testing.ts:328](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L328)
 
 What `api.workspace.pickGrid` resolves next, in order (Story 11.8); `null` or empty is a cancel.
 
@@ -239,7 +239,7 @@ What `api.workspace.pickGrid` resolves next, in order (Story 11.8); `null` or em
 
 > `readonly` **reloadCount**: `number`
 
-Defined in: [testing.ts:323](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L323)
+Defined in: [testing.ts:330](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L330)
 
 How many times `api.resources.reload` ran (Story 13.5).
 
@@ -249,7 +249,7 @@ How many times `api.resources.reload` ran (Story 13.5).
 
 > `readonly` **askAnswers**: (`string` \| `null`)[]
 
-Defined in: [testing.ts:325](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L325)
+Defined in: [testing.ts:332](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L332)
 
 What `api.workspace.ask` resolves next, in order (Story 13.5); `null` or empty is a cancel.
 
@@ -259,7 +259,7 @@ What `api.workspace.ask` resolves next, in order (Story 13.5); `null` or empty i
 
 > `readonly` **asked**: [`AskOptions`](../../index/interfaces/AskOptions.md)[]
 
-Defined in: [testing.ts:327](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L327)
+Defined in: [testing.ts:334](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L334)
 
 Every `api.workspace.ask` the plugin made, in order.
 
@@ -269,7 +269,7 @@ Every `api.workspace.ask` the plugin made, in order.
 
 > `readonly` **modelRequests**: [`PluginCompletion`](../../index/interfaces/PluginCompletion.md)[]
 
-Defined in: [testing.ts:329](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L329)
+Defined in: [testing.ts:336](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L336)
 
 Every `api.providers` request that was allowed through, in order.
 
@@ -279,7 +279,7 @@ Every `api.providers` request that was allowed through, in order.
 
 > `readonly` **imageRequests**: [`PluginImageRequest`](../../index/interfaces/PluginImageRequest.md)[]
 
-Defined in: [testing.ts:331](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L331)
+Defined in: [testing.ts:338](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L338)
 
 Every `api.providers.image` request that was allowed through, in order.
 
@@ -289,7 +289,7 @@ Every `api.providers.image` request that was allowed through, in order.
 
 > `readonly` **chatOpened**: [`ChatOpenOptions`](../../index/interfaces/ChatOpenOptions.md)[]
 
-Defined in: [testing.ts:333](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L333)
+Defined in: [testing.ts:340](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L340)
 
 Every `api.chat.open` that was allowed through, in order (0.59.0).
 
@@ -299,7 +299,7 @@ Every `api.chat.open` that was allowed through, in order (0.59.0).
 
 > `readonly` **api**: [`PluginApi`](../../index/interfaces/PluginApi.md)
 
-Defined in: [testing.ts:337](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L337)
+Defined in: [testing.ts:344](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L344)
 
 The API object handed to `onload`.
 
@@ -309,7 +309,7 @@ The API object handed to `onload`.
 
 > `readonly` **edits**: [`FakeEdit`](FakeEdit.md)[]
 
-Defined in: [testing.ts:380](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L380)
+Defined in: [testing.ts:387](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L387)
 
 Every edit applied to the open document, in order.
 
@@ -319,7 +319,7 @@ Every edit applied to the open document, in order.
 
 > `readonly` **modes**: `ReadonlyMap`\<`string`, `unknown`\>
 
-Defined in: [testing.ts:382](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L382)
+Defined in: [testing.ts:389](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L389)
 
 Live `api.editor.registerMode` registrations: mode ID to its extension set.
 
@@ -329,7 +329,7 @@ Live `api.editor.registerMode` registrations: mode ID to its extension set.
 
 > `readonly` **blockRenderers**: `ReadonlyMap`\<`string`, [`BlockRenderer`](../../index/type-aliases/BlockRenderer.md)\>
 
-Defined in: [testing.ts:384](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L384)
+Defined in: [testing.ts:391](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L391)
 
 Live `api.editor.registerBlockRenderer` registrations: contribution ID to its handler.
 
@@ -339,7 +339,7 @@ Live `api.editor.registerBlockRenderer` registrations: contribution ID to its ha
 
 > `readonly` **syntaxRenderers**: `ReadonlyMap`\<`string`, [`SyntaxRenderer`](../../index/type-aliases/SyntaxRenderer.md)\>
 
-Defined in: [testing.ts:386](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L386)
+Defined in: [testing.ts:393](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L393)
 
 Live `api.editor.onRenderSyntax` registrations: contribution ID to its handler (Story 22.4).
 
@@ -349,7 +349,7 @@ Live `api.editor.onRenderSyntax` registrations: contribution ID to its handler (
 
 > `readonly` **syntaxClicks**: `ReadonlyMap`\<`string`, [`SyntaxClickHandler`](../../index/type-aliases/SyntaxClickHandler.md)\>
 
-Defined in: [testing.ts:388](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L388)
+Defined in: [testing.ts:395](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L395)
 
 Live `api.editor.onSyntaxClick` registrations: contribution ID to its handler.
 
@@ -359,7 +359,7 @@ Live `api.editor.onSyntaxClick` registrations: contribution ID to its handler.
 
 > `readonly` **marks**: `ReadonlyMap`\<`string`, [`Mark`](../../index/interfaces/Mark.md)[]\>
 
-Defined in: [testing.ts:393](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L393)
+Defined in: [testing.ts:400](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L400)
 
 The marks the plugin has set with `api.editor.setMarks` (Story 9.17): set ID to its marks.
 Opening another document or switching project clears them, as the kernel does.
@@ -370,7 +370,7 @@ Opening another document or switching project clears them, as the kernel does.
 
 > `readonly` **files**: `Map`\<`string`, `string`\>
 
-Defined in: [testing.ts:400](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L400)
+Defined in: [testing.ts:407](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L407)
 
 Closed files by API path; `vault.process` reads and writes here.
 
@@ -380,7 +380,7 @@ Closed files by API path; `vault.process` reads and writes here.
 
 > `readonly` **images**: [`FakeSavedImage`](FakeSavedImage.md)[]
 
-Defined in: [testing.ts:404](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L404)
+Defined in: [testing.ts:411](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L411)
 
 Every `vault.saveImage` call, in order.
 
@@ -390,7 +390,7 @@ Every `vault.saveImage` call, in order.
 
 > `readonly` **textReplacements**: [`TextReplacement`](../../index/interfaces/TextReplacement.md)[]
 
-Defined in: [testing.ts:406](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L406)
+Defined in: [testing.ts:413](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L413)
 
 What `api.workspace.textReplacements` resolves (Story 17.8); push pairs to seed it.
 
@@ -400,7 +400,7 @@ What `api.workspace.textReplacements` resolves (Story 17.8); push pairs to seed 
 
 > `readonly` **attachments**: [`FakeSavedAttachment`](FakeSavedAttachment.md)[]
 
-Defined in: [testing.ts:410](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L410)
+Defined in: [testing.ts:417](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L417)
 
 Every `vault.saveAttachment` call, in order; `setImageFailure` and `holdImages` apply too.
 
@@ -410,7 +410,7 @@ Every `vault.saveAttachment` call, in order; `setImageFailure` and `holdImages` 
 
 > `readonly` **views**: `ReadonlyMap`\<`string`, [`SurfaceView`](../../index/type-aliases/SurfaceView.md)\>
 
-Defined in: [testing.ts:424](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L424)
+Defined in: [testing.ts:431](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L431)
 
 The last view `api.surfaces.setView` gave each declared surface, by surface ID.
 
@@ -420,7 +420,7 @@ The last view `api.surfaces.setView` gave each declared surface, by surface ID.
 
 > `readonly` **opens**: `string`[]
 
-Defined in: [testing.ts:435](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L435)
+Defined in: [testing.ts:442](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L442)
 
 Every path `workspace.open` opened, in order.
 
@@ -430,7 +430,7 @@ Every path `workspace.open` opened, in order.
 
 > `readonly` **modelToolDetails**: `Map`\<`string`, `string`\>
 
-Defined in: [testing.ts:449](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L449)
+Defined in: [testing.ts:456](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L456)
 
 What the plugin last said with `api.ai.describeModelTool`, by tool ID (Story 27.2).
 
@@ -440,7 +440,7 @@ What the plugin last said with `api.ai.describeModelTool`, by tool ID (Story 27.
 
 > `readonly` **openedExternal**: `string`[]
 
-Defined in: [testing.ts:451](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L451)
+Defined in: [testing.ts:458](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L458)
 
 Every address `api.workspace.openExternal` was given, in order (Story 27.3).
 
@@ -450,7 +450,7 @@ Every address `api.workspace.openExternal` was given, in order (Story 27.3).
 
 > `readonly` **paletteItems**: `ReadonlyMap`\<`string`, [`PaletteItem`](../../index/interfaces/PaletteItem.md)[]\>
 
-Defined in: [testing.ts:459](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L459)
+Defined in: [testing.ts:466](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L466)
 
 The last items `api.palette.setItems` gave each declared provider, by provider ID.
 
@@ -460,7 +460,7 @@ The last items `api.palette.setItems` gave each declared provider, by provider I
 
 > `readonly` **folders**: `Set`\<`string`\>
 
-Defined in: [testing.ts:465](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L465)
+Defined in: [testing.ts:472](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L472)
 
 Empty folders `createFolder` made (folders holding a file show through `files`).
 
@@ -470,7 +470,7 @@ Empty folders `createFolder` made (folders holding a file show through `files`).
 
 > `readonly` **created**: `string`[]
 
-Defined in: [testing.ts:467](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L467)
+Defined in: [testing.ts:474](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L474)
 
 Every path `vault.create` and `createFolder` made, in order.
 
@@ -480,7 +480,7 @@ Every path `vault.create` and `createFolder` made, in order.
 
 > `readonly` **renames**: `object`[]
 
-Defined in: [testing.ts:469](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L469)
+Defined in: [testing.ts:476](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L476)
 
 Every rename or move, in order.
 
@@ -502,7 +502,7 @@ Every rename or move, in order.
 
 > `readonly` **copies**: `object`[]
 
-Defined in: [testing.ts:471](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L471)
+Defined in: [testing.ts:478](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L478)
 
 Every `vault.copy`, in order.
 
@@ -520,7 +520,7 @@ Every `vault.copy`, in order.
 
 > `readonly` **trashed**: `string`[]
 
-Defined in: [testing.ts:473](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L473)
+Defined in: [testing.ts:480](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L480)
 
 Every path `vault.trash` trashed, in order.
 
@@ -530,7 +530,7 @@ Every path `vault.trash` trashed, in order.
 
 > `readonly` **begunRowActions**: `object`[]
 
-Defined in: [testing.ts:480](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L480)
+Defined in: [testing.ts:487](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L487)
 
 Every `surfaces.beginRowAction` call, in order.
 
@@ -552,7 +552,7 @@ Every `surfaces.beginRowAction` call, in order.
 
 > `readonly` **searches**: `string`[]
 
-Defined in: [testing.ts:482](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L482)
+Defined in: [testing.ts:489](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L489)
 
 Every query `vault.search` searched (an empty one never searches), in order.
 
@@ -562,7 +562,7 @@ Every query `vault.search` searched (an empty one never searches), in order.
 
 > `readonly` **searchFolders**: `string`[]
 
-Defined in: [testing.ts:484](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L484)
+Defined in: [testing.ts:491](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L491)
 
 The `folder` of every `api.vault.search` call, in order; '' is the whole project (Story 18.2).
 
@@ -572,7 +572,7 @@ The `folder` of every `api.vault.search` call, in order; '' is the whole project
 
 > `readonly` **selections**: `object`[]
 
-Defined in: [testing.ts:491](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L491)
+Defined in: [testing.ts:498](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L498)
 
 Every `workspace.open` that carried `select`, in order.
 
@@ -594,7 +594,7 @@ Every `workspace.open` that carried `select`, in order.
 
 > `readonly` **shown**: `string`[]
 
-Defined in: [testing.ts:523](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L523)
+Defined in: [testing.ts:530](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L530)
 
 Every `surfaces.show` call, by surface ID, in order.
 
@@ -604,7 +604,7 @@ Every `surfaces.show` call, by surface ID, in order.
 
 > `readonly` **shownFocus**: (`string` \| `undefined`)[]
 
-Defined in: [testing.ts:525](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L525)
+Defined in: [testing.ts:532](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L532)
 
 The `focus` option of every `surfaces.show` call, one entry per call (Story 9.23).
 
@@ -614,7 +614,7 @@ The `focus` option of every `surfaces.show` call, one entry per call (Story 9.23
 
 > `readonly` **closed**: `string`[]
 
-Defined in: [testing.ts:527](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L527)
+Defined in: [testing.ts:534](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L534)
 
 Every `surfaces.close` call, in order (Story 9.22).
 
@@ -624,7 +624,7 @@ Every `surfaces.close` call, in order (Story 9.22).
 
 > **projectDataChanged**(`key`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:288](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L288)
+Defined in: [testing.ts:295](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L295)
 
 Simulates a pull or checkout changing `key` on disk: emits `project-data:changed` to the plugin.
 
@@ -644,7 +644,7 @@ Simulates a pull or checkout changing `key` on disk: emits `project-data:changed
 
 > **typing**(`kind`): `void`
 
-Defined in: [testing.ts:317](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L317)
+Defined in: [testing.ts:324](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L324)
 
 Simulates the writer's keystroke for `api.editor.onTyping` listeners (0.55.0).
 
@@ -664,7 +664,7 @@ Simulates the writer's keystroke for `api.editor.onTyping` listeners (0.55.0).
 
 > **endChatSession**(`event`): `void`
 
-Defined in: [testing.ts:335](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L335)
+Defined in: [testing.ts:342](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L342)
 
 Ends the chat session as the writer would: calls the `api.chat.onSessionEnded` handlers (0.59.0).
 
@@ -684,7 +684,7 @@ Ends the chat session as the writer would: calls the `api.chat.onSessionEnded` h
 
 > **load**(): `Promise`\<`void`\>
 
-Defined in: [testing.ts:339](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L339)
+Defined in: [testing.ts:346](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L346)
 
 Calls `onload(api)`.
 
@@ -698,7 +698,7 @@ Calls `onload(api)`.
 
 > **run**(`commandId`, ...`args`): `Promise`\<`unknown`\>
 
-Defined in: [testing.ts:341](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L341)
+Defined in: [testing.ts:348](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L348)
 
 Runs a declared command's handler; rejects if the plugin attached none.
 
@@ -722,7 +722,7 @@ Runs a declared command's handler; rejects if the plugin attached none.
 
 > **emit**(`event`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:343](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L343)
+Defined in: [testing.ts:350](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L350)
 
 Delivers an event to every listener the plugin subscribed for its `type`.
 
@@ -742,7 +742,7 @@ Delivers an event to every listener the plugin subscribed for its `type`.
 
 > **switchProject**(`project`, `next?`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:349](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L349)
+Defined in: [testing.ts:356](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L356)
 
 Switches to another project the way the kernel would: replaces the closed files with
 `files` (paths relative to the new root), clears the open document unless `text` is
@@ -784,7 +784,7 @@ given with `openPath`, then emits one `project:switched` with `name` and `kind`.
 
 > **unload**(): `Promise`\<`void`\>
 
-Defined in: [testing.ts:354](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L354)
+Defined in: [testing.ts:361](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L361)
 
 Calls `onunload()` and disposes everything the plugin registered.
 
@@ -798,7 +798,7 @@ Calls `onunload()` and disposes everything the plugin registered.
 
 > **liveDisposables**(): `number`
 
-Defined in: [testing.ts:356](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L356)
+Defined in: [testing.ts:363](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L363)
 
 How many registrations and subscriptions are still live.
 
@@ -812,7 +812,7 @@ How many registrations and subscriptions are still live.
 
 > **mountEditor**(`parent`): [`EditorHost`](../../index/interfaces/EditorHost.md)
 
-Defined in: [testing.ts:364](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L364)
+Defined in: [testing.ts:371](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L371)
 
 Calls the registered editor host factory with `parent` as the mount, the way the kernel
 does (AD-18), then applies the default editing mode (the manifest's first, if registered)
@@ -836,7 +836,7 @@ decorations belong to the registered editor factory, not the fake plugin facade.
 
 > **text**(): `string` \| `null`
 
-Defined in: [testing.ts:366](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L366)
+Defined in: [testing.ts:373](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L373)
 
 The open document's text, or null.
 
@@ -850,7 +850,7 @@ The open document's text, or null.
 
 > **setText**(`text`): `void`
 
-Defined in: [testing.ts:368](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L368)
+Defined in: [testing.ts:375](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L375)
 
 Replaces the open document's text (null: no document). Not recorded as an edit.
 
@@ -870,7 +870,7 @@ Replaces the open document's text (null: no document). Not recorded as an edit.
 
 > **changeText**(`text`): `void`
 
-Defined in: [testing.ts:373](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L373)
+Defined in: [testing.ts:380](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L380)
 
 Replaces the open document's text (null: no document) the way the writer typing or a
 document switch would, firing `editor.onChanged` listeners. Not recorded as an edit.
@@ -891,7 +891,7 @@ document switch would, firing `editor.onChanged` listeners. Not recorded as an e
 
 > **setSelection**(`selection`): `void`
 
-Defined in: [testing.ts:378](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L378)
+Defined in: [testing.ts:385](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L385)
 
 Moves the main selection (origin `keyboard` unless given) and fires
 `editor.onSelectionChanged` listeners when a document is open.
@@ -922,7 +922,7 @@ Moves the main selection (origin `keyboard` unless given) and fires
 
 > **markClick**(`setId`, `markId`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:398](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L398)
+Defined in: [testing.ts:405](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L405)
 
 Clicks a mark the way the kernel does (Story 9.17): calls every live `onMarkClick` handler
 for `setId` with the mark's ID, in order.
@@ -947,7 +947,7 @@ for `setId` with the mark's ID, in order.
 
 > **setRemoteAllowed**(`on`): `void`
 
-Defined in: [testing.ts:402](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L402)
+Defined in: [testing.ts:409](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L409)
 
 Flips the remote allowance and fires `resources.onChanged` listeners.
 
@@ -967,7 +967,7 @@ Flips the remote allowance and fires `resources.onChanged` listeners.
 
 > **askImageDestination**(`request`): `Promise`\<[`ImageDestination`](../../index/interfaces/ImageDestination.md) \| `undefined`\>
 
-Defined in: [testing.ts:408](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L408)
+Defined in: [testing.ts:415](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L415)
 
 Asks the plugin's `vault.onImageDestination` handler, as the kernel would (Story 17.2).
 
@@ -987,7 +987,7 @@ Asks the plugin's `vault.onImageDestination` handler, as the kernel would (Story
 
 > **setImageFailure**(`code`): `void`
 
-Defined in: [testing.ts:412](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L412)
+Defined in: [testing.ts:419](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L419)
 
 Makes later `vault.saveImage` calls reject with `code`, or succeed again with null.
 
@@ -1007,7 +1007,7 @@ Makes later `vault.saveImage` calls reject with `code`, or succeed again with nu
 
 > **holdImages**(): () => `void`
 
-Defined in: [testing.ts:417](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L417)
+Defined in: [testing.ts:424](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L424)
 
 Holds every later `vault.saveImage` until the returned release is called, so a test can
 edit the document while a save is in flight.
@@ -1022,7 +1022,7 @@ edit the document while a save is in flight.
 
 > **setSetting**(`id`, `value`): `void`
 
-Defined in: [testing.ts:422](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L422)
+Defined in: [testing.ts:429](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L429)
 
 Sets a declared setting's value (null: back to its default) and fires `settings.onChanged`
 listeners when it changed, as a write in the settings surface would.
@@ -1047,7 +1047,7 @@ listeners when it changed, as a write in the settings surface would.
 
 > **openItem**(`surfaceId`, `itemId`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:429](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L429)
+Defined in: [testing.ts:436](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L436)
 
 Opens a row the way the kernel does when the writer picks it: calls every live `onOpen`
 handler for `surfaceId` with `itemId`, in registration order.
@@ -1072,7 +1072,7 @@ handler for `surfaceId` with `itemId`, in registration order.
 
 > **pressAction**(`surfaceId`, `actionId`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:431](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L431)
+Defined in: [testing.ts:438](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L438)
 
 Calls every live `onAction` handler for `surfaceId` with `actionId`.
 
@@ -1096,7 +1096,7 @@ Calls every live `onAction` handler for `surfaceId` with `actionId`.
 
 > **refreshSurface**(`surfaceId`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:433](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L433)
+Defined in: [testing.ts:440](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L440)
 
 Calls every live `onRefresh` handler for `surfaceId`, as the kernel does before a redraw.
 
@@ -1116,7 +1116,7 @@ Calls every live `onRefresh` handler for `surfaceId`, as the kernel does before 
 
 > **callModelTool**(`id`, `args`): `Promise`\<`string`\>
 
-Defined in: [testing.ts:447](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L447)
+Defined in: [testing.ts:454](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L454)
 
 Calls a model tool's handler as the kernel would for the model (Story 27.2): the text it
 answered, cut to `MAX_MODEL_TOOL_RESULT`; a throw becomes a short error sentence. Rejects
@@ -1142,7 +1142,7 @@ answered, cut to `MAX_MODEL_TOOL_RESULT`; a throw becomes a short error sentence
 
 > **runTool**(`id`, `input?`, `signal?`, `report?`): `Promise`\<[`ToolResult`](../../index/type-aliases/ToolResult.md)\>
 
-Defined in: [testing.ts:452](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L452)
+Defined in: [testing.ts:459](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L459)
 
 #### Parameters
 
@@ -1172,7 +1172,7 @@ Defined in: [testing.ts:452](https://github.com/eristoddle/veneer/blob/1e8bbc12e
 
 > **runPaletteItem**(`providerId`, `itemId`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:461](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L461)
+Defined in: [testing.ts:468](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L468)
 
 Picks an item the way the palette does: calls every live `onRun` handler for the provider.
 
@@ -1196,7 +1196,7 @@ Picks an item the way the palette does: calls every live `onRun` handler for the
 
 > **refreshPalette**(`providerId`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:463](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L463)
+Defined in: [testing.ts:470](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L470)
 
 Calls every live `palette.onRefresh` handler for the provider, as entering files mode does.
 
@@ -1216,7 +1216,7 @@ Calls every live `palette.onRefresh` handler for the provider, as entering files
 
 > **rowAction**(`surfaceId`, `actionId`, `rowId`, `value?`): `Promise`\<`unknown`\>
 
-Defined in: [testing.ts:478](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L478)
+Defined in: [testing.ts:485](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L485)
 
 Finishes a row action the way the kernel does: calls every live `onRowAction` handler for
 the surface, in order, and resolves to the last one's result.
@@ -1249,7 +1249,7 @@ the surface, in order, and resolves to the last one's result.
 
 > **holdSearches**(): () => `void`
 
-Defined in: [testing.ts:489](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L489)
+Defined in: [testing.ts:496](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L496)
 
 Holds every later `vault.search` until the returned release is called. A search started
 while another is held supersedes it: the held one rejects `vault/superseded` on release.
@@ -1264,7 +1264,7 @@ while another is held supersedes it: the held one rejects `vault/superseded` on 
 
 > **input**(`surfaceId`, `value`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:496](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L496)
+Defined in: [testing.ts:503](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L503)
 
 Types in a view's input field the way the kernel reports it: calls every live `onInput`
 handler for `surfaceId` with the whole `value`, in order.
@@ -1289,7 +1289,7 @@ handler for `surfaceId` with the whole `value`, in order.
 
 > **reorder**(`surfaceId`, `event`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:501](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L501)
+Defined in: [testing.ts:508](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L508)
 
 Moves a row the way the kernel does (Story 9.24): calls every live `onReorder` handler for
 `surfaceId` with `event`, in order.
@@ -1314,7 +1314,7 @@ Moves a row the way the kernel does (Story 9.24): calls every live `onReorder` h
 
 > **itemEdit**(`surfaceId`, `itemId`, `value`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:506](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L506)
+Defined in: [testing.ts:513](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L513)
 
 Edits a card's synopsis the way the kernel does (Story 29.1): calls every live `onItemEdit`
 handler for `surfaceId` with the item and the new text, in order.
@@ -1343,7 +1343,7 @@ handler for `surfaceId` with the item and the new text, in order.
 
 > **formChange**(`surfaceId`, `fieldId`, `value`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:511](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L511)
+Defined in: [testing.ts:518](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L518)
 
 Changes a form field the way the kernel does (Story 9.25): calls every live `onFormChange`
 handler for `surfaceId` with the field ID and value, in order.
@@ -1372,7 +1372,7 @@ handler for `surfaceId` with the field ID and value, in order.
 
 > **formSubmit**(`surfaceId`, `values`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:516](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L516)
+Defined in: [testing.ts:523](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L523)
 
 Submits a form the way the kernel does (Story 9.25): calls every live `onFormSubmit`
 handler for `surfaceId` with the values by field ID, in order.
@@ -1397,7 +1397,7 @@ handler for `surfaceId` with the values by field ID, in order.
 
 > **diffAction**(`surfaceId`, `action`, `changeId`): `Promise`\<`void`\>
 
-Defined in: [testing.ts:521](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/testing.ts#L521)
+Defined in: [testing.ts:528](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/testing.ts#L528)
 
 Chooses Accept or Reject on a diff's change the way the kernel does (Story 9.16): calls every
 live `onDiffAction` handler for `surfaceId` with the action and the change's ID, in order.

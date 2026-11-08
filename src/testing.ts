@@ -75,6 +75,7 @@ import {
   VAULT_ERROR,
   WORKSPACE_ERROR,
   type NetRequest,
+  type NetPermission,
   type NetResponse,
   type PluginCompletion,
   type ModelToolArgs,
@@ -211,6 +212,12 @@ export interface FakeHostOptions {
    * The fake does not gate by tool: the real host refuses read-only tools and asks the writer.
    */
   netReplies?: (string | Partial<NetResponse>)[]
+  /**
+   * What `api.net.permission` answers (default `'allowed'`): one answer for every address, or a
+   * map from host (`example.com` or `localhost:8080`) to an answer; an address not in the map is
+   * `'allowed'`.
+   */
+  netPermission?: NetPermission | Record<string, NetPermission>
 }
 
 /** A project-data key as the real `api.projectData` checks it. */
@@ -1899,6 +1906,16 @@ export function createFakeHost(
       }
     },
     net: {
+      async permission(url) {
+        const setting = options.netPermission ?? 'allowed'
+        if (typeof setting === 'string') return setting
+        try {
+          const parsed = new URL(url)
+          return setting[parsed.host] ?? setting[parsed.hostname] ?? 'allowed'
+        } catch {
+          return 'blocked'
+        }
+      },
       async fetch(request, signal) {
         if (signal?.aborted === true) {
           throw veneerError('canceled', 'The request was canceled.', manifest.id)
@@ -1967,7 +1984,10 @@ export function createFakeHost(
         }
         return text
       },
-      async search(id, query, searchOptions) {
+      async search(id, query, searchOptions, signal) {
+        if (signal?.aborted === true) {
+          throw veneerError('canceled', 'The search was canceled.', manifest.id)
+        }
         const files = sourceFiles(id)
         const cap = Math.min(searchOptions?.limit ?? MAX_SOURCE_HITS, MAX_SOURCE_HITS)
         const hits: SourceHit[] = []

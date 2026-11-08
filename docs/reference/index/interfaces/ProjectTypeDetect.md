@@ -1,6 +1,6 @@
 # Interface: ProjectTypeDetect
 
-Defined in: [index.ts:2417](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L2417)
+Defined in: [index.ts:2423](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L2423)
 
 Rules for a type to suggest itself for an untyped folder (Epic 20). Either part matching is a match.
 
@@ -10,7 +10,7 @@ Rules for a type to suggest itself for an untyped folder (Epic 20). Either part 
 
 > `optional` **exists?**: `string`[]
 
-Defined in: [index.ts:2419](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L2419)
+Defined in: [index.ts:2425](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L2425)
 
 Project-relative paths; any one present matches.
 
@@ -20,7 +20,7 @@ Project-relative paths; any one present matches.
 
 > `optional` **names?**: `object`
 
-Defined in: [index.ts:2424](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L2424)
+Defined in: [index.ts:2430](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L2430)
 
 File names at the top of the project. `pattern` is `{{date:FORMAT}}` or a glob using only
 `*`; `share` (default 0.6) of the markdown files must match, and at least 3 must exist.

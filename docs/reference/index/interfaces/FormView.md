@@ -1,6 +1,6 @@
 # Interface: FormView
 
-Defined in: [index.ts:1988](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1988)
+Defined in: [index.ts:1994](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1994)
 
 A form (Story 9.25): typed fields the kernel draws, so a plugin never draws its own inputs
 (AD-4). Each change reaches `api.surfaces.onFormChange`; Cmd+Enter or the submit button
@@ -14,7 +14,7 @@ until a view brings a different `value` for it. Works in a panel, the modal, and
 
 > **kind**: `"form"`
 
-Defined in: [index.ts:1989](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1989)
+Defined in: [index.ts:1995](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1995)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [index.ts:1989](https://github.com/eristoddle/veneer/blob/1e8bbc12ee
 
 > **fields**: [`FormField`](FormField.md)[]
 
-Defined in: [index.ts:1990](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1990)
+Defined in: [index.ts:1996](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1996)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: [index.ts:1990](https://github.com/eristoddle/veneer/blob/1e8bbc12ee
 
 > `optional` **submitLabel?**: `string`
 
-Defined in: [index.ts:1991](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1991)
+Defined in: [index.ts:1997](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1997)
 
 ***
 
@@ -38,6 +38,6 @@ Defined in: [index.ts:1991](https://github.com/eristoddle/veneer/blob/1e8bbc12ee
 
 > `optional` **note?**: `string`
 
-Defined in: [index.ts:1993](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1993)
+Defined in: [index.ts:1999](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1999)
 
 A line above the fields.

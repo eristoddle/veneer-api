@@ -1,6 +1,6 @@
 # Interface: KeybindingSuggestion
 
-Defined in: [index.ts:2360](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L2360)
+Defined in: [index.ts:2366](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L2366)
 
 A key a plugin suggests for one of its commands, tools, or surfaces (FR-27, AD-5). It binds
 nothing: the writer accepts it in Settings, and only then does it go in `keybindings.json`.
@@ -11,7 +11,7 @@ nothing: the writer accepts it in Settings, and only then does it go in `keybind
 
 > **command**: `string`
 
-Defined in: [index.ts:2362](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L2362)
+Defined in: [index.ts:2368](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L2368)
 
 The ID of a command, tool, or surface this plugin declares.
 
@@ -21,6 +21,6 @@ The ID of a command, tool, or surface this plugin declares.
 
 > **key**: `string`
 
-Defined in: [index.ts:2364](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L2364)
+Defined in: [index.ts:2370](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L2370)
 
 An accelerator such as `CmdOrCtrl+Shift+K`.

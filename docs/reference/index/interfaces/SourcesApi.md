@@ -1,6 +1,6 @@
 # Interface: SourcesApi
 
-Defined in: [index.ts:4378](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4378)
+Defined in: [index.ts:4390](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4390)
 
 Read-only folders the writer grants a plugin (Story 27.1, AD-6): a notes vault, a research
 folder. The manifest must say `needs: ["sourceFolders"]` (the install warning shows it as
@@ -15,7 +15,7 @@ Removing the plugin removes its grants.
 
 > **pickFolder**(`label?`): `Promise`\<[`SourceFolder`](SourceFolder.md) \| `null`\>
 
-Defined in: [index.ts:4388](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4388)
+Defined in: [index.ts:4400](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4400)
 
 Opens the folder dialog; resolves with the granted folder, or null when the writer cancels.
 Choosing a folder the plugin already has returns the existing grant.
@@ -43,7 +43,7 @@ if (vault) console.log(`Granted ${vault.name}`)
 
 > **folders**(): `Promise`\<[`SourceFolder`](SourceFolder.md)[]\>
 
-Defined in: [index.ts:4396](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4396)
+Defined in: [index.ts:4408](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4408)
 
 The folders this plugin was granted.
 
@@ -63,7 +63,7 @@ for (const folder of await api.sources.folders()) console.log(folder.name)
 
 > **remove**(`id`): `Promise`\<`void`\>
 
-Defined in: [index.ts:4405](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4405)
+Defined in: [index.ts:4417](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4417)
 
 Forgets a grant; the folder itself is untouched. An unknown ID is ignored.
 
@@ -90,7 +90,7 @@ await api.sources.remove(folderId)
 
 > **list**(`id`, `dir?`): `Promise`\<[`SourceEntry`](SourceEntry.md)[]\>
 
-Defined in: [index.ts:4417](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4417)
+Defined in: [index.ts:4429](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4429)
 
 The folders and markdown or text files directly inside `dir` (the granted folder's top when
 left out), folders first, skipping `.obsidian`, `.git`, `.trash`, `node_modules`, and hidden
@@ -124,7 +124,7 @@ console.log(entries.map((e) => e.name))
 
 > **read**(`id`, `path`): `Promise`\<`string`\>
 
-Defined in: [index.ts:4428](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4428)
+Defined in: [index.ts:4440](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4440)
 
 One markdown or plain-text file's text, up to `MAX_SOURCE_READ_BYTES`. Rejects
 `sources/out-of-scope`, `sources/not-found`, or `sources/unreadable`.
@@ -155,14 +155,15 @@ console.log(text.length)
 
 ### search()
 
-> **search**(`id`, `query`, `options?`): `Promise`\<[`SourceHit`](SourceHit.md)[]\>
+> **search**(`id`, `query`, `options?`, `signal?`): `Promise`\<[`SourceHit`](SourceHit.md)[]\>
 
-Defined in: [index.ts:4441](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4441)
+Defined in: [index.ts:4454](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4454)
 
 Searches the folder's `.md` files for `query` (case-insensitive, literal) in their text and
 titles, skipping the folders `list` skips. It gives up after about two seconds per folder
 and returns what it found, at most `limit` hits (`MAX_SOURCE_HITS` at most), notes whose
-title matches first.
+title matches first. Aborting `signal` rejects with `canceled` and stops the walk at the
+next file, so a cancelled search of a huge folder stops reading.
 
 #### Parameters
 
@@ -177,6 +178,10 @@ title matches first.
 ##### options?
 
 [`SourceSearchOptions`](SourceSearchOptions.md)
+
+##### signal?
+
+`AbortSignal`
 
 #### Returns
 

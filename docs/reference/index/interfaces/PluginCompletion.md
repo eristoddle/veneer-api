@@ -1,6 +1,6 @@
 # Interface: PluginCompletion
 
-Defined in: [index.ts:4087](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4087)
+Defined in: [index.ts:4099](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4099)
 
 What a plugin asks the writer's model (FR-34). The provider is the writer's default, or the one
 the writer set for the request's `role` in Settings (Epic 21); a plugin never names a provider.
@@ -11,7 +11,7 @@ the writer set for the request's `role` in Settings (Epic 21); a plugin never na
 
 > **messages**: [`PluginMessage`](PluginMessage.md)[]
 
-Defined in: [index.ts:4088](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4088)
+Defined in: [index.ts:4100](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4100)
 
 ***
 
@@ -19,7 +19,7 @@ Defined in: [index.ts:4088](https://github.com/eristoddle/veneer/blob/1e8bbc12ee
 
 > `optional` **role?**: [`ProviderRole`](../type-aliases/ProviderRole.md)
 
-Defined in: [index.ts:4093](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4093)
+Defined in: [index.ts:4105](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4105)
 
 What the request is for. The writer may give each role its own model, so a quick job can use
 a cheap one; a role the writer left alone uses the default. Leave it out for the default.

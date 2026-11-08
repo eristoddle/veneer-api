@@ -1,6 +1,6 @@
 # Interface: AskOptions
 
-Defined in: [index.ts:1308](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1308)
+Defined in: [index.ts:1308](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1308)
 
 What `api.workspace.ask` shows (Story 13.5). Each text is capped at 500 characters.
 
@@ -10,7 +10,7 @@ What `api.workspace.ask` shows (Story 13.5). Each text is capped at 500 characte
 
 > **title**: `string`
 
-Defined in: [index.ts:1310](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1310)
+Defined in: [index.ts:1310](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1310)
 
 The question, above the field.
 
@@ -20,7 +20,7 @@ The question, above the field.
 
 > `optional` **value?**: `string`
 
-Defined in: [index.ts:1312](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1312)
+Defined in: [index.ts:1312](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1312)
 
 What the field starts with; selected so typing replaces it.
 
@@ -30,4 +30,4 @@ What the field starts with; selected so typing replaces it.
 
 > `optional` **placeholder?**: `string`
 
-Defined in: [index.ts:1313](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L1313)
+Defined in: [index.ts:1313](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1313)

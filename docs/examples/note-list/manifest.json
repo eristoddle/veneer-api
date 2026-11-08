@@ -2,7 +2,7 @@
   "id": "note-list",
   "name": "Note List",
   "version": "1.0.0",
-  "apiVersion": "^0.60.0",
+  "apiVersion": "^0.61.0",
   "main": "index.js",
   "contributes": {
     "surfaces": [

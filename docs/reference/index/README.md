@@ -202,6 +202,7 @@
 - [ModelToolArgs](type-aliases/ModelToolArgs.md)
 - [ModelToolHandler](type-aliases/ModelToolHandler.md)
 - [NetFormField](type-aliases/NetFormField.md)
+- [NetPermission](type-aliases/NetPermission.md)
 - [TypingKind](type-aliases/TypingKind.md)
 - [ClipboardPathForm](type-aliases/ClipboardPathForm.md)
 

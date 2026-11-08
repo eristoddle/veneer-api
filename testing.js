@@ -1318,6 +1318,18 @@ export function createFakeHost(manifest, entry, options = {}) {
             }
         },
         net: {
+            async permission(url) {
+                const setting = options.netPermission ?? 'allowed';
+                if (typeof setting === 'string')
+                    return setting;
+                try {
+                    const parsed = new URL(url);
+                    return setting[parsed.host] ?? setting[parsed.hostname] ?? 'allowed';
+                }
+                catch {
+                    return 'blocked';
+                }
+            },
             async fetch(request, signal) {
                 if (signal?.aborted === true) {
                     throw veneerError('canceled', 'The request was canceled.', manifest.id);
@@ -1389,7 +1401,10 @@ export function createFakeHost(manifest, entry, options = {}) {
                 }
                 return text;
             },
-            async search(id, query, searchOptions) {
+            async search(id, query, searchOptions, signal) {
+                if (signal?.aborted === true) {
+                    throw veneerError('canceled', 'The search was canceled.', manifest.id);
+                }
                 const files = sourceFiles(id);
                 const cap = Math.min(searchOptions?.limit ?? MAX_SOURCE_HITS, MAX_SOURCE_HITS);
                 const hits = [];

@@ -2,7 +2,7 @@
 
 > `const` **SOURCES\_ERROR**: `object`
 
-Defined in: [index.ts:4313](https://github.com/eristoddle/veneer/blob/1e8bbc12ee3db875d6fe9ec34ab80f352ed7124a/packages/api/src/index.ts#L4313)
+Defined in: [index.ts:4325](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4325)
 
 Error codes for `api.sources` (Story 27.1).
 

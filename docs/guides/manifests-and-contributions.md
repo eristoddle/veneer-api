@@ -7,7 +7,7 @@
   "id": "word-goals",
   "name": "Word Goals",
   "version": "1.0.0",
-  "apiVersion": "^0.60.0",
+  "apiVersion": "^0.61.0",
   "main": "index.js",
   "contributes": {
     "commands": [{ "id": "word-goals:show", "title": "Show Word Goals" }],
@@ -80,6 +80,13 @@ Write it in plain markdown, text only. Say what the plugin is for, how to reach 
 ## Seeing what is installed (API 0.60.0)
 
 `api.plugins.list()` returns a read-only summary of every plugin and theme (`id`, `name`, `version`, `description`, `kind` of `plugin` or `theme`, `tier` of `core`, `built-in`, or `installed`, `enabled`, and `contributions`, a count per kind). `api.plugins.manifest(id)` returns one validated manifest, and rejects `plugin/unknown-plugin` for an ID nothing has. Neither returns code or files, so every plugin may call them without a permission question. Use them to check an ID is free or to copy a real pattern.
+
+## Four small additions (API 0.61.0)
+
+- `api.net.permission(url)` resolves `allowed`, `ask`, `declined`, or `blocked` for your plugin and that address, without sending anything and without asking. `ask` means a fetch would raise the Allow question first, so a panel can say "Waiting for you to allow example.com" instead of looking stuck. It never grants anything.
+- `api.sources.search(id, query, options, signal)` takes an `AbortSignal`. Aborting rejects `canceled` and stops the folder walk at the next file.
+- A list or tree view can carry `noteAction: { id, label }`, a small text button after `note`; pressing it reaches `api.surfaces.onAction` with that ID. Research uses it for Stop.
+- A project type can set `base: true`. Set it on a type that exists only so other types can `extend` it (the shared fields and settings of a family): the type picker never offers a base type and folder detection never assigns it. Leave it off for any type a writer might really choose. A project already set to a base type keeps working.
 
 ## Naming and limits
 
