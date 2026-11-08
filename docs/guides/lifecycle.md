@@ -51,7 +51,7 @@ Throw a `VeneerError` (`veneerError(code, message)`) for a failure you want desc
 Veneer's own features are plugins too, in three tiers. All of them import only `@veneer/api`, and a plugin in any tier can be replaced by one you write.
 
 - **Core plugins** are what any markdown writing app is expected to have: the editor, files, search, outline, properties, word count, code styling. They ship in the app and are on by default.
-- **Built-in first-party plugins** are Veneer's own extras that make the first launch feel like Veneer: N versions, the thesaurus, diagnostics, mermaid, web search. They ship in the app and the writer can turn them off in Settings > Plugins.
+- **Built-in first-party plugins** are Veneer's own extras that make the first launch feel like Veneer: N versions, the thesaurus, writing analysis, mermaid, web search. They ship in the app and the writer can turn them off in Settings > Plugins.
 - **The shelf** is everything else Veneer's author makes: installed from the browser, one package at a time, never part of the app.
 
 The test for a new item: if anyone opening a markdown file would expect it, it is core; if it is part of Veneer's first impression, it is built-in; otherwise it belongs on the shelf. Your own plugin is a shelf plugin whatever you call it.
