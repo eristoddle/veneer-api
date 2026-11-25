@@ -2,7 +2,7 @@
 
 > `const` **PLUGIN\_ERROR**: `object`
 
-Defined in: [index.ts:5245](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L5245)
+Defined in: [index.ts:7699](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L7699)
 
 Error codes the plugin host uses.
 
@@ -55,6 +55,12 @@ Error codes the plugin host uses.
 > `readonly` **badMarks**: `"plugin/bad-marks"` = `'plugin/bad-marks'`
 
 `api.editor.setMarks` got malformed marks or more than `MAX_MARKS`; the message says which.
+
+### badTextStyles
+
+> `readonly` **badTextStyles**: `"plugin/bad-text-styles"` = `'plugin/bad-text-styles'`
+
+`api.editor.setTextStyles` got malformed styles or more than `MAX_TEXT_STYLES`; the message says which.
 
 ### unknownTool
 

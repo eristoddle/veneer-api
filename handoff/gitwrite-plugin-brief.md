@@ -8,7 +8,7 @@ GitWrite is a Python tool for writers: a core library on pygit2 (save, history, 
 
 ## Direction
 
-Local first. Veneer keeps the open project's history as plain git, in the project folder, with `api.history` (isomorphic-git in Veneer's main process; no system git is needed). The repository GitWrite's pygit2 makes and the one Veneer makes are the same kind of repository and open in each other. The plugin is an adapter: it maps GitWrite's words (save, version, exploration, compare) onto git and onto Veneer surfaces. The GitWrite server is optional: a place to sync to and to collect a beta reader's feedback.
+The local version comes first; the GitWrite server is the destination. Veneer keeps the open project's history as plain git, in the project folder, with `api.history` (isomorphic-git in Veneer's main process; no system git is needed). The repository GitWrite's pygit2 makes and the one Veneer makes are the same kind of repository and open in each other. The plugin is an adapter: it maps GitWrite's words (save, version, exploration, compare) onto git and onto Veneer surfaces. The plugin keeps working offline on the local repo and syncs with the GitWrite server, which handles everything involving another person: sharing a draft, beta readers reading and commenting in a browser, their comments coming back as annotations, export, and backup. (GitWrite PLAN.md D16.)
 
 Not supported, by design: revert, cherry-pick, rebase, SSH, LFS (restore a version by reading it with `show` and saving it as a new commit; pick one change from an alternative in the compare view). Merge conflicts are never resolved by the API: a merge that conflicts stops and names the files, and the plugin says so in plain words. A loose file (not in a project) has no history; say so once.
 
@@ -20,7 +20,7 @@ Not supported, by design: revert, cherry-pick, rebase, SSH, LFS (restore a versi
 4. **Explorations (branches) and tags.** List, create, and switch (`branches`, `createBranch`, `switchTo`); name a tagged version (`tag`); merge an exploration back (`merge`). Say plainly that switching saves the open page first and reloads it.
 5. **Annotations.** Read the `feedback` branch's commits (`log` on any branch with bodies; `commitOn` to write one), parse the YAML, locate each highlighted text in the open page with `findInText`, and draw them with `api.editor.setMarks` (kind `note`, `flag`, or `change` by status), re-set after each save. A click (`onMarkClick`) opens the annotation in a surface with Accept and Reject; the status change is a new commit on the feedback branch. The branch name is a plugin setting that defaults to `feedback`.
 6. **Sync.** `setRemote`, `sync({ remote, token, username })` over HTTPS. Keep the token in `api.secrets`, never in settings or logs. Tell the writer after a sync with `api.notify`.
-7. **Server (optional).** Log in to a GitWrite server and call its endpoints with `api.net.fetch` (a self-hosted server on the local network needs the per-plugin allowance for local addresses; the writer grants it). Export goes through `api.export.saveAs`.
+7. **Server.** Built after steps 1–6. Log in to a GitWrite server and call its endpoints with `api.net.fetch` (a self-hosted server on the local network needs the per-plugin allowance for local addresses; the writer grants it). Export goes through `api.export.saveAs`.
 
 ## APIs this uses
 

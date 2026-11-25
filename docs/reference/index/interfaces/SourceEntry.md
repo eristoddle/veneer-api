@@ -1,6 +1,6 @@
 # Interface: SourceEntry
 
-Defined in: [index.ts:4357](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4357)
+Defined in: [index.ts:6375](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L6375)
 
 One entry of `api.sources.list`.
 
@@ -10,7 +10,7 @@ One entry of `api.sources.list`.
 
 > **name**: `string`
 
-Defined in: [index.ts:4358](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4358)
+Defined in: [index.ts:6376](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L6376)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:4358](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > **path**: `string`
 
-Defined in: [index.ts:4360](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4360)
+Defined in: [index.ts:6378](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L6378)
 
 Relative to the granted folder, with `/` separators; pass it to `read` or `list`.
 
@@ -28,4 +28,4 @@ Relative to the granted folder, with `/` separators; pass it to `read` or `list`
 
 > **kind**: `"file"` \| `"folder"`
 
-Defined in: [index.ts:4361](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4361)
+Defined in: [index.ts:6379](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L6379)

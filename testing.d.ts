@@ -50,10 +50,56 @@
  * document), and `setSelection`, or `workspace.open` with `select` (origin `find`), fires
  * `editor.onSelectionChanged` listeners while a document is open.
  */
-import { type ChatOpenOptions, type ChatSessionEndedEvent, type ObsidianDailyNotes, type PageLook, type TypingKind, type NetRequest, type NetPermission, type NetResponse, type PluginCompletion, type ModelToolArgs, type PluginImageRequest, type DiffAction, type FormValue, type Mark, type ReorderEvent, type EditorHost, type BlockRenderer, type SyntaxClickHandler, type SyntaxRenderer, type EditingModeExtension, type ExportFile, type AskOptions, type PickedImage, type HistoryCommit, type HistorySyncOptions, type HistorySyncResult, type PluginApi, type PluginEntry, type PaletteItem, type PluginManifest, type ProjectSwitchedEvent, type SelectionOrigin, type SettingValue, type SurfaceView, type TextChange, type ToolReport, type ToolInput, type ToolResult, type VeneerEvent, type ResolvedProjectType, type ImageDestination, type ImageDestinationRequest, type TextReplacement, type WorkspaceProject } from './index.js';
+import { type PromptContext, type PromptContextRequest, type RewriteMark, type ChatOpenOptions, type ProgramResult, type ProgramRunOptions, type SpeechStatus, type SpeechReadStatus, type ChatSessionEndedEvent, type ObsidianDailyNotes, type PageLook, type TypingDetail, type TypingKind, type NetRequest, type NetAccess, type NetResponse, type PluginCompletion, type ModelToolArgs, type PluginImageRequest, type DiffAction, type FormValue, type Mark, type TextStyle, type EditorKey, type CompletionList, type ReorderEvent, type EditorHost, type BlockRenderer, type SyntaxClickHandler, type SyntaxRenderer, type EditingModeExtension, type ExportFile, type PdfExport, type AskOptions, type PickedImage, type HistoryCommit, type HistorySyncOptions, type HistorySyncResult, type PluginApi, type PluginEntry, type PaletteItem, type PluginManifest, type ProjectSwitchedEvent, type SelectionOrigin, type SettingValue, type SurfaceView, type TextChange, type ToolReport, type ToolInput, type ToolResult, type VeneerEvent, type ResolvedProjectType, type ImageDestination, type ImageDestinationRequest, type TextReplacement, type WorkspaceProject } from './index.js';
 export interface FakeHostOptions {
+    /**
+     * What `api.secrets.prompt` does per sealed secret name (Story 44.1): a string is the value the
+     * writer typed (stored, resolves true); null (or a name left out) is Cancel (resolves false).
+     */
+    secretPrompts?: Record<string, string | null>;
+    /**
+     * The site address the writer types with a `writerHost` secret (0.77.0), per secret name, such as
+     * `https://example.com`. A secret with `writerHost` whose address is left out (or not an https
+     * address) is Cancel.
+     */
+    secretSites?: Record<string, string>;
+    /**
+     * What `api.oauth.signIn` does per service name (0.78.0): `true` (the default) signs in, `false`
+     * is the writer cancelling. The fake never opens a browser or holds a token.
+     */
+    oauthSignIn?: Record<string, boolean>;
+    /** Services already signed in (a client stored), by name (0.78.0). */
+    oauthSignedIn?: string[];
     /** Other plugins `api.plugins` reports besides this one (Epic 35), as installed and on. */
     installedPlugins?: PluginManifest[];
+    /**
+     * What `api.speech.status` answers (default `ready`), and what `api.speech.listen` says next, in
+     * order (0.67.0): a string is the words heard, `null` is the writer cancelling. When the list
+     * runs out `listen` resolves `{ text: '' }`. `speechFailure` makes `listen` reject with that
+     * code instead. For a plugin that reads aloud (`speech.reads`, 0.79.0): `readNothing` makes
+     * `api.speech.read` resolve `null` (nothing to read, or the writer said no to a remote voice),
+     * and `readFailure` makes it reject with that code. A started read stays `reading` until the test
+     * calls `endRead()` or the handle's `stop`.
+     */
+    speech?: {
+        status?: SpeechStatus;
+        heard?: (string | null)[];
+        failure?: string;
+        readNothing?: boolean;
+        readFailure?: string;
+    };
+    /**
+     * How `api.programs` answers (0.68.0). Every declared program counts as installed unless it is
+     * in `missing` (then `available` says not found and `run` rejects `program/not-found`).
+     * `results` are what the next runs resolve with, in order (an empty list runs out to code 0 and
+     * no output); `run` computes a result instead. `failure` makes every run reject with that code.
+     */
+    programs?: {
+        missing?: string[];
+        results?: ProgramResult[];
+        run?: (name: string, args: string[], options: ProgramRunOptions | undefined) => ProgramResult | Promise<ProgramResult>;
+        failure?: string;
+    };
     /** What `api.workspace.obsidianDailyNotes` resolves; null (the default) means the project has none. */
     obsidianDailyNotes?: ObsidianDailyNotes | null;
     /** The open document's text; null (the default) means no document. */
@@ -83,6 +129,12 @@ export interface FakeHostOptions {
      * rejects `provider/none`.
      */
     replies?: (string | string[])[];
+    /**
+     * When true, each `api.providers` call is slow: it waits until its `signal` aborts (it then
+     * rejects `canceled`) or the test calls `releaseModel()`, which lets every waiting call answer
+     * from `replies`. For testing a plugin that cancels a pending call (Story 67.5).
+     */
+    slowModel?: boolean;
     /**
      * What `api.providers.image` answers, one entry per call in order (the last repeats): the
      * number of pictures is the request's `count`, each a tiny PNG whose first byte after the
@@ -118,9 +170,10 @@ export interface FakeHostOptions {
     /**
      * What `api.net.permission` answers (default `'allowed'`): one answer for every address, or a
      * map from host (`example.com` or `localhost:8080`) to an answer; an address not in the map is
-     * `'allowed'`.
+     * `'allowed'`. `requestAccess` also answers `'unresolved'` and `'offline'`; `permission` reports
+     * those as `'blocked'`.
      */
-    netPermission?: NetPermission | Record<string, NetPermission>;
+    netPermission?: NetAccess | Record<string, NetAccess>;
 }
 /** One `api.vault.saveAttachment` call, as the fake host recorded it. */
 export interface FakeSavedAttachment {
@@ -183,12 +236,25 @@ export interface FakeHost {
     readonly projectData: Map<string, string>;
     /** Simulates a pull or checkout changing `key` on disk: emits `project-data:changed` to the plugin. */
     projectDataChanged(key: string): Promise<void>;
+    /**
+     * Asks the plugin's `api.ai.onPromptContext` handler the way the selection box does (Epic 46.3):
+     * null when it has none, or answers nothing in `PROMPT_CONTEXT_TIMEOUT_MS`.
+     */
+    promptContext(request: PromptContextRequest): Promise<PromptContext | null>;
+    /**
+     * Asks the plugin's `api.ai.onRewriteMarks` handler the way the selection box does (Story
+     * 60.3): the marks for one option's `text`, clamped to the text and ordered; empty when it has
+     * no handler or answers nothing in `PROMPT_CONTEXT_TIMEOUT_MS`.
+     */
+    rewriteMarks(text: string, original?: string): Promise<RewriteMark[]>;
     /** Every `api.net.fetch` request that was allowed through, in order. */
     readonly netRequests: NetRequest[];
     /** The secrets `api.secrets` holds for this plugin, by name (Story 9.8). */
     readonly secrets: Map<string, string>;
     /** Every file `api.export.saveAs` was given, in order; the fake "writer" always saves (Story 9.8). */
     readonly exported: ExportFile[];
+    /** Every PDF request `api.export.exportPdf` was given, in order; the fake "writer" always saves (Story 53.8). */
+    readonly pdfs: PdfExport[];
     /**
      * What `api.clipboard` holds (Story 11.2): set `text` or `html` to seed a read; a write or
      * `writeImage` replaces it. `image` is the project path last given to `writeImage`.
@@ -225,8 +291,11 @@ export interface FakeHost {
     }[];
     /** The plugin's current page look, or null (0.55.0). */
     readonly pageLook: PageLook | null;
-    /** Simulates the writer's keystroke for `api.editor.onTyping` listeners (0.55.0). */
-    typing(kind: TypingKind): void;
+    /**
+     * Simulates the writer's keystroke for `api.editor.onTyping` listeners (0.55.0). The detail
+     * defaults to `{ nearLineEnd: false }` (0.65.0).
+     */
+    typing(kind: TypingKind, detail?: Partial<TypingDetail>): void;
     /** The IDs of other commands `api.commands.run` was asked to run, in order (0.55.0). */
     readonly commandsRun: string[];
     /** What `api.workspace.pickGrid` resolves next, in order (Story 11.8); `null` or empty is a cancel. */
@@ -242,8 +311,32 @@ export interface FakeHost {
     readonly asked: AskOptions[];
     /** Every `api.providers` request that was allowed through, in order. */
     readonly modelRequests: PluginCompletion[];
+    /** With the `slowModel` option: lets every waiting `api.providers` call answer. */
+    releaseModel(): void;
     /** Every `api.providers.image` request that was allowed through, in order. */
     readonly imageRequests: PluginImageRequest[];
+    /** How many `api.speech.listen` calls were allowed through (0.67.0). */
+    readonly speechListens: number;
+    /**
+     * Reading aloud (0.79.0): every `api.speech.read` that was allowed through (`from`), and every
+     * control a live handle sent (`pause`, `setSpeed:1.5`, and so on), in order.
+     */
+    readonly speechReads: {
+        from: 'caret' | 'selection';
+    }[];
+    readonly speechReadControls: string[];
+    /** Where the fake's read is now. */
+    readonly speechReadStatus: SpeechReadStatus;
+    /** Ends the read the way finishing the document does, so `ended` resolves and listeners hear `idle`. */
+    endRead(): void;
+    /** Every `api.programs.run` that was allowed through, in order (0.68.0). */
+    readonly programRuns: {
+        name: string;
+        args: string[];
+        options: ProgramRunOptions | undefined;
+    }[];
+    /** What `api.workspace.setFieldSuggestions` holds now, `typeId` then `key` (0.68.0). */
+    readonly fieldSuggestions: Map<string, Map<string, string[]>>;
     /** Every `api.chat.open` that was allowed through, in order (0.59.0). */
     readonly chatOpened: ChatOpenOptions[];
     /** Ends the chat session as the writer would: calls the `api.chat.onSessionEnded` handlers (0.59.0). */
@@ -315,6 +408,25 @@ export interface FakeHost {
      */
     readonly marks: ReadonlyMap<string, Mark[]>;
     /**
+     * The text styles the plugin has set with `api.editor.setTextStyles` (Story 53.3): set ID to
+     * its styles. Opening another document or switching project clears them, as the kernel does.
+     */
+    readonly textStyles: ReadonlyMap<string, TextStyle[]>;
+    /** The line the plugin has shown with `api.editor.setStatus` (Story 53.5); empty when none. Cleared when another document opens. */
+    readonly status: string;
+    /**
+     * Presses `key` the way the page does (Story 53.4): asks the live `api.editor.onKey` handlers in
+     * order, and applies the first valid answer as one edit (recorded in `edits`) with the caret at
+     * its `caret`. Returns true when a handler took the key, false when the key would do its usual
+     * job. A throwing or invalid handler counts as no answer.
+     */
+    pressKey(key: EditorKey): boolean;
+    /**
+     * Asks the live `api.editor.onComplete` handlers for the popup list at the caret (the selection's
+     * `to`), as the page does after a change: the first valid list, or null.
+     */
+    completion(): CompletionList | null;
+    /**
      * Clicks a mark the way the kernel does (Story 9.17): calls every live `onMarkClick` handler
      * for `setId` with the mark's ID, in order.
      */
@@ -372,6 +484,13 @@ export interface FakeHost {
     readonly modelToolDetails: Map<string, string>;
     /** Every address `api.workspace.openExternal` was given, in order (Story 27.3). */
     readonly openedExternal: string[];
+    /** Every `api.web.open` call that was allowed, in order (0.82.0): the site and the address, if any. */
+    readonly openedWeb: {
+        siteId: string;
+        url?: string;
+    }[];
+    /** Every table `api.render.tableToPng` was given, in order (0.82.0). */
+    readonly renderedTables: string[];
     runTool(id: string, input?: Partial<ToolInput>, signal?: AbortSignal, report?: ToolReport): Promise<ToolResult>;
     /** The last items `api.palette.setItems` gave each declared provider, by provider ID. */
     readonly paletteItems: ReadonlyMap<string, PaletteItem[]>;
@@ -458,6 +577,12 @@ export interface FakeHost {
     readonly shownFocus: (string | undefined)[];
     /** Every `surfaces.close` call, in order (Story 9.22). */
     readonly closed: string[];
+    /**
+     * The writer closes the surface: aborts every signal `surfaces.closeSignal` gave for it (not
+     * recorded in `closed`, which holds the plugin's own calls). The fake treats every surface as
+     * showing when asked, unlike the kernel, which gives an aborted signal for one not showing.
+     */
+    closeSurface(id: string): void;
 }
 /**
  * A fake host for unit-testing a plugin without the app: it loads the plugin's entry against in-memory text, files, settings, and a stubbed provider, and records what the plugin did.

@@ -1,6 +1,6 @@
 # Interface: ResultGroup
 
-Defined in: [index.ts:2919](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L2919)
+Defined in: [index.ts:3975](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L3975)
 
 A run of `replace` options under a quiet label, such as "bright: intelligent" (Story 25.2).
 
@@ -10,7 +10,7 @@ A run of `replace` options under a quiet label, such as "bright: intelligent" (S
 
 > **label**: `string`
 
-Defined in: [index.ts:2921](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L2921)
+Defined in: [index.ts:3977](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L3977)
 
 A short label drawn above the group's rows.
 
@@ -20,6 +20,6 @@ A short label drawn above the group's rows.
 
 > **options**: `string`[]
 
-Defined in: [index.ts:2923](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L2923)
+Defined in: [index.ts:3979](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L3979)
 
 The group's options, closest first; never empty.

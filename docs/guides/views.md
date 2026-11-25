@@ -60,10 +60,62 @@ api.palette.onRefresh('my-plugin:notes', async () => {
 
 If a list or tree can't express your view, a surface may hand over `{ kind: 'dom', mount }` and fill an element itself. This is **unstable** (see [unstable](unstable.md)): style it only with `--vn-*` variables, and expect it to change.
 
+## Action rows and meters (API 0.70.0)
+
+An action in a list ("Check for AI writing", "Clear marks") is a row with `button: true`: the kernel draws it as a small button with its `label`, on its own line, with `detail` as a caption under it. Pressing it (or Enter on it) reaches `onOpen` like any row, and the panel stays open. A row with `meter: 0.4` (a number from 0 to 1; others are clamped) gets a thin fill bar before its label, so a score or a share needs no bars drawn from block characters. Cards ignore both.
+
+```ts
+api.surfaces.setView('my-plugin:checks', {
+  kind: 'list',
+  items: [
+    { id: 'readability', label: 'Readability 62', meter: 0.62 },
+    { id: 'run', label: 'Check again', detail: 'Reads the whole page', button: true }
+  ]
+})
+```
+
+## Row roles, sections, and button rows (API 0.81.0)
+
+A panel that draws every row the same reads as one wall of text. Say what kind of thing each row is. `role: 'heading'` is a section title (semibold, a step larger, space above; it only selects unless you set `opens: true`). `role: 'text'` is body to read (the reading face, a comfortable line height, wrapped in full). `role: 'note'` is an instruction or explanation (smaller and muted). Rows that follow each other with the same `section` value draw on one soft tinted block. On `button` rows, `inline: true` puts consecutive buttons on one wrapping line (their `detail` becomes the tooltip, not a caption), and `primary: true` marks the main one. Left and Right move along a button row. An unknown `role` is ignored, and rows without these fields draw as before.
+
+```ts
+api.surfaces.setView('my-plugin:card', {
+  kind: 'list',
+  items: [
+    { id: 'title', label: 'Street you grew up on', role: 'heading', section: 'today', detail: 'Writing practice' },
+    { id: 'body', label: 'Write about the street for five minutes.', role: 'text', section: 'today' },
+    { id: 'tip', label: 'No editing while you write.', role: 'note', section: 'today' },
+    { id: 'start', label: 'Start', button: true, inline: true, primary: true, section: 'today', detail: 'Begin the timer' },
+    { id: 'skip', label: 'Skip', button: true, inline: true, section: 'today' }
+  ]
+})
+```
+
+## Actions look like buttons
+
+Anything that does something (runs a check, sends text, spends credits, writes a file, changes a setting) looks like a button; text that looks like a link only goes somewhere (opens a page, a document, or a place). In a list or tree, set `button: true` on the row; `empty.action` and `noteAction` are already drawn as buttons. Plugins never style an action as a link: no underline and no accent-colored text on something that runs. In a `{ kind: 'dom' }` view, draw an action as a filled control with the documented tokens:
+
+```js
+const button = doc.createElement('button')
+button.type = 'button'
+button.textContent = 'Check again'
+button.style.cssText =
+  'padding:6px 10px;border-radius:6px;background:var(--vn-surface-control);color:var(--vn-text);cursor:default;'
+button.addEventListener('click', run)
+```
+
 ## Cards (API 0.56.0)
 
 An items view with `layout: 'cards'` draws each item as a card. Besides the title and `image`, an item can carry `synopsis` (up to four lines), `cardLabel: { text, color? }` (a color bar and the first chip; `color` is 1 to 6, else the host picks one from the text), `tags` (the first three show), and `editable: { synopsis: true }`. A double-click on an editable synopsis opens a text field; Enter saves, Shift+Enter is a new line, Escape cancels, and leaving the field saves. The new text reaches `api.surfaces.onItemEdit(surfaceId, (itemId, field, value) => ...)`, and the view you set next is the truth. `reorderable` works on cards: drag a card, or Alt+Left and Alt+Right on the focused one. `cardsWhenNarrow: true` draws cards even in a narrow panel (one column under 520px, two from there), and `keepsPanel: true` on an item keeps a floating panel open when it is opened, for an item that turns the panel into something else.
 
+## Card groups and the read view (API 0.64.0)
+
+In a `tree` view with `layout: 'cards'`, an item with `group: true` and `children` draws as a heading across the grid with its children as cards under it: a chapter and its scenes. Clicking the heading collapses it. With `reorderable`, a card moves among its group's cards, and a card dropped in another group reaches `surfaces.onReorder` with that group as `parentId`.
+
+`{ kind: 'read', sections: [{ id, title?, markdown }] }` is a read-only page of markdown drawn the way Help is drawn, best in a `side: "modal"` surface: a chapter, or a whole book, to read straight through. Clicking a section title, or double-clicking inside a section, reaches `surfaces.onOpen` with the section's `id`, so the plugin can open that file. `api.workspace.createFromTemplate` also takes `folder`, a project-relative folder that replaces the template's for one call.
+
 ## Panels for one project type (API 0.58.0)
 
 `SurfaceContribution.projectType` (a full type id) hides a panel's tab unless the open project has that type or a type that extends it. See the project-types guide.
+
+`SurfaceContribution.extensions` (and `CommandContribution.extensions`, added in 0.75.0) ties a panel or a command to a file type: `"extensions": ["fountain"]` shows the panel's tab, its "Show X" palette entry, and the command only while the open document is a `.fountain` file, in any folder. With no document open nothing matches, and a panel that was open comes back when such a document shows again. The list is 1 to 4 lowercase extensions, never `md` or `markdown`.

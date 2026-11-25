@@ -1,6 +1,6 @@
 # Interface: FrontmatterSplit
 
-Defined in: [index.ts:361](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L361)
+Defined in: [index.ts:413](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L413)
 
 A document cut where the editor hides its frontmatter (Story 9.19).
 
@@ -10,7 +10,7 @@ A document cut where the editor hides its frontmatter (Story 9.19).
 
 > **frontmatter**: `string`
 
-Defined in: [index.ts:363](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L363)
+Defined in: [index.ts:415](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L415)
 
 The whole leading block, `---` through the closing `---` or `...` line and its newline; `''` when there is none.
 
@@ -20,7 +20,7 @@ The whole leading block, `---` through the closing `---` or `...` line and its n
 
 > **yaml**: `string`
 
-Defined in: [index.ts:365](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L365)
+Defined in: [index.ts:417](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L417)
 
 The lines between the fences (the YAML itself), without the fences.
 
@@ -30,6 +30,6 @@ The lines between the fences (the YAML itself), without the fences.
 
 > **body**: `string`
 
-Defined in: [index.ts:367](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L367)
+Defined in: [index.ts:419](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L419)
 
 Everything after the block. `frontmatter + body` is always the original text.

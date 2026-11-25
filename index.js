@@ -1,3 +1,5 @@
+import { parse as parseYamlText, stringify as stringifyYamlValue, YAMLParseError } from 'yaml';
+import { Marked } from 'marked';
 /**
  * `@veneer/api`: the public plugin API and the only module a plugin imports (AD-3).
  *
@@ -33,10 +35,10 @@
  * `api.providers` (`complete`, `stream`; FR-34, AD-11), so 0.12.0. Story 5.6 adds the optional `report`
  * argument to `ToolHandler`, for options that arrive while a tool runs (FR-39), so 0.13.0. Story 6.7 adds `contributes.keybindings`, keys a plugin suggests and the writer accepts
  * in Settings (FR-27, AD-5), so 0.14.0. Story 7.6 adds `api.vault.read`, a document's text as of its last save (FR-55), so 0.15.0. Story 7.4 adds `contributes.projectTypes` and `api.workspace.projectType()` (FR-36, FR-37,
- * AD-13), so 0.16.0. Story 7.5 adds the manifest's `requiredProjectType` (FR-38, AD-13), so 0.17.0. Story 8.3 adds `contributes.themes` (a light and dark pair of color values; FR-45, AD-5), so 0.18.0. Story 8.4 adds `contributes.colors` (a plugin's own color tokens, `--vnp-<pluginId>-<token>`; FR-57), so 0.19.0. Story 6.8 adds `api.net.fetch`, a plugin's only way onto the network (FR-51, AD-6), so 0.20.0. A setting's optional `category` (a page for it in Settings, FR-44), so 0.23.0. Story 9.4 adds fenced-block renderers (`contributes.blockRenderers`, `api.editor.registerBlockRenderer`, `EditorHost.setBlockRenderers`; AD-19), so 0.22.0. Story 9.5 adds the syntax color tokens and code themes (`ThemeContribution.scope: 'code'`; AD-19), so 0.23.0. Story 9.6 adds `api.resources.sanitizeSvg` and the `svg` block result (AD-16, AD-19), so 0.24.0. Story 9.8 adds `api.secrets`, `api.export`, binary and multipart `api.net.fetch` bodies, and network use from commands and events, so 0.25.0. Story 9.15 adds `wordDiff`, a word-by-word diff for compare views, so 0.26.0. Story 9.13 adds `api.history` and `history:saved` (AD-20), so 0.27.0. Story 9.14 adds branches, tags, merge, `commitOn`, and `history:switched`, so 0.28.0. Story 9.18 adds `remotes`, `setRemote`, and `sync`, so 0.29.0. Story 9.19 adds `vault.saveNow`, `vault.readFile`, and `splitFrontmatter`, so 0.30.0. Story 9.22 adds modal surfaces, the `split` view, and `surfaces.close`, so 0.31.0. Story 9.23 adds wide panels (`SurfaceContribution.width`), card layout (`ItemsView.layout`, `ViewItem.image`), and `surfaces.show(id, { focus })`, so 0.32.0. Story 9.24 adds reorderable lists (`ItemsView.reorderable`, `surfaces.onReorder`), so 0.33.0. Story 9.25 adds the `form` view (`FormView`, `surfaces.onFormChange`, `surfaces.onFormSubmit`), so 0.34.0. Story 9.26 adds `api.projectData` and its change event (first named `projectData:changed`), so 0.35.0. Story 9.27 adds `api.vault.query` and `api.vault.backlinks`, the project index made readable, so 0.36.0. Story 9.20 adds `api.notify`, a limited, kernel-drawn notice a plugin may request (AD-21), so 0.37.0. Story 9.16 adds the `diff` view (`DiffView`, `surfaces.onDiffAction`), so 0.38.0. Story 9.17 adds `api.editor.setMarks` and `onMarkClick`, marks on the text in the page (`Mark`, `EditorHost.setMarks`), so 0.39.0. The project-data change event is renamed `project-data:changed`, so a plugin can list it in `activationEvents`, so 0.40.0. Story 11.2 adds `api.clipboard`, the system clipboard through main (AD-6), so 0.41.0. Story 11.8 adds `api.workspace.pickGrid`, a kernel-drawn rows-by-columns picker (AD-4), so 0.44.0.  Epic 13 adds the `open` tool Result (Story 13.2), `api.vault.saveAttachment` and `api.vault.copy` (13.4, 13.5), and an optional form-field action (13.3), so 0.45.0. Epic 17 adds `api.clipboard.writePath`, the `none` row-action input, and `contributes.rowActions` (Story 17.1), `api.vault.onImageDestination` (Story 17.2), and `SurfaceContribution.stayOpenOnOpen` (Story 17.4), `api.workspace.textReplacements` and `SettingContribution.macOnly` (Story 17.8), so 0.46.0. Epic 18 adds `api.workspace.reveal`, `api.workspace.openFolder`, `WorkspaceOpenOptions.newWindow` (Story 18.1), `api.vault.search`'s `folder` option (18.2), and `keywords` on commands and tools (18.4), so 0.47.0. Epic 19 makes `main` optional for a package that only contributes themes and colors, and adds `ThemeContribution.fonts` and `codeTheme` (Story 19.1), so 0.48.0. Epic 20 adds `DocumentTemplate`, `api.workspace.createFromTemplate` and `pick`, `folders`, `detect`, and the `choice` field kind (Stories 20.3 to 20.6), and starts with `SurfaceContribution.scope` (`project` or `file`), which sets a panel's default side when it names no `side` (Story 20.1), and `ProjectTypeContribution.homePanel` (Story 20.2), so 0.49.0. Epic 21 adds `PluginCompletion.role` and `ProviderRole` (Story 21.8), so 0.50.0. Epic 22 adds `contributes.syntax`, `api.editor.onRenderSyntax`, `onSyntaxClick`, `EditorHost.setSyntax` (Story 22.4) and the wikilink helpers `parseWikiInner`, `createWikiResolver`, `wikiTargetFor` (Story 22.3), so 0.51.0. Epic 25 adds `ResultGroup`, the `groups` and `more` fields of the `replace` Result, `ToolInput.more`, and `ToolContribution.canAskModel` (Stories 25.2 and 25.3), so 0.52.0. Epic 26 adds `api.providers.image`, `PluginImageRequest`, and `PluginImages` (Story 26.1), so 0.53.0. Epic 27 adds `api.sources` (read-only folders the writer grants a plugin, Story 27.1), `contributes.modelTools` with `api.ai.onModelTool` (Story 27.2), and `api.workspace.openExternal` (Story 27.3), so 0.54.0. Epic 28 (lazy pages, sounds, page looks, typing pulses) is 0.55.0. Epic 29 adds richer cards (`ViewItem.synopsis`, `cardLabel`, `tags`, `editable`, `api.surfaces.onItemEdit`; Story 29.1) and `ProjectTypeContribution.cards` (Story 29.4), so 0.56.0. Epic 31 adds `contributes.help` (`HelpContribution`, Story 31.1), so 0.57.0. Epic 32 adds `SurfaceContribution.projectType` (Story 32.1) and `PluginManifest.description` (Story 32.3), so 0.58.0. Epic 33 adds `api.chat` (`open`, `onSessionEnded`; Story 33.6) and `ProjectTypeContribution.chatTranscripts`, so 0.59.0. Epic 35 adds `api.plugins` (`list` and `manifest`, `PluginSummary`; Story 35.1), so 0.60.0. Epic 41 adds `api.net.permission`, the `signal` of `api.sources.search`, `ItemsView.noteAction`, and `ProjectTypeContribution.base` (Story 41.2), so 0.61.0.
+ * AD-13), so 0.16.0. Story 7.5 adds the manifest's `requiredProjectType` (FR-38, AD-13), so 0.17.0. Story 8.3 adds `contributes.themes` (a light and dark pair of color values; FR-45, AD-5), so 0.18.0. Story 8.4 adds `contributes.colors` (a plugin's own color tokens, `--vnp-<pluginId>-<token>`; FR-57), so 0.19.0. Story 6.8 adds `api.net.fetch`, a plugin's only way onto the network (FR-51, AD-6), so 0.20.0. A setting's optional `category` (a page for it in Settings, FR-44), so 0.23.0. Story 9.4 adds fenced-block renderers (`contributes.blockRenderers`, `api.editor.registerBlockRenderer`, `EditorHost.setBlockRenderers`; AD-19), so 0.22.0. Story 9.5 adds the syntax color tokens and code themes (`ThemeContribution.scope: 'code'`; AD-19), so 0.23.0. Story 9.6 adds `api.resources.sanitizeSvg` and the `svg` block result (AD-16, AD-19), so 0.24.0. Story 9.8 adds `api.secrets`, `api.export`, binary and multipart `api.net.fetch` bodies, and network use from commands and events, so 0.25.0. Story 9.15 adds `wordDiff`, a word-by-word diff for compare views, so 0.26.0. Story 9.13 adds `api.history` and `history:saved` (AD-20), so 0.27.0. Story 9.14 adds branches, tags, merge, `commitOn`, and `history:switched`, so 0.28.0. Story 9.18 adds `remotes`, `setRemote`, and `sync`, so 0.29.0. Story 9.19 adds `vault.saveNow`, `vault.readFile`, and `splitFrontmatter`, so 0.30.0. Story 9.22 adds modal surfaces, the `split` view, and `surfaces.close`, so 0.31.0. Story 9.23 adds wide panels (`SurfaceContribution.width`), card layout (`ItemsView.layout`, `ViewItem.image`), and `surfaces.show(id, { focus })`, so 0.32.0. Story 9.24 adds reorderable lists (`ItemsView.reorderable`, `surfaces.onReorder`), so 0.33.0. Story 9.25 adds the `form` view (`FormView`, `surfaces.onFormChange`, `surfaces.onFormSubmit`), so 0.34.0. Story 9.26 adds `api.projectData` and its change event (first named `projectData:changed`), so 0.35.0. Story 9.27 adds `api.vault.query` and `api.vault.backlinks`, the project index made readable, so 0.36.0. Story 9.20 adds `api.notify`, a limited, kernel-drawn notice a plugin may request (AD-21), so 0.37.0. Story 9.16 adds the `diff` view (`DiffView`, `surfaces.onDiffAction`), so 0.38.0. Story 9.17 adds `api.editor.setMarks` and `onMarkClick`, marks on the text in the page (`Mark`, `EditorHost.setMarks`), so 0.39.0. The project-data change event is renamed `project-data:changed`, so a plugin can list it in `activationEvents`, so 0.40.0. Story 11.2 adds `api.clipboard`, the system clipboard through main (AD-6), so 0.41.0. Story 11.8 adds `api.workspace.pickGrid`, a kernel-drawn rows-by-columns picker (AD-4), so 0.44.0.  Epic 13 adds the `open` tool Result (Story 13.2), `api.vault.saveAttachment` and `api.vault.copy` (13.4, 13.5), and an optional form-field action (13.3), so 0.45.0. Epic 17 adds `api.clipboard.writePath`, the `none` row-action input, and `contributes.rowActions` (Story 17.1), `api.vault.onImageDestination` (Story 17.2), and `SurfaceContribution.stayOpenOnOpen` (Story 17.4), `api.workspace.textReplacements` and `SettingContribution.macOnly` (Story 17.8), so 0.46.0. Epic 18 adds `api.workspace.reveal`, `api.workspace.openFolder`, `WorkspaceOpenOptions.newWindow` (Story 18.1), `api.vault.search`'s `folder` option (18.2), and `keywords` on commands and tools (18.4), so 0.47.0. Epic 19 makes `main` optional for a package that only contributes themes and colors, and adds `ThemeContribution.fonts` and `codeTheme` (Story 19.1), so 0.48.0. Epic 20 adds `DocumentTemplate`, `api.workspace.createFromTemplate` and `pick`, `folders`, `detect`, and the `choice` field kind (Stories 20.3 to 20.6), and starts with `SurfaceContribution.scope` (`project` or `file`), which sets a panel's default side when it names no `side` (Story 20.1), and `ProjectTypeContribution.homePanel` (Story 20.2), so 0.49.0. Epic 21 adds `PluginCompletion.role` and `ProviderRole` (Story 21.8), so 0.50.0. Epic 22 adds `contributes.syntax`, `api.editor.onRenderSyntax`, `onSyntaxClick`, `EditorHost.setSyntax` (Story 22.4) and the wikilink helpers `parseWikiInner`, `createWikiResolver`, `wikiTargetFor` (Story 22.3), so 0.51.0. Epic 25 adds `ResultGroup`, the `groups` and `more` fields of the `replace` Result, `ToolInput.more`, and `ToolContribution.canAskModel` (Stories 25.2 and 25.3), so 0.52.0. Epic 26 adds `api.providers.image`, `PluginImageRequest`, and `PluginImages` (Story 26.1), so 0.53.0. Epic 27 adds `api.sources` (read-only folders the writer grants a plugin, Story 27.1), `contributes.modelTools` with `api.ai.onModelTool` (Story 27.2), and `api.workspace.openExternal` (Story 27.3), so 0.54.0. Epic 28 (lazy pages, sounds, page looks, typing pulses) is 0.55.0. Epic 29 adds richer cards (`ViewItem.synopsis`, `cardLabel`, `tags`, `editable`, `api.surfaces.onItemEdit`; Story 29.1) and `ProjectTypeContribution.cards` (Story 29.4), so 0.56.0. Epic 31 adds `contributes.help` (`HelpContribution`, Story 31.1), so 0.57.0. Epic 32 adds `SurfaceContribution.projectType` (Story 32.1) and `PluginManifest.description` (Story 32.3), so 0.58.0. Epic 33 adds `api.chat` (`open`, `onSessionEnded`; Story 33.6) and `ProjectTypeContribution.chatTranscripts`, so 0.59.0. Epic 35 adds `api.plugins` (`list` and `manifest`, `PluginSummary`; Story 35.1), so 0.60.0. Epic 41 adds `api.net.permission`, the `signal` of `api.sources.search`, `ItemsView.noteAction`, and `ProjectTypeContribution.base` (Story 41.2), so 0.61.0. Epic 44 adds sealed secrets (`contributes.secrets`, `NetRequest.secretHeaders`, `api.secrets.has` and `prompt`; Story 44.1), keys a plugin can use but never read, so 0.62.0. Epic 45 adds `ViewItem.hideActions` and `ItemsView.rootHideActions` (row actions a row does not offer right now) and `VaultQueryEntry.modified` (Story 45.5), so 0.63.0. Epic 46 adds `api.vault.order`, `setOrder`, `orders`, and `vault:order-changed` (the project owns document order; Story 46.1), card groups (`ViewItem.group` and `children` in a cards `ItemsView`) and the `read` view (`ReadView`, Story 46.2), `CreateFromTemplateOptions.folder` (Story 46.2), and `contributes.promptContext` with `api.ai.onPromptContext` (Story 46.3), so 0.64.0. Epic 48 adds `TypingDetail` and `NEAR_LINE_END_CHARS`, the second argument of `api.editor.onTyping` (`nearLineEnd`, Story 48.4), so 0.65.0. Epic 49 adds `ProjectTypeContribution.keepFromModels` (files a project type keeps from every model, including the project chat; Story 49.1), so 0.66.0. Epic 50 adds `api.speech` (`status`, `listen`; speech to text on this Mac, Story 50.4) and `PluginManifest.speech`, so 0.67.0. Epic 51 adds `api.programs` (`available`, `run`; run the programs the writer has installed, Story 51.1) and `PluginManifest.programs`, so 0.68.0. Story 51.2 adds `api.vault.readText`, `parseYaml`, `stringifyYaml` and `api.yaml`, `api.workspace.setFieldSuggestions` and `onFieldSuggestionsChanged`, `FormField.suggestions`, and `FrontmatterField.suggestions`, still 0.68.0. Story 53.1 adds `PluginManifest.documentTypes` (a plugin's own file type opens as a document) and `EditingModeContribution.extensions` (a mode that applies to those files only), so 0.69.0. Story 53.3 adds `api.editor.setTextStyles`, `TextStyle`, and `EditorHost.setTextStyles` (a plugin's editing mode styles lines and text from a closed vocabulary), still 0.69.0. Story 53.4 adds `api.editor.onKey` and `onComplete` (`KeyEdit`, `CompletionList`, `EditorHost.setInputHooks`: a plugin's editing mode answers Enter and Tab with an edit as data, and offers a kernel-drawn completion popup), still 0.69.0. Story 53.5 adds `api.editor.setStatus` (one host-drawn readout line at the foot of the page, such as a page count) and `cleanStatus`, still 0.69.0. Story 53.8 adds `api.export.exportPdf`, `PdfExport`, and `PdfFont` (a PDF drawn from a plugin's HTML in a hidden window with no scripts and no network, saved where the writer picks), still 0.69.0. Story 58.1 lets `PluginManifest.requiredProjectType` be a list of types (any one will do) and adds `ViewItem.button` (a row the kernel draws as a small button) and `ViewItem.meter` (a fill bar the kernel draws under the row's text), so 0.70.0. Story 58.10 adds `FormView.noteAction` (a button the kernel draws above a form's fields), still 0.70.0. Story 54.1 adds `api.compile` (`join`, `toDocx`; the shared join-in-order compile and Word writer), `joinDocuments`, `markdownToDocx`, and lets `api.vault.readText` read `.bib`, `.bibtex`, and `.csl` files, so 0.71.0. Story 54.4 asks `api.editor.onComplete` handlers in markdown notes too (a project type's plugin completes citations), still 0.71.0. Story 54.6 lets `api.vault.readFile` read an `.epub` and a `.pdf` a program wrote into the project, and raises the argument cap of `api.programs.run` to 128,000 characters (a long pandoc command line), still 0.71.0. Story 55.1 adds `api.vault.writeText` (a small config file, such as a JSON or YAML file, written atomically inside the project) and the manifest's `documentTypes[].markdown` (a declared extension opens as a markdown document), so 0.72.0. Story 55.3 lets `api.vault.readText` read a Docusaurus `sidebars` file (read-only), still 0.72.0. Story 57.1 adds `NetRequest.redirect` (`'manual'` hands back a 3xx with its `location`), `NetResponse.url` and `redirected`, and `api.net.requestAccess` (one question for many sites; its answers add `unresolved` and `offline`, the `NetAccess` type), so 0.73.0. The Epic 55 review adds `SurfaceContribution.acceptsFolderDrops` (a tree that takes a row dropped on a folder), still 0.73.0. Story 56.3 adds `renderMarkdownHtml` and `api.markdown.renderHtml` (markdown to safe HTML, raw HTML escaped, for an email preview or a copy for paste), so 0.74.0. Story 59.3 adds `extensions` on `SurfaceContribution` and `CommandContribution` (a panel or command shown only while a document of that type is open), so 0.75.0. Story 60.3 adds `contributes.rewriteMarks` and `api.ai.onRewriteMarks` (`RewriteMark`; marks a plugin puts on a selection box option, such as typical AI phrasing), so 0.76.0. Story 60.4 adds `PluginManifest.fileKinds`, `VaultListOptions` (`api.vault.list({ extensions, all })`), and the `plugins:changed` event, still 0.76.0. Story 62.1 adds `SecretContribution.writerHost` and `api.secrets.host` (a key for a site the writer names when entering it), `SecretContribution.form`, and `basic` on a `secretHeaders` entry, so 0.77.0. Story 63.1 adds `contributes.oauth` and `api.oauth` (`signIn`, `status`, `signOut`; sign-in to a service through the system browser, tokens kept in main) and `oauth` on a `secretHeaders` entry, so 0.78.0. Story 66.4 adds `api.speech.read` (a read-aloud handle), `readStatus`, `onReadChanged`, and `reads` and `listens` on the manifest's `speech`, so 0.79.0. Story 67.3 adds `ToolContribution.projectRules` (the kernel sends the project's rules files to a tool's model calls unless the tool opts out), and Story 67.5 adds `api.editor.select` and `api.surfaces.closeSignal`, so 0.80.0. Story 74.1 adds `token: 'ghost-admin'` on a `secretHeaders` entry (main signs a short-lived Ghost Admin token from an `id:secret` key), so 0.83.0.
  */
 /** The running API version. A manifest's `apiVersion` must accept it (AD-5: Compatibility). */
-export const API_VERSION = '0.61.0';
+export const API_VERSION = '0.83.0';
 /** Plugin IDs are lowercase-hyphen, e.g. `word-count` (spine: naming). */
 export const PLUGIN_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /**
@@ -227,6 +229,172 @@ export function wikiTargetFor(path, docPath, resolve, keepExtension = false) {
     const name = strip(wikiBase(path));
     return resolve(docPath, name) === path ? name : strip(path);
 }
+/** Error code `parseYaml` rejects with when the text is not valid YAML (0.68.0). */
+export const YAML_ERROR = { invalid: 'yaml/invalid' };
+/**
+ * Parses YAML text (a site's `_config.yml`, a data file) to plain values: maps become objects,
+ * lists arrays, and dates stay text. Pure. Bad YAML throws a `VeneerError` with code
+ * `yaml/invalid` whose message names the line (`Line 3: ...`). Added in 0.68.0. Plugins that do
+ * not bundle this module reach it as `api.yaml.parse`.
+ *
+ * @example
+ * ```ts
+ * const config = parseYaml('title: My Blog\ncollections:\n  series:\n    output: true\n')
+ * console.log(config) // { title: 'My Blog', collections: { series: { output: true } } }
+ * ```
+ */
+export function parseYaml(text) {
+    try {
+        return parseYamlText(text, { schema: 'core', strict: false, uniqueKeys: false }) ?? null;
+    }
+    catch (err) {
+        const line = err instanceof YAMLParseError ? err.linePos?.[0].line : undefined;
+        const reason = err instanceof Error ? (err.message.split('\n')[0] ?? 'invalid') : 'invalid';
+        throw veneerError(YAML_ERROR.invalid, line === undefined ? `Not valid YAML: ${reason}` : `Line ${line}: ${reason}`);
+    }
+}
+/**
+ * Writes a plain value (objects, arrays, strings, numbers, booleans, null) as YAML text, ending in
+ * a newline. Pure. A value YAML cannot hold throws `yaml/invalid`. Added in 0.68.0. Plugins that
+ * do not bundle this module reach it as `api.yaml.stringify`.
+ *
+ * @example
+ * ```ts
+ * console.log(stringifyYaml({ title: 'One', tags: ['a', 'b'] })) // 'title: One\ntags:\n  - a\n  - b\n'
+ * ```
+ */
+export function stringifyYaml(value) {
+    try {
+        return stringifyYamlValue(value);
+    }
+    catch {
+        throw veneerError(YAML_ERROR.invalid, 'That value cannot be written as YAML');
+    }
+}
+const HTML_ESCAPES = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+};
+const escapeHtmlText = (text) => text.replace(/[&<>"']/g, (c) => HTML_ESCAPES[c]);
+const NAMED_ENTITIES = {
+    colon: ':',
+    tab: '\t',
+    newline: '\n',
+    amp: '&',
+    lt: '<',
+    gt: '>',
+    quot: '"',
+    apos: "'",
+    sol: '/',
+    lpar: '(',
+    rpar: ')',
+    nbsp: ' '
+};
+/** The text with the character references a browser would read in an attribute decoded. */
+function decodeHtmlReferences(text) {
+    return text.replace(/&(?:#(\d{1,7});?|#[xX]([0-9a-fA-F]{1,6});?|([a-zA-Z][a-zA-Z0-9]*);)/g, (whole, dec, hex, name) => {
+        if (dec !== undefined || hex !== undefined) {
+            const code = dec !== undefined ? Number(dec) : parseInt(hex, 16);
+            return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '';
+        }
+        return NAMED_ENTITIES[String(name).toLowerCase()] ?? whole;
+    });
+}
+/**
+ * A link or image address that cannot run: no scheme (a path, `#anchor`, `?query`), or http,
+ * https, mailto, or tel. The address is read the way a browser reads it: character references
+ * decoded (`javascript&colon;`, `&#106;avascript:`), then control characters and spaces dropped
+ * (`java<tab>script:`), then the scheme compared in lowercase against the allowlist.
+ */
+function safeMarkdownUrl(href) {
+    /* eslint-disable no-control-regex */
+    const flat = decodeHtmlReferences(href).replace(/[\u0000-\u0020\u007f-\u009f\u00a0\u1680\u2000-\u200f\u2028\u2029\u202f\u205f\u3000\ufeff]/g, '');
+    /* eslint-enable no-control-regex */
+    const head = /^[^/?#]*/.exec(flat)?.[0] ?? '';
+    // An unknown character reference before the path could still be a colon; refuse it.
+    if (/&[a-zA-Z][a-zA-Z0-9]*;/.test(head))
+        return false;
+    const colon = head.indexOf(':');
+    if (colon === -1)
+        return true;
+    return ['http', 'https', 'mailto', 'tel'].includes(head.slice(0, colon).toLowerCase());
+}
+function markdownHtmlRenderer(breaks) {
+    return new Marked({
+        gfm: true,
+        breaks,
+        async: false,
+        renderer: {
+            // HTML a writer typed shows as text; nothing a document says becomes a tag.
+            html: ({ text }) => escapeHtmlText(text),
+            link(token) {
+                return safeMarkdownUrl(token.href) ? false : this.parser.parseInline(token.tokens);
+            },
+            image(token) {
+                return safeMarkdownUrl(token.href) ? false : escapeHtmlText(token.text);
+            }
+        }
+    });
+}
+const markdownHtmlPlain = markdownHtmlRenderer(false);
+const markdownHtmlBreaks = markdownHtmlRenderer(true);
+/**
+ * Markdown to HTML you can show or paste, with nothing in it that runs: the same GitHub-style
+ * markdown the Read view draws (headings, lists, quotes, code, tables, links, images), but any
+ * raw HTML in the text is escaped to plain text, and a link or image with an address other than
+ * a path, `#anchor`, http, https, mailto, or tel is dropped to its text. Pure; it does no
+ * styling (an email's inline styles are the plugin's job) and loads nothing. Strip front matter
+ * first (`splitFrontmatter`). Added in 0.74.0. Plugins that do not bundle this module reach it
+ * as `api.markdown.renderHtml`.
+ *
+ * @example
+ * ```ts
+ * const html = renderMarkdownHtml('# Hello\n\nSee [the shed](https://example.com/shed).\n')
+ * console.log(html) // '<h1>Hello</h1>\n<p>See <a href="https://example.com/shed">the shed</a>.</p>\n'
+ * ```
+ */
+export function renderMarkdownHtml(markdown, options = {}) {
+    const renderer = options.breaks === true ? markdownHtmlBreaks : markdownHtmlPlain;
+    return renderer.parse(markdown);
+}
+/** Most values `api.workspace.setFieldSuggestions` takes at once. Added in 0.68.0. */
+export const MAX_FIELD_SUGGESTIONS = 500;
+/** Longest suggested value, in characters. Added in 0.68.0. */
+export const MAX_FIELD_SUGGESTION_LENGTH = 80;
+/**
+ * Checks and cleans a list for `api.workspace.setFieldSuggestions`: each value trimmed, empty and
+ * repeated ones dropped, in order. Throws `workspace/bad-suggestions` when `values` is not a list
+ * of strings, has more than `MAX_FIELD_SUGGESTIONS` left, or a value is longer than
+ * `MAX_FIELD_SUGGESTION_LENGTH` characters. Pure. Added in 0.68.0.
+ *
+ * @example
+ * ```ts
+ * const clean = cleanFieldSuggestions(['writing', ' writing ', 'craft', ''])
+ * console.log(clean) // ['writing', 'craft']
+ * ```
+ */
+export function cleanFieldSuggestions(values) {
+    if (!Array.isArray(values) || values.some((v) => typeof v !== 'string')) {
+        throw veneerError(WORKSPACE_ERROR.badSuggestions, 'Suggestions must be a list of strings');
+    }
+    const seen = new Set();
+    for (const value of values) {
+        const trimmed = value.trim();
+        if (trimmed === '')
+            continue;
+        if (trimmed.length > MAX_FIELD_SUGGESTION_LENGTH) {
+            throw veneerError(WORKSPACE_ERROR.badSuggestions, `A suggestion can be at most ${MAX_FIELD_SUGGESTION_LENGTH} characters`);
+        }
+        seen.add(trimmed);
+    }
+    if (seen.size > MAX_FIELD_SUGGESTIONS) {
+        throw veneerError(WORKSPACE_ERROR.badSuggestions, `At most ${MAX_FIELD_SUGGESTIONS} suggestions can be set for a field`);
+    }
+    return [...seen];
+}
 /**
  * Splits a document's frontmatter from its body exactly where the editor hides it: a first line
  * of `---`, closed by a `---` or `...` line within `FRONTMATTER_MAX_LINES` lines. Anything else
@@ -263,6 +431,360 @@ export function splitFrontmatter(text) {
         lineStart = nl + 1;
     }
     return none;
+}
+// ----- The shared compile (Epic 54, API 0.71.0) ---------------------------------------------
+/** Error codes `api.compile` rejects with. Added in 0.71.0. */
+export const COMPILE_ERROR = {
+    /** `join` was given no `folders` and no `files`, or more than `MAX_COMPILE_DOCUMENTS` documents. */
+    badOptions: 'compile/bad-options'
+};
+/** The most documents one `join` reads. Added in 0.71.0. */
+export const MAX_COMPILE_DOCUMENTS = 2000;
+/**
+ * Join documents into one markdown text the way `api.compile.join` does, over any `source`. The
+ * kernel and `createFakeHost` call it; a plugin has no need to, but it lets a test join a made-up
+ * project. Rejects `compile/bad-options` with nothing to join. Added in 0.71.0.
+ *
+ * @example
+ * ```ts
+ * const docs = new Map([['Chapters/one.md', '---\ntitle: One\n---\nHello world.\n']])
+ * const joined = await joinDocuments(
+ *   {
+ *     list: async () => [{ path: 'Chapters/one.md', name: 'one.md', kind: 'file' }],
+ *     order: async () => ['one.md'],
+ *     read: async (path) => docs.get(path) ?? ''
+ *   },
+ *   { folders: ['Chapters'], headings: 'none' }
+ * )
+ * console.log(joined.markdown) // 'Hello world.\n'
+ * ```
+ */
+export async function joinDocuments(source, options) {
+    const folders = Array.isArray(options.folders) ? options.folders : [];
+    const files = Array.isArray(options.files) ? options.files : [];
+    if (folders.length === 0 && files.length === 0) {
+        throw veneerError(COMPILE_ERROR.badOptions, 'Give join some folders or files');
+    }
+    const headings = options.headings !== 'none';
+    const strip = options.stripFrontmatter !== false;
+    const include = typeof options.include === 'function' ? options.include : () => true;
+    const rawSep = typeof options.separator === 'string' ? options.separator.trim() : '';
+    const between = rawSep === '' ? '\n\n' : `\n\n${rawSep}\n\n`;
+    const entries = folders.length > 0 ? await source.list() : [];
+    const kinds = new Map(entries.map((e) => [e.path, e.kind]));
+    const isDoc = (n) => /\.(md|markdown)$/i.test(n);
+    const stem = (path) => path.slice(path.lastIndexOf('/') + 1).replace(/\.(md|markdown)$/i, '');
+    const parts = [];
+    const sections = [];
+    let count = 0;
+    const take = async (path) => {
+        if (!include(path))
+            return null;
+        if (++count > MAX_COMPILE_DOCUMENTS) {
+            throw veneerError(COMPILE_ERROR.badOptions, `join reads at most ${MAX_COMPILE_DOCUMENTS} documents`);
+        }
+        const text = await source.read(path);
+        const split = splitFrontmatter(text);
+        const fm = /^title:[ \t]*(.*)$/m.exec(split.yaml);
+        const raw = fm === null ? '' : (fm[1] ?? '').trim().replace(/^(["'])(.*)\1$/, '$2');
+        const title = raw === '' ? stem(path) : raw;
+        const body = (strip ? split.body : text).trim();
+        if (body !== '') {
+            parts.push({ path, title, words: split.body.split(/\s+/).filter((w) => w !== '').length });
+        }
+        return { title, body };
+    };
+    const alone = async (path) => {
+        const doc = await take(path);
+        if (doc === null)
+            return;
+        if (headings)
+            sections.push(`# ${doc.title}\n\n${doc.body}`.trimEnd());
+        else if (doc.body !== '')
+            sections.push(doc.body);
+    };
+    const walk = async (folder, title) => {
+        const names = await source.order(folder);
+        const docs = [];
+        for (const n of names) {
+            const path = `${folder}/${n}`;
+            if (kinds.get(path) !== 'file' || !isDoc(n))
+                continue;
+            const doc = await take(path);
+            if (doc !== null && doc.body !== '')
+                docs.push(doc.body);
+        }
+        const body = docs.join(between);
+        if (headings)
+            sections.push(`# ${title}\n\n${body}`.trimEnd());
+        else if (body !== '')
+            sections.push(body);
+        for (const n of names) {
+            if (kinds.get(`${folder}/${n}`) === 'folder')
+                await walk(`${folder}/${n}`, n);
+        }
+    };
+    for (const root of folders) {
+        const base = root.replace(/\/+$/, '');
+        for (const n of await source.order(base)) {
+            const path = base === '' ? n : `${base}/${n}`;
+            const kind = kinds.get(path);
+            if (kind === 'folder')
+                await walk(path, n);
+            else if (kind === 'file' && isDoc(n))
+                await alone(path);
+        }
+    }
+    for (const path of files)
+        await alone(path);
+    return { markdown: sections.length === 0 ? '' : `${sections.join('\n\n')}\n`, parts };
+}
+function docxBlocks(markdown) {
+    const blocks = [];
+    let paragraph = [];
+    let code = null;
+    const flush = () => {
+        if (paragraph.length > 0)
+            blocks.push({ kind: 'p', text: paragraph.join(' ') });
+        paragraph = [];
+    };
+    const text = markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+    for (const raw of text.split(/\r?\n/)) {
+        if (/^\s*```/.test(raw)) {
+            if (code === null) {
+                flush();
+                code = [];
+            }
+            else {
+                blocks.push({ kind: 'code', text: code.join('\n') });
+                code = null;
+            }
+            continue;
+        }
+        if (code !== null) {
+            code.push(raw);
+            continue;
+        }
+        const heading = /^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(raw);
+        const item = /^\s*(?:[-*+]|\d+[.)])\s+(.*)$/.exec(raw);
+        const quote = /^\s*>\s?(.*)$/.exec(raw);
+        if (heading !== null) {
+            flush();
+            blocks.push({ kind: 'h', level: (heading[1] ?? '#').length, text: heading[2] ?? '' });
+        }
+        else if (item !== null) {
+            flush();
+            blocks.push({ kind: 'li', text: item[1] ?? '' });
+        }
+        else if (quote !== null) {
+            flush();
+            blocks.push({ kind: 'quote', text: quote[1] ?? '' });
+        }
+        else if (raw.trim() === '') {
+            flush();
+        }
+        else {
+            paragraph.push(raw.trim());
+        }
+    }
+    if (code !== null)
+        blocks.push({ kind: 'code', text: code.join('\n') });
+    flush();
+    return blocks;
+}
+function docxInline(text) {
+    const runs = [];
+    const pattern = /`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\([^)]*\)/g;
+    let last = 0;
+    for (const m of text.matchAll(pattern)) {
+        const at = m.index ?? 0;
+        if (at > last)
+            runs.push({ kind: 'text', text: text.slice(last, at) });
+        if (m[1] !== undefined)
+            runs.push({ kind: 'code', text: m[1] });
+        else if (m[2] !== undefined)
+            runs.push({ kind: 'bold', text: m[2] });
+        else if (m[3] !== undefined)
+            runs.push({ kind: 'italic', text: m[3] });
+        else
+            runs.push({ kind: 'text', text: m[4] ?? '' });
+        last = at + m[0].length;
+    }
+    if (last < text.length)
+        runs.push({ kind: 'text', text: text.slice(last) });
+    return runs;
+}
+const xmlEscape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const CRC_TABLE = (() => {
+    const table = new Uint32Array(256);
+    for (let n = 0; n < 256; n += 1) {
+        let c = n;
+        for (let k = 0; k < 8; k += 1)
+            c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+        table[n] = c >>> 0;
+    }
+    return table;
+})();
+function crc32(bytes) {
+    let c = 0xffffffff;
+    for (const byte of bytes)
+        c = (CRC_TABLE[(c ^ byte) & 0xff] ?? 0) ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+}
+/** A zip with every entry stored (no compression): enough for a .docx. */
+function storedZip(entries) {
+    const encoder = new TextEncoder();
+    const parts = [];
+    const central = [];
+    let offset = 0;
+    const u16 = (v) => [v & 0xff, (v >>> 8) & 0xff];
+    const u32 = (v) => [
+        v & 0xff,
+        (v >>> 8) & 0xff,
+        (v >>> 16) & 0xff,
+        (v >>> 24) & 0xff
+    ];
+    for (const [name, text] of entries) {
+        const nameBytes = encoder.encode(name);
+        const data = encoder.encode(text);
+        const crc = crc32(data);
+        const header = [
+            ...u32(0x04034b50),
+            ...u16(20),
+            ...u16(0x0800),
+            ...u16(0),
+            ...u16(0),
+            ...u16(0x21),
+            ...u32(crc),
+            ...u32(data.length),
+            ...u32(data.length),
+            ...u16(nameBytes.length),
+            ...u16(0)
+        ];
+        parts.push(Uint8Array.from(header), nameBytes, data);
+        central.push(Uint8Array.from([
+            ...u32(0x02014b50),
+            ...u16(20),
+            ...u16(20),
+            ...u16(0x0800),
+            ...u16(0),
+            ...u16(0),
+            ...u16(0x21),
+            ...u32(crc),
+            ...u32(data.length),
+            ...u32(data.length),
+            ...u16(nameBytes.length),
+            ...u16(0),
+            ...u16(0),
+            ...u16(0),
+            ...u16(0),
+            ...u32(0),
+            ...u32(offset)
+        ]), nameBytes);
+        offset += header.length + nameBytes.length + data.length;
+    }
+    const centralSize = central.reduce((n, p) => n + p.length, 0);
+    const end = Uint8Array.from([
+        ...u32(0x06054b50),
+        ...u16(0),
+        ...u16(0),
+        ...u16(entries.length),
+        ...u16(entries.length),
+        ...u32(centralSize),
+        ...u32(offset),
+        ...u16(0)
+    ]);
+    const all = [...parts, ...central, end];
+    const out = new Uint8Array(all.reduce((n, p) => n + p.length, 0));
+    let at = 0;
+    for (const p of all) {
+        out.set(p, at);
+        at += p.length;
+    }
+    return out;
+}
+const DOCX_STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:spacing w:after="160" w:line="276" w:lineRule="auto"/></w:pPr><w:rPr><w:sz w:val="24"/></w:rPr></w:style>${[
+    1, 2, 3, 4, 5, 6
+]
+    .map((n) => `<w:style w:type="paragraph" w:styleId="Heading${n}"><w:name w:val="heading ${n}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="80"/><w:outlineLvl w:val="${n - 1}"/></w:pPr><w:rPr><w:b/><w:sz w:val="${Math.max(24, 40 - n * 4)}"/></w:rPr></w:style>`)
+    .join('')}</w:styles>`;
+const SCENE_BREAK_MARK = '⁣scene-break⁣';
+const MONO = '<w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/></w:rPr>';
+/**
+ * The bytes of a minimal Word document (.docx) for markdown: headings, paragraphs, bold, italic,
+ * code, quotes, and bullets, with no pictures or tables. Citations such as `[@key]` stay as text.
+ * `api.compile.toDocx` calls it. Pure. Added in 0.71.0.
+ *
+ * @example
+ * ```ts
+ * const bytes = markdownToDocx('# One\n\nIt was *dark*.\n', { title: 'My Book' })
+ * console.log(bytes.byteLength > 0) // true
+ * ```
+ */
+export function markdownToDocx(markdown, options = {}) {
+    const separator = typeof options.separator === 'string' ? options.separator : '';
+    const sep = separator.trim();
+    const marked = sep === ''
+        ? markdown
+        : markdown
+            .split('\n')
+            .map((l) => (l.trim() === sep ? SCENE_BREAK_MARK : l))
+            .join('\n');
+    const runs = (text) => docxInline(text)
+        .map((run) => {
+        const props = run.kind === 'bold'
+            ? '<w:rPr><w:b/></w:rPr>'
+            : run.kind === 'italic'
+                ? '<w:rPr><w:i/></w:rPr>'
+                : run.kind === 'code'
+                    ? MONO
+                    : '';
+        return `<w:r>${props}<w:t xml:space="preserve">${xmlEscape(run.text)}</w:t></w:r>`;
+    })
+        .join('');
+    const paragraphs = docxBlocks(marked).map((b) => {
+        if (b.kind === 'p' && b.text === SCENE_BREAK_MARK) {
+            return `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t xml:space="preserve">${xmlEscape(sep)}</w:t></w:r></w:p>`;
+        }
+        if (b.kind === 'h') {
+            return `<w:p><w:pPr><w:pStyle w:val="Heading${b.level}"/></w:pPr>${runs(b.text)}</w:p>`;
+        }
+        if (b.kind === 'li') {
+            return `<w:p><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr><w:r><w:t xml:space="preserve">• </w:t></w:r>${runs(b.text)}</w:p>`;
+        }
+        if (b.kind === 'quote')
+            return `<w:p><w:pPr><w:ind w:left="720"/></w:pPr>${runs(b.text)}</w:p>`;
+        if (b.kind === 'code') {
+            return `<w:p><w:r>${MONO}<w:t xml:space="preserve">${xmlEscape(b.text)}</w:t></w:r></w:p>`;
+        }
+        return `<w:p>${runs(b.text)}</w:p>`;
+    });
+    const ns = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+    const title = typeof options.title === 'string' ? options.title.trim() : '';
+    const core = title === ''
+        ? []
+        : [
+            [
+                'docProps/core.xml',
+                `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${xmlEscape(title)}</dc:title></cp:coreProperties>`
+            ]
+        ];
+    const types = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>${title === '' ? '' : '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'}</Types>`;
+    const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>${title === '' ? '' : '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'}</Relationships>`;
+    return storedZip([
+        ['[Content_Types].xml', types],
+        ['_rels/.rels', rels],
+        [
+            'word/_rels/document.xml.rels',
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'
+        ],
+        ['word/styles.xml', DOCX_STYLES],
+        [
+            'word/document.xml',
+            `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${ns}><w:body>${paragraphs.join('')}</w:body></w:document>`
+        ],
+        ...core
+    ]);
 }
 /** A diff that would need more edits than this between two anchors gives up on that stretch. */
 const DIFF_MAX_EDITS = 2000;
@@ -787,6 +1309,8 @@ export const BLOCK_RENDER_TIMEOUT_MS = 2000;
 export const SYNTAX_LOOKS = ['plain', 'chip', 'faint', 'superscript'];
 /** How long a syntax handler may take. */
 export const SYNTAX_RENDER_TIMEOUT_MS = 2000;
+/** The values `ViewItem.role` takes; the kernel ignores any other. */
+export const VIEW_ITEM_ROLES = ['heading', 'text', 'note'];
 /** The most tags a card shows. */
 export const MAX_CARD_TAGS = 3;
 /** The deepest `ViewItem.depth` a list row can take (six heading levels: 0 to 5). */
@@ -1076,6 +1600,176 @@ export function checkMarks(raw, others = 0) {
     }
     return { ok: true, marks };
 }
+/** At most this many text styles per plugin, across all its sets (Story 53.3). */
+export const MAX_TEXT_STYLES = 20000;
+/** The longest text `api.editor.setStatus` shows, in characters (Story 53.5). */
+export const MAX_STATUS_LENGTH = 80;
+/**
+ * Cleans the text handed to `api.editor.setStatus`: one line, at most `MAX_STATUS_LENGTH` characters.
+ * @example
+ * ```ts
+ * console.log(cleanStatus('Page 3\nof 90')) // 'Page 3 of 90'
+ * console.log(cleanStatus(null) === '') // true
+ * ```
+ */
+export function cleanStatus(text) {
+    if (typeof text !== 'string')
+        return '';
+    const oneLine = Array.from(text.replace(/\s+/g, ' '))
+        .filter((c) => c >= ' ' && c !== '\u007f')
+        .join('');
+    return oneLine.trim().slice(0, MAX_STATUS_LENGTH);
+}
+/**
+ * Checks the styles handed to `api.editor.setTextStyles` and copies them. `others` is how many
+ * styles the plugin's other sets already hold. Returns the styles, or a plain sentence saying why not.
+ *
+ * @internal
+ */
+export function checkTextStyles(raw, others = 0) {
+    const bad = (message) => ({ ok: false, message });
+    if (!Array.isArray(raw))
+        return bad('Text styles must be a list.');
+    if (raw.length + others > MAX_TEXT_STYLES) {
+        return bad(`A plugin may set at most ${MAX_TEXT_STYLES} text styles.`);
+    }
+    const num = (v, min, max) => typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max;
+    const styles = [];
+    for (const item of raw) {
+        const m = (typeof item === 'object' && item !== null ? item : {});
+        if (!num(m.from, 0, Number.MAX_SAFE_INTEGER) ||
+            !num(m.to, 0, Number.MAX_SAFE_INTEGER) ||
+            m.to <= m.from) {
+            return bad('A text style needs a range: whole numbers with `to` after `from`.');
+        }
+        const style = { from: m.from, to: m.to };
+        if (m.scope !== undefined) {
+            if (m.scope !== 'line' && m.scope !== 'text')
+                return bad('A text style’s scope is line or text.');
+            style.scope = m.scope;
+        }
+        const lineOnly = style.scope === 'line';
+        if (m.face !== undefined) {
+            if (m.face !== 'typewriter' || !lineOnly)
+                return bad('A text style’s face is typewriter, on a line style.');
+            style.face = 'typewriter';
+        }
+        if (m.indent !== undefined) {
+            if (!num(m.indent, 0, 120) || !lineOnly)
+                return bad('A line style’s indent is a whole number from 0 to 120.');
+            style.indent = m.indent;
+        }
+        if (m.width !== undefined) {
+            if (!num(m.width, 1, 200) || !lineOnly)
+                return bad('A line style’s width is a whole number from 1 to 200.');
+            style.width = m.width;
+        }
+        if (m.align !== undefined) {
+            if ((m.align !== 'left' && m.align !== 'center' && m.align !== 'right') || !lineOnly) {
+                return bad('A line style’s align is left, center, or right.');
+            }
+            style.align = m.align;
+        }
+        if (m.weight !== undefined) {
+            if (m.weight !== 'bold')
+                return bad('A text style’s weight is bold.');
+            style.weight = 'bold';
+        }
+        if (m.caps !== undefined) {
+            if (typeof m.caps !== 'boolean')
+                return bad('A text style’s caps is true or false.');
+            style.caps = m.caps;
+        }
+        if (m.dim !== undefined) {
+            if (m.dim !== true && m.dim !== false && m.dim !== 'off-caret') {
+                return bad('A text style’s dim is true, false, or off-caret.');
+            }
+            style.dim = m.dim;
+        }
+        styles.push(style);
+    }
+    return { ok: true, styles };
+}
+/** At most this many options in one completion list (Story 53.4). */
+export const MAX_COMPLETION_OPTIONS = 30;
+/**
+ * Checks what a key handler returned and copies it, or returns null when it is not a valid edit
+ * for a text of `length` characters (a bad edit is ignored, never half applied).
+ *
+ * @internal
+ *
+ * @example
+ * ```ts
+ * const edit = checkKeyEdit({ changes: [{ from: 0, to: 0, text: 'x' }], caret: 1 }, 5)
+ * console.log(edit?.caret) // 1
+ * console.log(checkKeyEdit({ changes: [{ from: 0, to: 9, text: 'x' }] }, 5)) // null (out of range)
+ * ```
+ */
+export function checkKeyEdit(raw, length) {
+    if (typeof raw !== 'object' || raw === null)
+        return null;
+    const m = raw;
+    if (!Array.isArray(m.changes) || m.changes.length === 0)
+        return null;
+    const changes = [];
+    for (const c of m.changes) {
+        if (typeof c !== 'object' || c === null)
+            return null;
+        changes.push({ from: c.from, to: c.to, text: c.text });
+    }
+    try {
+        checkTextChanges(changes, length);
+    }
+    catch {
+        return null;
+    }
+    const edit = { changes };
+    if (m.caret !== undefined) {
+        if (typeof m.caret !== 'number' || !Number.isInteger(m.caret) || m.caret < 0)
+            return null;
+        edit.caret = m.caret;
+    }
+    return edit;
+}
+/**
+ * Checks what a completion handler returned and copies it: `from` must be a whole number from 0 to
+ * `head`, and there must be at least one option with a text label. At most `MAX_COMPLETION_OPTIONS`
+ * rows are kept. Returns null when it is not a usable list.
+ *
+ * @internal
+ *
+ * @example
+ * ```ts
+ * const list = checkCompletionList({ from: 2, options: [{ label: 'ANNA' }] }, 5)
+ * console.log(list?.options.length) // 1
+ * console.log(checkCompletionList({ from: 6, options: [{ label: 'ANNA' }] }, 5)) // null (starts after the caret)
+ * ```
+ */
+export function checkCompletionList(raw, head) {
+    if (typeof raw !== 'object' || raw === null)
+        return null;
+    const m = raw;
+    if (typeof m.from !== 'number' || !Number.isInteger(m.from) || m.from < 0 || m.from > head) {
+        return null;
+    }
+    if (!Array.isArray(m.options))
+        return null;
+    const options = [];
+    for (const o of m.options) {
+        if (typeof o !== 'object' || o === null || typeof o.label !== 'string' || o.label === '') {
+            continue;
+        }
+        const option = { label: o.label.slice(0, MAX_VIEW_TEXT) };
+        if (typeof o.detail === 'string' && o.detail !== '')
+            option.detail = o.detail.slice(0, 80);
+        if (typeof o.insert === 'string')
+            option.insert = o.insert;
+        options.push(option);
+        if (options.length >= MAX_COMPLETION_OPTIONS)
+            break;
+    }
+    return options.length === 0 ? null : { from: m.from, options };
+}
 /**
  * True for a source that names a remote resource: an `http:`/`https:` URL or a
  * protocol-relative `//host/…` one. Such a source never loads directly; it goes through
@@ -1109,6 +1803,36 @@ export function isRelativeSource(src) {
 export const MAX_IMAGE_BYTES = 25 * 1024 * 1024;
 /** The largest file `api.vault.saveAttachment` accepts, in bytes (Story 13.4). */
 export const MAX_ATTACHMENT_BYTES = 100 * 1024 * 1024;
+/** Error codes `api.speech` rejects with (Epic 50). Added in 0.67.0. */
+export const SPEECH_ERROR = {
+    /** Another listening session is open in this window. */
+    busy: 'speech/busy',
+    /** The writer or the system did not allow the microphone. */
+    permissionDenied: 'speech/permission-denied',
+    /** No input device was found. */
+    noMicrophone: 'speech/no-microphone',
+    /** The model is not downloaded and the writer chose not to download it. */
+    modelMissing: 'speech/model-missing',
+    /** The model failed while turning the audio into text. */
+    failed: 'speech/failed',
+    /** Speech has no build for this computer. */
+    unavailable: 'speech/unavailable'
+};
+/** Error codes `api.programs` rejects with (Epic 51). Added in 0.68.0. */
+export const PROGRAM_ERROR = {
+    /** The program is not installed on this Mac. */
+    notFound: 'program/not-found',
+    /** It ran longer than `timeoutMs` and was stopped. */
+    timedOut: 'program/timed-out',
+    /** Its output was over 8 MiB. */
+    tooLarge: 'program/too-large',
+    /** `cwd` is outside the project folder. */
+    outOfScope: 'program/out-of-scope',
+    /** It could not be started, or the call was aborted. */
+    failed: 'program/failed',
+    /** There is no project folder open to run it in. */
+    noProject: 'program/no-project'
+};
 /** Chat error codes a plugin can see from `api.chat` (Epic 33). Added in 0.59.0. */
 export const CHAT_ERROR = {
     /** `open` named a skill that is not this plugin's own or one of the writer's. */
@@ -1118,6 +1842,10 @@ export const CHAT_ERROR = {
 export const MAX_MODEL_TOOL_RESULT = 20 * 1024;
 /** The most model-tool calls one ask may make. */
 export const MAX_MODEL_TOOL_CALLS = 5;
+/** How long the kernel waits for a `PromptContextHandler` before sending without it (ms). */
+export const PROMPT_CONTEXT_TIMEOUT_MS = 1500;
+/** The longest `RewriteMark.note` kept (longer is cut). */
+export const MAX_REWRITE_MARK_NOTE = 60;
 /** Error codes for `api.sources` (Story 27.1). */
 export const SOURCES_ERROR = {
     /** The manifest does not say `needs: ["sourceFolders"]`. */
@@ -1137,6 +1865,8 @@ export const MAX_SOURCE_READ_BYTES = 1024 * 1024;
 export const MAX_SOURCE_HITS = 50;
 /** The most bytes a request body or a `bytes` response may hold (a book's files, an EPUB). */
 export const MAX_NET_BYTES = 100 * 1024 * 1024;
+/** The most addresses one `api.net.requestAccess` call may ask about. Added in 0.73.0. */
+export const MAX_NET_ACCESS_URLS = 200;
 /** Error codes for `api.history` (Story 9.13). */
 export const HISTORY_ERROR = {
     /** A loose file is open: history needs a project folder. */
@@ -1179,11 +1909,47 @@ export const STORAGE_ERROR = {
     keychain: 'secrets/keychain-unavailable',
     /** A name or value `api.secrets` can't hold. */
     badSecret: 'secrets/invalid',
+    /** `get` or `set` on a sealed secret: only the writer's key prompt stores one, and none is read. */
+    sealed: 'secrets/sealed',
+    /** A `secretHeaders` entry names a secret with no stored value. */
+    missing: 'secrets/missing',
+    /** A `secretHeaders` request's address (or a redirect's) is not one of the secret's `hosts`. */
+    secretHost: 'net/secret-host',
+    /** `api.oauth` named a service the manifest does not declare (0.78.0). */
+    oauthUnknown: 'oauth/unknown',
+    /** A sign-in is needed, with no client stored yet (0.78.0). */
+    oauthNeedsClient: 'oauth/needs-client',
+    /** A request used an `oauth` header for a service the writer is not signed in to (0.78.0). */
+    oauthSignedOut: 'oauth/signed-out',
+    /** The sign-in failed; the message names the service's error code, never a token (0.78.0). */
+    oauthFailed: 'oauth/failed',
     /** The bytes to save are over `MAX_NET_BYTES`. */
     tooLarge: 'export/too-large',
     /** The writer chose a place, but writing the file there failed. */
-    writeFailed: 'export/write-failed'
+    writeFailed: 'export/write-failed',
+    /** `exportPdf` was given a request it cannot draw (not HTML, a bad font path, or too large). */
+    badPdf: 'export/bad-pdf'
 };
+/** Why an `api.web` or `api.render` call was refused. */
+export const WEB_ERROR = {
+    /** The site is not one the plugin's manifest declares in `contributes.webSites`. */
+    undeclaredSite: 'web/undeclared-site',
+    /** The address is not on one of the site's declared domains (or is not https). */
+    undeclaredDomain: 'web/undeclared-domain',
+    /** The window could not be opened. */
+    failed: 'web/failed'
+};
+/** Why `api.render.tableToPng` refused. */
+export const RENDER_ERROR = {
+    /** The text is not one markdown table, or is too large. */
+    badTable: 'render/bad-table',
+    /** The picture could not be drawn. */
+    failed: 'render/failed'
+};
+/** The most characters of markdown `api.render.tableToPng` takes. */
+export const MAX_TABLE_CHARS = 100_000;
+/** The most HTML, CSS, and font bytes one `api.export.exportPdf` call takes. */
+export const MAX_PDF_BYTES = 32 * 1024 * 1024;
 /** Why an `api.clipboard` call was refused. */
 export const CLIPBOARD_ERROR = {
     /** The text or HTML is not a string, or is over `MAX_CLIPBOARD_BYTES`. */
@@ -1195,8 +1961,22 @@ export const CLIPBOARD_ERROR = {
 };
 /** The most text or HTML `api.clipboard.write` takes, in characters. */
 export const MAX_CLIPBOARD_BYTES = 16 * 1024 * 1024;
-/** The most sounds one plugin may have playing at once; the oldest is cut (Story 28.2). */
+/**
+ * The most one-shot sounds one plugin may have playing at once; the oldest is cut (Story 28.2).
+ * A plugin's loops are kept apart from this count (Story 48.5).
+ */
 export const MAX_PLUGIN_SOUNDS = 8;
+/**
+ * How many character widths from the right edge of the text column the caret may sit for
+ * `TypingDetail.nearLineEnd` to be true (Story 48.4, 0.65.0): where a typewriter's bell rings.
+ *
+ * @example
+ * ```ts
+ * // The host decides; a plugin only reads the flag. This is the distance it uses.
+ * const margin = NEAR_LINE_END_CHARS * 10 // pixels, for a 10px-wide character
+ * ```
+ */
+export const NEAR_LINE_END_CHARS = 8;
 /** The most commits one `api.history.log` call returns. */
 export const MAX_HISTORY_LOG = 5000;
 /** Error codes the plugin host uses. */
@@ -1215,6 +1995,8 @@ export const PLUGIN_ERROR = {
     badItems: 'plugin/bad-items',
     /** `api.editor.setMarks` got malformed marks or more than `MAX_MARKS`; the message says which. */
     badMarks: 'plugin/bad-marks',
+    /** `api.editor.setTextStyles` got malformed styles or more than `MAX_TEXT_STYLES`; the message says which. */
+    badTextStyles: 'plugin/bad-text-styles',
     /** `runTool` named a tool no live plugin declares. */
     unknownTool: 'plugin/unknown-tool',
     /** A tool handler returned something that isn't a `ToolResult`. */
@@ -1296,6 +2078,12 @@ function viewItemsOf(raw, depth, count) {
             return null;
         if (r.keepsPanel !== undefined && typeof r.keepsPanel !== 'boolean')
             return null;
+        if (r.hideActions !== undefined && !hiddenIdsOk(r.hideActions))
+            return null;
+        if (r.button !== undefined && typeof r.button !== 'boolean')
+            return null;
+        if (r.meter !== undefined && (typeof r.meter !== 'number' || Number.isNaN(r.meter)))
+            return null;
         if (r.kind !== undefined && r.kind !== 'file' && r.kind !== 'image' && r.kind !== 'folder') {
             return null;
         }
@@ -1334,6 +2122,27 @@ function viewItemsOf(raw, depth, count) {
             clean.opens = false;
         if (r.keepsPanel === true)
             clean.keepsPanel = true;
+        if (r.button === true)
+            clean.button = true;
+        // Row roles (0.81.0): an unknown role is dropped, not an error; a role row opens only when it says so.
+        if (typeof r.role === 'string' && VIEW_ITEM_ROLES.includes(r.role)) {
+            clean.role = r.role;
+            if (r.opens === true)
+                clean.opens = true;
+        }
+        if (typeof r.section === 'string' && r.section !== '' && r.section.length <= 200) {
+            clean.section = r.section;
+        }
+        if (r.button === true && r.inline === true) {
+            clean.inline = true;
+            if (r.primary === true)
+                clean.primary = true;
+        }
+        if (typeof r.meter === 'number')
+            clean.meter = Math.min(1, Math.max(0, r.meter));
+        if (Array.isArray(r.hideActions) && r.hideActions.length > 0) {
+            clean.hideActions = [...r.hideActions];
+        }
         if (typeof r.detail === 'string')
             clean.detail = r.detail;
         if (typeof r.image === 'string' && r.image !== '')
@@ -1365,6 +2174,10 @@ function viewItemsOf(raw, depth, count) {
         out.push(clean);
     }
     return out;
+}
+/** A list of row action IDs a view hides (at most 100, each short text). */
+function hiddenIdsOk(raw) {
+    return Array.isArray(raw) && raw.length <= 100 && raw.every((id) => viewText(id) && id !== '');
 }
 function emptyStateOf(raw) {
     if (typeof raw !== 'object' || raw === null)
@@ -1461,6 +2274,17 @@ function cleanFormView(v) {
         }
         if (options !== undefined)
             clean.options = options;
+        if (f.suggestions !== undefined) {
+            // Suggestions that don't fit are left out; the field itself still draws (Story 51.2).
+            try {
+                const values = cleanFieldSuggestions(f.suggestions);
+                if (values.length > 0)
+                    clean.suggestions = values;
+            }
+            catch {
+                // dropped
+            }
+        }
         fields.push(clean);
     }
     const form = { kind: 'form', fields };
@@ -1475,7 +2299,50 @@ function cleanFormView(v) {
             return null;
         form.note = v.note;
     }
+    if (v.noteAction !== undefined) {
+        const a = v.noteAction;
+        if (typeof a !== 'object' ||
+            a === null ||
+            !viewText(a.id) ||
+            a.id === '' ||
+            !viewText(a.label) ||
+            a.label === '') {
+            return null;
+        }
+        form.noteAction = { id: a.id, label: a.label };
+    }
     return form;
+}
+const MAX_READ_SECTIONS = 500;
+const MAX_READ_CHARS = 3_000_000;
+function cleanReadView(v) {
+    if (!Array.isArray(v.sections) || v.sections.length > MAX_READ_SECTIONS)
+        return null;
+    const sections = [];
+    const ids = new Set();
+    let chars = 0;
+    for (const raw of v.sections) {
+        if (typeof raw !== 'object' || raw === null)
+            return null;
+        const sec = raw;
+        if (!viewText(sec.id) || sec.id === '' || ids.has(sec.id))
+            return null;
+        ids.add(sec.id);
+        if (typeof sec.markdown !== 'string')
+            return null;
+        chars += sec.markdown.length;
+        if (chars > MAX_READ_CHARS)
+            return null;
+        const clean = { id: sec.id, markdown: sec.markdown };
+        if (sec.title !== undefined) {
+            if (!viewText(sec.title))
+                return null;
+            if (sec.title !== '')
+                clean.title = sec.title;
+        }
+        sections.push(clean);
+    }
+    return { kind: 'read', sections };
 }
 function cleanDiffView(v) {
     if (!Array.isArray(v.segments) || v.segments.length > MAX_DIFF_SEGMENTS)
@@ -1529,14 +2396,20 @@ export function cleanSurfaceView(raw) {
         return cleanFormView(v);
     if (v.kind === 'diff')
         return cleanDiffView(v);
+    if (v.kind === 'read')
+        return cleanReadView(v);
     if (v.kind === 'split') {
         const list = cleanSurfaceView(v.list);
         const detail = cleanSurfaceView(v.detail);
         if (list === null || detail === null || list.kind === 'dom' || list.kind === 'split') {
             return null;
         }
-        if (list.kind === 'form' || list.kind === 'diff' || detail.kind === 'split')
+        if (list.kind === 'form' ||
+            list.kind === 'diff' ||
+            list.kind === 'read' ||
+            detail.kind === 'split') {
             return null;
+        }
         return { kind: 'split', list, detail };
     }
     if (v.kind !== 'list' && v.kind !== 'tree')
@@ -1561,6 +2434,11 @@ export function cleanSurfaceView(raw) {
         return null;
     if (v.reorderable === true)
         view.reorderable = true;
+    if (v.rootHideActions !== undefined && !hiddenIdsOk(v.rootHideActions))
+        return null;
+    if (Array.isArray(v.rootHideActions) && v.rootHideActions.length > 0) {
+        view.rootHideActions = [...v.rootHideActions];
+    }
     if (v.empty !== undefined) {
         const empty = emptyStateOf(v.empty);
         if (empty === null)
@@ -1635,11 +2513,15 @@ export const WORKSPACE_ERROR = {
     /** `setPageLook` named a font the plugin does not declare, or a color that is not one (0.55.0). */
     badLook: 'workspace/bad-look',
     /** `createFromTemplate` got a `pattern` that is not a safe `.md` name pattern (0.55.0). */
-    badPattern: 'workspace/bad-pattern'
+    badPattern: 'workspace/bad-pattern',
+    /** `setFieldSuggestions` got something that is not a short list of short strings (0.68.0). */
+    badSuggestions: 'workspace/bad-suggestions'
 };
 /** Vault error codes a plugin can see from `api.vault` (AD-6, AD-8). */
 export const VAULT_ERROR = {
     outOfScope: 'vault/out-of-scope',
+    /** `setOrder` in a loose file: there is no project to keep an order in (Epic 46). */
+    noProject: 'vault/no-project',
     readFailed: 'vault/read-failed',
     writeFailed: 'vault/write-failed',
     unknownDocument: 'vault/unknown-document',

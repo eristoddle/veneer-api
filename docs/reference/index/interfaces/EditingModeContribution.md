@@ -1,6 +1,6 @@
 # Interface: EditingModeContribution
 
-Defined in: [index.ts:1340](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1340)
+Defined in: [index.ts:2059](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2059)
 
 An editing mode contribution (FR-12, AD-7): a way of drawing the same file text, such as live
 preview. `id` is the full contribution ID, `<pluginId>:<name>`; `title` is what the View menu
@@ -12,7 +12,7 @@ shows. The plugin attaches the mode's extension set with `api.editor.registerMod
 
 > **id**: `string`
 
-Defined in: [index.ts:1341](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1341)
+Defined in: [index.ts:2060](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2060)
 
 ***
 
@@ -20,4 +20,24 @@ Defined in: [index.ts:1341](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > **title**: `string`
 
-Defined in: [index.ts:1342](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1342)
+Defined in: [index.ts:2061](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2061)
+
+***
+
+### extensions?
+
+> `optional` **extensions?**: `string`[]
+
+Defined in: [index.ts:2072](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2072)
+
+File extensions (lowercase, no dot, 1 to 4, each also declared in the plugin's
+`documentTypes`) this mode draws. A mode with `extensions` applies automatically while a file
+of that type is open, is never listed in the View menu, and never applies to any other file.
+Without it, the mode is a choice for markdown documents. Added in 0.69.0.
+
+#### Example
+
+```ts
+// manifest.json: { "contributes": { "editingModes": [{ "id": "script:screenplay", "title": "Screenplay", "extensions": ["fountain"] }] } }
+const mode: EditingModeContribution = { id: 'script:screenplay', title: 'Screenplay', extensions: ['fountain'] }
+```

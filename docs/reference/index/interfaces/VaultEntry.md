@@ -1,6 +1,6 @@
 # Interface: VaultEntry
 
-Defined in: [index.ts:149](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L149)
+Defined in: [index.ts:187](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L187)
 
 One entry of `api.vault.list` (FR-10, AD-14). `path` is the API path (project-relative with `/`,
 or absolute for a loose file); `name` is the base name with its extension (`b.md`, `notes`).
@@ -12,7 +12,7 @@ or absolute for a loose file); `name` is the base name with its extension (`b.md
 
 > **path**: `string`
 
-Defined in: [index.ts:150](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L150)
+Defined in: [index.ts:188](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L188)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [index.ts:150](https://github.com/eristoddle/veneer/blob/31f1846a69e
 
 > **name**: `string`
 
-Defined in: [index.ts:151](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L151)
+Defined in: [index.ts:189](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L189)
 
 ***
 
@@ -28,6 +28,7 @@ Defined in: [index.ts:151](https://github.com/eristoddle/veneer/blob/31f1846a69e
 
 > **kind**: `"file"` \| `"folder"` \| `"image"`
 
-Defined in: [index.ts:153](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L153)
+Defined in: [index.ts:194](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L194)
 
-`image` also covers `.docx` files (since 0.58.0): listed so they can be renamed and moved.
+`image` also covers `.docx` files (since 0.58.0) and, with `VaultListOptions` (0.76.0), any
+other listed kind that is not a document: listed so it can be renamed and moved.

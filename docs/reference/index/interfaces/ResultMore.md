@@ -1,6 +1,6 @@
 # Interface: ResultMore
 
-Defined in: [index.ts:2927](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L2927)
+Defined in: [index.ts:3983](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L3983)
 
 A last row under a `replace` Result that asks the tool for more when picked (Story 25.3).
 
@@ -10,6 +10,6 @@ A last row under a `replace` Result that asks the tool for more when picked (Sto
 
 > **label**: `string`
 
-Defined in: [index.ts:2929](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L2929)
+Defined in: [index.ts:3985](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L3985)
 
 The row's text, such as "More from AI".

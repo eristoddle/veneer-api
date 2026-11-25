@@ -2,4 +2,4 @@
 
 > **FrontmatterFieldType** = *typeof* [`FRONTMATTER_FIELD_TYPES`](../variables/FRONTMATTER_FIELD_TYPES.md)\[`number`\]
 
-Defined in: [index.ts:2382](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L2382)
+Defined in: [index.ts:3272](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L3272)

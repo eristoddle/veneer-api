@@ -52,12 +52,25 @@
  */
 import {
   API_VERSION,
+  PROMPT_CONTEXT_TIMEOUT_MS,
+  MAX_REWRITE_MARK_NOTE,
+  type PromptContext,
+  type PromptContextHandler,
+  type PromptContextRequest,
+  type RewriteMark,
+  type RewriteMarksHandler,
   CHAT_ERROR,
   type ChatOpenOptions,
+  type ProgramResult,
+  type ProgramRunOptions,
+  type SpeechStatus,
+  type SpeechReadStatus,
+  type SpeechReadHandle,
   type ChatSessionEndedEvent,
   formatDatePattern,
   type ObsidianDailyNotes,
   type PageLook,
+  type TypingDetail,
   type TypingKind,
   EDITOR_ERROR,
   HISTORY_ERROR,
@@ -66,7 +79,12 @@ import {
   PROJECT_DATA_ERROR,
   MAX_ATTACHMENT_BYTES,
   MAX_HISTORY_LOG,
+  MAX_NET_ACCESS_URLS,
   MAX_NET_BYTES,
+  MAX_PDF_BYTES,
+  MAX_TABLE_CHARS,
+  RENDER_ERROR,
+  WEB_ERROR,
   MAX_NOTICE_ACTION_LABEL,
   MAX_NOTICE_MESSAGE,
   NOTICE_LIMIT_PER_MINUTE,
@@ -75,7 +93,7 @@ import {
   VAULT_ERROR,
   WORKSPACE_ERROR,
   type NetRequest,
-  type NetPermission,
+  type NetAccess,
   type NetResponse,
   type PluginCompletion,
   type ModelToolArgs,
@@ -86,7 +104,17 @@ import {
   type DiffAction,
   type FormValue,
   type Mark,
+  type TextStyle,
+  type KeyEvent,
+  type KeyEdit,
+  type EditorKey,
+  type CompleteEvent,
+  type CompletionList,
+  checkKeyEdit,
+  checkCompletionList,
   checkMarks,
+  checkTextStyles,
+  cleanStatus,
   type ReorderEvent,
   MAX_QUERY_KEYS,
   MAX_QUERY_RESULTS,
@@ -94,6 +122,8 @@ import {
   MAX_SEARCH_MATCHES,
   MAX_SEARCH_QUERY,
   splitFrontmatter,
+  joinDocuments,
+  markdownToDocx,
   type VaultQuery,
   type VaultQueryEntry,
   type VaultQueryResult,
@@ -110,6 +140,10 @@ import {
   isToolResult,
   isVeneerError,
   veneerError,
+  cleanFieldSuggestions,
+  parseYaml,
+  stringifyYaml,
+  renderMarkdownHtml,
   type CommandHandler,
   type Disposable,
   type EditorHost,
@@ -119,6 +153,8 @@ import {
   type SyntaxRenderer,
   type EditingModeExtension,
   type ExportFile,
+  type PdfExport,
+  type TableImage,
   type AskOptions,
   type PickedImage,
   CLIPBOARD_ERROR,
@@ -141,6 +177,8 @@ import {
   type SelectionOrigin,
   type SearchFileResult,
   type SettingValue,
+  type OAuthContribution,
+  type SecretContribution,
   type SurfaceOpenHandler,
   type SurfaceView,
   type TextChange,
@@ -159,8 +197,58 @@ import {
 } from './index'
 
 export interface FakeHostOptions {
+  /**
+   * What `api.secrets.prompt` does per sealed secret name (Story 44.1): a string is the value the
+   * writer typed (stored, resolves true); null (or a name left out) is Cancel (resolves false).
+   */
+  secretPrompts?: Record<string, string | null>
+  /**
+   * The site address the writer types with a `writerHost` secret (0.77.0), per secret name, such as
+   * `https://example.com`. A secret with `writerHost` whose address is left out (or not an https
+   * address) is Cancel.
+   */
+  secretSites?: Record<string, string>
+  /**
+   * What `api.oauth.signIn` does per service name (0.78.0): `true` (the default) signs in, `false`
+   * is the writer cancelling. The fake never opens a browser or holds a token.
+   */
+  oauthSignIn?: Record<string, boolean>
+  /** Services already signed in (a client stored), by name (0.78.0). */
+  oauthSignedIn?: string[]
   /** Other plugins `api.plugins` reports besides this one (Epic 35), as installed and on. */
   installedPlugins?: PluginManifest[]
+  /**
+   * What `api.speech.status` answers (default `ready`), and what `api.speech.listen` says next, in
+   * order (0.67.0): a string is the words heard, `null` is the writer cancelling. When the list
+   * runs out `listen` resolves `{ text: '' }`. `speechFailure` makes `listen` reject with that
+   * code instead. For a plugin that reads aloud (`speech.reads`, 0.79.0): `readNothing` makes
+   * `api.speech.read` resolve `null` (nothing to read, or the writer said no to a remote voice),
+   * and `readFailure` makes it reject with that code. A started read stays `reading` until the test
+   * calls `endRead()` or the handle's `stop`.
+   */
+  speech?: {
+    status?: SpeechStatus
+    heard?: (string | null)[]
+    failure?: string
+    readNothing?: boolean
+    readFailure?: string
+  }
+  /**
+   * How `api.programs` answers (0.68.0). Every declared program counts as installed unless it is
+   * in `missing` (then `available` says not found and `run` rejects `program/not-found`).
+   * `results` are what the next runs resolve with, in order (an empty list runs out to code 0 and
+   * no output); `run` computes a result instead. `failure` makes every run reject with that code.
+   */
+  programs?: {
+    missing?: string[]
+    results?: ProgramResult[]
+    run?: (
+      name: string,
+      args: string[],
+      options: ProgramRunOptions | undefined
+    ) => ProgramResult | Promise<ProgramResult>
+    failure?: string
+  }
   /** What `api.workspace.obsidianDailyNotes` resolves; null (the default) means the project has none. */
   obsidianDailyNotes?: ObsidianDailyNotes | null
   /** The open document's text; null (the default) means no document. */
@@ -191,6 +279,12 @@ export interface FakeHostOptions {
    */
   replies?: (string | string[])[]
   /**
+   * When true, each `api.providers` call is slow: it waits until its `signal` aborts (it then
+   * rejects `canceled`) or the test calls `releaseModel()`, which lets every waiting call answer
+   * from `replies`. For testing a plugin that cancels a pending call (Story 67.5).
+   */
+  slowModel?: boolean
+  /**
    * What `api.providers.image` answers, one entry per call in order (the last repeats): the
    * number of pictures is the request's `count`, each a tiny PNG whose first byte after the
    * signature is the entry's index. An empty list (the default) has no image provider.
@@ -215,9 +309,10 @@ export interface FakeHostOptions {
   /**
    * What `api.net.permission` answers (default `'allowed'`): one answer for every address, or a
    * map from host (`example.com` or `localhost:8080`) to an answer; an address not in the map is
-   * `'allowed'`.
+   * `'allowed'`. `requestAccess` also answers `'unresolved'` and `'offline'`; `permission` reports
+   * those as `'blocked'`.
    */
-  netPermission?: NetPermission | Record<string, NetPermission>
+  netPermission?: NetAccess | Record<string, NetAccess>
 }
 
 /** A project-data key as the real `api.projectData` checks it. */
@@ -293,12 +388,25 @@ export interface FakeHost {
   readonly projectData: Map<string, string>
   /** Simulates a pull or checkout changing `key` on disk: emits `project-data:changed` to the plugin. */
   projectDataChanged(key: string): Promise<void>
+  /**
+   * Asks the plugin's `api.ai.onPromptContext` handler the way the selection box does (Epic 46.3):
+   * null when it has none, or answers nothing in `PROMPT_CONTEXT_TIMEOUT_MS`.
+   */
+  promptContext(request: PromptContextRequest): Promise<PromptContext | null>
+  /**
+   * Asks the plugin's `api.ai.onRewriteMarks` handler the way the selection box does (Story
+   * 60.3): the marks for one option's `text`, clamped to the text and ordered; empty when it has
+   * no handler or answers nothing in `PROMPT_CONTEXT_TIMEOUT_MS`.
+   */
+  rewriteMarks(text: string, original?: string): Promise<RewriteMark[]>
   /** Every `api.net.fetch` request that was allowed through, in order. */
   readonly netRequests: NetRequest[]
   /** The secrets `api.secrets` holds for this plugin, by name (Story 9.8). */
   readonly secrets: Map<string, string>
   /** Every file `api.export.saveAs` was given, in order; the fake "writer" always saves (Story 9.8). */
   readonly exported: ExportFile[]
+  /** Every PDF request `api.export.exportPdf` was given, in order; the fake "writer" always saves (Story 53.8). */
+  readonly pdfs: PdfExport[]
   /**
    * What `api.clipboard` holds (Story 11.2): set `text` or `html` to seed a read; a write or
    * `writeImage` replaces it. `image` is the project path last given to `writeImage`.
@@ -320,8 +428,11 @@ export interface FakeHost {
   readonly sounds: { id: string; volume: number; loop: boolean; stopped: boolean }[]
   /** The plugin's current page look, or null (0.55.0). */
   readonly pageLook: PageLook | null
-  /** Simulates the writer's keystroke for `api.editor.onTyping` listeners (0.55.0). */
-  typing(kind: TypingKind): void
+  /**
+   * Simulates the writer's keystroke for `api.editor.onTyping` listeners (0.55.0). The detail
+   * defaults to `{ nearLineEnd: false }` (0.65.0).
+   */
+  typing(kind: TypingKind, detail?: Partial<TypingDetail>): void
   /** The IDs of other commands `api.commands.run` was asked to run, in order (0.55.0). */
   readonly commandsRun: string[]
   /** What `api.workspace.pickGrid` resolves next, in order (Story 11.8); `null` or empty is a cancel. */
@@ -334,8 +445,26 @@ export interface FakeHost {
   readonly asked: AskOptions[]
   /** Every `api.providers` request that was allowed through, in order. */
   readonly modelRequests: PluginCompletion[]
+  /** With the `slowModel` option: lets every waiting `api.providers` call answer. */
+  releaseModel(): void
   /** Every `api.providers.image` request that was allowed through, in order. */
   readonly imageRequests: PluginImageRequest[]
+  /** How many `api.speech.listen` calls were allowed through (0.67.0). */
+  readonly speechListens: number
+  /**
+   * Reading aloud (0.79.0): every `api.speech.read` that was allowed through (`from`), and every
+   * control a live handle sent (`pause`, `setSpeed:1.5`, and so on), in order.
+   */
+  readonly speechReads: { from: 'caret' | 'selection' }[]
+  readonly speechReadControls: string[]
+  /** Where the fake's read is now. */
+  readonly speechReadStatus: SpeechReadStatus
+  /** Ends the read the way finishing the document does, so `ended` resolves and listeners hear `idle`. */
+  endRead(): void
+  /** Every `api.programs.run` that was allowed through, in order (0.68.0). */
+  readonly programRuns: { name: string; args: string[]; options: ProgramRunOptions | undefined }[]
+  /** What `api.workspace.setFieldSuggestions` holds now, `typeId` then `key` (0.68.0). */
+  readonly fieldSuggestions: Map<string, Map<string, string[]>>
   /** Every `api.chat.open` that was allowed through, in order (0.59.0). */
   readonly chatOpened: ChatOpenOptions[]
   /** Ends the chat session as the writer would: calls the `api.chat.onSessionEnded` handlers (0.59.0). */
@@ -399,6 +528,25 @@ export interface FakeHost {
    */
   readonly marks: ReadonlyMap<string, Mark[]>
   /**
+   * The text styles the plugin has set with `api.editor.setTextStyles` (Story 53.3): set ID to
+   * its styles. Opening another document or switching project clears them, as the kernel does.
+   */
+  readonly textStyles: ReadonlyMap<string, TextStyle[]>
+  /** The line the plugin has shown with `api.editor.setStatus` (Story 53.5); empty when none. Cleared when another document opens. */
+  readonly status: string
+  /**
+   * Presses `key` the way the page does (Story 53.4): asks the live `api.editor.onKey` handlers in
+   * order, and applies the first valid answer as one edit (recorded in `edits`) with the caret at
+   * its `caret`. Returns true when a handler took the key, false when the key would do its usual
+   * job. A throwing or invalid handler counts as no answer.
+   */
+  pressKey(key: EditorKey): boolean
+  /**
+   * Asks the live `api.editor.onComplete` handlers for the popup list at the caret (the selection's
+   * `to`), as the page does after a change: the first valid list, or null.
+   */
+  completion(): CompletionList | null
+  /**
    * Clicks a mark the way the kernel does (Story 9.17): calls every live `onMarkClick` handler
    * for `setId` with the mark's ID, in order.
    */
@@ -456,6 +604,10 @@ export interface FakeHost {
   readonly modelToolDetails: Map<string, string>
   /** Every address `api.workspace.openExternal` was given, in order (Story 27.3). */
   readonly openedExternal: string[]
+  /** Every `api.web.open` call that was allowed, in order (0.82.0): the site and the address, if any. */
+  readonly openedWeb: { siteId: string; url?: string }[]
+  /** Every table `api.render.tableToPng` was given, in order (0.82.0). */
+  readonly renderedTables: string[]
   runTool(
     id: string,
     input?: Partial<ToolInput>,
@@ -532,6 +684,12 @@ export interface FakeHost {
   readonly shownFocus: (string | undefined)[]
   /** Every `surfaces.close` call, in order (Story 9.22). */
   readonly closed: string[]
+  /**
+   * The writer closes the surface: aborts every signal `surfaces.closeSignal` gave for it (not
+   * recorded in `closed`, which holds the plugin's own calls). The fake treats every surface as
+   * showing when asked, unlike the kernel, which gives an aborted signal for one not showing.
+   */
+  closeSurface(id: string): void
 }
 
 const FAKE_MARKDOWN = /\.(md|markdown)$/i
@@ -729,6 +887,10 @@ export function createFakeHost(
   const syntaxRenderers = new Map<string, SyntaxRenderer>()
   const syntaxClicks = new Map<string, SyntaxClickHandler>()
   const marks = new Map<string, Mark[]>()
+  const textStyles = new Map<string, TextStyle[]>()
+  let statusText = ''
+  const keyHandlers = new Set<(event: KeyEvent) => KeyEdit | null | undefined>()
+  const completeHandlers = new Set<(event: CompleteEvent) => CompletionList | null | undefined>()
   const markHandlers = new Map<string, Set<(markId: string) => unknown>>()
   const handlers = new Map<string, CommandHandler>()
   const listeners = new Map<EventName, Set<EventListener>>()
@@ -761,8 +923,31 @@ export function createFakeHost(
   const imageRequests: PluginImageRequest[] = []
   const chatOpened: ChatOpenOptions[] = []
   const chatEndHandlers = new Set<(event: ChatSessionEndedEvent) => void>()
+  const speechHeard = [...(options.speech?.heard ?? [])]
+  let speechListens = 0
+  const speechReads: { from: 'caret' | 'selection' }[] = []
+  const speechReadControls: string[] = []
+  let readStatus: SpeechReadStatus = { state: 'idle', speed: 1 }
+  let readTurn = 0
+  const readListeners = new Set<(status: SpeechReadStatus) => void>()
+  const setRead = (next: SpeechReadStatus): void => {
+    if (next.state === readStatus.state && next.speed === readStatus.speed) return
+    readStatus = next
+    for (const listener of [...readListeners]) listener({ ...next })
+    for (const watcher of [...readEndWatchers]) watcher()
+  }
+  const readEndWatchers = new Set<() => void>()
+  const speechCanListen = (): boolean =>
+    manifest.speech !== undefined && (manifest.speech.listens ?? manifest.speech.reads !== true)
+  const speechCanRead = (): boolean => manifest.speech?.reads === true
+  const fieldSuggestions = new Map<string, Map<string, string[]>>()
+  const suggestionHandlers = new Set<() => void>()
+  const programRuns: { name: string; args: string[]; options: ProgramRunOptions | undefined }[] = []
+  const programResults = [...(options.programs?.results ?? [])]
   let sourcePicks = 0
   const openedExternal: string[] = []
+  const openedWeb: { siteId: string; url?: string }[] = []
+  const renderedTables: string[] = []
   const grantedSources: SourceFolder[] = []
   const sourceGate = (): void => {
     if (manifest.needs?.includes('sourceFolders') !== true) {
@@ -800,10 +985,103 @@ export function createFakeHost(
   let modelCalls = 0
   const netRequests: NetRequest[] = []
   const secrets = new Map<string, string>()
+  /** The site each `writerHost` secret is bound to (0.77.0). */
+  const secretSiteHosts = new Map<string, string>()
+  /** The manifest's `contributes.secrets` entry for `name`, if the secret is sealed (Story 44.1). */
+  const sealedSecret = (name: string): SecretContribution | undefined =>
+    manifest.contributes.secrets?.find((entry) => entry.name === name)
+  /** `api.oauth` state per declared service (0.78.0): no client, a client only, or signed in. */
+  const oauthState = new Map<string, 'needs-client' | 'signed-out' | 'signed-in'>(
+    (manifest.contributes.oauth ?? []).map((svc) => [
+      svc.name,
+      options.oauthSignedIn?.includes(svc.name) === true ? 'signed-in' : 'needs-client'
+    ])
+  )
+  const oauthService = (name: string): OAuthContribution => {
+    const found = manifest.contributes.oauth?.find((svc) => svc.name === name)
+    if (found === undefined) {
+      throw veneerError(
+        STORAGE_ERROR.oauthUnknown,
+        'That service is not in the plugin manifest.',
+        manifest.id
+      )
+    }
+    return found
+  }
+  /** The same refusals main makes for `secretHeaders`; nothing is sent when one applies. */
+  const checkSealed = (request: NetRequest): void => {
+    const entries = Object.entries(request.secretHeaders ?? {})
+    if (entries.length === 0) return
+    let url: URL
+    try {
+      url = new URL(request.url)
+    } catch {
+      throw veneerError('net/invalid', 'That is not a web address.', manifest.id)
+    }
+    const given = new Set(Object.keys(request.headers ?? {}).map((h) => h.toLowerCase()))
+    for (const [header, use] of entries) {
+      if (use.oauth !== undefined) {
+        if (
+          use.secret !== undefined ||
+          use.prefix !== undefined ||
+          use.basic !== undefined ||
+          use.token !== undefined
+        ) {
+          throw veneerError('net/invalid', 'A sealed header is not valid.', manifest.id)
+        }
+        if (given.has(header.toLowerCase())) {
+          throw veneerError('net/invalid', 'A header is set twice.', manifest.id)
+        }
+        const svc = manifest.contributes.oauth?.find((entry) => entry.name === use.oauth)
+        if (
+          svc === undefined ||
+          url.protocol !== 'https:' ||
+          !svc.hosts.some((h) => h.toLowerCase() === url.hostname.toLowerCase())
+        ) {
+          throw veneerError(
+            STORAGE_ERROR.secretHost,
+            'That key may not be sent to that address.',
+            manifest.id
+          )
+        }
+        if (oauthState.get(svc.name) !== 'signed-in') {
+          throw veneerError('oauth/signed-out', 'Sign in to that service again.', manifest.id)
+        }
+        continue
+      }
+      const sealed = sealedSecret(use.secret as string)
+      if (given.has(header.toLowerCase())) {
+        throw veneerError('net/invalid', 'A header is set twice.', manifest.id)
+      }
+      if (use.basic === true && use.prefix !== undefined) {
+        throw veneerError('net/invalid', 'A sealed header is not valid.', manifest.id)
+      }
+      // `token` (0.83.0): one named recipe now, never with `basic`.
+      if (use.token !== undefined && (use.token !== 'ghost-admin' || use.basic !== undefined)) {
+        throw veneerError('net/invalid', 'A sealed header is not valid.', manifest.id)
+      }
+      const hosts =
+        sealed?.writerHost === true
+          ? [secretSiteHosts.get(use.secret as string) ?? '']
+          : (sealed?.hosts ?? [])
+      const hostOk = hosts.some((h) => h.toLowerCase() === url.hostname.toLowerCase())
+      if (sealed === undefined || url.protocol !== 'https:' || hostOk !== true) {
+        throw veneerError(
+          STORAGE_ERROR.secretHost,
+          'That key may not be sent to that address.',
+          manifest.id
+        )
+      }
+      if (!secrets.has(use.secret as string)) {
+        throw veneerError(STORAGE_ERROR.missing, 'That key has no value yet.', manifest.id)
+      }
+    }
+  }
   const projectData = new Map<string, string>()
   const notices: FakeHost['notices'] = []
   let noticeTimes: number[] = []
   const exported: ExportFile[] = []
+  const pdfs: PdfExport[] = []
   const clipboard: FakeHost['clipboard'] = { text: '', html: null, image: null }
   const gridAnswers: FakeHost['gridAnswers'] = []
   const askAnswers: FakeHost['askAnswers'] = []
@@ -816,7 +1094,7 @@ export function createFakeHost(
   const lazyPages: { path: string; text: string }[] = []
   const sounds: { id: string; volume: number; loop: boolean; stopped: boolean }[] = []
   let pageLook: PageLook | null = null
-  const typingListeners = new Set<(kind: TypingKind) => void>()
+  const typingListeners = new Set<(kind: TypingKind, detail: TypingDetail) => void>()
   const commandsRun: string[] = []
   const declaredSounds = new Set((manifest.contributes.sounds ?? []).map((x) => x.id))
   const declaredFonts = new Set((manifest.contributes.fonts ?? []).map((x) => x.family))
@@ -834,6 +1112,8 @@ export function createFakeHost(
   const toolHandlers = new Map<string, ToolHandler>()
   const declaredModelTools = new Set((manifest.contributes.modelTools ?? []).map((t) => t.id))
   const modelToolHandlers = new Map<string, ModelToolHandler>()
+  let promptContextHandler: PromptContextHandler | null = null
+  let rewriteMarksHandler: RewriteMarksHandler | null = null
   const modelToolDetails = new Map<string, string>()
   const declaredProviders = new Set((manifest.contributes.paletteProviders ?? []).map((d) => d.id))
   const paletteItems = new Map<string, PaletteItem[]>()
@@ -871,6 +1151,14 @@ export function createFakeHost(
   const shown: string[] = []
   const shownFocus: (string | undefined)[] = []
   const closed: string[] = []
+  /** The live `surfaces.closeSignal` controllers by surface ID (67.5). */
+  const modelWaiters = new Set<() => void>()
+  const closeControllers = new Map<string, Set<AbortController>>()
+  const abortSurface = (id: string): void => {
+    const set = closeControllers.get(id)
+    closeControllers.delete(id)
+    for (const controller of set ?? []) controller.abort()
+  }
   const changedListeners = new Set<() => void>()
   const selectionListeners = new Set<(selection: EditorSelection) => void>()
   let selection: EditorSelection = { from: 0, to: 0, origin: 'plugin' }
@@ -889,6 +1177,60 @@ export function createFakeHost(
     const out = new Set(files.keys())
     if (openPath !== undefined) out.add(openPath)
     return [...out]
+  }
+  /** The project's saved manual orders (Epic 46), as main keeps them in `.veneer/order.json`. */
+  const savedOrders = new Map<string, string[]>()
+  const parentOf = (path: string): string => path.slice(0, Math.max(0, path.lastIndexOf('/')))
+  const leafOf = (path: string): string => path.slice(path.lastIndexOf('/') + 1)
+  const orderChanged = async (folder: string): Promise<void> => {
+    await emitEvent({ type: 'vault:order-changed', folder } as VeneerEvent)
+  }
+  /** Main's rename hook: the orders follow a rename or move. */
+  const followRename = async (from: string, to: string): Promise<void> => {
+    const touched = new Set<string>()
+    for (const [folder, names] of [...savedOrders]) {
+      if (!under(folder, from)) continue
+      savedOrders.delete(folder)
+      savedOrders.set(to + folder.slice(from.length), names)
+      touched.add(to + folder.slice(from.length))
+    }
+    const fromFolder = parentOf(from)
+    const toFolder = parentOf(to)
+    const entry = savedOrders.get(fromFolder)
+    if (entry !== undefined && entry.includes(leafOf(from))) {
+      if (fromFolder === toFolder) {
+        savedOrders.set(
+          fromFolder,
+          entry.map((n) => (n === leafOf(from) ? leafOf(to) : n))
+        )
+      } else {
+        const left = entry.filter((n) => n !== leafOf(from))
+        if (left.length > 0) savedOrders.set(fromFolder, left)
+        else savedOrders.delete(fromFolder)
+        const target = savedOrders.get(toFolder)
+        if (target !== undefined) savedOrders.set(toFolder, [...target, leafOf(to)])
+        touched.add(toFolder)
+      }
+      touched.add(fromFolder)
+    }
+    for (const folder of touched) await orderChanged(folder)
+  }
+  /** Main's trash hook: the trashed names leave the orders. */
+  const followTrash = async (path: string): Promise<void> => {
+    const touched = new Set<string>()
+    for (const folder of [...savedOrders.keys()]) {
+      if (!under(folder, path)) continue
+      savedOrders.delete(folder)
+      touched.add(folder)
+    }
+    const entry = savedOrders.get(parentOf(path))
+    if (entry !== undefined && entry.includes(leafOf(path))) {
+      const left = entry.filter((n) => n !== leafOf(path))
+      if (left.length > 0) savedOrders.set(parentOf(path), left)
+      else savedOrders.delete(parentOf(path))
+      touched.add(parentOf(path))
+    }
+    for (const folder of touched) await orderChanged(folder)
   }
   /** What is at `path`: a file, a folder (made empty, or holding a file), or nothing. */
   const kindAt = (path: string): 'file' | 'folder' | null => {
@@ -1268,6 +1610,13 @@ export function createFakeHost(
       },
       getText: () => text,
       getSelection: currentSelection,
+      select(from, to) {
+        if (text === null || !Number.isFinite(from) || !Number.isFinite(to)) return
+        selection = { from: Math.trunc(from), to: Math.trunc(to), origin: 'find' }
+        const now = currentSelection()
+        if (now === null) return
+        for (const listener of [...selectionListeners]) listener(now)
+      },
       edit(changes) {
         applyEdit(Array.isArray(changes) ? changes : [changes])
       },
@@ -1293,6 +1642,27 @@ export function createFakeHost(
       },
       onMarkClick(setId, handler) {
         return addHandler(markHandlers, setId, handler)
+      },
+      onKey(handler) {
+        keyHandlers.add(handler)
+        return track(() => keyHandlers.delete(handler))
+      },
+      onComplete(handler) {
+        completeHandlers.add(handler)
+        return track(() => completeHandlers.delete(handler))
+      },
+      setStatus(next) {
+        statusText = cleanStatus(next)
+      },
+      setTextStyles(setId, next) {
+        let others = 0
+        for (const [id, set] of textStyles) if (id !== setId) others += set.length
+        const checked = checkTextStyles(next, others)
+        if (!checked.ok) {
+          throw veneerError(PLUGIN_ERROR.badTextStyles, checked.message, manifest.id)
+        }
+        if (checked.styles.length === 0) textStyles.delete(setId)
+        else textStyles.set(setId, checked.styles)
       }
     },
     vault: {
@@ -1300,12 +1670,50 @@ export function createFakeHost(
         // The open document's text becomes what `read` returns, as a real save would.
         if (openPath !== undefined && text !== null) files.set(openPath, text)
       },
-      async readFile(path) {
-        const bytes = options.binaryFiles?.[path]
-        if (!/\.(png|jpe?g|gif|webp|svg|docx)$/i.test(path) || bytes === undefined) {
+      async readText(path) {
+        if (
+          !/\.(ya?ml|json|toml|html?|liquid|txt|csv|xml|bib|bibtex|csl)$/i.test(path) &&
+          !/(^|\/)sidebars\.(c|m)?(js|ts)$/.test(path)
+        ) {
           throw veneerError(
             VAULT_ERROR.outOfScope,
-            'Only image files in the project can be read',
+            'That kind of file cannot be read here',
+            manifest.id
+          )
+        }
+        const saved = files.get(path)
+        if (saved === undefined) {
+          throw veneerError(
+            VAULT_ERROR.readFailed,
+            'the file is missing or cannot be read',
+            manifest.id
+          )
+        }
+        return saved
+      },
+      async writeText(path, text) {
+        if (!/\.(ya?ml|json|toml|html?|liquid|txt|csv|xml|bib|bibtex|csl)$/i.test(path)) {
+          throw veneerError(
+            VAULT_ERROR.outOfScope,
+            'That kind of file cannot be written here',
+            manifest.id
+          )
+        }
+        if (path === openPath) {
+          throw veneerError(
+            VAULT_ERROR.documentOpen,
+            'That file is open in the editor',
+            manifest.id
+          )
+        }
+        files.set(path, text)
+      },
+      async readFile(path) {
+        const bytes = options.binaryFiles?.[path]
+        if (!/\.(png|jpe?g|gif|webp|svg|docx|epub|pdf)$/i.test(path) || bytes === undefined) {
+          throw veneerError(
+            VAULT_ERROR.outOfScope,
+            'Only image, .docx, .epub, and .pdf files in the project can be read',
             manifest.id
           )
         }
@@ -1427,6 +1835,7 @@ export function createFakeHost(
         if (openPath !== undefined) openPath = move(openPath)
         const rename = { from, to, kind }
         renames.push(rename)
+        await followRename(from, to)
         for (const participant of [...participants]) await participant({ ...rename })
         await emitEvent({ type: 'vault:renamed', ...rename } as VeneerEvent)
       },
@@ -1453,6 +1862,7 @@ export function createFakeHost(
           text = null
         }
         trashed.push(path)
+        await followTrash(path)
         await emitEvent({ type: 'vault:trashed', path, kind } as VeneerEvent)
       },
       onImageDestination(handler) {
@@ -1560,6 +1970,38 @@ export function createFakeHost(
           clean
         )
       },
+      async order(folder) {
+        const base = folder.replace(/\/+$/, '')
+        const prefix = base === '' ? '' : `${base}/`
+        const names = new Set<string>()
+        for (const p of [...allPaths(), ...folders]) {
+          if (!p.startsWith(prefix) || p === base) continue
+          names.add(p.slice(prefix.length).split('/')[0])
+        }
+        const sorted = [...names].sort((a, b) =>
+          a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
+        )
+        const rank = savedOrders.get(base) ?? []
+        return [...rank.filter((n) => names.has(n)), ...sorted.filter((n) => !rank.includes(n))]
+      },
+      async setOrder(folder, names) {
+        if (project?.kind !== 'project') {
+          throw veneerError(
+            VAULT_ERROR.noProject,
+            'A single file has no project order',
+            manifest.id
+          )
+        }
+        const base = folder.replace(/\/+$/, '')
+        const clean = [...new Set(names.filter((n) => n !== '' && !n.includes('/')))]
+        const before = JSON.stringify(savedOrders.get(base))
+        if (clean.length === 0) savedOrders.delete(base)
+        else savedOrders.set(base, clean)
+        if (JSON.stringify(savedOrders.get(base)) !== before) await orderChanged(base)
+      },
+      async orders() {
+        return Object.fromEntries([...savedOrders].map(([k, v]) => [k, [...v]]))
+      },
       async backlinks(path) {
         if (typeof path !== 'string' || path === '' || path.length > MAX_QUERY_TEXT) {
           throw veneerError(VAULT_ERROR.outOfScope, 'That path is not valid', manifest.id)
@@ -1575,7 +2017,53 @@ export function createFakeHost(
       }
     },
     workspace: {
-      projectType: () => (options.projectType === undefined ? null : options.projectType),
+      projectType: () => {
+        const type = options.projectType
+        if (type === undefined || type === null) return null
+        // Like the kernel: suggestions set for the type or a parent ride on the fields.
+        const suggested = new Map<string, string[]>()
+        for (const id of [...type.chain].reverse()) {
+          for (const [key, values] of fieldSuggestions.get(id) ?? []) suggested.set(key, values)
+        }
+        if (suggested.size === 0) return type
+        return {
+          ...type,
+          frontmatter: type.frontmatter.map((f) => {
+            const values = suggested.get(f.key)
+            return values === undefined ? f : { ...f, suggestions: [...values] }
+          })
+        }
+      },
+      setFieldSuggestions(typeId, key, values) {
+        if (typeof typeId !== 'string' || typeof key !== 'string') {
+          throw veneerError(
+            WORKSPACE_ERROR.badSuggestions,
+            'Name a project type and a key',
+            manifest.id
+          )
+        }
+        let clean: string[]
+        try {
+          clean = cleanFieldSuggestions(values)
+        } catch (err) {
+          throw isVeneerError(err) ? veneerError(err.code, err.message, manifest.id) : err
+        }
+        const forType = fieldSuggestions.get(typeId) ?? new Map<string, string[]>()
+        fieldSuggestions.set(typeId, forType)
+        forType.set(key, clean)
+        for (const h of [...suggestionHandlers]) h()
+        return {
+          dispose: () => {
+            if (forType.get(key) !== clean) return
+            forType.delete(key)
+            for (const h of [...suggestionHandlers]) h()
+          }
+        }
+      },
+      onFieldSuggestionsChanged(handler) {
+        suggestionHandlers.add(handler)
+        return { dispose: () => void suggestionHandlers.delete(handler) }
+      },
       async createFromTemplate(templateId, templateOptions) {
         const template = options.projectType?.templates?.find((t) => t.id === templateId)
         if (template === undefined) {
@@ -1609,7 +2097,17 @@ export function createFakeHost(
         }
         const bodyText = templateOptions?.body ?? template.body ?? ''
         const name = fill(pattern)
-        const path = template.folder === undefined ? name : `${template.folder}/${name}`
+        const intoFolder = templateOptions?.folder ?? template.folder
+        if (
+          intoFolder !== undefined &&
+          (intoFolder.startsWith('/') ||
+            intoFolder.includes('\\') ||
+            (intoFolder !== '' &&
+              intoFolder.split('/').some((part) => part === '' || part.startsWith('.'))))
+        ) {
+          throw veneerError(WORKSPACE_ERROR.badPattern, 'that folder is not usable', manifest.id)
+        }
+        const path = intoFolder === undefined || intoFolder === '' ? name : `${intoFolder}/${name}`
         if (!files.has(path)) {
           if (templateOptions?.lazy === true) lazyPages.push({ path, text: fill(bodyText) })
           else files.set(path, fill(bodyText))
@@ -1637,7 +2135,12 @@ export function createFakeHost(
       async open(path, options) {
         const escapes =
           path.split('/').includes('..') || (path.startsWith('/') && project?.kind !== 'loose')
-        if (project === null || escapes || !/\.(md|markdown)$/i.test(path)) {
+        // A document is markdown or a file type a plugin declared (`documentTypes`, Story 53.1).
+        const ownTypes = (manifest.documentTypes ?? []).map((t) => t.extension.toLowerCase())
+        const extension = /\.([A-Za-z0-9]+)$/.exec(path)?.[1]?.toLowerCase() ?? ''
+        const isDocument =
+          extension === 'md' || extension === 'markdown' || ownTypes.includes(extension)
+        if (project === null || escapes || !isDocument) {
           throw veneerError(VAULT_ERROR.outOfScope, 'That file is outside the project', manifest.id)
         }
         if (project.kind === 'loose' && path !== openPath) {
@@ -1668,6 +2171,8 @@ export function createFakeHost(
         files.delete(path)
         openPath = path
         marks.clear()
+        textStyles.clear()
+        statusText = ''
         text = next
         opens.push(path)
         selection = { from: 0, to: 0, origin: 'plugin' }
@@ -1787,6 +2292,19 @@ export function createFakeHost(
           throw veneerError('provider/none', 'No model provider is set up yet.', manifest.id)
         }
         modelRequests.push(request)
+        if (options.slowModel === true) {
+          await new Promise<void>((resolve, reject) => {
+            const stop = (): void => {
+              reject(veneerError('canceled', 'The request was canceled.', manifest.id))
+            }
+            if (signal?.aborted === true) return stop()
+            signal?.addEventListener('abort', stop, { once: true })
+            modelWaiters.add(() => {
+              signal?.removeEventListener('abort', stop)
+              resolve()
+            })
+          })
+        }
         const reply = replies[Math.min(modelCalls, replies.length - 1)]
         modelCalls += 1
         for (const piece of typeof reply === 'string' ? [reply] : reply) onText(piece)
@@ -1853,6 +2371,138 @@ export function createFakeHost(
         return track(() => chatEndHandlers.delete(handler))
       }
     },
+    speech: {
+      status() {
+        if (manifest.speech === undefined) return Promise.reject(undeclared('speech'))
+        return Promise.resolve(options.speech?.status ?? 'ready')
+      },
+      listen(listenOptions) {
+        if (!speechCanListen()) return Promise.reject(undeclared('speech'))
+        if (options.speech?.failure !== undefined) {
+          return Promise.reject(veneerError(options.speech.failure, 'Speech failed', manifest.id))
+        }
+        if (listenOptions?.signal?.aborted === true) return Promise.resolve(null)
+        speechListens += 1
+        const next = speechHeard.length > 0 ? speechHeard.shift() : ''
+        return Promise.resolve(next === null || next === undefined ? null : { text: next })
+      },
+      read(readOptions) {
+        if (!speechCanRead()) return Promise.reject(undeclared('speech'))
+        if (readOptions?.from !== 'caret' && readOptions?.from !== 'selection') {
+          return Promise.reject(
+            veneerError('speech/failed', '`from` must be "caret" or "selection"', manifest.id)
+          )
+        }
+        if (options.speech?.readFailure !== undefined) {
+          return Promise.reject(
+            veneerError(options.speech.readFailure, 'Reading aloud failed', manifest.id)
+          )
+        }
+        if (options.speech?.readNothing === true) return Promise.resolve(null)
+        speechReads.push({ from: readOptions.from })
+        readTurn += 1
+        for (const watcher of [...readEndWatchers]) watcher()
+        const turn = readTurn
+        const mine = (): boolean => turn === readTurn && readStatus.state !== 'idle'
+        setRead({ state: 'reading', speed: readStatus.speed })
+        const ended = new Promise<void>((resolve) => {
+          const check = (): void => {
+            if (readStatus.state === 'idle' || turn !== readTurn) {
+              readEndWatchers.delete(check)
+              resolve()
+            }
+          }
+          readEndWatchers.add(check)
+        })
+        const control = (name: string, run: () => void): void => {
+          if (!mine()) return
+          speechReadControls.push(name)
+          run()
+        }
+        const handle: SpeechReadHandle = {
+          stop: () => control('stop', () => setRead({ ...readStatus, state: 'idle' })),
+          pause: () => control('pause', () => setRead({ ...readStatus, state: 'paused' })),
+          resume: () => control('resume', () => setRead({ ...readStatus, state: 'reading' })),
+          back: () => control('back', () => undefined),
+          forward: () => control('forward', () => undefined),
+          setSpeed: (speed) =>
+            Number.isFinite(speed) &&
+            control(`setSpeed:${speed}`, () =>
+              setRead({ ...readStatus, speed: Math.min(2, Math.max(0.5, speed)) })
+            ),
+          ended
+        }
+        return Promise.resolve(handle)
+      },
+      readStatus() {
+        if (!speechCanRead()) return Promise.reject(undeclared('speech'))
+        return Promise.resolve({ ...readStatus })
+      },
+      onReadChanged(handler) {
+        if (!speechCanRead()) throw undeclared('speech')
+        readListeners.add(handler)
+        return track(() => readListeners.delete(handler))
+      }
+    },
+    markdown: {
+      renderHtml: (markdown, options) => renderMarkdownHtml(markdown, options)
+    },
+    yaml: {
+      parse(text) {
+        try {
+          return parseYaml(text)
+        } catch (err) {
+          throw isVeneerError(err) ? veneerError(err.code, err.message, manifest.id) : err
+        }
+      },
+      stringify: (value) => stringifyYaml(value)
+    },
+    compile: {
+      join: (joinOptions) =>
+        joinDocuments(
+          {
+            list: () => api.vault.list(),
+            order: (folder) => api.vault.order(folder),
+            read: (path) => api.vault.read(path)
+          },
+          joinOptions
+        ).catch((err: unknown) => {
+          throw isVeneerError(err) ? veneerError(err.code, err.message, manifest.id) : err
+        }),
+      toDocx: (markdown, docxOptions) => markdownToDocx(markdown, docxOptions)
+    },
+    programs: {
+      available(name) {
+        if (manifest.programs?.some((p) => p.name === name) !== true) {
+          return Promise.reject(undeclared(`program ${String(name)}`))
+        }
+        return Promise.resolve(
+          options.programs?.missing?.includes(name) === true
+            ? { found: false }
+            : { found: true, path: `/usr/bin/${name}`, version: `${name} version 1.0` }
+        )
+      },
+      run(name, args, runOptions) {
+        if (manifest.programs?.some((p) => p.name === name) !== true) {
+          return Promise.reject(undeclared(`program ${String(name)}`))
+        }
+        if (options.programs?.missing?.includes(name) === true) {
+          return Promise.reject(
+            veneerError('program/not-found', `${name} is not installed on this Mac.`, manifest.id)
+          )
+        }
+        if (options.programs?.failure !== undefined) {
+          return Promise.reject(
+            veneerError(options.programs.failure, 'Program failed', manifest.id)
+          )
+        }
+        programRuns.push({ name, args: [...args], options: runOptions })
+        if (options.programs?.run !== undefined) {
+          return Promise.resolve(options.programs.run(name, [...args], runOptions))
+        }
+        return Promise.resolve(programResults.shift() ?? { code: 0, stdout: '', stderr: '' })
+      }
+    },
     plugins: {
       list() {
         return Promise.resolve(
@@ -1893,6 +2543,32 @@ export function createFakeHost(
         }
         modelToolDetails.set(id, String(detail).replace(/\s+/g, ' ').trim().slice(0, 120))
       },
+      onPromptContext(handler) {
+        if (manifest.contributes.promptContext === undefined) {
+          throw veneerError(
+            PLUGIN_ERROR.undeclaredContribution,
+            'promptContext is not declared in the manifest',
+            manifest.id
+          )
+        }
+        promptContextHandler = handler
+        return track(() => {
+          if (promptContextHandler === handler) promptContextHandler = null
+        })
+      },
+      onRewriteMarks(handler) {
+        if (manifest.contributes.rewriteMarks === undefined) {
+          throw veneerError(
+            PLUGIN_ERROR.undeclaredContribution,
+            'rewriteMarks is not declared in the manifest',
+            manifest.id
+          )
+        }
+        rewriteMarksHandler = handler
+        return track(() => {
+          if (rewriteMarksHandler === handler) rewriteMarksHandler = null
+        })
+      },
       onModelTool(id, handler) {
         if (!declaredModelTools.has(id)) {
           throw veneerError(
@@ -1908,23 +2584,72 @@ export function createFakeHost(
     net: {
       async permission(url) {
         const setting = options.netPermission ?? 'allowed'
-        if (typeof setting === 'string') return setting
-        try {
-          const parsed = new URL(url)
-          return setting[parsed.host] ?? setting[parsed.hostname] ?? 'allowed'
-        } catch {
-          return 'blocked'
+        let answer: NetAccess
+        if (typeof setting === 'string') answer = setting
+        else {
+          try {
+            const parsed = new URL(url)
+            answer = setting[parsed.host] ?? setting[parsed.hostname] ?? 'allowed'
+          } catch {
+            return 'blocked'
+          }
         }
+        return answer === 'unresolved' || answer === 'offline' ? 'blocked' : answer
+      },
+      async requestAccess(urls) {
+        if (urls.length > MAX_NET_ACCESS_URLS) {
+          throw veneerError(
+            'net/invalid',
+            `Ask about at most ${MAX_NET_ACCESS_URLS} addresses at a time.`,
+            manifest.id
+          )
+        }
+        const setting = options.netPermission ?? 'allowed'
+        return urls.map((url): NetAccess => {
+          let answer: NetAccess
+          if (typeof setting === 'string') answer = setting
+          else {
+            try {
+              const parsed = new URL(url)
+              answer = setting[parsed.host] ?? setting[parsed.hostname] ?? 'allowed'
+            } catch {
+              return 'blocked'
+            }
+          }
+          // The fake has no writer to ask: an undecided address (`ask`) is allowed.
+          return answer === 'ask' ? 'allowed' : answer
+        })
       },
       async fetch(request, signal) {
         if (signal?.aborted === true) {
           throw veneerError('canceled', 'The request was canceled.', manifest.id)
         }
+        checkSealed(request)
         const replies = options.netReplies ?? []
         if (replies.length === 0) {
           throw veneerError('offline', 'The site could not be reached.', manifest.id)
         }
-        netRequests.push(request)
+        // A `token` entry (0.83.0) is recorded with its header set to a recognisable fake, so a
+        // plugin test can assert the header without signing: `Ghost fake-token-<secret name>`.
+        const tokens = Object.entries(request.secretHeaders ?? {}).filter(
+          ([, use]) => use.token !== undefined
+        )
+        netRequests.push(
+          tokens.length === 0
+            ? request
+            : {
+                ...request,
+                headers: {
+                  ...request.headers,
+                  ...Object.fromEntries(
+                    tokens.map(([header, use]) => [
+                      header,
+                      `${use.prefix ?? ''}fake-token-${use.secret as string}`
+                    ])
+                  )
+                }
+              }
+        )
         const reply = replies[Math.min(netCalls, replies.length - 1)]
         netCalls += 1
         const part = typeof reply === 'string' ? { text: reply } : reply
@@ -1935,7 +2660,9 @@ export function createFakeHost(
           headers: part.headers ?? {},
           text: part.text ?? '',
           ...(part.data === undefined ? {} : { data: part.data }),
-          truncated: part.truncated ?? false
+          truncated: part.truncated ?? false,
+          url: part.url ?? request.url,
+          redirected: part.redirected ?? false
         }
       }
     },
@@ -2006,18 +2733,72 @@ export function createFakeHost(
         return hits
       }
     },
+    oauth: {
+      async signIn(name, signInOptions) {
+        const svc = oauthService(String(name))
+        if (oauthState.get(svc.name) === 'needs-client' || signInOptions?.newClient === true) {
+          // The kernel's client prompt: the writer may cancel it.
+          if (options.oauthSignIn?.[svc.name] === false) return false
+          oauthState.set(svc.name, 'signed-out')
+        }
+        if (options.oauthSignIn?.[svc.name] === false) return false
+        oauthState.set(svc.name, 'signed-in')
+        return true
+      },
+      async status(name) {
+        return oauthState.get(oauthService(String(name)).name) ?? 'needs-client'
+      },
+      async signOut(name) {
+        const svc = oauthService(String(name))
+        if (oauthState.get(svc.name) === 'signed-in') oauthState.set(svc.name, 'signed-out')
+      }
+    },
     secrets: {
       async get(name) {
+        if (sealedSecret(secretName(name)) !== undefined) {
+          throw veneerError(STORAGE_ERROR.sealed, 'That key can be used but not read.', manifest.id)
+        }
         return secrets.get(secretName(name)) ?? null
       },
       async set(name, value) {
         if (typeof value !== 'string' || value.length > 8192) {
           throw veneerError(STORAGE_ERROR.badSecret, 'That secret is not valid.', manifest.id)
         }
+        if (sealedSecret(secretName(name)) !== undefined) {
+          throw veneerError(STORAGE_ERROR.sealed, 'That key is stored by the writer.', manifest.id)
+        }
         secrets.set(secretName(name), value)
+      },
+      async has(name) {
+        return secrets.has(secretName(name))
+      },
+      async prompt(name) {
+        if (sealedSecret(secretName(name)) === undefined) {
+          throw veneerError(STORAGE_ERROR.badSecret, 'That key is not sealed.', manifest.id)
+        }
+        const typed = options.secretPrompts?.[name]
+        if (typed === undefined || typed === null) return false
+        if (sealedSecret(secretName(name))?.writerHost === true) {
+          let site: URL
+          try {
+            site = new URL(options.secretSites?.[name] ?? '')
+          } catch {
+            return false
+          }
+          if (site.protocol !== 'https:') return false
+          secretSiteHosts.set(name, site.hostname.toLowerCase())
+        }
+        secrets.set(name, typed)
+        return true
+      },
+      async host(name) {
+        const secret = sealedSecret(secretName(name))
+        if (secret?.writerHost !== true || !secrets.has(secret.name)) return null
+        return secretSiteHosts.get(secret.name) ?? null
       },
       async delete(name) {
         secrets.delete(secretName(name))
+        secretSiteHosts.delete(secretName(name))
       }
     },
     notify(notice) {
@@ -2327,6 +3108,79 @@ export function createFakeHost(
         }
         exported.push(file)
         return { saved: true, name: file.suggestedName }
+      },
+      async exportPdf(request) {
+        if (typeof request.html !== 'string' || request.html.length > MAX_PDF_BYTES) {
+          throw veneerError(STORAGE_ERROR.badPdf, 'That PDF is not valid.', manifest.id)
+        }
+        pdfs.push(request)
+        return { saved: true, name: request.suggestedName }
+      }
+    },
+    web: {
+      async open(siteId, url) {
+        const site = (manifest.contributes.webSites ?? []).find((x) => x.id === siteId)
+        if (site === undefined) {
+          throw veneerError(
+            WEB_ERROR.undeclaredSite,
+            'That site is not one the plugin declares.',
+            manifest.id
+          )
+        }
+        if (url !== undefined) {
+          let host = ''
+          try {
+            const parsed = new URL(url)
+            host = parsed.protocol === 'https:' ? parsed.hostname.toLowerCase() : ''
+          } catch {
+            host = ''
+          }
+          if (!site.domains.some((d) => host === d || host.endsWith(`.${d}`))) {
+            throw veneerError(
+              WEB_ERROR.undeclaredDomain,
+              'That address is not on the site the plugin declares.',
+              manifest.id
+            )
+          }
+        }
+        openedWeb.push(url === undefined ? { siteId } : { siteId, url })
+      }
+    },
+    render: {
+      async tableToPng(markdownTable) {
+        const lines = String(markdownTable)
+          .split('\n')
+          .filter((l) => l.trim() !== '')
+        const divider = lines[1] ?? ''
+        if (
+          markdownTable.length > MAX_TABLE_CHARS ||
+          lines.length < 2 ||
+          !/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(divider)
+        ) {
+          throw veneerError(RENDER_ERROR.badTable, 'That is not one markdown table.', manifest.id)
+        }
+        renderedTables.push(markdownTable)
+        const cells = (line: string): string =>
+          line
+            .trim()
+            .replace(/^\||\|$/g, '')
+            .split('|')
+            .map((c) => c.trim())
+            .join(' | ')
+        const image: TableImage = {
+          // A one-pixel PNG stands in for the picture.
+          png: Uint8Array.from(
+            atob(
+              'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg=='
+            )
+              .split('')
+              .map((c) => c.charCodeAt(0))
+          ),
+          width: 1,
+          height: 1,
+          alt: [lines[0] ?? '', ...lines.slice(2)].map(cells).join('. ')
+        }
+        return image
       }
     },
     clipboard: {
@@ -2487,6 +3341,15 @@ export function createFakeHost(
       close(id) {
         checkSurface(id)
         closed.push(id)
+        abortSurface(id)
+      },
+      closeSignal(id) {
+        checkSurface(id)
+        const controller = new AbortController()
+        const set = closeControllers.get(id) ?? new Set<AbortController>()
+        set.add(controller)
+        closeControllers.set(id, set)
+        return controller.signal
       }
     }
   }
@@ -2496,6 +3359,19 @@ export function createFakeHost(
     history,
     modelRequests,
     imageRequests,
+    get speechListens() {
+      return speechListens
+    },
+    speechReads,
+    speechReadControls,
+    get speechReadStatus() {
+      return { ...readStatus }
+    },
+    endRead() {
+      setRead({ ...readStatus, state: 'idle' })
+    },
+    programRuns,
+    fieldSuggestions,
     chatOpened,
     endChatSession: (event) => {
       for (const handler of [...chatEndHandlers]) handler(event)
@@ -2504,9 +3380,35 @@ export function createFakeHost(
     secrets,
     projectData,
     notices,
+    promptContext: async (request) => {
+      if (promptContextHandler === null) return null
+      const answer = await Promise.race([
+        Promise.resolve(promptContextHandler(request)),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), PROMPT_CONTEXT_TIMEOUT_MS))
+      ])
+      return answer
+    },
+    rewriteMarks: async (text, original = '') => {
+      if (rewriteMarksHandler === null) return []
+      const answer = await Promise.race([
+        Promise.resolve(rewriteMarksHandler({ text, original })),
+        new Promise<RewriteMark[]>((resolve) =>
+          setTimeout(() => resolve([]), PROMPT_CONTEXT_TIMEOUT_MS)
+        )
+      ])
+      return (Array.isArray(answer) ? answer : [])
+        .map((m) => ({
+          from: Math.max(0, Math.min(text.length, Math.floor(m.from))),
+          to: Math.max(0, Math.min(text.length, Math.floor(m.to))),
+          note: String(m.note).slice(0, MAX_REWRITE_MARK_NOTE)
+        }))
+        .filter((m) => m.to > m.from)
+        .sort((a, b) => a.from - b.from || a.to - b.to)
+    },
     projectDataChanged: (key) =>
       emitEvent({ type: 'project-data:changed', key } as ProjectDataChangedEvent),
     exported,
+    pdfs,
     clipboard,
     gridAnswers,
     askAnswers,
@@ -2523,8 +3425,8 @@ export function createFakeHost(
     get pageLook() {
       return pageLook
     },
-    typing(kind) {
-      for (const listener of [...typingListeners]) listener(kind)
+    typing(kind, detail) {
+      for (const listener of [...typingListeners]) listener(kind, { nearLineEnd: false, ...detail })
     },
     commandsRun,
     pickedImages,
@@ -2544,6 +3446,8 @@ export function createFakeHost(
       for (const [path, content] of Object.entries(next.files ?? {})) files.set(path, content)
       openPath = next.openPath
       marks.clear()
+      textStyles.clear()
+      statusText = ''
       text = next.openPath === undefined ? null : (next.text ?? null)
       const event: ProjectSwitchedEvent = {
         type: 'project:switched',
@@ -2576,12 +3480,56 @@ export function createFakeHost(
       if (now === null) return
       for (const listener of [...selectionListeners]) listener(now)
     },
+    closeSurface(id) {
+      abortSurface(id)
+    },
+    releaseModel() {
+      const waiting = [...modelWaiters]
+      modelWaiters.clear()
+      for (const release of waiting) release()
+    },
     edits,
     modes,
     blockRenderers,
     syntaxRenderers,
     syntaxClicks,
     marks,
+    textStyles,
+    get status() {
+      return statusText
+    },
+    pressKey(key) {
+      if (text === null) return false
+      for (const handler of [...keyHandlers]) {
+        let edit: KeyEdit | null
+        try {
+          edit = checkKeyEdit(handler({ key }), text.length)
+        } catch {
+          edit = null
+        }
+        if (edit === null) continue
+        applyEdit(edit.changes)
+        if (edit.caret !== undefined) {
+          const at = Math.min(edit.caret, text.length)
+          selection = { from: at, to: at, origin: 'keyboard' }
+        }
+        return true
+      }
+      return false
+    },
+    completion() {
+      if (text === null) return null
+      const head = selection.to
+      for (const handler of [...completeHandlers]) {
+        try {
+          const list = checkCompletionList(handler({ head }), head)
+          if (list !== null) return list
+        } catch {
+          // A throwing handler shows nothing.
+        }
+      }
+      return null
+    },
     async markClick(setId, markId) {
       for (const handler of [...(markHandlers.get(setId) ?? [])]) await handler(markId)
     },
@@ -2696,6 +3644,8 @@ export function createFakeHost(
     paletteItems,
     modelToolDetails,
     openedExternal,
+    openedWeb,
+    renderedTables,
     async callModelTool(id, args) {
       if (!declaredModelTools.has(id)) {
         throw veneerError(

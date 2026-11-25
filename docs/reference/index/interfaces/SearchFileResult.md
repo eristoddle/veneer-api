@@ -1,6 +1,6 @@
 # Interface: SearchFileResult
 
-Defined in: [index.ts:254](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L254)
+Defined in: [index.ts:304](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L304)
 
 One document's hits, in document order. `path` is an API path.
 
@@ -10,7 +10,7 @@ One document's hits, in document order. `path` is an API path.
 
 > **path**: `string`
 
-Defined in: [index.ts:255](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L255)
+Defined in: [index.ts:305](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L305)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:255](https://github.com/eristoddle/veneer/blob/31f1846a69e
 
 > **matches**: [`SearchMatch`](SearchMatch.md)[]
 
-Defined in: [index.ts:256](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L256)
+Defined in: [index.ts:306](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L306)

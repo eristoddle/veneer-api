@@ -1,6 +1,6 @@
 # Interface: PluginApi
 
-Defined in: [index.ts:3454](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3454)
+Defined in: [index.ts:4849](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L4849)
 
 What a plugin receives in `onload`. Every method that registers returns a `Disposable`.
 
@@ -10,7 +10,7 @@ What a plugin receives in `onload`. Every method that registers returns a `Dispo
 
 > `readonly` **pluginId**: `string`
 
-Defined in: [index.ts:3455](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3455)
+Defined in: [index.ts:4850](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L4850)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:3455](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > `readonly` **apiVersion**: `string`
 
-Defined in: [index.ts:3456](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3456)
+Defined in: [index.ts:4851](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L4851)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [index.ts:3456](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > `readonly` **commands**: `object`
 
-Defined in: [index.ts:3457](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3457)
+Defined in: [index.ts:4852](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L4852)
 
 #### handle()
 
@@ -91,7 +91,7 @@ await api.commands.run('veneer:typewriter-mode')
 
 > `readonly` **tools**: `object`
 
-Defined in: [index.ts:3486](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3486)
+Defined in: [index.ts:4881](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L4881)
 
 #### handle()
 
@@ -133,7 +133,7 @@ api.tools.handle('my-plugin:shout', (input) => ({
 
 > `readonly` **events**: `object`
 
-Defined in: [index.ts:3505](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3505)
+Defined in: [index.ts:4900](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L4900)
 
 #### on()
 
@@ -172,7 +172,7 @@ api.events.on('vault:saved', (event) => {
 
 > `readonly` **editor**: `object`
 
-Defined in: [index.ts:3521](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3521)
+Defined in: [index.ts:4916](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L4916)
 
 #### registerHost()
 
@@ -375,6 +375,36 @@ if (selection !== null && selection.from !== selection.to) {
 }
 ```
 
+#### select()
+
+> **select**(`from`, `to`): `void`
+
+Places the caret (`from === to`) or selects `from`..`to` in the open document, clamped to
+the text, and scrolls it into view (`from` after `to` puts a caret at `to`). The selection pill does not rise (the move is not the
+writer's own selecting), and text and undo history are untouched. With no document open it
+does nothing. Reach the editor only through this call, never the page. Added in 0.80.0.
+
+##### Parameters
+
+###### from
+
+`number`
+
+###### to
+
+`number`
+
+##### Returns
+
+`void`
+
+##### Example
+
+```ts
+const text = api.editor.getText() ?? ''
+api.editor.select(text.length, text.length)
+```
+
 #### onChanged()
 
 > **onChanged**(`listener`): [`Disposable`](Disposable.md)
@@ -414,7 +444,7 @@ the text, and only while the page has focus. Disposed with the plugin.
 
 ###### listener
 
-(`kind`) => `void`
+(`kind`, `detail`) => `void`
 
 ##### Returns
 
@@ -423,10 +453,14 @@ the text, and only while the page has focus. Disposed with the plugin.
 ##### Example
 
 ```ts
-api.editor.onTyping((kind) => {
+api.editor.onTyping((kind, detail) => {
   if (kind === 'enter') api.sound.play('my-plugin:return')
+  else if (detail.nearLineEnd) api.sound.play('my-plugin:bell')
 })
 ```
+
+The second argument says whether the caret is near the end of its line on screen
+(`TypingDetail.nearLineEnd`, 0.65.0); a listener that takes one argument keeps working.
 
 #### onSelectionChanged()
 
@@ -518,6 +552,139 @@ if (at >= 0) {
 }
 ```
 
+#### setTextStyles()
+
+> **setTextStyles**(`setId`, `styles`): `void`
+
+Styles ranges of the open document (Story 53.3): the host-drawn way for a plugin's editing
+mode to give a file its own look, such as a screenplay page. Each `TextStyle` is a range
+(`from` and `to` offsets into the text `getText` returns) with a closed set of options:
+for whole lines (`scope: 'line'`) `face`, `indent`, `width`, and `align`, and for lines or
+text `weight`, `caps`, and `dim` (`'off-caret'` dims it only while the caret is not on its
+line). The plugin hands over data and the kernel draws it, never changing the text or the
+undo history; the styles follow the writer's edits until the plugin sets them again. Setting
+a set replaces its styles; `[]` clears it. They go when the document is closed or switched
+and when the plugin is turned off. A malformed set, or more than 20000 styles in all,
+throws `plugin/bad-text-styles` with a plain sentence.
+
+##### Parameters
+
+###### setId
+
+`string`
+
+###### styles
+
+[`TextStyle`](TextStyle.md)[]
+
+##### Returns
+
+`void`
+
+##### Example
+
+```ts
+const text = api.editor.getText() ?? ''
+api.editor.setTextStyles('my-plugin:look', [
+  { from: 0, to: text.length, scope: 'line', face: 'typewriter', width: 60 },
+  { from: 0, to: Math.min(20, text.length), scope: 'line', weight: 'bold', caps: true }
+])
+```
+
+#### onKey()
+
+> **onKey**(`handler`): [`Disposable`](Disposable.md)
+
+Answers Enter, Tab, and Shift-Tab in the page (Story 53.4): the host-drawn way for a plugin's
+editing mode to type its own way, such as a screenplay's next element. The handler is called
+with the key while a file of a plugin's `documentTypes` is open, and returns the edit as
+data, `{ changes, caret }` with offsets into `getText`, or `null` to leave the key alone.
+The kernel checks it and applies it as one editor transaction (AD-8), so one undo step; a
+bad answer or a throw is ignored and the key does its normal job. The first live handler
+that answers wins, so check the open document is yours. Returns a Disposable.
+
+##### Parameters
+
+###### handler
+
+(`event`) => [`KeyEdit`](KeyEdit.md) \| `null` \| `undefined`
+
+##### Returns
+
+[`Disposable`](Disposable.md)
+
+##### Example
+
+```ts
+api.editor.onKey(({ key }) => {
+  const at = api.editor.getSelection()
+  if (key !== 'Tab' || at === null || at.from !== at.to) return null
+  return { changes: [{ from: at.from, to: at.to, text: '    ' }], caret: at.from + 4 }
+})
+```
+
+#### onComplete()
+
+> **onComplete**(`handler`): [`Disposable`](Disposable.md)
+
+Offers a completion popup in the page (Story 53.4): called after each change in the open
+document (a file of a plugin's `documentTypes` or a markdown note, so a handler checks the
+document is one it owns; markdown notes are asked since Story 54.4), with the caret offset, and returns a `CompletionList`
+(`from` where the typed text starts, and up to 30 `options`) or `null` for no popup. The
+kernel draws it under the caret (AD-4, never ghost text); Enter or Tab writes the chosen
+row in place of the text from `from` to the caret, Esc closes it. Keep it quick and
+synchronous; a throw or a bad list shows nothing. Returns a Disposable.
+
+##### Parameters
+
+###### handler
+
+(`event`) => [`CompletionList`](CompletionList.md) \| `null` \| `undefined`
+
+##### Returns
+
+[`Disposable`](Disposable.md)
+
+##### Example
+
+```ts
+api.editor.onComplete(({ head }) => {
+  const text = api.editor.getText() ?? ''
+  const start = text.lastIndexOf('\n', head - 1) + 1
+  const typed = text.slice(start, head)
+  if (typed.length < 2 || !'ANNA'.startsWith(typed.toUpperCase())) return null
+  return { from: start, options: [{ label: 'ANNA', detail: 'character' }] }
+})
+```
+
+#### setStatus()
+
+> **setStatus**(`text`): `void`
+
+Shows one short line of text, a readout such as "Page 12 of 104", in a faint, host-drawn spot
+at the foot of the page (Story 53.5): the kernel draws it, never a plugin, and it takes no
+clicks. `null` or an empty string clears it. Text is cut to `MAX_STATUS_LENGTH` characters
+and stripped of line breaks. It belongs to the open document: opening another document or
+switching project clears it, and so does turning the plugin off, so set it again on
+`document:opened`. When several plugins set one, the most recent shows.
+
+##### Parameters
+
+###### text
+
+`string` \| `null`
+
+##### Returns
+
+`void`
+
+##### Example
+
+```ts
+const words = (api.editor.getText() ?? '').split(/\s+/).filter(Boolean).length
+api.editor.setStatus(`${words} words`)
+```
+
 #### onMarkClick()
 
 > **onMarkClick**(`setId`, `handler`): [`Disposable`](Disposable.md)
@@ -556,7 +723,7 @@ api.editor.onMarkClick('my-plugin:notes', (markId) => {
 
 > `readonly` **vault**: `object`
 
-Defined in: [index.ts:3717](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3717)
+Defined in: [index.ts:5206](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5206)
 
 #### process()
 
@@ -569,9 +736,9 @@ undo step; a closed one is written atomically by main, changing only the edited 
 keeping line endings, BOM, and encoding, then `vault:saved` is emitted. If the file
 changes between the read and the write, `fn` runs again (up to three tries). Returning
 the same text writes nothing; line endings in the returned text are normalized to `\n`.
-Only markdown documents (`.md`, `.markdown`) can be processed. Rejects, carrying
+Only documents (`.md`, `.markdown`, and a file type a plugin declares in `documentTypes`) can be processed. Rejects, carrying
 `pluginId`, with:
-- `vault/out-of-scope`: outside the project or loose folder, or not a markdown document;
+- `vault/out-of-scope`: outside the project or loose folder, or not a document;
 - `vault/read-failed`: the file is missing or can't be read; `vault/write-failed`;
 - `vault/read-only`: not UTF-8 (or UTF-16 with a BOM);
 - `vault/changed`: still changing after three tries;
@@ -608,7 +775,7 @@ const next = await api.vault.process('notes/todo.md', (text) => text.replace('- 
 The text of the document at `path` as of its last save: what is on disk, with `\n`
 endings, the same text a `vault:saved` event for that save carried (FR-55, AD-8). An open
 document's unsaved edits are not in it. The Story 7.6 foundation for a history plugin
-that reads what each save wrote. Only markdown documents; rejects, carrying `pluginId`,
+that reads what each save wrote. Only documents (markdown, or a plugin's `documentTypes`); rejects, carrying `pluginId`,
 with `vault/out-of-scope`, `vault/read-failed`, `vault/read-only` (not UTF-8, or UTF-16
 without a BOM), or `plugin/unavailable`.
 
@@ -653,9 +820,11 @@ const chapter = await api.vault.read('chapters/one.md')
 > **readFile**(`path`): `Promise`\<`Uint8Array`\<`ArrayBufferLike`\>\>
 
 An image file's bytes, for an export that sends a chapter's pictures or a cover (Story
-9.19). A `.docx` file's bytes are read the same way (Story 30.6). `path` is an API path inside the open project, or inside a loose file's own folder:
+9.19). A `.docx` file's bytes are read the same way (Story 30.6), and so are an `.epub` (a zip)
+and a `.pdf`, which a program such as pandoc wrote into the project (Story 54.6). `path` is an API path inside the open project, or inside a loose file's own folder:
 stricter than the page, which may show `../images/x.png` from outside it. Only the image
-types the editor draws (PNG, JPEG, GIF, WebP, SVG), whose bytes must really be an image,
+types the editor draws (PNG, JPEG, GIF, WebP, SVG), whose bytes must really be an image (or
+a real zip or PDF),
 up to 100 MB. Anything else rejects `vault/out-of-scope` (or `vault/too-large`).
 
 ##### Parameters
@@ -673,6 +842,69 @@ up to 100 MB. Anything else rejects `vault/out-of-scope` (or `vault/too-large`).
 ```ts
 const cover = await api.vault.readFile('images/cover.png')
 console.log(`${cover.byteLength} bytes`)
+```
+
+#### readText()
+
+> **readText**(`path`): `Promise`\<`string`\>
+
+A small site file's text, for a plugin that reads a project's own configuration (Story
+51.2): `_config.yml`, a data file, a layout. Only `.yml`, `.yaml`, `.json`, `.toml`, `.html`,
+`.htm`, `.liquid`, `.txt`, `.csv`, and `.xml` files (and, since 0.71.0, a bibliography: `.bib`, `.bibtex`, and `.csl`; and, since 0.72.0, a Docusaurus `sidebars.js`, `.ts`, `.cjs`, or `.mjs`, so a plugin can tell a hand-written sidebar from an autogenerated one, never written), at most 2 MiB, inside the project (or a
+loose file's own folder); read-only, with `\n` as read from disk and any byte-order mark
+dropped. A markdown document is read with `read`. Rejects `vault/out-of-scope` (outside, a
+link out, or another type), `vault/too-large`, or `vault/read-failed` (missing). Added in
+0.68.0.
+
+##### Parameters
+
+###### path
+
+`string`
+
+##### Returns
+
+`Promise`\<`string`\>
+
+##### Example
+
+```ts
+const config = api.yaml.parse(await api.vault.readText('_config.yml'))
+```
+
+#### writeText()
+
+> **writeText**(`path`, `text`): `Promise`\<`void`\>
+
+Writes a small site file's text, for a plugin that edits a project's own configuration
+(Story 55.1): a Docusaurus `_category_.json`, a data file. The same types `readText` reads
+(`.yml`, `.yaml`, `.json`, `.toml`, `.html`, `.htm`, `.liquid`, `.txt`, `.csv`, `.xml`,
+`.bib`, `.bibtex`, `.csl`; never a markdown document, which `process` owns), at most 2 MiB,
+inside the project, in an existing folder, never under a dot-named folder. The text is
+written with `\n` line breaks and the file's own line endings, encoding, and byte-order
+mark are kept; a new file is UTF-8. The write is atomic and is one action the writer may be
+asked to allow. Rejects `vault/out-of-scope` (outside, a dot-named folder, or another
+type), `vault/too-large`, `vault/document-open` (the file is open in the editor, which owns
+it), `vault/read-only`, or `vault/write-failed`. Added in 0.72.0.
+
+##### Parameters
+
+###### path
+
+`string`
+
+###### text
+
+`string`
+
+##### Returns
+
+`Promise`\<`void`\>
+
+##### Example
+
+```ts
+await api.vault.writeText('docs/guide/_category_.json', JSON.stringify({ label: 'Guide', position: 2 }, null, 2))
 ```
 
 #### saveImage()
@@ -782,13 +1014,22 @@ api.editor.edit({ from: 0, to: 0, text: `[${label}](${link})` })
 
 #### list()
 
-> **list**(): `Promise`\<[`VaultEntry`](VaultEntry.md)[]\>
+> **list**(`options?`): `Promise`\<[`VaultEntry`](VaultEntry.md)[]\>
 
 The open scope's documents and folders (FR-10, AD-14), read fresh from disk: every
-markdown file (`.md`, `.markdown`) and every folder holding one, dot-entries and
+markdown file (`.md`, `.markdown`) and every folder holding one (or a Docusaurus `_category_.json` or `_category_.yml`), dot-entries and
 symlinks skipped, at most `MAX_VIEW_ITEMS` entries. A loose file's scope lists only that
 file; with nothing open the list is empty. File contents are never read. Rejects, carrying
-`pluginId`, with `vault/read-failed` or `plugin/unavailable`.
+`pluginId`, with `vault/read-failed` or `plugin/unavailable`. With no `options` the list is
+markdown, images, and Word files, as before. `options.extensions` (0.76.0) lists exactly
+markdown, images, plugin-declared documents, and files of those extensions (Word files only
+when `docx` is named); `options.all` lists every file.
+
+##### Parameters
+
+###### options?
+
+[`VaultListOptions`](VaultListOptions.md)
 
 ##### Returns
 
@@ -799,6 +1040,7 @@ file; with nothing open the list is empty. File contents are never read. Rejects
 ```ts
 const files = (await api.vault.list()).filter((e) => e.kind === 'file')
 console.log(files.map((f) => f.path))
+const withCsv = await api.vault.list({ extensions: ['csv'] })
 ```
 
 #### create()
@@ -1079,13 +1321,91 @@ const linkers = await api.vault.backlinks('chapters/one.md')
 console.log(`${linkers.length} documents link to chapter one`)
 ```
 
+#### order()
+
+> **order**(`folder`): `Promise`\<`string`[]\>
+
+The names in a project folder (files and folders; `''` is the root) in the project's own
+order (Epic 46): the names the writer ordered by hand first, in that order, then the rest
+by name with numbers compared as numbers. It is the same order the Files panel shows, so a
+plugin that lists chapters or scenes never keeps a second one. Resolves to by-name order in
+a loose file. Rejects `vault/out-of-scope` for a bad path, or `plugin/unavailable`.
+
+##### Parameters
+
+###### folder
+
+`string`
+
+##### Returns
+
+`Promise`\<`string`[]\>
+
+##### Example
+
+```ts
+const names = await api.vault.order('Manuscript')
+console.log(`The first chapter is ${names[0]}`)
+```
+
+#### setOrder()
+
+> **setOrder**(`folder`, `names`): `Promise`\<`void`\>
+
+Saves the project's order for a folder (Epic 46): `names` are the files and folders to rank
+first, in order; names left out follow by name, and an empty list clears the manual order.
+It is kept in `.veneer/order.json`, which syncs and goes into history with the manuscript,
+and follows renames, moves, and trashing. Emits `vault:order-changed`. Rejects
+`vault/no-project` in a loose file, `vault/out-of-scope` for a bad path, or
+`plugin/unavailable`.
+
+##### Parameters
+
+###### folder
+
+`string`
+
+###### names
+
+`string`[]
+
+##### Returns
+
+`Promise`\<`void`\>
+
+##### Example
+
+```ts
+await api.vault.setOrder('Manuscript', ['The Crossing', 'The Harbor'])
+```
+
+#### orders()
+
+> **orders**(): `Promise`\<`Record`\<`string`, `string`[]\>\>
+
+Every folder's saved manual order, as a map from folder path (`''` for the root) to the
+names the writer ranked (Epic 46). Folders with no manual order are missing. Panels that
+show the order use this and `vault:order-changed`; a plugin that only lists a folder uses
+`order`. Resolves to `{}` in a loose file.
+
+##### Returns
+
+`Promise`\<`Record`\<`string`, `string`[]\>\>
+
+##### Example
+
+```ts
+const orders = await api.vault.orders()
+const hasManualOrder = (orders['Manuscript'] ?? []).length > 0
+```
+
 ***
 
 ### workspace
 
 > `readonly` **workspace**: [`WorkspaceApi`](WorkspaceApi.md)
 
-Defined in: [index.ts:4003](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4003)
+Defined in: [index.ts:5572](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5572)
 
 The project and open document, and opening another (FR-10, AD-14).
 
@@ -1095,7 +1415,7 @@ The project and open document, and opening another (FR-10, AD-14).
 
 > `readonly` **palette**: [`PaletteApi`](PaletteApi.md)
 
-Defined in: [index.ts:4005](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4005)
+Defined in: [index.ts:5574](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5574)
 
 This plugin's declared palette providers (`contributes.paletteProviders`, FR-9).
 
@@ -1105,7 +1425,7 @@ This plugin's declared palette providers (`contributes.paletteProviders`, FR-9).
 
 > `readonly` **resources**: [`ResourcesApi`](ResourcesApi.md)
 
-Defined in: [index.ts:4006](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4006)
+Defined in: [index.ts:5575](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5575)
 
 ***
 
@@ -1113,7 +1433,7 @@ Defined in: [index.ts:4006](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > `readonly` **settings**: [`SettingsApi`](SettingsApi.md)
 
-Defined in: [index.ts:4008](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4008)
+Defined in: [index.ts:5577](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5577)
 
 This plugin's declared settings (`contributes.settings`, FR-44).
 
@@ -1123,7 +1443,7 @@ This plugin's declared settings (`contributes.settings`, FR-44).
 
 > `readonly` **surfaces**: [`SurfacesApi`](SurfacesApi.md)
 
-Defined in: [index.ts:4010](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4010)
+Defined in: [index.ts:5579](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5579)
 
 This plugin's declared side-panel surfaces (`contributes.surfaces`, FR-7).
 
@@ -1133,7 +1453,7 @@ This plugin's declared side-panel surfaces (`contributes.surfaces`, FR-7).
 
 > `readonly` **providers**: [`ProvidersApi`](ProvidersApi.md)
 
-Defined in: [index.ts:4012](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4012)
+Defined in: [index.ts:5581](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5581)
 
 The writer's models, for plugins that declare a provider tool (FR-34, AD-11).
 
@@ -1143,7 +1463,7 @@ The writer's models, for plugins that declare a provider tool (FR-34, AD-11).
 
 > `readonly` **ai**: [`AiApi`](AiApi.md)
 
-Defined in: [index.ts:4014](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4014)
+Defined in: [index.ts:5583](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5583)
 
 Whether the writer has AI features on, and changes to it (Epic 12).
 
@@ -1153,7 +1473,7 @@ Whether the writer has AI features on, and changes to it (Epic 12).
 
 > `readonly` **chat**: [`ChatApi`](ChatApi.md)
 
-Defined in: [index.ts:4025](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4025)
+Defined in: [index.ts:5594](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5594)
 
 The project chat panel (Epic 33): open it, optionally with a skill loaded, and hear when a
 session ends. A plugin cannot read the conversation or send turns; the writer is always the
@@ -1171,7 +1491,7 @@ api.commands.handle('my-plugin:interview', () => api.chat.open({ skill: 'my-plug
 
 > `readonly` **plugins**: [`PluginsApi`](PluginsApi.md)
 
-Defined in: [index.ts:4035](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4035)
+Defined in: [index.ts:5604](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5604)
 
 What is installed, read-only (Epic 35): summaries and validated manifests of every plugin and
 theme, never code or files. Added in 0.60.0.
@@ -1184,11 +1504,101 @@ const names = (await api.plugins.list()).map((plugin) => plugin.name)
 
 ***
 
+### speech
+
+> `readonly` **speech**: [`SpeechApi`](SpeechApi.md)
+
+Defined in: [index.ts:5616](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5616)
+
+Speech to text on this Mac (Epic 50): the kernel draws the listening state, asks for the model
+and the microphone, and hands the plugin only the words. The manifest must declare `speech`.
+Added in 0.67.0.
+
+#### Example
+
+```ts
+const heard = await api.speech.listen()
+if (heard !== null) console.log(heard.text)
+```
+
+***
+
+### programs
+
+> `readonly` **programs**: [`ProgramsApi`](ProgramsApi.md)
+
+Defined in: [index.ts:5627](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5627)
+
+Run programs the writer has installed (Epic 51), with no shell, inside the project folder. The
+manifest must declare each program in `programs`. Added in 0.68.0.
+
+#### Example
+
+```ts
+const { found } = await api.programs.available('git')
+if (found) console.log((await api.programs.run('git', ['status', '--short'])).stdout)
+```
+
+***
+
+### compile
+
+> `readonly` **compile**: [`CompileApi`](CompileApi.md)
+
+Defined in: [index.ts:5639](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5639)
+
+Join a project's documents into one text in the order the Files panel shows, and write that
+text as a Word file (Epic 54). The compile every book plugin shares: Fiction's Export
+Manuscript, Nonfiction, and Pandoc Export all join the same way. Added in 0.71.0.
+
+#### Example
+
+```ts
+const { markdown, parts } = await api.compile.join({ folders: ['Chapters'], headings: 'none' })
+console.log(`${parts.length} chapters, ${markdown.length} characters`)
+```
+
+***
+
+### yaml
+
+> `readonly` **yaml**: [`YamlApi`](YamlApi.md)
+
+Defined in: [index.ts:5649](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5649)
+
+YAML for plugins that cannot import this module's `parseYaml` and `stringifyYaml`: the same
+functions. Added in 0.68.0.
+
+#### Example
+
+```ts
+const data = api.yaml.parse('tags: [a, b]\n')
+```
+
+***
+
+### markdown
+
+> `readonly` **markdown**: [`MarkdownApi`](MarkdownApi.md)
+
+Defined in: [index.ts:5659](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5659)
+
+Markdown to safe HTML for plugins that cannot import this module's `renderMarkdownHtml`: the
+same function. Added in 0.74.0.
+
+#### Example
+
+```ts
+const html = api.markdown.renderHtml('Hello *there*')
+```
+
+***
+
 ### net
 
 > `readonly` **net**: [`NetApi`](NetApi.md)
 
-Defined in: [index.ts:4037](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4037)
+Defined in: [index.ts:5661](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5661)
 
 The network, behind the writer's first-time consent (FR-51, AD-6).
 
@@ -1198,9 +1608,39 @@ The network, behind the writer's first-time consent (FR-51, AD-6).
 
 > `readonly` **secrets**: [`SecretsApi`](SecretsApi.md)
 
-Defined in: [index.ts:4039](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4039)
+Defined in: [index.ts:5663](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5663)
 
 Secret storage scoped to this plugin (Story 9.8, AD-11).
+
+***
+
+### oauth
+
+> `readonly` **oauth**: [`OAuthApi`](OAuthApi.md)
+
+Defined in: [index.ts:5665](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5665)
+
+Sign in to a service through the browser; the tokens stay in main (0.78.0, AD-11).
+
+***
+
+### web
+
+> `readonly` **web**: [`WebApi`](WebApi.md)
+
+Defined in: [index.ts:5667](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5667)
+
+Open a website the manifest declares in a window of its own, on a login Veneer keeps (0.82.0).
+
+***
+
+### render
+
+> `readonly` **render**: [`RenderApi`](RenderApi.md)
+
+Defined in: [index.ts:5669](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5669)
+
+Draw things to pictures in main, such as a markdown table (0.82.0).
 
 ***
 
@@ -1208,7 +1648,7 @@ Secret storage scoped to this plugin (Story 9.8, AD-11).
 
 > `readonly` **sources**: [`SourcesApi`](SourcesApi.md)
 
-Defined in: [index.ts:4041](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4041)
+Defined in: [index.ts:5671](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5671)
 
 Read-only folders the writer grants this plugin, outside the project (Story 27.1).
 
@@ -1218,7 +1658,7 @@ Read-only folders the writer grants this plugin, outside the project (Story 27.1
 
 > `readonly` **export**: [`ExportApi`](ExportApi.md)
 
-Defined in: [index.ts:4043](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4043)
+Defined in: [index.ts:5673](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5673)
 
 Saving a produced file where the writer chooses (Story 9.8).
 
@@ -1228,7 +1668,7 @@ Saving a produced file where the writer chooses (Story 9.8).
 
 > `readonly` **clipboard**: [`ClipboardApi`](ClipboardApi.md)
 
-Defined in: [index.ts:4045](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4045)
+Defined in: [index.ts:5675](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5675)
 
 The system clipboard, read and written through the app (Story 11.2, AD-6).
 
@@ -1238,7 +1678,7 @@ The system clipboard, read and written through the app (Story 11.2, AD-6).
 
 > `readonly` **sound**: [`SoundApi`](SoundApi.md)
 
-Defined in: [index.ts:4047](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4047)
+Defined in: [index.ts:5677](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5677)
 
 Short sounds the plugin bundles (Story 28.2).
 
@@ -1248,7 +1688,7 @@ Short sounds the plugin bundles (Story 28.2).
 
 > `readonly` **history**: [`HistoryApi`](HistoryApi.md)
 
-Defined in: [index.ts:4049](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4049)
+Defined in: [index.ts:5679](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5679)
 
 Save points and history for the open project, kept as plain git (Story 9.13, AD-20).
 
@@ -1258,7 +1698,7 @@ Save points and history for the open project, kept as plain git (Story 9.13, AD-
 
 > `readonly` **projectData**: [`ProjectDataApi`](ProjectDataApi.md)
 
-Defined in: [index.ts:4051](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4051)
+Defined in: [index.ts:5681](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5681)
 
 Structured data kept in the open project, per plugin (Story 9.26).
 
@@ -1268,7 +1708,7 @@ Structured data kept in the open project, per plugin (Story 9.26).
 
 > **notify**(`notice`): `void`
 
-Defined in: [index.ts:4070](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4070)
+Defined in: [index.ts:5700](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5700)
 
 Tells the writer that a long job finished or failed, in a notice the kernel draws and
 names after this plugin (Story 9.20, AD-21). One plain sentence, no modal, no focus taken,

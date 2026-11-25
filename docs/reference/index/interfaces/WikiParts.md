@@ -1,6 +1,6 @@
 # Interface: WikiParts
 
-Defined in: [index.ts:375](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L375)
+Defined in: [index.ts:427](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L427)
 
 The pieces of a wikilink (`[[note#Heading|shown text]]`) as `parseWikiInner` reads them.
 `target` is the note name or path as written, trimmed (empty for a same-document
@@ -12,7 +12,7 @@ The pieces of a wikilink (`[[note#Heading|shown text]]`) as `parseWikiInner` rea
 
 > **target**: `string`
 
-Defined in: [index.ts:376](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L376)
+Defined in: [index.ts:428](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L428)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [index.ts:376](https://github.com/eristoddle/veneer/blob/31f1846a69e
 
 > **heading**: `string` \| `null`
 
-Defined in: [index.ts:377](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L377)
+Defined in: [index.ts:429](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L429)
 
 ***
 
@@ -28,4 +28,4 @@ Defined in: [index.ts:377](https://github.com/eristoddle/veneer/blob/31f1846a69e
 
 > **alias**: `string` \| `null`
 
-Defined in: [index.ts:378](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L378)
+Defined in: [index.ts:430](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L430)

@@ -1,6 +1,6 @@
 # Interface: VeneerEvent
 
-Defined in: [index.ts:95](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L95)
+Defined in: [index.ts:98](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L98)
 
 Every event carries its name in `type`; payload fields sit beside it.
 
@@ -10,8 +10,10 @@ Every event carries its name in `type`; payload fields sit beside it.
 - [`VaultChangedOutsideEvent`](VaultChangedOutsideEvent.md)
 - [`ProjectSwitchedEvent`](ProjectSwitchedEvent.md)
 - [`DocumentOpenedEvent`](DocumentOpenedEvent.md)
+- [`PluginsChangedEvent`](PluginsChangedEvent.md)
 - [`VaultCreatedEvent`](VaultCreatedEvent.md)
 - [`VaultRenamedEvent`](VaultRenamedEvent.md)
+- [`VaultOrderChangedEvent`](VaultOrderChangedEvent.md)
 - [`VaultTrashedEvent`](VaultTrashedEvent.md)
 - [`ProjectDataChangedEvent`](ProjectDataChangedEvent.md)
 - [`HistorySwitchedEvent`](HistorySwitchedEvent.md)
@@ -23,4 +25,4 @@ Every event carries its name in `type`; payload fields sit beside it.
 
 > `readonly` **type**: `` `${string}:${string}` ``
 
-Defined in: [index.ts:96](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L96)
+Defined in: [index.ts:99](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L99)

@@ -1,6 +1,6 @@
 # Interface: WorkspaceApi
 
-Defined in: [index.ts:1067](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1067)
+Defined in: [index.ts:1752](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1752)
 
 The window's project and open document (FR-10, AD-14). Plugins never touch the filesystem
 (AD-6): opening goes through main, which scope-checks every path.
@@ -11,7 +11,7 @@ The window's project and open document (FR-10, AD-14). Plugins never touch the f
 
 > **current**(): [`WorkspaceState`](WorkspaceState.md)
 
-Defined in: [index.ts:1079](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1079)
+Defined in: [index.ts:1764](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1764)
 
 What is open now: the project or loose file's folder and the open document's API path.
 
@@ -34,7 +34,7 @@ if (project?.kind === 'project' && document !== null) {
 
 > **projectType**(): [`ResolvedProjectType`](ResolvedProjectType.md) \| `null`
 
-Defined in: [index.ts:1091](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1091)
+Defined in: [index.ts:1776](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1776)
 
 The open project's type with its inheritance applied, or null (no project, no type set, or
 the plugin that offers it is off). A project has one type, stored in `.veneer/project.json`
@@ -57,7 +57,7 @@ const needsPov = type?.frontmatter.some((f) => f.key === 'pov' && f.required)
 
 > **createFromTemplate**(`templateId`, `options?`): `Promise`\<`string`\>
 
-Defined in: [index.ts:1105](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1105)
+Defined in: [index.ts:1790](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1790)
 
 Makes a document from one of the open project's type's templates, by template ID, and opens
 it with the caret after the frontmatter. Resolves the project-relative path. When the
@@ -92,7 +92,7 @@ const path = await api.workspace.createFromTemplate('today')
 
 > **pick**(`options`): `Promise`\<`string` \| `null`\>
 
-Defined in: [index.ts:1115](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1115)
+Defined in: [index.ts:1800](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1800)
 
 Asks the writer to pick one of a short list with the kernel's pick card. Resolves the chosen
 item's `id`, or `null` when cancelled. Added in 0.49.0.
@@ -119,7 +119,7 @@ const id = await api.workspace.pick({ title: 'New…', items: [{ id: 'a', title:
 
 > **open**(`path`, `options?`): `Promise`\<`void`\>
 
-Defined in: [index.ts:1135](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1135)
+Defined in: [index.ts:1820](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1820)
 
 Makes the document at `path` (an API path) the open one, the way a Finder open does: the
 current document is saved first. Resolves once main has opened it. Rejects, carrying
@@ -160,7 +160,7 @@ await api.workspace.open('chapters/one.md', { select: { from: 0, to: 5 } })
 
 > **openFolder**(`path`, `options?`): `Promise`\<`void`\>
 
-Defined in: [index.ts:1148](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1148)
+Defined in: [index.ts:1833](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1833)
 
 Opens a folder of the open project (an API path) as a project of its own, the same as File >
 Open Folder…: with `newWindow` in a new window (a window that already has that project
@@ -194,7 +194,7 @@ await api.workspace.openFolder('drafts', { newWindow: true })
 
 > **reveal**(`path`): `Promise`\<`void`\>
 
-Defined in: [index.ts:1160](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1160)
+Defined in: [index.ts:1845](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1845)
 
 Shows a file, image, or folder of the open project in the system file manager (Finder), by
 API path; `''` is the project root. Rejects, carrying `pluginId`, with `vault/out-of-scope`
@@ -223,7 +223,7 @@ await api.workspace.reveal('chapters/one.md')
 
 > **revealImage**(`path`): `Promise`\<`void`\>
 
-Defined in: [index.ts:1171](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1171)
+Defined in: [index.ts:1856](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1856)
 
 Shows an image from the open project in the system file manager (Finder), by API path
 (`images/cover.png`). Rejects `clipboard/bad-image` for anything that is not an image inside
@@ -251,7 +251,7 @@ await api.workspace.revealImage('images/cover.png')
 
 > **openFolderAsProject**(): `Promise`\<`void`\>
 
-Defined in: [index.ts:1183](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1183)
+Defined in: [index.ts:1868](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1868)
 
 Opens the loose file's folder as a project, the same flow as File > Open Folder…: the
 document stays open with the same key, so its snapshots and session survive (AD-14).
@@ -274,7 +274,7 @@ api.commands.handle('my-plugin:promote', () => api.workspace.openFolderAsProject
 
 > **pickGrid**(`options?`): `Promise`\<[`GridChoice`](GridChoice.md) \| `null`\>
 
-Defined in: [index.ts:1196](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1196)
+Defined in: [index.ts:1881](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1881)
 
 Asks the writer for a grid size with the kernel's grid picker (Story 11.8, AD-4): a small
 popover of cells, "3 × 4" while the pointer moves across it, a click or Enter to choose, Esc
@@ -304,7 +304,7 @@ if (size !== null) console.log(`${size.rows} rows by ${size.cols} columns`)
 
 > **ask**(`options`): `Promise`\<`string` \| `null`\>
 
-Defined in: [index.ts:1210](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1210)
+Defined in: [index.ts:1895](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1895)
 
 Asks the writer one question with the kernel's text field (Story 13.5, AD-4): a title, a
 line to type in (starting with `value`, selected), Enter to answer, Esc or a click outside
@@ -335,7 +335,7 @@ if (name !== null) await api.vault.rename('images/cover.png', `images/${name}`)
 
 > **pickImages**(): `Promise`\<[`PickedImage`](PickedImage.md)[]\>
 
-Defined in: [index.ts:1226](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1226)
+Defined in: [index.ts:1911](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1911)
 
 Asks the writer for image files with the system file dialog (Story 11.13, AD-6): it starts
 where Open Folder starts and allows several files. Resolves each chosen file's name and bytes
@@ -362,7 +362,7 @@ for (const image of await api.workspace.pickImages()) {
 
 > **openExternal**(`url`): `Promise`\<`void`\>
 
-Defined in: [index.ts:1238](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1238)
+Defined in: [index.ts:1923](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1923)
 
 Opens an address outside Veneer (Story 27.3): a web address (`http` or `https`) in the
 browser, or an `obsidian://` or `joplin://` link in that app. The app links open only for a
@@ -392,7 +392,7 @@ await api.workspace.openExternal('https://example.com/docs')
 
 > **textReplacements**(): `Promise`\<[`TextReplacement`](TextReplacement.md)[]\>
 
-Defined in: [index.ts:1252](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1252)
+Defined in: [index.ts:1937](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1937)
 
 The writer's macOS text replacements (System Settings > Keyboard > Text Replacements), as
 `{ shortcut, phrase }` pairs (Story 17.8). Main reads them; a plugin never touches the
@@ -413,11 +413,77 @@ console.log(`${pairs.length} text replacements`)
 
 ***
 
+### setFieldSuggestions()
+
+> **setFieldSuggestions**(`typeId`, `key`, `values`): [`Disposable`](Disposable.md)
+
+Defined in: [index.ts:1951](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1951)
+
+Offers values for one frontmatter field of a project type: the Properties form shows them as
+the writer types in a `list` or `text` field, and still takes any value. `values` replaces
+the last set for that type and key (a type's parents share it: a child type sees its
+parent's). At most 500 values, each at most 80 characters, blanks and repeats dropped;
+anything else rejects `workspace/bad-suggestions`. Per window, not saved. Disposing removes
+this set. Added in 0.68.0.
+
+#### Parameters
+
+##### typeId
+
+`string`
+
+##### key
+
+`string`
+
+##### values
+
+`string`[]
+
+#### Returns
+
+[`Disposable`](Disposable.md)
+
+#### Example
+
+```ts
+api.workspace.setFieldSuggestions('jekyll/blog', 'tags', ['writing', 'craft'])
+```
+
+***
+
+### onFieldSuggestionsChanged()
+
+> **onFieldSuggestionsChanged**(`handler`): [`Disposable`](Disposable.md)
+
+Defined in: [index.ts:1961](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1961)
+
+Calls `handler` after any plugin set or removed field suggestions, so a form that shows them
+can redraw. Lasts until you dispose it or the plugin unloads. Added in 0.68.0.
+
+#### Parameters
+
+##### handler
+
+() => `void`
+
+#### Returns
+
+[`Disposable`](Disposable.md)
+
+#### Example
+
+```ts
+api.workspace.onFieldSuggestionsChanged(() => console.log('suggestions changed'))
+```
+
+***
+
 ### setPageLook()
 
 > **setPageLook**(`look`): `void`
 
-Defined in: [index.ts:1266](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1266)
+Defined in: [index.ts:1975](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1975)
 
 Sets this plugin's look for the page, or clears it with `null` (Story 28.3). `font` must be
 a family the plugin declares in `contributes.fonts` and applies to the body text only,
@@ -448,7 +514,7 @@ api.workspace.setPageLook({ font: 'Special Elite', tint: '#c9b79c', transitionMs
 
 > **obsidianDailyNotes**(): `Promise`\<[`ObsidianDailyNotes`](ObsidianDailyNotes.md) \| `null`\>
 
-Defined in: [index.ts:1279](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1279)
+Defined in: [index.ts:1988](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L1988)
 
 Obsidian's daily-notes settings for the open project: the one file
 `.obsidian/daily-notes.json`, read-only and nothing else under `.obsidian`. Resolves `null`

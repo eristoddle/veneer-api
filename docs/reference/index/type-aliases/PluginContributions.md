@@ -2,7 +2,7 @@
 
 > **PluginContributions** = `object` & `Record`\<`string`, `unknown`\>
 
-Defined in: [index.ts:2754](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L2754)
+Defined in: [index.ts:3690](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L3690)
 
 ## Type Declaration
 
@@ -124,3 +124,33 @@ The plugin chooses where pasted images are saved (`api.vault.onImageDestination`
 > `optional` **help?**: [`HelpContribution`](../interfaces/HelpContribution.md)
 
 One Help chapter, a markdown file in the plugin's folder (Story 31.1).
+
+### promptContext?
+
+> `optional` **promptContext?**: [`PromptContextContribution`](../interfaces/PromptContextContribution.md)
+
+Story context for the selection box in one project type (Epic 46.3).
+
+### rewriteMarks?
+
+> `optional` **rewriteMarks?**: [`RewriteMarksContribution`](../interfaces/RewriteMarksContribution.md)
+
+Marks the plugin puts on the selection box's rewrite options, such as typical AI phrasing (Story 60.3).
+
+### secrets?
+
+> `optional` **secrets?**: [`SecretContribution`](../interfaces/SecretContribution.md)[]
+
+Keys the plugin can use in a request but never read (Story 44.1, AD-11).
+
+### oauth?
+
+> `optional` **oauth?**: [`OAuthContribution`](../interfaces/OAuthContribution.md)[]
+
+Services the writer can sign in to through the browser; main keeps the tokens (0.78.0, AD-11).
+
+### webSites?
+
+> `optional` **webSites?**: [`WebSiteContribution`](../interfaces/WebSiteContribution.md)[]
+
+Websites the plugin may open in a window of its own with `api.web.open` (0.82.0, AD-6).

@@ -1,6 +1,6 @@
 # Interface: RowActionContribution
 
-Defined in: [index.ts:1713](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1713)
+Defined in: [index.ts:2483](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2483)
 
 A row action contribution (FR-10, AD-4, AD-5), declared in a surface's `rowActions`. `id` is
 `<pluginId>:<name>`; `title` labels it in the row's native right-click menu; `appliesTo`
@@ -20,7 +20,7 @@ is the confirmation hint's word (default `confirm`).
 
 > **id**: `string`
 
-Defined in: [index.ts:1714](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1714)
+Defined in: [index.ts:2484](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2484)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:1714](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > **title**: `string`
 
-Defined in: [index.ts:1715](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1715)
+Defined in: [index.ts:2485](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2485)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [index.ts:1715](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > **input**: [`RowActionInput`](../type-aliases/RowActionInput.md)
 
-Defined in: [index.ts:1716](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1716)
+Defined in: [index.ts:2486](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2486)
 
 ***
 
@@ -44,7 +44,7 @@ Defined in: [index.ts:1716](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > **appliesTo**: [`RowActionTarget`](../type-aliases/RowActionTarget.md)[]
 
-Defined in: [index.ts:1717](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1717)
+Defined in: [index.ts:2487](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2487)
 
 ***
 
@@ -52,7 +52,7 @@ Defined in: [index.ts:1717](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > `optional` **key?**: `string`
 
-Defined in: [index.ts:1718](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1718)
+Defined in: [index.ts:2488](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2488)
 
 ***
 
@@ -60,7 +60,7 @@ Defined in: [index.ts:1718](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > `optional` **prompt?**: `string`
 
-Defined in: [index.ts:1719](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1719)
+Defined in: [index.ts:2489](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2489)
 
 ***
 
@@ -68,7 +68,7 @@ Defined in: [index.ts:1719](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > `optional` **verb?**: `string`
 
-Defined in: [index.ts:1720](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1720)
+Defined in: [index.ts:2490](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2490)
 
 ***
 
@@ -76,7 +76,7 @@ Defined in: [index.ts:1720](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > `optional` **contributedBy?**: `string`
 
-Defined in: [index.ts:1725](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1725)
+Defined in: [index.ts:2495](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2495)
 
 Set by the kernel, never in a manifest: the ID of the plugin that contributed this action to
 a surface it does not own (`contributes.rowActions`). Absent on the owner's own actions.

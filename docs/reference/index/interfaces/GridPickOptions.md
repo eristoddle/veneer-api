@@ -1,6 +1,6 @@
 # Interface: GridPickOptions
 
-Defined in: [index.ts:1296](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1296)
+Defined in: [index.ts:2005](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2005)
 
 Where and how `api.workspace.pickGrid` opens (Story 11.8).
 
@@ -10,7 +10,7 @@ Where and how `api.workspace.pickGrid` opens (Story 11.8).
 
 > `optional` **anchor?**: `object`
 
-Defined in: [index.ts:1301](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1301)
+Defined in: [index.ts:2010](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2010)
 
 Window coordinates, in CSS pixels (such as an editor's caret position), the picker opens
 beside. Without it the picker opens near the top centre of the page.
@@ -29,7 +29,7 @@ beside. Without it the picker opens near the top centre of the page.
 
 > `optional` **rows?**: `number`
 
-Defined in: [index.ts:1303](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1303)
+Defined in: [index.ts:2012](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2012)
 
 Cells the grid starts with, 1 to 10 each; the default is 6 by 6. It grows toward 10 by 10.
 
@@ -39,4 +39,4 @@ Cells the grid starts with, 1 to 10 each; the default is 6 by 6. It grows toward
 
 > `optional` **cols?**: `number`
 
-Defined in: [index.ts:1304](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1304)
+Defined in: [index.ts:2013](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2013)

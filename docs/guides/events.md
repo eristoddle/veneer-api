@@ -20,6 +20,7 @@ Listing an event in your manifest's `activationEvents` wakes the plugin when it 
 | `vault:created` | a file or folder was created through the vault | `path`, `kind` (`file` or `folder`) |
 | `vault:renamed` | a file or folder was renamed or moved | `from`, `to`, `kind` |
 | `vault:trashed` | a file or folder was moved to the Trash | `path`, `kind` |
+| `plugins:changed` | A plugin is switched on or off, installed, or removed | nothing beyond `type`; read `api.plugins.list()` for the new state (0.76.0) |
 | `project:switched` | File > Open Folder…, or opening a file that lands in another project or loose scope | `name`, `kind` (`project` or `loose`) |
 | `document:opened` | a document becomes the open one | `path` |
 | `window:focused` | the window gains focus | none |

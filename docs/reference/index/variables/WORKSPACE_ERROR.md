@@ -2,7 +2,7 @@
 
 > `const` **WORKSPACE\_ERROR**: `object`
 
-Defined in: [index.ts:5604](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L5604)
+Defined in: [index.ts:8146](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L8146)
 
 Error codes from `api.workspace.createFromTemplate` (Epic 20).
 
@@ -37,3 +37,9 @@ The open project's type has no template with that ID.
 > `readonly` **badPattern**: `"workspace/bad-pattern"` = `'workspace/bad-pattern'`
 
 `createFromTemplate` got a `pattern` that is not a safe `.md` name pattern (0.55.0).
+
+### badSuggestions
+
+> `readonly` **badSuggestions**: `"workspace/bad-suggestions"` = `'workspace/bad-suggestions'`
+
+`setFieldSuggestions` got something that is not a short list of short strings (0.68.0).

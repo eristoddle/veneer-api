@@ -1,6 +1,6 @@
 # Interface: Mark
 
-Defined in: [index.ts:3238](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3238)
+Defined in: [index.ts:4380](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L4380)
 
 A range of the open document a plugin marks (Story 9.17). `from` and `to` are character
 offsets into the text `api.editor.getText` returns (`\n` endings); `id` is unique within the set.
@@ -12,7 +12,7 @@ offsets into the text `api.editor.getText` returns (`\n` endings); `id` is uniqu
 
 > **id**: `string`
 
-Defined in: [index.ts:3239](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3239)
+Defined in: [index.ts:4381](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L4381)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [index.ts:3239](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > **from**: `number`
 
-Defined in: [index.ts:3240](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3240)
+Defined in: [index.ts:4382](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L4382)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:3240](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > **to**: `number`
 
-Defined in: [index.ts:3241](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3241)
+Defined in: [index.ts:4383](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L4383)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [index.ts:3241](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > **kind**: [`MarkKind`](../type-aliases/MarkKind.md)
 
-Defined in: [index.ts:3242](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3242)
+Defined in: [index.ts:4384](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L4384)
 
 ***
 
@@ -44,6 +44,6 @@ Defined in: [index.ts:3242](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > `optional` **label?**: `string`
 
-Defined in: [index.ts:3244](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L3244)
+Defined in: [index.ts:4386](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L4386)
 
 Shown as a tooltip on the marked text.

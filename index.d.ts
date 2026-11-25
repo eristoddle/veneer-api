@@ -33,10 +33,10 @@
  * `api.providers` (`complete`, `stream`; FR-34, AD-11), so 0.12.0. Story 5.6 adds the optional `report`
  * argument to `ToolHandler`, for options that arrive while a tool runs (FR-39), so 0.13.0. Story 6.7 adds `contributes.keybindings`, keys a plugin suggests and the writer accepts
  * in Settings (FR-27, AD-5), so 0.14.0. Story 7.6 adds `api.vault.read`, a document's text as of its last save (FR-55), so 0.15.0. Story 7.4 adds `contributes.projectTypes` and `api.workspace.projectType()` (FR-36, FR-37,
- * AD-13), so 0.16.0. Story 7.5 adds the manifest's `requiredProjectType` (FR-38, AD-13), so 0.17.0. Story 8.3 adds `contributes.themes` (a light and dark pair of color values; FR-45, AD-5), so 0.18.0. Story 8.4 adds `contributes.colors` (a plugin's own color tokens, `--vnp-<pluginId>-<token>`; FR-57), so 0.19.0. Story 6.8 adds `api.net.fetch`, a plugin's only way onto the network (FR-51, AD-6), so 0.20.0. A setting's optional `category` (a page for it in Settings, FR-44), so 0.23.0. Story 9.4 adds fenced-block renderers (`contributes.blockRenderers`, `api.editor.registerBlockRenderer`, `EditorHost.setBlockRenderers`; AD-19), so 0.22.0. Story 9.5 adds the syntax color tokens and code themes (`ThemeContribution.scope: 'code'`; AD-19), so 0.23.0. Story 9.6 adds `api.resources.sanitizeSvg` and the `svg` block result (AD-16, AD-19), so 0.24.0. Story 9.8 adds `api.secrets`, `api.export`, binary and multipart `api.net.fetch` bodies, and network use from commands and events, so 0.25.0. Story 9.15 adds `wordDiff`, a word-by-word diff for compare views, so 0.26.0. Story 9.13 adds `api.history` and `history:saved` (AD-20), so 0.27.0. Story 9.14 adds branches, tags, merge, `commitOn`, and `history:switched`, so 0.28.0. Story 9.18 adds `remotes`, `setRemote`, and `sync`, so 0.29.0. Story 9.19 adds `vault.saveNow`, `vault.readFile`, and `splitFrontmatter`, so 0.30.0. Story 9.22 adds modal surfaces, the `split` view, and `surfaces.close`, so 0.31.0. Story 9.23 adds wide panels (`SurfaceContribution.width`), card layout (`ItemsView.layout`, `ViewItem.image`), and `surfaces.show(id, { focus })`, so 0.32.0. Story 9.24 adds reorderable lists (`ItemsView.reorderable`, `surfaces.onReorder`), so 0.33.0. Story 9.25 adds the `form` view (`FormView`, `surfaces.onFormChange`, `surfaces.onFormSubmit`), so 0.34.0. Story 9.26 adds `api.projectData` and its change event (first named `projectData:changed`), so 0.35.0. Story 9.27 adds `api.vault.query` and `api.vault.backlinks`, the project index made readable, so 0.36.0. Story 9.20 adds `api.notify`, a limited, kernel-drawn notice a plugin may request (AD-21), so 0.37.0. Story 9.16 adds the `diff` view (`DiffView`, `surfaces.onDiffAction`), so 0.38.0. Story 9.17 adds `api.editor.setMarks` and `onMarkClick`, marks on the text in the page (`Mark`, `EditorHost.setMarks`), so 0.39.0. The project-data change event is renamed `project-data:changed`, so a plugin can list it in `activationEvents`, so 0.40.0. Story 11.2 adds `api.clipboard`, the system clipboard through main (AD-6), so 0.41.0. Story 11.8 adds `api.workspace.pickGrid`, a kernel-drawn rows-by-columns picker (AD-4), so 0.44.0.  Epic 13 adds the `open` tool Result (Story 13.2), `api.vault.saveAttachment` and `api.vault.copy` (13.4, 13.5), and an optional form-field action (13.3), so 0.45.0. Epic 17 adds `api.clipboard.writePath`, the `none` row-action input, and `contributes.rowActions` (Story 17.1), `api.vault.onImageDestination` (Story 17.2), and `SurfaceContribution.stayOpenOnOpen` (Story 17.4), `api.workspace.textReplacements` and `SettingContribution.macOnly` (Story 17.8), so 0.46.0. Epic 18 adds `api.workspace.reveal`, `api.workspace.openFolder`, `WorkspaceOpenOptions.newWindow` (Story 18.1), `api.vault.search`'s `folder` option (18.2), and `keywords` on commands and tools (18.4), so 0.47.0. Epic 19 makes `main` optional for a package that only contributes themes and colors, and adds `ThemeContribution.fonts` and `codeTheme` (Story 19.1), so 0.48.0. Epic 20 adds `DocumentTemplate`, `api.workspace.createFromTemplate` and `pick`, `folders`, `detect`, and the `choice` field kind (Stories 20.3 to 20.6), and starts with `SurfaceContribution.scope` (`project` or `file`), which sets a panel's default side when it names no `side` (Story 20.1), and `ProjectTypeContribution.homePanel` (Story 20.2), so 0.49.0. Epic 21 adds `PluginCompletion.role` and `ProviderRole` (Story 21.8), so 0.50.0. Epic 22 adds `contributes.syntax`, `api.editor.onRenderSyntax`, `onSyntaxClick`, `EditorHost.setSyntax` (Story 22.4) and the wikilink helpers `parseWikiInner`, `createWikiResolver`, `wikiTargetFor` (Story 22.3), so 0.51.0. Epic 25 adds `ResultGroup`, the `groups` and `more` fields of the `replace` Result, `ToolInput.more`, and `ToolContribution.canAskModel` (Stories 25.2 and 25.3), so 0.52.0. Epic 26 adds `api.providers.image`, `PluginImageRequest`, and `PluginImages` (Story 26.1), so 0.53.0. Epic 27 adds `api.sources` (read-only folders the writer grants a plugin, Story 27.1), `contributes.modelTools` with `api.ai.onModelTool` (Story 27.2), and `api.workspace.openExternal` (Story 27.3), so 0.54.0. Epic 28 (lazy pages, sounds, page looks, typing pulses) is 0.55.0. Epic 29 adds richer cards (`ViewItem.synopsis`, `cardLabel`, `tags`, `editable`, `api.surfaces.onItemEdit`; Story 29.1) and `ProjectTypeContribution.cards` (Story 29.4), so 0.56.0. Epic 31 adds `contributes.help` (`HelpContribution`, Story 31.1), so 0.57.0. Epic 32 adds `SurfaceContribution.projectType` (Story 32.1) and `PluginManifest.description` (Story 32.3), so 0.58.0. Epic 33 adds `api.chat` (`open`, `onSessionEnded`; Story 33.6) and `ProjectTypeContribution.chatTranscripts`, so 0.59.0. Epic 35 adds `api.plugins` (`list` and `manifest`, `PluginSummary`; Story 35.1), so 0.60.0. Epic 41 adds `api.net.permission`, the `signal` of `api.sources.search`, `ItemsView.noteAction`, and `ProjectTypeContribution.base` (Story 41.2), so 0.61.0.
+ * AD-13), so 0.16.0. Story 7.5 adds the manifest's `requiredProjectType` (FR-38, AD-13), so 0.17.0. Story 8.3 adds `contributes.themes` (a light and dark pair of color values; FR-45, AD-5), so 0.18.0. Story 8.4 adds `contributes.colors` (a plugin's own color tokens, `--vnp-<pluginId>-<token>`; FR-57), so 0.19.0. Story 6.8 adds `api.net.fetch`, a plugin's only way onto the network (FR-51, AD-6), so 0.20.0. A setting's optional `category` (a page for it in Settings, FR-44), so 0.23.0. Story 9.4 adds fenced-block renderers (`contributes.blockRenderers`, `api.editor.registerBlockRenderer`, `EditorHost.setBlockRenderers`; AD-19), so 0.22.0. Story 9.5 adds the syntax color tokens and code themes (`ThemeContribution.scope: 'code'`; AD-19), so 0.23.0. Story 9.6 adds `api.resources.sanitizeSvg` and the `svg` block result (AD-16, AD-19), so 0.24.0. Story 9.8 adds `api.secrets`, `api.export`, binary and multipart `api.net.fetch` bodies, and network use from commands and events, so 0.25.0. Story 9.15 adds `wordDiff`, a word-by-word diff for compare views, so 0.26.0. Story 9.13 adds `api.history` and `history:saved` (AD-20), so 0.27.0. Story 9.14 adds branches, tags, merge, `commitOn`, and `history:switched`, so 0.28.0. Story 9.18 adds `remotes`, `setRemote`, and `sync`, so 0.29.0. Story 9.19 adds `vault.saveNow`, `vault.readFile`, and `splitFrontmatter`, so 0.30.0. Story 9.22 adds modal surfaces, the `split` view, and `surfaces.close`, so 0.31.0. Story 9.23 adds wide panels (`SurfaceContribution.width`), card layout (`ItemsView.layout`, `ViewItem.image`), and `surfaces.show(id, { focus })`, so 0.32.0. Story 9.24 adds reorderable lists (`ItemsView.reorderable`, `surfaces.onReorder`), so 0.33.0. Story 9.25 adds the `form` view (`FormView`, `surfaces.onFormChange`, `surfaces.onFormSubmit`), so 0.34.0. Story 9.26 adds `api.projectData` and its change event (first named `projectData:changed`), so 0.35.0. Story 9.27 adds `api.vault.query` and `api.vault.backlinks`, the project index made readable, so 0.36.0. Story 9.20 adds `api.notify`, a limited, kernel-drawn notice a plugin may request (AD-21), so 0.37.0. Story 9.16 adds the `diff` view (`DiffView`, `surfaces.onDiffAction`), so 0.38.0. Story 9.17 adds `api.editor.setMarks` and `onMarkClick`, marks on the text in the page (`Mark`, `EditorHost.setMarks`), so 0.39.0. The project-data change event is renamed `project-data:changed`, so a plugin can list it in `activationEvents`, so 0.40.0. Story 11.2 adds `api.clipboard`, the system clipboard through main (AD-6), so 0.41.0. Story 11.8 adds `api.workspace.pickGrid`, a kernel-drawn rows-by-columns picker (AD-4), so 0.44.0.  Epic 13 adds the `open` tool Result (Story 13.2), `api.vault.saveAttachment` and `api.vault.copy` (13.4, 13.5), and an optional form-field action (13.3), so 0.45.0. Epic 17 adds `api.clipboard.writePath`, the `none` row-action input, and `contributes.rowActions` (Story 17.1), `api.vault.onImageDestination` (Story 17.2), and `SurfaceContribution.stayOpenOnOpen` (Story 17.4), `api.workspace.textReplacements` and `SettingContribution.macOnly` (Story 17.8), so 0.46.0. Epic 18 adds `api.workspace.reveal`, `api.workspace.openFolder`, `WorkspaceOpenOptions.newWindow` (Story 18.1), `api.vault.search`'s `folder` option (18.2), and `keywords` on commands and tools (18.4), so 0.47.0. Epic 19 makes `main` optional for a package that only contributes themes and colors, and adds `ThemeContribution.fonts` and `codeTheme` (Story 19.1), so 0.48.0. Epic 20 adds `DocumentTemplate`, `api.workspace.createFromTemplate` and `pick`, `folders`, `detect`, and the `choice` field kind (Stories 20.3 to 20.6), and starts with `SurfaceContribution.scope` (`project` or `file`), which sets a panel's default side when it names no `side` (Story 20.1), and `ProjectTypeContribution.homePanel` (Story 20.2), so 0.49.0. Epic 21 adds `PluginCompletion.role` and `ProviderRole` (Story 21.8), so 0.50.0. Epic 22 adds `contributes.syntax`, `api.editor.onRenderSyntax`, `onSyntaxClick`, `EditorHost.setSyntax` (Story 22.4) and the wikilink helpers `parseWikiInner`, `createWikiResolver`, `wikiTargetFor` (Story 22.3), so 0.51.0. Epic 25 adds `ResultGroup`, the `groups` and `more` fields of the `replace` Result, `ToolInput.more`, and `ToolContribution.canAskModel` (Stories 25.2 and 25.3), so 0.52.0. Epic 26 adds `api.providers.image`, `PluginImageRequest`, and `PluginImages` (Story 26.1), so 0.53.0. Epic 27 adds `api.sources` (read-only folders the writer grants a plugin, Story 27.1), `contributes.modelTools` with `api.ai.onModelTool` (Story 27.2), and `api.workspace.openExternal` (Story 27.3), so 0.54.0. Epic 28 (lazy pages, sounds, page looks, typing pulses) is 0.55.0. Epic 29 adds richer cards (`ViewItem.synopsis`, `cardLabel`, `tags`, `editable`, `api.surfaces.onItemEdit`; Story 29.1) and `ProjectTypeContribution.cards` (Story 29.4), so 0.56.0. Epic 31 adds `contributes.help` (`HelpContribution`, Story 31.1), so 0.57.0. Epic 32 adds `SurfaceContribution.projectType` (Story 32.1) and `PluginManifest.description` (Story 32.3), so 0.58.0. Epic 33 adds `api.chat` (`open`, `onSessionEnded`; Story 33.6) and `ProjectTypeContribution.chatTranscripts`, so 0.59.0. Epic 35 adds `api.plugins` (`list` and `manifest`, `PluginSummary`; Story 35.1), so 0.60.0. Epic 41 adds `api.net.permission`, the `signal` of `api.sources.search`, `ItemsView.noteAction`, and `ProjectTypeContribution.base` (Story 41.2), so 0.61.0. Epic 44 adds sealed secrets (`contributes.secrets`, `NetRequest.secretHeaders`, `api.secrets.has` and `prompt`; Story 44.1), keys a plugin can use but never read, so 0.62.0. Epic 45 adds `ViewItem.hideActions` and `ItemsView.rootHideActions` (row actions a row does not offer right now) and `VaultQueryEntry.modified` (Story 45.5), so 0.63.0. Epic 46 adds `api.vault.order`, `setOrder`, `orders`, and `vault:order-changed` (the project owns document order; Story 46.1), card groups (`ViewItem.group` and `children` in a cards `ItemsView`) and the `read` view (`ReadView`, Story 46.2), `CreateFromTemplateOptions.folder` (Story 46.2), and `contributes.promptContext` with `api.ai.onPromptContext` (Story 46.3), so 0.64.0. Epic 48 adds `TypingDetail` and `NEAR_LINE_END_CHARS`, the second argument of `api.editor.onTyping` (`nearLineEnd`, Story 48.4), so 0.65.0. Epic 49 adds `ProjectTypeContribution.keepFromModels` (files a project type keeps from every model, including the project chat; Story 49.1), so 0.66.0. Epic 50 adds `api.speech` (`status`, `listen`; speech to text on this Mac, Story 50.4) and `PluginManifest.speech`, so 0.67.0. Epic 51 adds `api.programs` (`available`, `run`; run the programs the writer has installed, Story 51.1) and `PluginManifest.programs`, so 0.68.0. Story 51.2 adds `api.vault.readText`, `parseYaml`, `stringifyYaml` and `api.yaml`, `api.workspace.setFieldSuggestions` and `onFieldSuggestionsChanged`, `FormField.suggestions`, and `FrontmatterField.suggestions`, still 0.68.0. Story 53.1 adds `PluginManifest.documentTypes` (a plugin's own file type opens as a document) and `EditingModeContribution.extensions` (a mode that applies to those files only), so 0.69.0. Story 53.3 adds `api.editor.setTextStyles`, `TextStyle`, and `EditorHost.setTextStyles` (a plugin's editing mode styles lines and text from a closed vocabulary), still 0.69.0. Story 53.4 adds `api.editor.onKey` and `onComplete` (`KeyEdit`, `CompletionList`, `EditorHost.setInputHooks`: a plugin's editing mode answers Enter and Tab with an edit as data, and offers a kernel-drawn completion popup), still 0.69.0. Story 53.5 adds `api.editor.setStatus` (one host-drawn readout line at the foot of the page, such as a page count) and `cleanStatus`, still 0.69.0. Story 53.8 adds `api.export.exportPdf`, `PdfExport`, and `PdfFont` (a PDF drawn from a plugin's HTML in a hidden window with no scripts and no network, saved where the writer picks), still 0.69.0. Story 58.1 lets `PluginManifest.requiredProjectType` be a list of types (any one will do) and adds `ViewItem.button` (a row the kernel draws as a small button) and `ViewItem.meter` (a fill bar the kernel draws under the row's text), so 0.70.0. Story 58.10 adds `FormView.noteAction` (a button the kernel draws above a form's fields), still 0.70.0. Story 54.1 adds `api.compile` (`join`, `toDocx`; the shared join-in-order compile and Word writer), `joinDocuments`, `markdownToDocx`, and lets `api.vault.readText` read `.bib`, `.bibtex`, and `.csl` files, so 0.71.0. Story 54.4 asks `api.editor.onComplete` handlers in markdown notes too (a project type's plugin completes citations), still 0.71.0. Story 54.6 lets `api.vault.readFile` read an `.epub` and a `.pdf` a program wrote into the project, and raises the argument cap of `api.programs.run` to 128,000 characters (a long pandoc command line), still 0.71.0. Story 55.1 adds `api.vault.writeText` (a small config file, such as a JSON or YAML file, written atomically inside the project) and the manifest's `documentTypes[].markdown` (a declared extension opens as a markdown document), so 0.72.0. Story 55.3 lets `api.vault.readText` read a Docusaurus `sidebars` file (read-only), still 0.72.0. Story 57.1 adds `NetRequest.redirect` (`'manual'` hands back a 3xx with its `location`), `NetResponse.url` and `redirected`, and `api.net.requestAccess` (one question for many sites; its answers add `unresolved` and `offline`, the `NetAccess` type), so 0.73.0. The Epic 55 review adds `SurfaceContribution.acceptsFolderDrops` (a tree that takes a row dropped on a folder), still 0.73.0. Story 56.3 adds `renderMarkdownHtml` and `api.markdown.renderHtml` (markdown to safe HTML, raw HTML escaped, for an email preview or a copy for paste), so 0.74.0. Story 59.3 adds `extensions` on `SurfaceContribution` and `CommandContribution` (a panel or command shown only while a document of that type is open), so 0.75.0. Story 60.3 adds `contributes.rewriteMarks` and `api.ai.onRewriteMarks` (`RewriteMark`; marks a plugin puts on a selection box option, such as typical AI phrasing), so 0.76.0. Story 60.4 adds `PluginManifest.fileKinds`, `VaultListOptions` (`api.vault.list({ extensions, all })`), and the `plugins:changed` event, still 0.76.0. Story 62.1 adds `SecretContribution.writerHost` and `api.secrets.host` (a key for a site the writer names when entering it), `SecretContribution.form`, and `basic` on a `secretHeaders` entry, so 0.77.0. Story 63.1 adds `contributes.oauth` and `api.oauth` (`signIn`, `status`, `signOut`; sign-in to a service through the system browser, tokens kept in main) and `oauth` on a `secretHeaders` entry, so 0.78.0. Story 66.4 adds `api.speech.read` (a read-aloud handle), `readStatus`, `onReadChanged`, and `reads` and `listens` on the manifest's `speech`, so 0.79.0. Story 67.3 adds `ToolContribution.projectRules` (the kernel sends the project's rules files to a tool's model calls unless the tool opts out), and Story 67.5 adds `api.editor.select` and `api.surfaces.closeSignal`, so 0.80.0. Story 74.1 adds `token: 'ghost-admin'` on a `secretHeaders` entry (main signs a short-lived Ghost Admin token from an `id:secret` key), so 0.83.0.
  */
 /** The running API version. A manifest's `apiVersion` must accept it (AD-5: Compatibility). */
-export declare const API_VERSION = "0.61.0";
+export declare const API_VERSION = "0.83.0";
 /** Plugin IDs are lowercase-hyphen, e.g. `word-count` (spine: naming). */
 export declare const PLUGIN_ID_PATTERN: RegExp;
 /** Returned by every registration and subscription; the kernel disposes them all on disable. */
@@ -119,6 +119,39 @@ export interface DocumentOpenedEvent extends VeneerEvent {
     readonly path: string;
 }
 /**
+ * Emitted when a plugin is switched on or off, installed, or removed (Story 60.4, 0.76.0), so a
+ * plugin that lists files by the kinds other plugins declare (`PluginManifest.fileKinds`) can
+ * list again. Carries nothing beyond the type; read `api.plugins.list()` for the new state.
+ *
+ * @example
+ * ```ts
+ * api.events.on('plugins:changed', async () => {
+ *   console.log((await api.plugins.list()).filter((p) => p.enabled).length, 'plugins on')
+ * })
+ * ```
+ */
+export interface PluginsChangedEvent extends VeneerEvent {
+    readonly type: 'plugins:changed';
+}
+/**
+ * Options of `api.vault.list` (Story 60.4, 0.76.0). With none, the list is what it always was.
+ *
+ * @example
+ * ```ts
+ * const options: VaultListOptions = { extensions: ['fountain', 'docx'] }
+ * ```
+ */
+export interface VaultListOptions {
+    /**
+     * File kinds to list besides markdown and images: lowercase extensions without a dot (up to
+     * 64). A plugin-declared document type comes back as `file`, any other kind as `image` (a file
+     * the panel shows and does not open).
+     */
+    extensions?: string[];
+    /** True to list every file (dot-entries, symlinks, and `node_modules` folders still skipped). */
+    all?: boolean;
+}
+/**
  * One entry of `api.vault.list` (FR-10, AD-14). `path` is the API path (project-relative with `/`,
  * or absolute for a loose file); `name` is the base name with its extension (`b.md`, `notes`).
  * `file` is a markdown document; `image` is a PNG, JPEG, GIF, WebP, or SVG (Story 2.8).
@@ -126,7 +159,10 @@ export interface DocumentOpenedEvent extends VeneerEvent {
 export interface VaultEntry {
     path: string;
     name: string;
-    /** `image` also covers `.docx` files (since 0.58.0): listed so they can be renamed and moved. */
+    /**
+     * `image` also covers `.docx` files (since 0.58.0) and, with `VaultListOptions` (0.76.0), any
+     * other listed kind that is not a document: listed so it can be renamed and moved.
+     */
     kind: 'file' | 'folder' | 'image';
 }
 /** What a rename or move did (FR-10): API paths before and after. A move is a rename. */
@@ -150,6 +186,14 @@ export interface VaultCreatedEvent extends VeneerEvent {
  */
 export interface VaultRenamedEvent extends VeneerEvent, VaultRename {
     readonly type: 'vault:renamed';
+}
+/**
+ * Emitted after the project's document order changed (Epic 46): a `setOrder`, or a rename, move,
+ * or trash that the order followed. `folder` is the project-relative folder (`''` for the root).
+ */
+export interface VaultOrderChangedEvent extends VeneerEvent {
+    readonly type: 'vault:order-changed';
+    readonly folder: string;
 }
 /** Emitted after `api.vault.trash` moved something to the OS trash (FR-10). */
 export interface VaultTrashedEvent extends VeneerEvent {
@@ -256,6 +300,8 @@ export interface VaultQueryEntry {
     tags: string[];
     /** The API paths its relative links and images point to, each once. */
     links: string[];
+    /** When the file was last modified, in milliseconds since the epoch; absent when unknown. */
+    modified?: number;
 }
 /** `api.vault.query`'s answer. */
 export interface VaultQueryResult {
@@ -336,6 +382,72 @@ export declare function createWikiResolver(paths: readonly string[]): WikiResolv
  * ```
  */
 export declare function wikiTargetFor(path: string, docPath: string | null, resolve: WikiResolver, keepExtension?: boolean): string;
+/** Error code `parseYaml` rejects with when the text is not valid YAML (0.68.0). */
+export declare const YAML_ERROR: {
+    readonly invalid: "yaml/invalid";
+};
+/**
+ * Parses YAML text (a site's `_config.yml`, a data file) to plain values: maps become objects,
+ * lists arrays, and dates stay text. Pure. Bad YAML throws a `VeneerError` with code
+ * `yaml/invalid` whose message names the line (`Line 3: ...`). Added in 0.68.0. Plugins that do
+ * not bundle this module reach it as `api.yaml.parse`.
+ *
+ * @example
+ * ```ts
+ * const config = parseYaml('title: My Blog\ncollections:\n  series:\n    output: true\n')
+ * console.log(config) // { title: 'My Blog', collections: { series: { output: true } } }
+ * ```
+ */
+export declare function parseYaml(text: string): unknown;
+/**
+ * Writes a plain value (objects, arrays, strings, numbers, booleans, null) as YAML text, ending in
+ * a newline. Pure. A value YAML cannot hold throws `yaml/invalid`. Added in 0.68.0. Plugins that
+ * do not bundle this module reach it as `api.yaml.stringify`.
+ *
+ * @example
+ * ```ts
+ * console.log(stringifyYaml({ title: 'One', tags: ['a', 'b'] })) // 'title: One\ntags:\n  - a\n  - b\n'
+ * ```
+ */
+export declare function stringifyYaml(value: unknown): string;
+/** What `renderMarkdownHtml` can be told (0.74.0). */
+export interface RenderMarkdownHtmlOptions {
+    /** Turn a single line break inside a paragraph into `<br>` (default false, as in a document). */
+    breaks?: boolean;
+}
+/**
+ * Markdown to HTML you can show or paste, with nothing in it that runs: the same GitHub-style
+ * markdown the Read view draws (headings, lists, quotes, code, tables, links, images), but any
+ * raw HTML in the text is escaped to plain text, and a link or image with an address other than
+ * a path, `#anchor`, http, https, mailto, or tel is dropped to its text. Pure; it does no
+ * styling (an email's inline styles are the plugin's job) and loads nothing. Strip front matter
+ * first (`splitFrontmatter`). Added in 0.74.0. Plugins that do not bundle this module reach it
+ * as `api.markdown.renderHtml`.
+ *
+ * @example
+ * ```ts
+ * const html = renderMarkdownHtml('# Hello\n\nSee [the shed](https://example.com/shed).\n')
+ * console.log(html) // '<h1>Hello</h1>\n<p>See <a href="https://example.com/shed">the shed</a>.</p>\n'
+ * ```
+ */
+export declare function renderMarkdownHtml(markdown: string, options?: RenderMarkdownHtmlOptions): string;
+/** Most values `api.workspace.setFieldSuggestions` takes at once. Added in 0.68.0. */
+export declare const MAX_FIELD_SUGGESTIONS = 500;
+/** Longest suggested value, in characters. Added in 0.68.0. */
+export declare const MAX_FIELD_SUGGESTION_LENGTH = 80;
+/**
+ * Checks and cleans a list for `api.workspace.setFieldSuggestions`: each value trimmed, empty and
+ * repeated ones dropped, in order. Throws `workspace/bad-suggestions` when `values` is not a list
+ * of strings, has more than `MAX_FIELD_SUGGESTIONS` left, or a value is longer than
+ * `MAX_FIELD_SUGGESTION_LENGTH` characters. Pure. Added in 0.68.0.
+ *
+ * @example
+ * ```ts
+ * const clean = cleanFieldSuggestions(['writing', ' writing ', 'craft', ''])
+ * console.log(clean) // ['writing', 'craft']
+ * ```
+ */
+export declare function cleanFieldSuggestions(values: unknown): string[];
 /**
  * Splits a document's frontmatter from its body exactly where the editor hides it: a first line
  * of `---`, closed by a `---` or `...` line within `FRONTMATTER_MAX_LINES` lines. Anything else
@@ -350,6 +462,104 @@ export declare function wikiTargetFor(path: string, docPath: string | null, reso
  * ```
  */
 export declare function splitFrontmatter(text: string): FrontmatterSplit;
+/** Error codes `api.compile` rejects with. Added in 0.71.0. */
+export declare const COMPILE_ERROR: {
+    /** `join` was given no `folders` and no `files`, or more than `MAX_COMPILE_DOCUMENTS` documents. */
+    readonly badOptions: "compile/bad-options";
+};
+/** The most documents one `join` reads. Added in 0.71.0. */
+export declare const MAX_COMPILE_DOCUMENTS = 2000;
+/**
+ * What `api.compile.join` gathers. Give `folders`, `files`, or both (folders first). Added in 0.71.0.
+ */
+export interface CompileJoinOptions {
+    /**
+     * Project folders to join, each in the order the Files panel shows (a manual order, else by
+     * name), never by file name alone. A folder's own documents are the book's sections (each
+     * document is a chapter); a subfolder inside it is a section too, holding its documents and then
+     * its own subfolders.
+     */
+    folders?: string[];
+    /** Documents to join, in this order, each a section of its own. Added after `folders`. */
+    files?: string[];
+    /** Only `files-panel` exists: the order the Files panel shows. The default. */
+    order?: 'files-panel';
+    /**
+     * `sections` (the default) puts a `#` heading before each folder section and each loose
+     * document (the folder's name, or the document's front matter `title`, else its file name).
+     * `none` adds no headings: a document brings its own.
+     */
+    headings?: 'sections' | 'none';
+    /** Drop each document's front matter (the default). */
+    stripFrontmatter?: boolean;
+    /**
+     * Put this line between the documents of one folder section, on a line of its own (a scene
+     * break such as `* * *`). Empty (the default) just leaves a blank line.
+     */
+    separator?: string;
+    /** Leave a document out when this returns false. */
+    include?: (path: string) => boolean;
+}
+/** One document `api.compile.join` joined. Added in 0.71.0. */
+export interface CompilePart {
+    path: string;
+    /** Its front matter `title`, else its file name without `.md`. */
+    title: string;
+    /** Words in what was joined (headings not counted). */
+    words: number;
+}
+/** What `api.compile.join` returns. Added in 0.71.0. */
+export interface CompileJoinResult {
+    /** The joined markdown, ending in one newline (empty when nothing was joined). */
+    markdown: string;
+    /** The documents that went in, in order; one with nothing but front matter is left out. */
+    parts: CompilePart[];
+}
+/** What `joinDocuments` reads: the same three calls `api.vault` has. Added in 0.71.0. */
+export interface CompileSource {
+    list(): Promise<VaultEntry[]>;
+    order(folder: string): Promise<string[]>;
+    read(path: string): Promise<string>;
+}
+/** Options for `api.compile.toDocx`. Added in 0.71.0. */
+export interface CompileDocxOptions {
+    /** The document's title in Word's properties. Left out, none is written. */
+    title?: string;
+    /** A line that is exactly this becomes a centered scene break instead of reading as a list item. */
+    separator?: string;
+}
+/**
+ * Join documents into one markdown text the way `api.compile.join` does, over any `source`. The
+ * kernel and `createFakeHost` call it; a plugin has no need to, but it lets a test join a made-up
+ * project. Rejects `compile/bad-options` with nothing to join. Added in 0.71.0.
+ *
+ * @example
+ * ```ts
+ * const docs = new Map([['Chapters/one.md', '---\ntitle: One\n---\nHello world.\n']])
+ * const joined = await joinDocuments(
+ *   {
+ *     list: async () => [{ path: 'Chapters/one.md', name: 'one.md', kind: 'file' }],
+ *     order: async () => ['one.md'],
+ *     read: async (path) => docs.get(path) ?? ''
+ *   },
+ *   { folders: ['Chapters'], headings: 'none' }
+ * )
+ * console.log(joined.markdown) // 'Hello world.\n'
+ * ```
+ */
+export declare function joinDocuments(source: CompileSource, options: CompileJoinOptions): Promise<CompileJoinResult>;
+/**
+ * The bytes of a minimal Word document (.docx) for markdown: headings, paragraphs, bold, italic,
+ * code, quotes, and bullets, with no pictures or tables. Citations such as `[@key]` stay as text.
+ * `api.compile.toDocx` calls it. Pure. Added in 0.71.0.
+ *
+ * @example
+ * ```ts
+ * const bytes = markdownToDocx('# One\n\nIt was *dark*.\n', { title: 'My Book' })
+ * console.log(bytes.byteLength > 0) // true
+ * ```
+ */
+export declare function markdownToDocx(markdown: string, options?: CompileDocxOptions): Uint8Array;
 /**
  * One piece of a `wordDiff` result. `equal` text is in both versions, `delete` text only in the
  * first, `insert` text only in the second.
@@ -462,6 +672,13 @@ export interface CreateFromTemplateOptions {
      * `{{title}}` in it are still filled. Added in 0.55.0.
      */
     body?: string;
+    /**
+     * Replaces the template's `folder` for this one call: a project-relative folder (`''` is the
+     * project root), made if missing, so a command can put a new scene in the chapter the writer is
+     * in. A path that leaves the project, or has a hidden part, rejects `workspace/bad-pattern`.
+     * Added in 0.64.0.
+     */
+    folder?: string;
 }
 /** Options for `api.workspace.pick`. */
 export interface WorkspacePickOptions {
@@ -663,6 +880,30 @@ export interface WorkspaceApi {
      */
     textReplacements(): Promise<TextReplacement[]>;
     /**
+     * Offers values for one frontmatter field of a project type: the Properties form shows them as
+     * the writer types in a `list` or `text` field, and still takes any value. `values` replaces
+     * the last set for that type and key (a type's parents share it: a child type sees its
+     * parent's). At most 500 values, each at most 80 characters, blanks and repeats dropped;
+     * anything else rejects `workspace/bad-suggestions`. Per window, not saved. Disposing removes
+     * this set. Added in 0.68.0.
+     *
+     * @example
+     * ```ts
+     * api.workspace.setFieldSuggestions('jekyll/blog', 'tags', ['writing', 'craft'])
+     * ```
+     */
+    setFieldSuggestions(typeId: string, key: string, values: string[]): Disposable;
+    /**
+     * Calls `handler` after any plugin set or removed field suggestions, so a form that shows them
+     * can redraw. Lasts until you dispose it or the plugin unloads. Added in 0.68.0.
+     *
+     * @example
+     * ```ts
+     * api.workspace.onFieldSuggestionsChanged(() => console.log('suggestions changed'))
+     * ```
+     */
+    onFieldSuggestionsChanged(handler: () => void): Disposable;
+    /**
      * Sets this plugin's look for the page, or clears it with `null` (Story 28.3). `font` must be
      * a family the plugin declares in `contributes.fonts` and applies to the body text only,
      * winning over the writer's page font while set. `tint` is blended over the page at 12%,
@@ -737,6 +978,16 @@ export interface CommandContribution {
      * `MAX_KEYWORDS` (10), each 1 to `MAX_KEYWORD_LENGTH` (40) characters. Added in 0.47.0.
      */
     keywords?: string[];
+    /**
+     * List this command (in the palette and the menus) only while the open document's extension is
+     * one of these: 1 to 4 lowercase extensions, never `md` or `markdown`. With no document open
+     * nothing matches. A keybinding to the command still runs it. Added in 0.75.0.
+     *
+     * @example
+     * // manifest.json: { "id": "script:export-pdf", "title": "Export PDF", "extensions": ["fountain"] }
+     * const command: CommandContribution = { id: 'script:export-pdf', title: 'Export PDF', extensions: ['fountain'] }
+     */
+    extensions?: string[];
     /** True when this feature needs an AI model; hidden while AI features are off. */
     usesAI?: boolean;
 }
@@ -748,6 +999,17 @@ export interface CommandContribution {
 export interface EditingModeContribution {
     id: string;
     title: string;
+    /**
+     * File extensions (lowercase, no dot, 1 to 4, each also declared in the plugin's
+     * `documentTypes`) this mode draws. A mode with `extensions` applies automatically while a file
+     * of that type is open, is never listed in the View menu, and never applies to any other file.
+     * Without it, the mode is a choice for markdown documents. Added in 0.69.0.
+     *
+     * @example
+     * // manifest.json: { "contributes": { "editingModes": [{ "id": "script:screenplay", "title": "Screenplay", "extensions": ["fountain"] }] } }
+     * const mode: EditingModeContribution = { id: 'script:screenplay', title: 'Screenplay', extensions: ['fountain'] }
+     */
+    extensions?: string[];
 }
 /**
  * A mode's CodeMirror 6 extension set: a CM6 `Extension` handed to the editor as-is (the
@@ -830,8 +1092,8 @@ export declare const SYNTAX_LOOKS: readonly ["plain", "chip", "faint", "superscr
  * A syntax contribution (Story 22.4, AD-5, AD-7): a pattern the editor draws in the page, so a
  * plugin can add markup (`#tags`, `%%comments%%`, `$math$`) without touching the editor. Declared
  * in `contributes.syntax`; the kernel runs the patterns over the lines in view, never inside code,
- * front matter, HTML, or comments the core draws, and only off the caret (the text under the caret
- * always shows as source). The text in the file never changes. A pattern that does not compile, or
+ * front matter, or comments the core draws, and (unless the entry sets `inHtml`) never inside HTML,
+ * and only off the caret (the text under the caret always shows as source). The text in the file never changes. A pattern that does not compile, or
  * is too slow on a test string, is dropped with a notice naming the plugin. Declare an activation
  * event (such as `app:started`) so the plugin is loaded before the page is drawn.
  *
@@ -868,6 +1130,25 @@ export interface SyntaxContribution {
         label: string;
         tint: string;
     };
+    /**
+     * True lets an `inline` or `line` entry also match inside HTML the core draws (an HTML block
+     * or an inline tag), such as the JSX tags of an MDX page. Code, front matter, HTML comments,
+     * URLs, and wikilinks stay out of reach. Where an entry matches, the core stops drawing that
+     * HTML as a widget or faint text, so the plugin's dress shows on the page's source. Refused on
+     * `block` and with `callout`.
+     * @example
+     * { "id": "docs:jsx-tag", "kind": "inline", "pattern": "</?[A-Z][A-Za-z0-9.]*[^>]*>", "look": "chip", "inHtml": true }
+     */
+    inHtml?: boolean;
+    /**
+     * A tinted region: on a `block` entry, a `--vn-kind-*` token that washes every line from the
+     * opening line to the closing line with that color and a thin rule at the left edge, on and off
+     * the caret (the same look as a callout). The region does not swallow its lines: line and
+     * inline entries still match inside it. Refused with `token`, `look`, `render`, and `hide`.
+     * @example
+     * { "id": "docs:admonition", "kind": "block", "pattern": "^:::note\\b", "end": "^:::\\s*$", "tint": "--vn-kind-note" }
+     */
+    tint?: string;
 }
 /** What a syntax handler is given: the matched text and its capture groups (`''` for an unmatched group). */
 export interface SyntaxMatch {
@@ -1042,6 +1323,16 @@ export interface SurfaceContribution {
      * panel as usual. Default false: opening closes a floating panel and returns the caret.
      */
     stayOpenOnOpen?: boolean;
+    /**
+     * A tree whose rows are project paths takes a drop on a folder row (or the empty space, the top
+     * level) as "move it there": `onReorder` then hears a `parentId` for the folder. Default false.
+     * Added in 0.73.0.
+     *
+     * @example
+     * // manifest.json: { "id": "docs:tree", "title": "Docs", "icon": "folder", "scope": "project", "acceptsFolderDrops": true }
+     * const accepts: boolean = true
+     */
+    acceptsFolderDrops?: boolean;
     /** Actions on the surface's rows, drawn and run by the kernel (Story 2.8, AD-4). */
     rowActions?: RowActionContribution[];
     /**
@@ -1054,6 +1345,17 @@ export interface SurfaceContribution {
      * const type: string = 'notes/notes-project'
      */
     projectType?: string;
+    /**
+     * Show this panel (and its "Show X" palette entry) only while the open document's extension is
+     * one of these: 1 to 4 lowercase extensions, never `md` or `markdown`. With no document open
+     * its tab is not drawn. A panel that was open comes back when such a document shows again.
+     * Added in 0.75.0.
+     *
+     * @example
+     * // manifest.json: { "id": "script:scenes", "title": "Scenes", "icon": "list", "extensions": ["fountain"] }
+     * const surface: Pick<SurfaceContribution, 'extensions'> = { extensions: ['fountain'] }
+     */
+    extensions?: string[];
     /** True when this feature needs an AI model; hidden while AI features are off. */
     usesAI?: boolean;
 }
@@ -1140,11 +1442,22 @@ export interface TopBarButtonContribution {
     usesAI?: boolean;
 }
 /** One row of a list or tree view. `id` is what `onOpen` handlers receive. */
+/** `ViewItem.role`: what kind of thing a panel row is (0.81.0). */
+export type ViewItemRole = 'heading' | 'text' | 'note';
+/** The values `ViewItem.role` takes; the kernel ignores any other. */
+export declare const VIEW_ITEM_ROLES: readonly ViewItemRole[];
 export interface ViewItem {
     id: string;
     label: string;
     /** A tree row's children; the kernel indents them and collapses them with Left/Right. */
     children?: ViewItem[];
+    /**
+     * The IDs of the surface's row actions (its own or contributed ones) not offered on this row
+     * right now, e.g. "Sort by Name" on a folder with no manual order. The manifest still declares
+     * every action; this only says which don't apply to this row. An unknown ID is ignored, and a
+     * hidden action can't be started from its key either.
+     */
+    hideActions?: string[];
     /**
      * A group row, like a folder: Enter or a click expands or collapses it instead of opening it,
      * and the panel stays open. `onOpen` never receives a group row's ID.
@@ -1173,6 +1486,41 @@ export interface ViewItem {
      * 2.10). A row with an empty `label` shows only its detail.
      */
     detail?: string;
+    /**
+     * True draws the row as a small button with its label, on its own line, with `detail` as a
+     * caption under it, for an action that sits in a list ("Check for AI writing"). Pressing it
+     * reaches `onOpen` like any row and keeps the panel open. It is a stop in the row list: Up and
+     * Down reach it and Enter presses it. Cards ignore it. Added in 0.70.0.
+     */
+    button?: boolean;
+    /**
+     * What kind of thing the row is, so a panel doesn't read as one wall of text. `'heading'`: a
+     * section title (semibold, a step larger, space above), not clickable unless `opens` is set.
+     * `'text'`: body to read (the reading face, a comfortable line height, wraps fully, never a
+     * button). `'note'`: an instruction or explanation (smaller, muted, set in on a soft tint, an
+     * aside). Without `role` the row draws as before. Unknown values are ignored. Added in 0.81.0.
+     */
+    role?: ViewItemRole;
+    /**
+     * Consecutive rows sharing the same `section` value draw on one soft tinted block, so a group
+     * reads as one thing; a `heading` row in it titles it. Rows with no `section` draw as before.
+     * Added in 0.81.0.
+     */
+    section?: string;
+    /**
+     * With `button`: consecutive inline buttons share one wrapping line (a button row) instead of
+     * one line each, and `detail` becomes the button's tooltip rather than a caption. Left and
+     * Right move between them. Added in 0.81.0.
+     */
+    inline?: boolean;
+    /** With `button` and `inline`: draws the button with the accent fill; the others stay quiet. Added in 0.81.0. */
+    primary?: boolean;
+    /**
+     * A number from 0 to 1 (others are clamped): the kernel draws a thin fill bar under the row's text,
+     * so a plugin shows a score or a share without drawing bars from block characters. It never
+     * animates. Cards ignore it. Added in 0.70.0.
+     */
+    meter?: number;
     /** Spans of `detail` (`[from, to]` offsets) drawn on the accent tint, e.g. matched words. */
     marks?: [number, number][];
     /**
@@ -1240,11 +1588,20 @@ export interface ViewEmptyState {
 export interface ItemsView {
     kind: 'list' | 'tree';
     items: ViewItem[];
+    /**
+     * Like `ViewItem.hideActions`, for the root (the empty space of the panel, where a row action
+     * runs with an empty row ID): the IDs of row actions not offered there right now.
+     */
+    rootHideActions?: string[];
     selectedId?: string;
     /**
      * `cards` (Story 9.23) draws the items as a grid of cards (picture, label, one line of
      * `detail`) when the panel is at least 360px wide, and as rows when it is narrower. Default
-     * `rows`. Keyboard, filtering, and row actions work the same either way.
+     * `rows`. Keyboard, filtering, and row actions work the same either way. Card groups (Epic
+     * 46.2, 0.64.0): in a `tree` view, an item with `group: true` and `children` draws as a heading
+     * across the grid with its children as cards under it (a chapter and its scenes). Clicking the
+     * heading collapses it (`expanded`), and with `reorderable` a card moves among its group's
+     * cards, or into another group, which reaches `surfaces.onReorder` with the new `parentId`.
      */
     layout?: 'rows' | 'cards';
     /**
@@ -1319,7 +1676,7 @@ export interface DomView {
 export interface SplitView {
     kind: 'split';
     list: ItemsView;
-    detail: ItemsView | DomView | FormView | DiffView;
+    detail: ItemsView | DomView | FormView | DiffView | ReadView;
 }
 /** The kinds of field a `FormView` draws (Story 9.25). */
 export type FormFieldType = 'text' | 'longtext' | 'number' | 'date' | 'choice' | 'tags' | 'toggle' | 'document';
@@ -1351,6 +1708,11 @@ export interface FormField {
         label: string;
     }[];
     placeholder?: string;
+    /**
+     * Values offered as the writer types in a `text` or `tags` field. The field still takes any
+     * value. Added in 0.68.0.
+     */
+    suggestions?: string[];
 }
 /**
  * A form (Story 9.25): typed fields the kernel draws, so a plugin never draws its own inputs
@@ -1365,6 +1727,15 @@ export interface FormView {
     submitLabel?: string;
     /** A line above the fields. */
     note?: string;
+    /**
+     * A small button the kernel draws above the fields (Story 58.10), for something the whole form is
+     * about, such as "Edit in page" on a form of front matter. Pressing it reaches
+     * `api.surfaces.onAction(surfaceId, id)`. Added in 0.70.0.
+     */
+    noteAction?: {
+        id: string;
+        label: string;
+    };
 }
 /**
  * One piece of a `DiffView`: a `wordDiff` segment, with an optional `id` on the insert and
@@ -1391,8 +1762,40 @@ export interface DiffView {
 }
 /** What the writer chose on a change in a `DiffView`. */
 export type DiffAction = 'accept' | 'reject';
+/** One section of a `ReadView`. */
+export interface ReadSection {
+    /** Unique within the view; it reaches `surfaces.onOpen` when the writer opens the section. */
+    id: string;
+    /** A quiet heading above the section; clicking it opens the section. */
+    title?: string;
+    /** The section's text as markdown, drawn with the page's reading type. */
+    markdown: string;
+}
+/**
+ * A read-only view of markdown (Epic 46.2): sections drawn one after another in the page's
+ * reading type, the way Help is drawn, sanitized. A section's title is a quiet heading; clicking
+ * it, or double-clicking inside the section, reaches `api.surfaces.onOpen` with the section's
+ * `id`, so the plugin can open that file. There is no editing and there are no marks. Best in a
+ * wide modal surface (`side: "modal"`): a chapter, or the whole book, to read straight through.
+ * Up to 500 sections and 3 million characters in all; more is a bad view.
+ *
+ * @example
+ * ```ts
+ * api.surfaces.setView('my-plugin:read', {
+ *   kind: 'read',
+ *   sections: [
+ *     { id: 'one.md', title: 'The Crossing', markdown: 'The ferry was *late*.' },
+ *     { id: 'two.md', title: 'The Harbor', markdown: 'Rain on the quay.' }
+ *   ]
+ * })
+ * ```
+ */
+export interface ReadView {
+    kind: 'read';
+    sections: ReadSection[];
+}
 /** What a surface shows. */
-export type SurfaceView = ItemsView | DomView | SplitView | FormView | DiffView;
+export type SurfaceView = ItemsView | DomView | SplitView | FormView | DiffView | ReadView;
 /** A row open: the ID of the row the writer opened (Enter or click). */
 export type SurfaceOpenHandler = (itemId: string) => unknown;
 /**
@@ -1644,6 +2047,24 @@ export interface SurfacesApi {
      * ```
      */
     close(id: string): void;
+    /**
+     * An `AbortSignal` that aborts when the surface stops showing: the writer closes it, another
+     * surface takes its place, or the plugin calls `close`. Call it while the surface shows, and
+     * pass the signal to `api.providers.complete`/`stream` so a slow reply is cancelled (the call
+     * rejects with `canceled`) instead of reopening a window the writer closed. A surface that is
+     * not showing when asked returns a signal that is already aborted. Each call gives a fresh
+     * signal for the current showing. Added in 0.80.0.
+     *
+     * @example
+     * ```ts
+     * api.surfaces.onFormSubmit('my-plugin:ask', async () => {
+     *   const signal = api.surfaces.closeSignal('my-plugin:ask')
+     *   const reply = await api.providers.complete({ role: 'writing', messages: [] }, signal)
+     *   api.surfaces.setView('my-plugin:ask', { kind: 'form', fields: [], note: reply })
+     * })
+     * ```
+     */
+    closeSignal(id: string): AbortSignal;
 }
 /**
  * A palette provider contribution (FR-9, UX-DR15, AD-5): items listed when the writer deletes
@@ -1745,13 +2166,21 @@ export interface FrontmatterField {
      * writes it: Properties and opening a file never do. Epic 20.
      */
     default?: FrontmatterValue;
+    /**
+     * Values the Properties form offers as the writer types, set by a plugin with
+     * `api.workspace.setFieldSuggestions`. Set only by the host on `projectType()`; a declaration
+     * never carries it. Any value is still accepted. Added in 0.68.0.
+     */
+    suggestions?: string[];
 }
 /** A value a frontmatter field or a template's frontmatter can hold. */
 export type FrontmatterValue = string | number | boolean | string[];
 /**
  * A document a project type can make (Epic 20). `pattern` is the file name, ending in `.md`, with
  * `{{date:FORMAT}}` (tokens `YYYY`, `MM`, `DD`, `HH`, `mm`; anything else is literal) and
- * `{{title}}`. The same two variables work in `body` and in the frontmatter values.
+ * `{{title}}`, and `{{slug}}` (the title in lowercase, accents folded, other runs of characters as a
+ * single hyphen, at most 80 characters: `Café Notes!` is `cafe-notes`; added in 0.68.0). The same
+ * variables work in `body` and in the frontmatter values.
  */
 export interface DocumentTemplate {
     /** Unique within the type; a child type's template of the same ID replaces its parent's. */
@@ -1829,6 +2258,35 @@ export interface ProjectTypeContribution {
      * const transcripts: ProjectTypeChatTranscripts = { template: 'chat' }
      */
     chatTranscripts?: ProjectTypeChatTranscripts;
+    /**
+     * Files this type keeps from every model (Story 49.1): a document whose front matter has one of
+     * these key and value pairs (the value is a string or a list that contains it, ignoring case) is
+     * never read by the project chat, never found by its search, and never changed by its proposals;
+     * the chat names the key instead. The selection box is unchanged: it sends only what the writer
+     * selects. A child type adds to its parent's rules. Added in 0.66.0.
+     *
+     * @example
+     * // manifest.json, in a project type: { "id": "fiction/novel", "name": "Novel", "keepFromModels": [{ "key": "context", "values": ["never"] }] }
+     * const rules: ProjectTypeKeepRule[] = [{ key: 'context', values: ['never'] }]
+     */
+    keepFromModels?: ProjectTypeKeepRule[];
+}
+/** One front matter pair that keeps a file from models (Story 49.1). Added in 0.66.0. */
+export interface ProjectTypeKeepRule {
+    /**
+     * The front matter key, such as `context`.
+     *
+     * @example
+     * const key: string = 'context'
+     */
+    key: string;
+    /**
+     * The values that keep the file out, matched ignoring case.
+     *
+     * @example
+     * const values: string[] = ['never']
+     */
+    values: string[];
 }
 /** How a project type takes a saved chat as one of its documents (Epic 33). Added in 0.59.0. */
 export interface ProjectTypeChatTranscripts {
@@ -1844,7 +2302,8 @@ export interface ProjectTypeChatTranscripts {
 }
 /**
  * What fills each slot of a card in the Files panel (Story 29.4): the name of a front matter
- * field, or `@words` (the document's word count) in `tags`. At most three tags show.
+ * field, or `@words` (the document's word count) or `@modified` (its last-modified date, a short
+ * date in the writer's locale) in `tags`. At most three tags show.
  */
 export interface CardSlots {
     title?: string;
@@ -1893,6 +2352,13 @@ export interface ResolvedProjectType {
      * const takesChats = api.workspace.projectType()?.chatTranscripts != null
      */
     chatTranscripts?: ProjectTypeChatTranscripts | null;
+    /**
+     * The keep-from-models rules of the whole chain, merged. Set by the host. Added in 0.66.0.
+     *
+     * @example
+     * const kept = (api.workspace.projectType()?.keepFromModels ?? []).length > 0
+     */
+    keepFromModels?: ProjectTypeKeepRule[];
 }
 /** One way a document's frontmatter differs from a project type's schema. Advice, never a rule. */
 export interface FrontmatterAdvice {
@@ -2038,7 +2504,39 @@ export type PluginContributions = {
     imageDestination?: boolean;
     /** One Help chapter, a markdown file in the plugin's folder (Story 31.1). */
     help?: HelpContribution;
+    /** Story context for the selection box in one project type (Epic 46.3). */
+    promptContext?: PromptContextContribution;
+    /** Marks the plugin puts on the selection box's rewrite options, such as typical AI phrasing (Story 60.3). */
+    rewriteMarks?: RewriteMarksContribution;
+    /** Keys the plugin can use in a request but never read (Story 44.1, AD-11). */
+    secrets?: SecretContribution[];
+    /** Services the writer can sign in to through the browser; main keeps the tokens (0.78.0, AD-11). */
+    oauth?: OAuthContribution[];
+    /** Websites the plugin may open in a window of its own with `api.web.open` (0.82.0, AD-6). */
+    webSites?: WebSiteContribution[];
 } & Record<string, unknown>;
+/**
+ * The manifest's `speech` line (Epic 50, 66): what the plugin does with the speech engines.
+ * `reason` is one sentence (1 to 120 characters) the plugin's details page shows. `listens` (the
+ * default) turns the writer's voice into text through `api.speech.listen` and shows "Uses the
+ * microphone". `reads: true` (0.79.0) reads the document aloud through `api.speech.read`, and the
+ * page shows "Reads your writing aloud"; a plugin that only reads sets nothing else, because
+ * `listens` is then false unless it is stated. Either one makes the Speech page in Settings show
+ * while the plugin is on. Added in 0.67.0; `reads` and `listens` in 0.79.0.
+ *
+ * @example
+ * ```ts
+ * const reader: PluginSpeechDeclaration = { reason: 'To read your draft aloud.', reads: true }
+ * ```
+ */
+export interface PluginSpeechDeclaration {
+    /** One line, 1 to 120 characters. */
+    reason: string;
+    /** The plugin reads the document aloud with `api.speech.read` (0.79.0). */
+    reads?: boolean;
+    /** The plugin listens with `api.speech.listen`; true unless `reads` is set and this is not (0.79.0). */
+    listens?: boolean;
+}
 /** `manifest.json` (AD-5). */
 export interface PluginManifest {
     /** Lowercase-hyphen, e.g. `word-count`. */
@@ -2060,9 +2558,11 @@ export interface PluginManifest {
      * A project type (`<pluginId>/<typeId>`) the open project must have, or have a type that
      * `extends` it, for the plugin to be active (FR-38, AD-13). Elsewhere it stays inactive and
      * Settings says which type it needs. A loose file has no type, so such a plugin is inactive
-     * there; a plugin without this field works everywhere.
+     * there; a plugin without this field works everywhere. A list of 1 to 8 IDs means any one of
+     * them: the plugin is active when the open project is, or extends, any of the listed types
+     * (Added in 0.70.0).
      */
-    requiredProjectType?: string;
+    requiredProjectType?: string | string[];
     /**
      * One line (at most 160 characters) saying what the plugin or theme does; Settings > Plugins
      * and Browse show it under the name. Added in 0.58.0.
@@ -2083,6 +2583,81 @@ export interface PluginManifest {
      * `usesAI`, a tool sets `needsProvider`, or the plugin bundles skills, otherwise `none`.
      */
     ai?: PluginAiLevel;
+    /**
+     * Declares that the plugin listens to the writer through `api.speech`. `reason` is one sentence
+     * (1 to 120 characters) the plugin's details page shows beside "Uses the microphone". Without
+     * it, `api.speech.listen` rejects `plugin/undeclared-contribution`. Since 0.79.0 a plugin that
+     * reads the document aloud declares `reads: true` (see `PluginSpeechDeclaration`); either form
+     * makes the Speech page in Settings show while the plugin is on. Added in 0.67.0.
+     *
+     * @example
+     * // manifest.json: { "id": "speak", "speech": { "reason": "To turn what you say into text." } }
+     * const speech: PluginManifest['speech'] = { reason: 'To turn what you say into text.' }
+     */
+    speech?: PluginSpeechDeclaration;
+    /**
+     * Declares the programs the plugin runs through `api.programs` (up to 8). `name` is a bare
+     * program name (no path), `reason` one sentence (1 to 120 characters) the details page shows as
+     * "Runs <name> on this Mac: <reason>". A program not listed here rejects
+     * `plugin/undeclared-contribution`. Added in 0.68.0.
+     *
+     * @example
+     * // manifest.json: { "id": "git", "programs": [{ "name": "git", "reason": "To commit this project." }] }
+     * const programs: PluginManifest['programs'] = [{ name: 'git', reason: 'To commit this project.' }]
+     */
+    programs?: ProgramDeclaration[];
+    /**
+     * Declares file types the plugin makes into documents (up to 4). A file with a declared
+     * `extension` opens like a markdown file: plain text, saved by the same atomic write (line
+     * endings, BOM, and encoding kept), changed only through editor transactions while open,
+     * searched, and counted. Front matter and live preview do not apply to it. With the plugin
+     * switched off the file still opens, as plain text. `extension` is lowercase letters and digits
+     * (never `md`, `markdown`, an image, or a code or data type); `name` is a short label. Pair it
+     * with an editing mode that lists the extension in `extensions`. Added in 0.69.0. With
+     * `markdown: true` (0.72.0) the type opens as a markdown document instead: live preview, front
+     * matter, links, and the selection box all work, and the plugin's syntax contributions apply;
+     * with the plugin switched off it opens as plain text.
+     *
+     * @example
+     * // manifest.json: { "id": "script", "documentTypes": [{ "extension": "fountain", "name": "Screenplay" }] }
+     * const documentTypes: PluginManifest['documentTypes'] = [{ extension: 'fountain', name: 'Screenplay' }]
+     */
+    documentTypes?: DocumentTypeDeclaration[];
+    /**
+     * File kinds the plugin works with (up to 16 lowercase extensions, no dot): the Files panel
+     * lists files of these kinds while the plugin is switched on. `md`, `markdown`, and the image
+     * extensions are refused (always listed); data and document kinds such as `docx`, `csv`, `json`,
+     * `pdf`, and `epub` are allowed. A `documentTypes` extension counts without being repeated.
+     * Added in 0.76.0.
+     *
+     * @example
+     * // manifest.json: { "id": "docx-revisions", "fileKinds": ["docx"] }
+     * const fileKinds: PluginManifest['fileKinds'] = ['docx']
+     */
+    fileKinds?: string[];
+}
+/** One file type a plugin declares in its manifest (see `PluginManifest.documentTypes`). Added in 0.69.0. */
+export interface DocumentTypeDeclaration {
+    /** Lowercase letters and digits, 1 to 16, no dot; never `md`, `markdown`, an image, or code. */
+    extension: string;
+    /** A short label for the type (up to 40 characters), such as `Screenplay`. */
+    name: string;
+    /**
+     * True to open the type as a markdown document (live preview, front matter, links, selection
+     * box) while the declaring plugin is on; it opens as plain text while the plugin is off.
+     * Added in 0.72.0.
+     *
+     * @example
+     * const mdx: DocumentTypeDeclaration = { extension: 'mdx', name: 'MDX page', markdown: true }
+     */
+    markdown?: boolean;
+}
+/** One program a plugin declares in its manifest (see `PluginManifest.programs`). Added in 0.68.0. */
+export interface ProgramDeclaration {
+    /** A bare program name: lowercase letters, digits, `.`, `_`, `-`; no path. */
+    name: string;
+    /** One sentence (1 to 120 characters) saying why the plugin runs it. */
+    reason: string;
 }
 /** How much a plugin depends on an AI model (see `PluginManifest.ai`). */
 export type PluginAiLevel = 'none' | 'optional' | 'required';
@@ -2122,6 +2697,14 @@ export interface ToolContribution {
      * the `more` row when they are on). Default false.
      */
     canAskModel?: boolean;
+    /**
+     * Whether the kernel adds the project's rules files (AGENTS.md and CLAUDE.md, nearest folder
+     * first, for the writer's folders they said yes to) as a system message to every model call this
+     * tool's handler makes through `api.providers`. Default true; set `false` for a tool whose calls
+     * rules make no sense in (for example a pure grammar check). The handler never sees the rules
+     * text; the kernel adds it on the way out. Added in 0.80.0.
+     */
+    projectRules?: boolean;
 }
 /** What a tool handler receives; the fields it declared in `context` are present. */
 export interface ToolInput {
@@ -2262,6 +2845,29 @@ export interface EditorFindSnapshot {
     readOnly: boolean;
 }
 /**
+ * One sentence of the open document as a listener would hear it (Epic 66, Story 66.2): `from` and
+ * `to` are character offsets into the text `getText` returns, covering the sentence as written
+ * (markup and all); `text` is what is spoken, with emphasis marks, link addresses, footnote
+ * markers, comments, and code left out. `pause` says what follows it: `'sentence'` (a short beat),
+ * `'paragraph'` (a paragraph or list item ends) or `'heading'` (a heading ends).
+ */
+export interface ReadableSentence {
+    from: number;
+    to: number;
+    text: string;
+    pause: 'sentence' | 'paragraph' | 'heading';
+}
+/**
+ * One changed stretch of a document change: `from`..`to` is the replaced range in the text before
+ * the change, `inserted` the length of what took its place. A change lists its stretches sorted
+ * and apart, so a position maps through them in order (Epic 66, Story 66.2).
+ */
+export interface ChangedRange {
+    from: number;
+    to: number;
+    inserted: number;
+}
+/**
  * The kernel's only route to the editor (AD-18). The editor plugin registers a factory; the
  * kernel calls it once with the mount and talks to the result through these methods only.
  * Later stories add coordinates.
@@ -2279,6 +2885,17 @@ export interface EditorHost {
     replaceAllFind(text: string): void;
     /** Replaces the whole document with `text` (`\n` line endings) and resets undo history. */
     setDocument(text: string): void;
+    /**
+     * Draws the open document as plain text, with none of the markdown typing help: no list or
+     * paragraph Enter, no smart quotes or dash substitutions, no `[[` link completion, and no front
+     * matter. The kernel turns it on while a file of a plugin's `documentTypes` is open and off for
+     * markdown; a plugin's own editing mode adds what that file type needs. Optional: a host
+     * without it draws every document the same. Added in 0.69.0.
+     *
+     * @example
+     * host.setPlainText?.(true)
+     */
+    setPlainText?(on: boolean): void;
     getText(): string;
     getSelection(): EditorSelection;
     /**
@@ -2306,6 +2923,40 @@ export interface EditorHost {
     setHighlight(from: number, to: number): void;
     /** Removes the mark `setHighlight` made. */
     clearHighlight(): void;
+    /**
+     * The sentences of the document that overlap `from`..`to` (clamped), in order, as a listener
+     * would hear them (see `ReadableSentence`). The kernel's reader asks for them; a plugin has no
+     * use for it. Optional (API 0.79.0): a host without it cannot be read aloud.
+     *
+     * @example
+     * const sentences = host.readableSentences?.(0, host.getText().length) ?? []
+     * expect(Array.isArray(sentences)).toBe(true)
+     */
+    readableSentences?(from: number, to: number): ReadableSentence[];
+    /**
+     * Tints `range` as the sentence being read aloud and scrolls it into view, without moving the
+     * caret or the selection or touching the text and undo history. The tint follows edits. `null`
+     * removes it. Optional (API 0.79.0).
+     *
+     * @example
+     * host.setReading?.({ from: 0, to: 12 })
+     * host.setReading?.(null)
+     */
+    setReading?(range: {
+        from: number;
+        to: number;
+    } | null): void;
+    /**
+     * Fires after every document change from any source with where the text changed (see
+     * `ChangedRange`), so a position held across the change can follow it. Not fired by
+     * `setDocument`. Optional (API 0.79.0). The returned `Disposable` stops the listener when
+     * disposed.
+     *
+     * @example
+     * const sub = host.onChangedRanges?.((changes) => expect(changes.length > 0).toBe(true))
+     * sub?.dispose()
+     */
+    onChangedRanges?(listener: (changes: ChangedRange[]) => void): Disposable;
     /** Fires when the writer changes the text (typing, deleting, pasting). */
     onTyping(listener: () => void): Disposable;
     /**
@@ -2314,7 +2965,7 @@ export interface EditorHost {
      * applied result, and only while the page has focus. Optional: a host without it gives
      * `api.editor.onTyping` nothing.
      */
-    onKeystroke?(listener: (kind: TypingKind) => void): Disposable;
+    onKeystroke?(listener: (kind: TypingKind, detail: TypingDetail) => void): Disposable;
     /**
      * Fires after every document change from any source: typing, undo, paste, a plugin edit.
      * Not fired by `setDocument`. The kernel's autosave hangs off this (AD-8).
@@ -2373,6 +3024,25 @@ export interface EditorHost {
     setMarks(owner: string, setId: string, marks: Mark[]): void;
     /** Removes every mark of `owner`'s sets. */
     clearMarks(owner: string): void;
+    /**
+     * Draws a plugin's text styles over the real text (Story 53.3, AD-7): line layout (indent,
+     * width, alignment, typewriter face) and inline weight, capitals, and dimming from a closed
+     * vocabulary (see `TextStyle`). Setting a set replaces its previous styles, and an empty list
+     * clears it. The styles follow edits until the plugin sets them again; the text, selection,
+     * and undo history are untouched. `setDocument` drops every set. Optional (API 0.69.0): a host
+     * without it draws plain lines.
+     */
+    setTextStyles?(owner: string, setId: string, styles: TextStyle[]): void;
+    /** Removes every text style of `owner`'s sets. Optional like `setTextStyles`. */
+    clearTextStyles?(owner: string): void;
+    /**
+     * Hands the editor the hooks it asks while a plugin's own file type is open (Story 53.4): `key`
+     * when the writer presses Enter, Tab, or Shift-Tab (an answer is applied as one transaction and
+     * the key does nothing else) and `complete` after each change (an answer is drawn as a popup
+     * list under the caret, never as ghost text; Enter or Tab writes the chosen row, Esc closes
+     * it). `null` removes them. Optional (API 0.69.0): a host without it types as usual.
+     */
+    setInputHooks?(hooks: EditorInputHooks | null): void;
     /** Fires when the writer plainly clicks a mark: the caret still moves. */
     onMarkClick(listener: (owner: string, setId: string, markId: string) => void): Disposable;
     focus(): void;
@@ -2409,6 +3079,139 @@ export declare function checkMarks(raw: unknown, others?: number): {
     ok: false;
     message: string;
 };
+/** At most this many text styles per plugin, across all its sets (Story 53.3). */
+export declare const MAX_TEXT_STYLES = 20000;
+/** The longest text `api.editor.setStatus` shows, in characters (Story 53.5). */
+export declare const MAX_STATUS_LENGTH = 80;
+/**
+ * Cleans the text handed to `api.editor.setStatus`: one line, at most `MAX_STATUS_LENGTH` characters.
+ * @example
+ * ```ts
+ * console.log(cleanStatus('Page 3\nof 90')) // 'Page 3 of 90'
+ * console.log(cleanStatus(null) === '') // true
+ * ```
+ */
+export declare function cleanStatus(text: string | null | undefined): string;
+/**
+ * How the kernel draws a range of the open document (Story 53.3, API 0.69.0, AD-4, AD-7): a
+ * closed vocabulary, never CSS and never a color, so the host's look and the writer's theme stay
+ * in charge. `from` and `to` are character offsets into the text `api.editor.getText` returns.
+ * With `scope: 'line'` the style covers every whole line the range touches and may set `face`,
+ * `indent`, `width`, and `align`; with `scope: 'text'` (the default) it covers just the range.
+ * `weight`, `caps`, and `dim` work in both. `caps` draws lower case as capitals without changing
+ * the text.
+ */
+export interface TextStyle {
+    from: number;
+    to: number;
+    /** `line` styles whole lines; `text` (the default) only the range. */
+    scope?: 'line' | 'text';
+    /** Line only: `typewriter` draws the line in a Courier-style face (a screenplay page). */
+    face?: 'typewriter';
+    /** Line only: columns of space on the left, in characters of the line's face (0 to 120). */
+    indent?: number;
+    /** Line only: the line's text is at most this many characters wide after the indent (1 to 200); the block is centered on the page. */
+    width?: number;
+    /** Line only: where the text sits inside its width. */
+    align?: 'left' | 'center' | 'right';
+    weight?: 'bold';
+    caps?: boolean;
+    /** Draw the text in the muted color; `off-caret` only while the caret is not on the range's line, so it shows raw where the writer is typing. */
+    dim?: boolean | 'off-caret';
+}
+/**
+ * Checks the styles handed to `api.editor.setTextStyles` and copies them. `others` is how many
+ * styles the plugin's other sets already hold. Returns the styles, or a plain sentence saying why not.
+ *
+ * @internal
+ */
+export declare function checkTextStyles(raw: unknown, others?: number): {
+    ok: true;
+    styles: TextStyle[];
+} | {
+    ok: false;
+    message: string;
+};
+/** The keys a plugin's editing mode may answer (Story 53.4): `Enter`, `Tab`, and `Shift-Tab`. */
+export type EditorKey = 'Enter' | 'Tab' | 'Shift-Tab';
+/** What `api.editor.onKey` handlers are given: the key the writer pressed in the page. */
+export interface KeyEvent {
+    key: EditorKey;
+}
+/**
+ * What a key handler returns to take a key (Story 53.4, API 0.69.0, AD-8): the edit as data. The
+ * kernel applies `changes` (offsets into `getText`, sorted, not overlapping) as one editor
+ * transaction and puts the caret at `caret` (an offset in the text after the changes). Returning
+ * `null` leaves the key to its normal job.
+ */
+export interface KeyEdit {
+    changes: TextChange[];
+    caret?: number;
+}
+/** At most this many options in one completion list (Story 53.4). */
+export declare const MAX_COMPLETION_OPTIONS = 30;
+/** One row of the completion popup: what it shows and what it writes. */
+export interface CompletionOption {
+    /** The row's text; written when `insert` is not given. */
+    label: string;
+    /** A short muted note after the label, such as where a name comes from. */
+    detail?: string;
+    /** What replaces the typed text; the label when absent. */
+    insert?: string;
+}
+/** What `api.editor.onComplete` handlers are given: where the caret is (an offset into `getText`). */
+export interface CompleteEvent {
+    head: number;
+}
+/**
+ * The completion list a handler returns (Story 53.4, AD-4): `from` to the caret is the text the
+ * writer has typed, and choosing a row replaces it. The kernel draws the list as a popup under
+ * the caret, never as gray text in the line. Return `null` for no popup.
+ */
+export interface CompletionList {
+    from: number;
+    options: CompletionOption[];
+}
+/**
+ * Checks what a key handler returned and copies it, or returns null when it is not a valid edit
+ * for a text of `length` characters (a bad edit is ignored, never half applied).
+ *
+ * @internal
+ *
+ * @example
+ * ```ts
+ * const edit = checkKeyEdit({ changes: [{ from: 0, to: 0, text: 'x' }], caret: 1 }, 5)
+ * console.log(edit?.caret) // 1
+ * console.log(checkKeyEdit({ changes: [{ from: 0, to: 9, text: 'x' }] }, 5)) // null (out of range)
+ * ```
+ */
+export declare function checkKeyEdit(raw: unknown, length: number): KeyEdit | null;
+/**
+ * Checks what a completion handler returned and copies it: `from` must be a whole number from 0 to
+ * `head`, and there must be at least one option with a text label. At most `MAX_COMPLETION_OPTIONS`
+ * rows are kept. Returns null when it is not a usable list.
+ *
+ * @internal
+ *
+ * @example
+ * ```ts
+ * const list = checkCompletionList({ from: 2, options: [{ label: 'ANNA' }] }, 5)
+ * console.log(list?.options.length) // 1
+ * console.log(checkCompletionList({ from: 6, options: [{ label: 'ANNA' }] }, 5)) // null (starts after the caret)
+ * ```
+ */
+export declare function checkCompletionList(raw: unknown, head: number): CompletionList | null;
+/**
+ * What the kernel hands the editor to ask a plugin's editing mode (Story 53.4, AD-4, AD-8): the
+ * plugin answers with data, the editor applies and draws it. Keys are asked only while a file of a
+ * plugin's `documentTypes` is open; completion is asked in markdown too (Story 54.4).
+ */
+export interface EditorInputHooks {
+    /** The writer pressed `key`: an edit to apply as one transaction, or null for the key's normal job. */
+    key(key: EditorKey): KeyEdit | null;
+    /** The caret is at `head` after a change: a list for the popup, or null. */
+    complete(head: number): CompletionList | null;
+}
 export type EditorHostFactory = (mount: EditorMount) => EditorHost;
 /**
  * True for a source that names a remote resource: an `http:`/`https:` URL or a
@@ -2712,6 +3515,19 @@ export interface PluginApi {
          */
         getSelection(): EditorSelection | null;
         /**
+         * Places the caret (`from === to`) or selects `from`..`to` in the open document, clamped to
+         * the text, and scrolls it into view (`from` after `to` puts a caret at `to`). The selection pill does not rise (the move is not the
+         * writer's own selecting), and text and undo history are untouched. With no document open it
+         * does nothing. Reach the editor only through this call, never the page. Added in 0.80.0.
+         *
+         * @example
+         * ```ts
+         * const text = api.editor.getText() ?? ''
+         * api.editor.select(text.length, text.length)
+         * ```
+         */
+        select(from: number, to: number): void;
+        /**
          * Fires after any change to the open document's text (typing, undo, paste, a plugin's
          * edit), and when another document shows or none does, including the untitled page getting
          * its file (Story 2.11). It carries nothing: read `getText`, which may now be null. It
@@ -2732,12 +3548,16 @@ export interface PluginApi {
          *
          * @example
          * ```ts
-         * api.editor.onTyping((kind) => {
+         * api.editor.onTyping((kind, detail) => {
          *   if (kind === 'enter') api.sound.play('my-plugin:return')
+         *   else if (detail.nearLineEnd) api.sound.play('my-plugin:bell')
          * })
          * ```
+         *
+         * The second argument says whether the caret is near the end of its line on screen
+         * (`TypingDetail.nearLineEnd`, 0.65.0); a listener that takes one argument keeps working.
          */
-        onTyping(listener: (kind: TypingKind) => void): Disposable;
+        onTyping(listener: (kind: TypingKind, detail: TypingDetail) => void): Disposable;
         /**
          * Fires when the open document's main selection or caret moves, from any origin, while
          * `getSelection` would return non-null (Story 2.11). Disposed with the plugin; a throw fails
@@ -2786,6 +3606,83 @@ export interface PluginApi {
          */
         setMarks(setId: string, marks: Mark[]): void;
         /**
+         * Styles ranges of the open document (Story 53.3): the host-drawn way for a plugin's editing
+         * mode to give a file its own look, such as a screenplay page. Each `TextStyle` is a range
+         * (`from` and `to` offsets into the text `getText` returns) with a closed set of options:
+         * for whole lines (`scope: 'line'`) `face`, `indent`, `width`, and `align`, and for lines or
+         * text `weight`, `caps`, and `dim` (`'off-caret'` dims it only while the caret is not on its
+         * line). The plugin hands over data and the kernel draws it, never changing the text or the
+         * undo history; the styles follow the writer's edits until the plugin sets them again. Setting
+         * a set replaces its styles; `[]` clears it. They go when the document is closed or switched
+         * and when the plugin is turned off. A malformed set, or more than 20000 styles in all,
+         * throws `plugin/bad-text-styles` with a plain sentence.
+         *
+         * @example
+         * ```ts
+         * const text = api.editor.getText() ?? ''
+         * api.editor.setTextStyles('my-plugin:look', [
+         *   { from: 0, to: text.length, scope: 'line', face: 'typewriter', width: 60 },
+         *   { from: 0, to: Math.min(20, text.length), scope: 'line', weight: 'bold', caps: true }
+         * ])
+         * ```
+         */
+        setTextStyles(setId: string, styles: TextStyle[]): void;
+        /**
+         * Answers Enter, Tab, and Shift-Tab in the page (Story 53.4): the host-drawn way for a plugin's
+         * editing mode to type its own way, such as a screenplay's next element. The handler is called
+         * with the key while a file of a plugin's `documentTypes` is open, and returns the edit as
+         * data, `{ changes, caret }` with offsets into `getText`, or `null` to leave the key alone.
+         * The kernel checks it and applies it as one editor transaction (AD-8), so one undo step; a
+         * bad answer or a throw is ignored and the key does its normal job. The first live handler
+         * that answers wins, so check the open document is yours. Returns a Disposable.
+         *
+         * @example
+         * ```ts
+         * api.editor.onKey(({ key }) => {
+         *   const at = api.editor.getSelection()
+         *   if (key !== 'Tab' || at === null || at.from !== at.to) return null
+         *   return { changes: [{ from: at.from, to: at.to, text: '    ' }], caret: at.from + 4 }
+         * })
+         * ```
+         */
+        onKey(handler: (event: KeyEvent) => KeyEdit | null | undefined): Disposable;
+        /**
+         * Offers a completion popup in the page (Story 53.4): called after each change in the open
+         * document (a file of a plugin's `documentTypes` or a markdown note, so a handler checks the
+         * document is one it owns; markdown notes are asked since Story 54.4), with the caret offset, and returns a `CompletionList`
+         * (`from` where the typed text starts, and up to 30 `options`) or `null` for no popup. The
+         * kernel draws it under the caret (AD-4, never ghost text); Enter or Tab writes the chosen
+         * row in place of the text from `from` to the caret, Esc closes it. Keep it quick and
+         * synchronous; a throw or a bad list shows nothing. Returns a Disposable.
+         *
+         * @example
+         * ```ts
+         * api.editor.onComplete(({ head }) => {
+         *   const text = api.editor.getText() ?? ''
+         *   const start = text.lastIndexOf('\n', head - 1) + 1
+         *   const typed = text.slice(start, head)
+         *   if (typed.length < 2 || !'ANNA'.startsWith(typed.toUpperCase())) return null
+         *   return { from: start, options: [{ label: 'ANNA', detail: 'character' }] }
+         * })
+         * ```
+         */
+        onComplete(handler: (event: CompleteEvent) => CompletionList | null | undefined): Disposable;
+        /**
+         * Shows one short line of text, a readout such as "Page 12 of 104", in a faint, host-drawn spot
+         * at the foot of the page (Story 53.5): the kernel draws it, never a plugin, and it takes no
+         * clicks. `null` or an empty string clears it. Text is cut to `MAX_STATUS_LENGTH` characters
+         * and stripped of line breaks. It belongs to the open document: opening another document or
+         * switching project clears it, and so does turning the plugin off, so set it again on
+         * `document:opened`. When several plugins set one, the most recent shows.
+         *
+         * @example
+         * ```ts
+         * const words = (api.editor.getText() ?? '').split(/\s+/).filter(Boolean).length
+         * api.editor.setStatus(`${words} words`)
+         * ```
+         */
+        setStatus(text: string | null): void;
+        /**
          * Called with a mark's `id` when the writer clicks one of this plugin's marks in set
          * `setId`; the caret still moves. The plugin decides what to show.
          *
@@ -2810,9 +3707,9 @@ export interface PluginApi {
          * keeping line endings, BOM, and encoding, then `vault:saved` is emitted. If the file
          * changes between the read and the write, `fn` runs again (up to three tries). Returning
          * the same text writes nothing; line endings in the returned text are normalized to `\n`.
-         * Only markdown documents (`.md`, `.markdown`) can be processed. Rejects, carrying
+         * Only documents (`.md`, `.markdown`, and a file type a plugin declares in `documentTypes`) can be processed. Rejects, carrying
          * `pluginId`, with:
-         * - `vault/out-of-scope`: outside the project or loose folder, or not a markdown document;
+         * - `vault/out-of-scope`: outside the project or loose folder, or not a document;
          * - `vault/read-failed`: the file is missing or can't be read; `vault/write-failed`;
          * - `vault/read-only`: not UTF-8 (or UTF-16 with a BOM);
          * - `vault/changed`: still changing after three tries;
@@ -2832,7 +3729,7 @@ export interface PluginApi {
          * The text of the document at `path` as of its last save: what is on disk, with `\n`
          * endings, the same text a `vault:saved` event for that save carried (FR-55, AD-8). An open
          * document's unsaved edits are not in it. The Story 7.6 foundation for a history plugin
-         * that reads what each save wrote. Only markdown documents; rejects, carrying `pluginId`,
+         * that reads what each save wrote. Only documents (markdown, or a plugin's `documentTypes`); rejects, carrying `pluginId`,
          * with `vault/out-of-scope`, `vault/read-failed`, `vault/read-only` (not UTF-8, or UTF-16
          * without a BOM), or `plugin/unavailable`.
          *
@@ -2857,9 +3754,11 @@ export interface PluginApi {
         saveNow(): Promise<void>;
         /**
          * An image file's bytes, for an export that sends a chapter's pictures or a cover (Story
-         * 9.19). A `.docx` file's bytes are read the same way (Story 30.6). `path` is an API path inside the open project, or inside a loose file's own folder:
+         * 9.19). A `.docx` file's bytes are read the same way (Story 30.6), and so are an `.epub` (a zip)
+         * and a `.pdf`, which a program such as pandoc wrote into the project (Story 54.6). `path` is an API path inside the open project, or inside a loose file's own folder:
          * stricter than the page, which may show `../images/x.png` from outside it. Only the image
-         * types the editor draws (PNG, JPEG, GIF, WebP, SVG), whose bytes must really be an image,
+         * types the editor draws (PNG, JPEG, GIF, WebP, SVG), whose bytes must really be an image (or
+         * a real zip or PDF),
          * up to 100 MB. Anything else rejects `vault/out-of-scope` (or `vault/too-large`).
          *
          * @example
@@ -2869,6 +3768,39 @@ export interface PluginApi {
          * ```
          */
         readFile(path: string): Promise<Uint8Array>;
+        /**
+         * A small site file's text, for a plugin that reads a project's own configuration (Story
+         * 51.2): `_config.yml`, a data file, a layout. Only `.yml`, `.yaml`, `.json`, `.toml`, `.html`,
+         * `.htm`, `.liquid`, `.txt`, `.csv`, and `.xml` files (and, since 0.71.0, a bibliography: `.bib`, `.bibtex`, and `.csl`; and, since 0.72.0, a Docusaurus `sidebars.js`, `.ts`, `.cjs`, or `.mjs`, so a plugin can tell a hand-written sidebar from an autogenerated one, never written), at most 2 MiB, inside the project (or a
+         * loose file's own folder); read-only, with `\n` as read from disk and any byte-order mark
+         * dropped. A markdown document is read with `read`. Rejects `vault/out-of-scope` (outside, a
+         * link out, or another type), `vault/too-large`, or `vault/read-failed` (missing). Added in
+         * 0.68.0.
+         *
+         * @example
+         * ```ts
+         * const config = api.yaml.parse(await api.vault.readText('_config.yml'))
+         * ```
+         */
+        readText(path: string): Promise<string>;
+        /**
+         * Writes a small site file's text, for a plugin that edits a project's own configuration
+         * (Story 55.1): a Docusaurus `_category_.json`, a data file. The same types `readText` reads
+         * (`.yml`, `.yaml`, `.json`, `.toml`, `.html`, `.htm`, `.liquid`, `.txt`, `.csv`, `.xml`,
+         * `.bib`, `.bibtex`, `.csl`; never a markdown document, which `process` owns), at most 2 MiB,
+         * inside the project, in an existing folder, never under a dot-named folder. The text is
+         * written with `\n` line breaks and the file's own line endings, encoding, and byte-order
+         * mark are kept; a new file is UTF-8. The write is atomic and is one action the writer may be
+         * asked to allow. Rejects `vault/out-of-scope` (outside, a dot-named folder, or another
+         * type), `vault/too-large`, `vault/document-open` (the file is open in the editor, which owns
+         * it), `vault/read-only`, or `vault/write-failed`. Added in 0.72.0.
+         *
+         * @example
+         * ```ts
+         * await api.vault.writeText('docs/guide/_category_.json', JSON.stringify({ label: 'Guide', position: 2 }, null, 2))
+         * ```
+         */
+        writeText(path: string, text: string): Promise<void>;
         /**
          * Saves image bytes for the open document (FR-62, AD-14) and resolves to the markdown to
          * insert: `![alt](link)`. Main writes the file into the document's own folder, or the
@@ -2929,18 +3861,22 @@ export interface PluginApi {
         saveAttachment(bytes: Uint8Array, name: string): Promise<SavedAttachment>;
         /**
          * The open scope's documents and folders (FR-10, AD-14), read fresh from disk: every
-         * markdown file (`.md`, `.markdown`) and every folder holding one, dot-entries and
+         * markdown file (`.md`, `.markdown`) and every folder holding one (or a Docusaurus `_category_.json` or `_category_.yml`), dot-entries and
          * symlinks skipped, at most `MAX_VIEW_ITEMS` entries. A loose file's scope lists only that
          * file; with nothing open the list is empty. File contents are never read. Rejects, carrying
-         * `pluginId`, with `vault/read-failed` or `plugin/unavailable`.
+         * `pluginId`, with `vault/read-failed` or `plugin/unavailable`. With no `options` the list is
+         * markdown, images, and Word files, as before. `options.extensions` (0.76.0) lists exactly
+         * markdown, images, plugin-declared documents, and files of those extensions (Word files only
+         * when `docx` is named); `options.all` lists every file.
          *
          * @example
          * ```ts
          * const files = (await api.vault.list()).filter((e) => e.kind === 'file')
          * console.log(files.map((f) => f.path))
+         * const withCsv = await api.vault.list({ extensions: ['csv'] })
          * ```
          */
-        list(): Promise<VaultEntry[]>;
+        list(options?: VaultListOptions): Promise<VaultEntry[]>;
         /**
          * Creates a markdown document at `path` (an API path in the open project) holding `text`
          * (default empty) and emits `vault:created` (FR-10). Never replaces a file. Rejects,
@@ -3085,6 +4021,47 @@ export interface PluginApi {
          * ```
          */
         backlinks(path: string): Promise<string[]>;
+        /**
+         * The names in a project folder (files and folders; `''` is the root) in the project's own
+         * order (Epic 46): the names the writer ordered by hand first, in that order, then the rest
+         * by name with numbers compared as numbers. It is the same order the Files panel shows, so a
+         * plugin that lists chapters or scenes never keeps a second one. Resolves to by-name order in
+         * a loose file. Rejects `vault/out-of-scope` for a bad path, or `plugin/unavailable`.
+         *
+         * @example
+         * ```ts
+         * const names = await api.vault.order('Manuscript')
+         * console.log(`The first chapter is ${names[0]}`)
+         * ```
+         */
+        order(folder: string): Promise<string[]>;
+        /**
+         * Saves the project's order for a folder (Epic 46): `names` are the files and folders to rank
+         * first, in order; names left out follow by name, and an empty list clears the manual order.
+         * It is kept in `.veneer/order.json`, which syncs and goes into history with the manuscript,
+         * and follows renames, moves, and trashing. Emits `vault:order-changed`. Rejects
+         * `vault/no-project` in a loose file, `vault/out-of-scope` for a bad path, or
+         * `plugin/unavailable`.
+         *
+         * @example
+         * ```ts
+         * await api.vault.setOrder('Manuscript', ['The Crossing', 'The Harbor'])
+         * ```
+         */
+        setOrder(folder: string, names: string[]): Promise<void>;
+        /**
+         * Every folder's saved manual order, as a map from folder path (`''` for the root) to the
+         * names the writer ranked (Epic 46). Folders with no manual order are missing. Panels that
+         * show the order use this and `vault:order-changed`; a plugin that only lists a folder uses
+         * `order`. Resolves to `{}` in a loose file.
+         *
+         * @example
+         * ```ts
+         * const orders = await api.vault.orders()
+         * const hasManualOrder = (orders['Manuscript'] ?? []).length > 0
+         * ```
+         */
+        orders(): Promise<Record<string, string[]>>;
     };
     /** The project and open document, and opening another (FR-10, AD-14). */
     readonly workspace: WorkspaceApi;
@@ -3120,10 +4097,71 @@ export interface PluginApi {
      * ```
      */
     readonly plugins: PluginsApi;
+    /**
+     * Speech to text on this Mac (Epic 50): the kernel draws the listening state, asks for the model
+     * and the microphone, and hands the plugin only the words. The manifest must declare `speech`.
+     * Added in 0.67.0.
+     *
+     * @example
+     * ```ts
+     * const heard = await api.speech.listen()
+     * if (heard !== null) console.log(heard.text)
+     * ```
+     */
+    readonly speech: SpeechApi;
+    /**
+     * Run programs the writer has installed (Epic 51), with no shell, inside the project folder. The
+     * manifest must declare each program in `programs`. Added in 0.68.0.
+     *
+     * @example
+     * ```ts
+     * const { found } = await api.programs.available('git')
+     * if (found) console.log((await api.programs.run('git', ['status', '--short'])).stdout)
+     * ```
+     */
+    readonly programs: ProgramsApi;
+    /**
+     * Join a project's documents into one text in the order the Files panel shows, and write that
+     * text as a Word file (Epic 54). The compile every book plugin shares: Fiction's Export
+     * Manuscript, Nonfiction, and Pandoc Export all join the same way. Added in 0.71.0.
+     *
+     * @example
+     * ```ts
+     * const { markdown, parts } = await api.compile.join({ folders: ['Chapters'], headings: 'none' })
+     * console.log(`${parts.length} chapters, ${markdown.length} characters`)
+     * ```
+     */
+    readonly compile: CompileApi;
+    /**
+     * YAML for plugins that cannot import this module's `parseYaml` and `stringifyYaml`: the same
+     * functions. Added in 0.68.0.
+     *
+     * @example
+     * ```ts
+     * const data = api.yaml.parse('tags: [a, b]\n')
+     * ```
+     */
+    readonly yaml: YamlApi;
+    /**
+     * Markdown to safe HTML for plugins that cannot import this module's `renderMarkdownHtml`: the
+     * same function. Added in 0.74.0.
+     *
+     * @example
+     * ```ts
+     * const html = api.markdown.renderHtml('Hello *there*')
+     * ```
+     */
+    readonly markdown: MarkdownApi;
     /** The network, behind the writer's first-time consent (FR-51, AD-6). */
     readonly net: NetApi;
     /** Secret storage scoped to this plugin (Story 9.8, AD-11). */
     readonly secrets: SecretsApi;
+    /** Sign in to a service through the browser; the tokens stay in main (0.78.0, AD-11). */
+    readonly oauth: OAuthApi;
+    /** Open a website the manifest declares in a window of its own, on a login Veneer keeps (0.82.0). */
+    readonly web: WebApi;
+    /** Draw things to pictures in main, such as a markdown table (0.82.0). */
+    readonly render: RenderApi;
     /** Read-only folders the writer grants this plugin, outside the project (Story 27.1). */
     readonly sources: SourcesApi;
     /** Saving a produced file where the writer chooses (Story 9.8). */
@@ -3272,6 +4310,269 @@ export interface PluginsApi {
      */
     manifest(id: string): Promise<PluginManifest>;
 }
+/** Whether speech can run now (see `SpeechApi.status`). Added in 0.67.0. */
+export type SpeechStatus = 'ready' | 'needs-model' | 'unavailable';
+/** Options for `api.speech.listen`. Added in 0.67.0. */
+export interface SpeechListenOptions {
+    /** Aborting stops listening and resolves `listen` with `null`. */
+    signal?: AbortSignal;
+}
+/** What the writer said. Added in 0.67.0. */
+export interface SpeechResult {
+    /** The words, trimmed. Empty when the kernel heard nothing it could make into words. */
+    text: string;
+}
+/** Speech to text (Epic 50). The plugin never sees audio, the model, or the device. Added in 0.67.0. */
+export interface SpeechApi {
+    /**
+     * Whether speech can run now: `ready`, `needs-model` (the first `listen` downloads the model
+     * after asking the writer), or `unavailable` (no speech build for this computer). Rejects
+     * `plugin/undeclared-contribution` when the manifest has no `speech`. Added in 0.67.0.
+     *
+     * @example
+     * ```ts
+     * const status = await api.speech.status()
+     * if (status === 'unavailable') api.notify({ message: 'Speech is not available on this computer.' })
+     * ```
+     */
+    status(): Promise<SpeechStatus>;
+    /**
+     * Listens once. The kernel asks for the model and the microphone if needed, draws the listening
+     * chip, and resolves with the words when the writer finishes, or `null` when the writer (or
+     * `options.signal`) cancels. Rejects with a code from `SPEECH_ERROR`. Added in 0.67.0.
+     *
+     * @example
+     * ```ts
+     * const heard = await api.speech.listen()
+     * if (heard !== null && heard.text !== '') await api.editor.edit({ from: 0, to: 0, text: heard.text })
+     * ```
+     */
+    listen(options?: SpeechListenOptions): Promise<SpeechResult | null>;
+    /**
+     * Reads the open document aloud from the writer's caret to the end, or only the selection. The
+     * kernel draws the highlight and the small player, speaks with the writer's reading voice, and
+     * follows edits as they type. The plugin gets a handle and a status, never the audio or the
+     * sentences. A reading voice that sends text to another service asks the writer first (FR-18);
+     * the plugin cannot skip that question, and a "no" resolves `null`. Resolves `null` too when
+     * there was nothing to read, so `null` means only that nothing is being read. Starting a read stops one already under way. Needs the manifest's
+     * `speech.reads`; otherwise rejects `plugin/undeclared-contribution`. Added in 0.79.0.
+     *
+     * @example
+     * ```ts
+     * const read = await api.speech.read({ from: 'caret' })
+     * if (read === null) api.notify({ message: 'Nothing is being read.' })
+     * ```
+     */
+    read(options: SpeechReadOptions): Promise<SpeechReadHandle | null>;
+    /**
+     * Whether a read is under way, paused, or none, and its speed. It answers for any read in the
+     * window, including one the writer started another way. Needs the manifest's `speech.reads`.
+     * Added in 0.79.0.
+     *
+     * @example
+     * ```ts
+     * const status = await api.speech.readStatus()
+     * if (status.state === 'idle') await api.speech.read({ from: 'caret' })
+     * ```
+     */
+    readStatus(): Promise<SpeechReadStatus>;
+    /**
+     * Calls `handler` whenever the read changes between idle, reading, and paused, or its speed
+     * changes. Dispose it to stop. Needs the manifest's `speech.reads`. Added in 0.79.0.
+     *
+     * @example
+     * ```ts
+     * api.speech.onReadChanged((status) => {
+     *   if (status.state === 'idle') api.notify({ message: 'Finished reading.' })
+     * })
+     * ```
+     */
+    onReadChanged(handler: (status: SpeechReadStatus) => void): Disposable;
+}
+/** What `api.speech.read` reads. Added in 0.79.0. */
+export interface SpeechReadOptions {
+    /** `caret`: from the sentence at the caret to the end of the document. `selection`: only the selection. */
+    from: 'caret' | 'selection';
+}
+/** Where a read is (`api.speech.readStatus`). Added in 0.79.0. */
+export interface SpeechReadStatus {
+    /** `idle` (no read), `reading`, or `paused`. */
+    state: 'idle' | 'reading' | 'paused';
+    /** The playback speed, 1 being normal. */
+    speed: number;
+}
+/**
+ * Controls the read `api.speech.read` started. Once that read has ended, or another read has taken
+ * its place, every method does nothing. Added in 0.79.0.
+ *
+ * @example
+ * ```ts
+ * const read = await api.speech.read({ from: 'selection' })
+ * read?.setSpeed(1.25)
+ * ```
+ */
+export interface SpeechReadHandle {
+    /** Ends the read. */
+    stop(): void;
+    /** Pauses where it is. */
+    pause(): void;
+    /** Carries on after a pause. */
+    resume(): void;
+    /** Goes back one sentence. */
+    back(): void;
+    /** Skips to the next sentence. */
+    forward(): void;
+    /** Sets the playback speed (0.5 to 2; the kernel keeps it in range). */
+    setSpeed(speed: number): void;
+    /** Resolves when this read ends, by finishing, `stop`, or being replaced. Never rejects. */
+    readonly ended: Promise<void>;
+}
+/** Error codes `api.speech` rejects with (Epic 50). Added in 0.67.0. */
+export declare const SPEECH_ERROR: {
+    /** Another listening session is open in this window. */
+    readonly busy: "speech/busy";
+    /** The writer or the system did not allow the microphone. */
+    readonly permissionDenied: "speech/permission-denied";
+    /** No input device was found. */
+    readonly noMicrophone: "speech/no-microphone";
+    /** The model is not downloaded and the writer chose not to download it. */
+    readonly modelMissing: "speech/model-missing";
+    /** The model failed while turning the audio into text. */
+    readonly failed: "speech/failed";
+    /** Speech has no build for this computer. */
+    readonly unavailable: "speech/unavailable";
+};
+/** Whether a declared program is installed (see `ProgramsApi.available`). Added in 0.68.0. */
+export interface ProgramAvailability {
+    /** True when the program was found on this Mac. */
+    found: boolean;
+    /** Where it was found. */
+    path?: string;
+    /** The first line of `<name> --version`, when it printed one. */
+    version?: string;
+}
+/** Markdown to HTML (`api.markdown`). Added in 0.74.0. */
+export interface MarkdownApi {
+    /**
+     * Renders markdown to HTML, the same as `renderMarkdownHtml`: raw HTML in the text is escaped
+     * and a link or image with a script-like address is dropped to its text.
+     *
+     * @example
+     * ```ts
+     * const html = api.markdown.renderHtml('# Issue 4\n\n- one\n- two\n')
+     * ```
+     */
+    renderHtml(markdown: string, options?: RenderMarkdownHtmlOptions): string;
+}
+/** YAML reading and writing (`api.yaml`). Added in 0.68.0. */
+export interface YamlApi {
+    /**
+     * Parses YAML text to plain values, the same as `parseYaml`. Bad YAML rejects `yaml/invalid`
+     * with the line in the message.
+     *
+     * @example
+     * ```ts
+     * const config = api.yaml.parse('title: Blog\n') as { title: string }
+     * ```
+     */
+    parse(text: string): unknown;
+    /**
+     * Writes a plain value as YAML text, the same as `stringifyYaml`.
+     *
+     * @example
+     * ```ts
+     * const text = api.yaml.stringify({ tags: ['a', 'b'] })
+     * ```
+     */
+    stringify(value: unknown): string;
+}
+/** Options for `api.programs.run`. Added in 0.68.0. */
+export interface ProgramRunOptions {
+    /** A folder inside the project, relative to the project root. Default: the project root. */
+    cwd?: string;
+    /** Text written to the program's standard input. */
+    input?: string;
+    /** How long it may run, in milliseconds. Default 30,000; at most 120,000. */
+    timeoutMs?: number;
+    /** Aborting stops the program and rejects `program/failed`. */
+    signal?: AbortSignal;
+}
+/** What a program printed and how it ended. Added in 0.68.0. */
+export interface ProgramResult {
+    /** The exit code (a non-zero code resolves; it does not reject). */
+    code: number;
+    /** Standard output, as UTF-8 text. */
+    stdout: string;
+    /** Standard error, as UTF-8 text. */
+    stderr: string;
+}
+/** Programs the writer has installed (Epic 51). Added in 0.68.0. */
+export interface ProgramsApi {
+    /**
+     * Whether a declared program is installed, where, and its version. Rejects
+     * `plugin/undeclared-contribution` when the manifest does not declare it. Added in 0.68.0.
+     *
+     * @example
+     * ```ts
+     * const git = await api.programs.available('git')
+     * if (!git.found) api.notify({ message: 'Git is not installed.' })
+     * ```
+     */
+    available(name: string): Promise<ProgramAvailability>;
+    /**
+     * Runs a declared program with `args` (no shell) in the project folder and resolves with its
+     * exit code and output. Rejects with a code from `PROGRAM_ERROR`, or
+     * `plugin/undeclared-contribution` when the manifest does not declare it. Added in 0.68.0.
+     *
+     * @example
+     * ```ts
+     * const result = await api.programs.run('git', ['rev-parse', '--abbrev-ref', 'HEAD'])
+     * console.log(result.code === 0 ? result.stdout.trim() : result.stderr)
+     * ```
+     */
+    run(name: string, args: string[], options?: ProgramRunOptions): Promise<ProgramResult>;
+}
+/** `api.compile`: the shared join-in-order compile and the Word writer. Added in 0.71.0. */
+export interface CompileApi {
+    /**
+     * Reads the documents of `folders` (each in Files-panel order, so a manual order counts) and
+     * `files`, and joins them into one markdown text. Rejects `compile/bad-options` with nothing
+     * to join or over `MAX_COMPILE_DOCUMENTS`, and `vault/read-failed` for a file it cannot read.
+     *
+     * @example
+     * ```ts
+     * const book = await api.compile.join({ folders: ['Manuscript'], separator: '* * *' })
+     * console.log(book.parts.map((p) => p.title))
+     * ```
+     */
+    join(options: CompileJoinOptions): Promise<CompileJoinResult>;
+    /**
+     * The bytes of a simple Word document for `markdown` (see `markdownToDocx`), ready for
+     * `api.export.saveAs`.
+     *
+     * @example
+     * ```ts
+     * const bytes = api.compile.toDocx('# One\n\nHello.\n', { title: 'My Book' })
+     * await api.export.saveAs({ suggestedName: 'My Book.docx', data: bytes })
+     * ```
+     */
+    toDocx(markdown: string, options?: CompileDocxOptions): Uint8Array;
+}
+/** Error codes `api.programs` rejects with (Epic 51). Added in 0.68.0. */
+export declare const PROGRAM_ERROR: {
+    /** The program is not installed on this Mac. */
+    readonly notFound: "program/not-found";
+    /** It ran longer than `timeoutMs` and was stopped. */
+    readonly timedOut: "program/timed-out";
+    /** Its output was over 8 MiB. */
+    readonly tooLarge: "program/too-large";
+    /** `cwd` is outside the project folder. */
+    readonly outOfScope: "program/out-of-scope";
+    /** It could not be started, or the call was aborted. */
+    readonly failed: "program/failed";
+    /** There is no project folder open to run it in. */
+    readonly noProject: "program/no-project";
+};
 /** The project chat (Epic 33). Added in 0.59.0. */
 export interface ChatApi {
     /**
@@ -3341,6 +4642,47 @@ export interface AiApi {
      */
     onModelTool(id: string, handler: ModelToolHandler): Disposable;
     /**
+     * Adds this plugin's project-type context to a plain-words request in the selection box (Epic
+     * 46.3, 0.64.0). The manifest names the type in `contributes.promptContext`; when the open
+     * project is that type, or one that extends it, and the writer sends a request, the kernel
+     * calls the handler with the open file's path and the selection and waits at most
+     * `PROMPT_CONTEXT_TIMEOUT_MS` (no answer in time means none, and the request goes without it).
+     * The handler returns the context as `text` and a list of `items` (what it holds and how many
+     * words, which the box's context line counts and opens to), or `null` for none. Only one
+     * plugin's context is used: the one whose type is nearest in the open type's chain, the first
+     * enabled on a tie. Text tools get nothing new. Rejects `plugin/undeclared-contribution` when
+     * the manifest has no `promptContext`. The subscription ends when you dispose it or the plugin unloads. Logs never hold the context text.
+     * @example
+     * ```ts
+     * api.ai.onPromptContext(({ path }) => {
+     *   if (!path.startsWith('Manuscript/')) return null
+     *   return { text: 'The story is set in 1920s Paris.', items: [{ label: 'Setting', words: 6 }] }
+     * })
+     * ```
+     */
+    onPromptContext(handler: PromptContextHandler): Disposable;
+    /**
+     * Marks words in each rewrite option the selection box offers (Story 60.3, 0.76.0), such as
+     * typical AI phrasing. The manifest declares `contributes.rewriteMarks` (one per plugin, with a
+     * `label`); when a rewrite finishes, the kernel calls the handler once per option with the
+     * option's `text` and the writer's `original` selection, and waits at most
+     * `PROMPT_CONTEXT_TIMEOUT_MS` for all of them (no answer in time means no marks). Return the
+     * marks as offsets into `text`, each with a short `note` (at most `MAX_REWRITE_MARK_NOTE`
+     * characters). The kernel draws a wavy underline, and only where the mark covers words the
+     * rewrite added, so a phrase the writer already had is never flagged. It runs whether AI
+     * features are on or off, and a mark only explains: nothing is rewritten for the writer. Rejects
+     * `plugin/undeclared-contribution` when the manifest has no `rewriteMarks`. The subscription
+     * ends when you dispose it or the plugin unloads. Logs never hold the text.
+     * @example
+     * ```ts
+     * api.ai.onRewriteMarks(({ text }) => {
+     *   const at = text.indexOf('delve')
+     *   return at === -1 ? [] : [{ from: at, to: at + 5, note: 'Stock word' }]
+     * })
+     * ```
+     */
+    onRewriteMarks(handler: RewriteMarksHandler): Disposable;
+    /**
      * Says what a model tool will reach right now, for the writer's permission question: the card
      * asks "Let the model use <plugin>: <tool name>?" and adds "It would search <detail>." Keep it
      * a short phrase such as `your Obsidian vault and Joplin`; more than 120 characters or a line
@@ -3357,6 +4699,63 @@ export interface AiApi {
 export declare const MAX_MODEL_TOOL_RESULT: number;
 /** The most model-tool calls one ask may make. */
 export declare const MAX_MODEL_TOOL_CALLS = 5;
+/**
+ * `contributes.promptContext` (Epic 46.3, AD-5): the project type whose open projects get this
+ * plugin's context in the selection box. `projectType` is a full type ID (`<pluginId>/<typeId>`),
+ * which the open project's type must be or extend. Example:
+ * `"promptContext": { "projectType": "fiction/novel" }`.
+ */
+export interface PromptContextContribution {
+    projectType: string;
+}
+/** What the kernel asks `onPromptContext`: the open file and the selection (null: a caret). */
+export interface PromptContextRequest {
+    path: string;
+    selection: {
+        from: number;
+        to: number;
+        text: string;
+    } | null;
+}
+/** One line of what a plugin's prompt context holds, for the context line to count and list. */
+export interface PromptContextItem {
+    label: string;
+    words: number;
+    /** A short note, such as "earliest synopses left out". */
+    note?: string;
+}
+/** A plugin's prompt context: text for the model, and the list of what it holds. */
+export interface PromptContext {
+    text: string;
+    items: PromptContextItem[];
+}
+/** Answers the kernel's ask for story context; `null` means none for this file. */
+export type PromptContextHandler = (request: PromptContextRequest) => PromptContext | null | Promise<PromptContext | null>;
+/** How long the kernel waits for a `PromptContextHandler` before sending without it (ms). */
+export declare const PROMPT_CONTEXT_TIMEOUT_MS = 1500;
+/**
+ * `contributes.rewriteMarks` (Story 60.3, AD-5): the plugin marks words in the selection box's
+ * rewrite options. `label` names the mark in plain words (1 to 40 characters), for example
+ * `"rewriteMarks": { "label": "Typical AI phrasing" }`. One per plugin.
+ */
+export interface RewriteMarksContribution {
+    label: string;
+}
+/** What the kernel asks `onRewriteMarks`: one option's text and the selected text it rewrites. */
+export interface RewriteMarksRequest {
+    text: string;
+    original: string;
+}
+/** One marked stretch of an option: offsets into the option text, and why. */
+export interface RewriteMark {
+    from: number;
+    to: number;
+    note: string;
+}
+/** Answers the kernel's ask for marks on one rewrite option. */
+export type RewriteMarksHandler = (request: RewriteMarksRequest) => RewriteMark[] | Promise<RewriteMark[]>;
+/** The longest `RewriteMark.note` kept (longer is cut). */
+export declare const MAX_REWRITE_MARK_NOTE = 60;
 /** A model tool's argument values: what the model sent for the declared parameters. */
 export type ModelToolArgs = Record<string, string | number>;
 /** The answer to the model's call, as text. */
@@ -3538,7 +4937,10 @@ export interface PluginImages {
  * a plugin gets text or a `VeneerError` and never a key, a URL, or the provider list. Only a
  * plugin whose manifest declares a tool with `needsProvider` or `canAskModel` may call it
  * (`plugin/undeclared-contribution` otherwise). Failures reject with `offline`, `auth`,
- * `rate-limit`, `server`, `timeout`, or `canceled`, and a sentence naming the provider.
+ * `rate-limit`, `server`, `timeout`, or `canceled`, and a sentence naming the provider. While a
+ * tool's handler runs for the selection box, the kernel adds the project's rules files as a system
+ * message to these calls (unless the tool declares `projectRules: false`); the plugin never sees
+ * them (0.80.0).
  */
 export interface ProvidersApi {
     /**
@@ -3604,6 +5006,12 @@ export interface NetForm {
 }
 /** What `api.net.permission` answers for one address (Epic 41). */
 export type NetPermission = 'allowed' | 'ask' | 'declined' | 'blocked';
+/**
+ * What `api.net.requestAccess` answers for one address: a `NetPermission`, or `unresolved` (the
+ * address's name leads nowhere) or `offline` (this computer has no connection, so nothing could
+ * be told). Added in 0.73.0.
+ */
+export type NetAccess = NetPermission | 'unresolved' | 'offline';
 /** A request for `api.net.fetch` (FR-51, AD-6). */
 export interface NetRequest {
     /** An `http:` or `https:` address with no username or password. */
@@ -3622,6 +5030,44 @@ export interface NetRequest {
      * (`NetResponse.data`, up to `MAX_NET_BYTES`, for a downloaded file).
      */
     as?: 'text' | 'bytes';
+    /**
+     * Headers whose value is a sealed secret (`contributes.secrets`, Story 44.1): header name to
+     * `{ secret, prefix? }`. Main reads the key and sets the header to `prefix + key` as it sends,
+     * so the plugin never holds the key. The address must be `https:` and its host (after any
+     * redirect too) one the secret lists in `hosts`, or the call rejects `net/secret-host` and
+     * nothing is sent. A secret with no stored value rejects `secrets/missing`. A header may not
+     * be in both `headers` and `secretHeaders`.
+     *
+     * `basic: true` (0.77.0) sends `Basic ` plus the base64 of the stored value instead, for a key
+     * stored as `user:password` (a `form: 'basic'` secret); it may not be combined with `prefix`.
+     * A secret with `writerHost` goes only to the site address the writer typed with it.
+     *
+     * `{ oauth: name }` (0.78.0) sends `Bearer ` plus the access token of a service declared in
+     * `contributes.oauth` and signed in with `api.oauth.signIn`, only to that service's `hosts`
+     * (redirects too). Main refreshes the token when it is about to expire, and once more when the
+     * service answers 401. A service the writer has not signed in to rejects `oauth/signed-out` and
+     * nothing is sent. It may not be combined with `secret`, `prefix`, or `basic`.
+     *
+     * `token: 'ghost-admin'` (0.83.0) on a key entry sends `prefix` plus a short-lived signed token
+     * main makes from the stored value (a Ghost Admin API key, `id:secret`) for every request and
+     * redirect, instead of the key itself. A stored value that is not such a key rejects
+     * `secrets/invalid` and nothing is sent. It may not be combined with `basic` or `oauth`, and
+     * no other token name is accepted (`net/invalid`).
+     */
+    secretHeaders?: Record<string, SecretHeaderUse>;
+    /**
+     * What to do with a redirect: `follow` (the default; up to five hops, each checked) or `manual`,
+     * which hands a 3xx answer back as it is, with its `location` header, so the plugin can follow
+     * the chain itself and report it (a link checker). Each hop the plugin then fetches is checked
+     * like any request, including the local-address block. Added in 0.73.0.
+     *
+     * @example
+     * ```ts
+     * const hop = await api.net.fetch({ url: 'http://example.com/old', method: 'HEAD', redirect: 'manual' })
+     * if (hop.status >= 300 && hop.status < 400) console.log('moved to', hop.headers['location'])
+     * ```
+     */
+    redirect?: 'follow' | 'manual';
 }
 /** What `api.net.fetch` resolves with: any status, since a 404 is an answer, not a failure. */
 export interface NetResponse {
@@ -3635,7 +5081,31 @@ export interface NetResponse {
     data?: Uint8Array;
     /** True when the body was cut off at the limit. */
     truncated: boolean;
+    /**
+     * The address the answer came from: the request's own address, or the last one after redirects
+     * were followed. Added in 0.73.0.
+     *
+     * @example
+     * ```ts
+     * const response = await api.net.fetch({ url: 'http://example.com/old' })
+     * if (response.redirected) console.log('now lives at', response.url)
+     * ```
+     */
+    url: string;
+    /**
+     * True when one or more redirects were followed to reach `url`. Always false with
+     * `redirect: 'manual'`. Added in 0.73.0.
+     *
+     * @example
+     * ```ts
+     * const response = await api.net.fetch({ url: 'http://example.com/old' })
+     * console.log(response.redirected ? 'moved' : 'in place')
+     * ```
+     */
+    redirected: boolean;
 }
+/** The most addresses one `api.net.requestAccess` call may ask about. Added in 0.73.0. */
+export declare const MAX_NET_ACCESS_URLS = 200;
 /**
  * The network (FR-51, AD-6). Plugins never reach the network themselves: the renderer is
  * sandboxed, and this is main's proxied fetch. A tool marked `readOnly` is refused
@@ -3647,7 +5117,8 @@ export interface NetResponse {
  * network are refused (`net/blocked`), and so is a redirect to one, unless the writer has allowed
  * that address for this plugin in Settings > Plugins. Bodies may be text, bytes, or a multipart
  * form, and an answer may be read as bytes (see `NetRequest`). Failures reject with `offline`,
- * `timeout`, `canceled`, `net/blocked`, `net/invalid`, or `net/too-large`, and a plain sentence.
+ * `timeout`, `canceled`, `net/blocked`, `net/invalid`, `net/secret-host`, `secrets/missing`, or
+ * `net/too-large`, and a plain sentence.
  */
 export interface NetApi {
     /**
@@ -3663,6 +5134,29 @@ export interface NetApi {
      * ```
      */
     permission(url: string): Promise<NetPermission>;
+    /**
+     * Asks the writer once for every address in `urls` that is not decided yet, so a link checker
+     * with 30 links on 30 sites asks one question, not 30. From a command or an event the question
+     * is a notice ("<Plugin> wants to visit 23 sites, <reason>. Allow it?", with the list of sites
+     * shown on request); in a tool run the tool's own network question covers it. `reason` is a
+     * short phrase (up to 120 characters) that finishes "wants to visit N sites, ...", for example
+     * `to check they work`. The answer is kept per address, as the single-address question keeps
+     * it, so allowed addresses fetch without asking. Resolves to one answer per entry of `urls`, in
+     * order: `allowed`, `declined` (the writer said no), `blocked` (an address on this computer
+     * or its local network the writer has not allowed in Settings > Plugins, or not a web
+     * address), `unresolved` (the address's name leads nowhere), or `offline` (this computer has no
+     * connection, so no name could be looked up). In a tool run the tool's own question covers it
+     * and nothing is remembered, as with `fetch`. Rejects `net/invalid` for more than `MAX_NET_ACCESS_URLS` addresses, or `plugin/unavailable`. Added in
+     * 0.73.0.
+     *
+     * @example
+     * ```ts
+     * const answers = await api.net.requestAccess(['https://example.com/a', 'https://other.org/b'], 'to check they work')
+     * const checkable = answers.filter((answer) => answer === 'allowed').length
+     * const offline = answers.includes('offline')
+     * ```
+     */
+    requestAccess(urls: string[], reason: string): Promise<NetAccess[]>;
     /**
      * One request, answered in full.
      * @example
@@ -3774,10 +5268,40 @@ export declare const STORAGE_ERROR: {
     readonly keychain: "secrets/keychain-unavailable";
     /** A name or value `api.secrets` can't hold. */
     readonly badSecret: "secrets/invalid";
+    /** `get` or `set` on a sealed secret: only the writer's key prompt stores one, and none is read. */
+    readonly sealed: "secrets/sealed";
+    /** A `secretHeaders` entry names a secret with no stored value. */
+    readonly missing: "secrets/missing";
+    /** A `secretHeaders` request's address (or a redirect's) is not one of the secret's `hosts`. */
+    readonly secretHost: "net/secret-host";
+    /** `api.oauth` named a service the manifest does not declare (0.78.0). */
+    readonly oauthUnknown: "oauth/unknown";
+    /** A sign-in is needed, with no client stored yet (0.78.0). */
+    readonly oauthNeedsClient: "oauth/needs-client";
+    /** A request used an `oauth` header for a service the writer is not signed in to (0.78.0). */
+    readonly oauthSignedOut: "oauth/signed-out";
+    /** The sign-in failed; the message names the service's error code, never a token (0.78.0). */
+    readonly oauthFailed: "oauth/failed";
     /** The bytes to save are over `MAX_NET_BYTES`. */
     readonly tooLarge: "export/too-large";
     /** The writer chose a place, but writing the file there failed. */
     readonly writeFailed: "export/write-failed";
+    /** `exportPdf` was given a request it cannot draw (not HTML, a bad font path, or too large). */
+    readonly badPdf: "export/bad-pdf";
+};
+/** One `secretHeaders` entry (a stored key, or 0.78.0 a signed-in service): see `NetRequest.secretHeaders`. */
+export type SecretHeaderUse = {
+    secret: string;
+    prefix?: string;
+    basic?: true;
+    token?: 'ghost-admin';
+    oauth?: undefined;
+} | {
+    oauth: string;
+    secret?: undefined;
+    prefix?: undefined;
+    basic?: undefined;
+    token?: undefined;
 };
 /**
  * Secret storage for a plugin (Story 9.8, AD-11): a service token, an API key. Values live in the
@@ -3787,7 +5311,7 @@ export declare const STORAGE_ERROR: {
  */
 export interface SecretsApi {
     /**
-     * The secret stored under `name`, or null.
+     * The secret stored under `name`, or null. Rejects `secrets/sealed` for a sealed secret.
      *
      * @example
      * ```ts
@@ -3816,6 +5340,219 @@ export interface SecretsApi {
      * ```
      */
     delete(name: string): Promise<void>;
+    /**
+     * Whether a value is stored under `name`, sealed or not, without reading it.
+     *
+     * @example
+     * ```ts
+     * if (!(await api.secrets.has('service-key'))) console.log('No key yet')
+     * ```
+     */
+    has(name: string): Promise<boolean>;
+    /**
+     * Asks the writer for a sealed secret in a small window the app draws (the secret's label and
+     * description, a masked field, Save and Cancel). The value goes straight to main and the plugin
+     * never sees it. Resolves true when a value was saved, false when the writer cancelled. Rejects
+     * `secrets/invalid` for a name the manifest does not seal.
+     *
+     * @example
+     * ```ts
+     * const saved = await api.secrets.prompt('service-key')
+     * if (saved) console.log('Key stored; use it with secretHeaders')
+     * ```
+     */
+    prompt(name: string): Promise<boolean>;
+    /**
+     * The site address (a bare host name such as `example.com`) the writer typed with a
+     * `writerHost` secret (0.77.0), so the plugin knows where to send its requests; the key itself
+     * stays in main. Null without a stored key, or for a secret without `writerHost`. The host is
+     * not secret.
+     *
+     * @example
+     * ```ts
+     * const host = await api.secrets.host('site-key')
+     * if (host !== null) console.log(`Sending to https://${host}/api`)
+     * ```
+     */
+    host(name: string): Promise<string | null>;
+}
+/**
+ * One `contributes.secrets` entry (Story 44.1, AD-5, AD-11): a key the plugin can use but never
+ * read. `name` follows the `api.secrets` name rule; `label` is what the key field says; `hosts`
+ * are the exact host names (no wildcard, port, or path; one to ten) the key may be sent to.
+ * Example: `{ "name": "service-key", "label": "Service API key", "hosts": ["api.example.com"] }`.
+ */
+export interface SecretContribution {
+    name: string;
+    label: string;
+    /** The exact hosts the key may go to. Absent when `writerHost` is true (the writer names it). */
+    hosts?: string[];
+    /**
+     * 0.77.0: the key belongs to the writer's own site, whose address is unknown when the manifest
+     * is written (a self-hosted blog). `hosts` must then be left out: the key prompt asks for the
+     * site address (https only) above the key, main stores it beside the key, and that host is
+     * the key's only host. Read it with `api.secrets.host`.
+     */
+    writerHost?: true;
+    /**
+     * 0.77.0: `'basic'` makes the key prompt ask for a user name and a password in two fields;
+     * main stores them as `user:password`, for `secretHeaders` with `basic: true`.
+     */
+    form?: 'basic';
+    description?: string;
+}
+/**
+ * One `contributes.oauth` entry (0.78.0, AD-5, AD-11): a service the writer signs in to through
+ * their system browser with an OAuth 2 desktop flow (a loopback redirect and PKCE), using the
+ * writer's own client. One to three per plugin. `name` follows the `api.secrets` name rule;
+ * `label` is what the writer sees; `authorizeUrl`, `tokenUrl`, and `revokeUrl` are https;
+ * `scopes` is one to ten scope strings; `hosts` is one to ten exact host names the access token
+ * may be sent to (see `NetRequest.secretHeaders`); `setupHelp` is a Help anchor the client prompt
+ * links to for the steps to make a client.
+ */
+export interface OAuthContribution {
+    name: string;
+    label: string;
+    authorizeUrl: string;
+    tokenUrl: string;
+    revokeUrl?: string;
+    scopes: string[];
+    hosts: string[];
+    setupHelp?: string;
+}
+/** What `api.oauth.status` says about a service. */
+export type OAuthStatus = 'needs-client' | 'signed-out' | 'signed-in';
+/** Options for `api.oauth.signIn`. */
+export interface OAuthSignInOptions {
+    /** Ask for the client ID and secret again, replacing the stored client (and signing out). */
+    newClient?: boolean;
+}
+/**
+ * Sign in to a service declared in `contributes.oauth` (0.78.0, AD-6, AD-11). Veneer runs the
+ * whole flow in main: the system browser opens the consent page, main receives the code on a
+ * loopback port, checks `state` and PKCE, and keeps the tokens sealed in the system keychain.
+ * The plugin never sees a token, a client secret, or a code; it sends requests with an `oauth`
+ * entry in `NetRequest.secretHeaders`. Removing the plugin removes its sign-ins.
+ */
+export interface OAuthApi {
+    /**
+     * Signs in to `name`. With no client stored (or `newClient`), Veneer first asks the writer for
+     * the client ID and secret in its own prompt. Resolves true when signed in, false when the
+     * writer cancels or does not finish within five minutes. Rejects `oauth/unknown` for a name the
+     * manifest does not declare, and `oauth/failed` (the service's error code, never a token) when
+     * the service refuses.
+     *
+     * @example
+     * ```ts
+     * if (await api.oauth.signIn('google')) console.log('Signed in to Google')
+     * ```
+     */
+    signIn(name: string, options?: OAuthSignInOptions): Promise<boolean>;
+    /**
+     * Whether the writer has stored a client for `name` and is signed in.
+     *
+     * @example
+     * ```ts
+     * const status = await api.oauth.status('google')
+     * if (status !== 'signed-in') console.log('Sign in first')
+     * ```
+     */
+    status(name: string): Promise<OAuthStatus>;
+    /**
+     * Signs out: the tokens are deleted (and revoked at the service when the manifest gives a
+     * `revokeUrl`). The stored client stays.
+     *
+     * @example
+     * ```ts
+     * await api.oauth.signOut('google')
+     * ```
+     */
+    signOut(name: string): Promise<void>;
+}
+/**
+ * One `contributes.webSites` entry (0.82.0, AD-5, AD-6): a website the plugin may open in a window
+ * of its own. `id` is lowercase-hyphen; `name` is what the writer sees; `domains` is one to ten
+ * plain host names (no scheme, port, or path) the window may visit, each with its subdomains;
+ * `start` is the https address the window opens on and must be on one of the domains. The writer
+ * sees the list in the plugin's details. Anything else a page links to opens in the system browser.
+ */
+export interface WebSiteContribution {
+    id: string;
+    name: string;
+    domains: string[];
+    start: string;
+}
+/** Why an `api.web` or `api.render` call was refused. */
+export declare const WEB_ERROR: {
+    /** The site is not one the plugin's manifest declares in `contributes.webSites`. */
+    readonly undeclaredSite: "web/undeclared-site";
+    /** The address is not on one of the site's declared domains (or is not https). */
+    readonly undeclaredDomain: "web/undeclared-domain";
+    /** The window could not be opened. */
+    readonly failed: "web/failed";
+};
+/** Why `api.render.tableToPng` refused. */
+export declare const RENDER_ERROR: {
+    /** The text is not one markdown table, or is too large. */
+    readonly badTable: "render/bad-table";
+    /** The picture could not be drawn. */
+    readonly failed: "render/failed";
+};
+/** The most characters of markdown `api.render.tableToPng` takes. */
+export declare const MAX_TABLE_CHARS = 100000;
+/**
+ * A website in a window of its own, on a login Veneer keeps (0.82.0, AD-6, AD-11). The site runs
+ * with no Node, no preload, and no way to reach Veneer; it has its own store per plugin and site,
+ * so the writer signs in once by hand and stays signed in across restarts, and Settings has a
+ * Sign out for it. The window carries a slim bar with Back, Reload, and a box to paste a sign-in
+ * link. The plugin never sees a cookie or the page.
+ */
+export interface WebApi {
+    /**
+     * Opens the declared site's window, or brings it forward when it is open. With `url`, the window
+     * goes there (it must be https on one of the site's `domains`); without, it stays where it is, or
+     * opens on `start`. Rejects `web/undeclared-site` or `web/undeclared-domain`.
+     *
+     * @example
+     * ```ts
+     * // The manifest declares: "webSites": [{ "id": "medium", "name": "Medium", "domains": ["medium.com"], "start": "https://medium.com/" }]
+     * await api.web.open('medium', 'https://medium.com/new-story')
+     * ```
+     */
+    open(siteId: string, url?: string): Promise<void>;
+}
+/** Options for `api.render.tableToPng`. */
+export interface TableToPngOptions {
+    /** Pixels per CSS pixel; 2 (the default) is sharp on a retina screen. */
+    scale?: 1 | 2;
+}
+/** What `api.render.tableToPng` draws. */
+export interface TableImage {
+    /** The picture, as PNG bytes. */
+    png: Uint8Array;
+    /** The picture's size in pixels. */
+    width: number;
+    height: number;
+    /** The table as plain text (cells joined with " | ", rows with ". "), for the picture's alt text. */
+    alt: string;
+}
+/**
+ * Pictures drawn in main (0.82.0, AD-6). The plugin gets bytes and saves them itself with
+ * `api.vault`, so the one-writer rule holds.
+ */
+export interface RenderApi {
+    /**
+     * Draws one markdown table as a PNG in a plain light style, offscreen. Cell markdown is shown as
+     * plain text. Rejects `render/bad-table` for text that is not one table.
+     *
+     * @example
+     * ```ts
+     * const table = await api.render.tableToPng('| Plan | Price |\n| --- | --- |\n| Free | $0 |')
+     * const saved = await api.vault.saveImage(table.png, 'plans-table.png')
+     * console.log(saved.link, table.alt)
+     * ```
+     */
+    tableToPng(markdownTable: string, options?: TableToPngOptions): Promise<TableImage>;
 }
 /** A file for the writer to save with `api.export.saveAs` (Story 9.8). */
 export interface ExportFile {
@@ -3853,6 +5590,52 @@ export interface ExportApi {
         saved: boolean;
         name?: string;
     }>;
+    /**
+     * Draws a PDF from HTML and CSS the plugin built and saves it where the writer chooses (Story
+     * 53.8, AD-6). Main renders the page in a hidden window with scripts off and no network, so
+     * only the markup, the CSS, and the fonts the request names can draw; the writer picks the
+     * place in a save dialog and the plugin never learns a path. Resolves `{ saved: false }` when
+     * the writer cancels. Rejects `export/too-large`, `export/write-failed`, or `export/bad-pdf`.
+     *
+     * @example
+     * ```ts
+     * const result = await api.export.exportPdf({
+     *   html: '<div class="page"><p>FADE IN:</p></div>',
+     *   css: '.page { font-family: "Courier Prime", Courier, monospace; font-size: 12pt }',
+     *   pageSize: 'letter',
+     *   suggestedName: 'My Script.pdf'
+     * })
+     * if (result.saved) console.log(`Saved ${result.name}`)
+     * ```
+     */
+    exportPdf(request: PdfExport): Promise<{
+        saved: boolean;
+        name?: string;
+    }>;
+}
+/** The most HTML, CSS, and font bytes one `api.export.exportPdf` call takes. */
+export declare const MAX_PDF_BYTES: number;
+/** A font file inside the calling plugin's own folder, loaded for a PDF under `family`. */
+export interface PdfFont {
+    /** The CSS family name the request's CSS uses. */
+    family: string;
+    /** A `.woff2`, `.woff`, `.ttf`, or `.otf` path inside the plugin's package, e.g. `fonts/mono.woff2`. */
+    path: string;
+    weight?: number | string;
+    style?: 'normal' | 'italic';
+}
+/** A PDF for the writer to save with `api.export.exportPdf` (Story 53.8). */
+export interface PdfExport {
+    /** The page's body markup. Scripts, frames, forms, and anything that reaches the network are dropped. */
+    html: string;
+    /** Style rules for it; `@page` is set by `pageSize` (margins are 0, so lay the paper out yourself). */
+    css?: string;
+    /** The paper: US Letter or A4. */
+    pageSize: 'letter' | 'a4';
+    /** The name offered in the dialog, e.g. `My Script.pdf`. */
+    suggestedName: string;
+    /** Fonts from the plugin's package; no other font file loads. */
+    fonts?: PdfFont[];
 }
 /** Why an `api.clipboard` call was refused. */
 export declare const CLIPBOARD_ERROR: {
@@ -3893,7 +5676,10 @@ export interface SoundOptions {
     /** 0 to 1, default 1; multiplied by the writer's "Sound volume" setting. */
     volume?: number;
 }
-/** The most sounds one plugin may have playing at once; the oldest is cut (Story 28.2). */
+/**
+ * The most one-shot sounds one plugin may have playing at once; the oldest is cut (Story 28.2).
+ * A plugin's loops are kept apart from this count (Story 48.5).
+ */
 export declare const MAX_PLUGIN_SOUNDS = 8;
 /**
  * Sounds a plugin bundles, played by the kernel (Story 28.2). The files come from the plugin's
@@ -3934,6 +5720,41 @@ export interface PageLook {
 }
 /** What a writer's keystroke in the page was, for `api.editor.onTyping` (Story 28.3). */
 export type TypingKind = 'char' | 'enter' | 'delete';
+/**
+ * How many character widths from the right edge of the text column the caret may sit for
+ * `TypingDetail.nearLineEnd` to be true (Story 48.4, 0.65.0): where a typewriter's bell rings.
+ *
+ * @example
+ * ```ts
+ * // The host decides; a plugin only reads the flag. This is the distance it uses.
+ * const margin = NEAR_LINE_END_CHARS * 10 // pixels, for a 10px-wide character
+ * ```
+ */
+export declare const NEAR_LINE_END_CHARS = 8;
+/**
+ * What the host knows about a keystroke beyond its kind, the second argument of an
+ * `api.editor.onTyping` listener (Story 48.4, 0.65.0). Never carries text.
+ *
+ * @example
+ * ```ts
+ * // Ring a bell once per line: again only after the caret has left the line end.
+ * let rang = false
+ * api.editor.onTyping((kind, detail) => {
+ *   if (kind !== 'char') return
+ *   if (detail.nearLineEnd && !rang) api.sound.play('my-plugin:bell')
+ *   rang = detail.nearLineEnd
+ * })
+ * ```
+ */
+export interface TypingDetail {
+    /**
+     * True for a `char` keystroke after which the caret sits within `NEAR_LINE_END_CHARS` character
+     * widths of the right edge of the text column on its visual line (a soft-wrapped line counts as
+     * the line it shows on). Always false for `enter` and `delete`, and for a host that cannot
+     * measure.
+     */
+    nearLineEnd: boolean;
+}
 /**
  * The system clipboard (Story 11.2, AD-6). Main reads and writes it; a plugin never touches the
  * clipboard itself.
@@ -4281,6 +6102,8 @@ export declare const PLUGIN_ERROR: {
     readonly badItems: "plugin/bad-items";
     /** `api.editor.setMarks` got malformed marks or more than `MAX_MARKS`; the message says which. */
     readonly badMarks: "plugin/bad-marks";
+    /** `api.editor.setTextStyles` got malformed styles or more than `MAX_TEXT_STYLES`; the message says which. */
+    readonly badTextStyles: "plugin/bad-text-styles";
     /** `runTool` named a tool no live plugin declares. */
     readonly unknownTool: "plugin/unknown-tool";
     /** A tool handler returned something that isn't a `ToolResult`. */
@@ -4330,10 +6153,14 @@ export declare const WORKSPACE_ERROR: {
     readonly badLook: "workspace/bad-look";
     /** `createFromTemplate` got a `pattern` that is not a safe `.md` name pattern (0.55.0). */
     readonly badPattern: "workspace/bad-pattern";
+    /** `setFieldSuggestions` got something that is not a short list of short strings (0.68.0). */
+    readonly badSuggestions: "workspace/bad-suggestions";
 };
 /** Vault error codes a plugin can see from `api.vault` (AD-6, AD-8). */
 export declare const VAULT_ERROR: {
     readonly outOfScope: "vault/out-of-scope";
+    /** `setOrder` in a loose file: there is no project to keep an order in (Epic 46). */
+    readonly noProject: "vault/no-project";
     readonly readFailed: "vault/read-failed";
     readonly writeFailed: "vault/write-failed";
     readonly unknownDocument: "vault/unknown-document";

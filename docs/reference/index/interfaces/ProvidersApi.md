@@ -1,12 +1,15 @@
 # Interface: ProvidersApi
 
-Defined in: [index.ts:4486](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4486)
+Defined in: [index.ts:6507](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L6507)
 
 The writer's models (FR-34, AD-11). Requests go to the default provider through the kernel;
 a plugin gets text or a `VeneerError` and never a key, a URL, or the provider list. Only a
 plugin whose manifest declares a tool with `needsProvider` or `canAskModel` may call it
 (`plugin/undeclared-contribution` otherwise). Failures reject with `offline`, `auth`,
-`rate-limit`, `server`, `timeout`, or `canceled`, and a sentence naming the provider.
+`rate-limit`, `server`, `timeout`, or `canceled`, and a sentence naming the provider. While a
+tool's handler runs for the selection box, the kernel adds the project's rules files as a system
+message to these calls (unless the tool declares `projectRules: false`); the plugin never sees
+them (0.80.0).
 
 ## Methods
 
@@ -14,7 +17,7 @@ plugin whose manifest declares a tool with `needsProvider` or `canAskModel` may 
 
 > **complete**(`request`, `signal?`): `Promise`\<`string`\>
 
-Defined in: [index.ts:4496](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4496)
+Defined in: [index.ts:6517](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L6517)
 
 The whole reply.
 
@@ -46,7 +49,7 @@ const reply = await api.providers.complete({
 
 > **stream**(`request`, `onText`, `signal?`): `Promise`\<`void`\>
 
-Defined in: [index.ts:4508](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4508)
+Defined in: [index.ts:6529](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L6529)
 
 Calls `onText` with each piece as it arrives, in order, then resolves.
 
@@ -84,7 +87,7 @@ await api.providers.stream(
 
 > **image**(`request`, `signal?`): `Promise`\<[`PluginImages`](PluginImages.md)\>
 
-Defined in: [index.ts:4528](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4528)
+Defined in: [index.ts:6549](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L6549)
 
 Makes pictures with the writer's Images provider (Settings > Providers > Images; the key
 never leaves the app). Rejects `provider/none` when no image provider is set up, `ai/off`

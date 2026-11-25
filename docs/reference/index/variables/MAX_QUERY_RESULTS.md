@@ -2,6 +2,6 @@
 
 > `const` **MAX\_QUERY\_RESULTS**: `2000` = `2000`
 
-Defined in: [index.ts:267](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L267)
+Defined in: [index.ts:317](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L317)
 
 `api.vault.query` answers with at most this many documents; `limit` is capped here.

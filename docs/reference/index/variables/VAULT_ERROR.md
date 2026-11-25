@@ -2,7 +2,7 @@
 
 > `const` **VAULT\_ERROR**: `object`
 
-Defined in: [index.ts:5618](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L5618)
+Defined in: [index.ts:8162](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L8162)
 
 Vault error codes a plugin can see from `api.vault` (AD-6, AD-8).
 
@@ -11,6 +11,12 @@ Vault error codes a plugin can see from `api.vault` (AD-6, AD-8).
 ### outOfScope
 
 > `readonly` **outOfScope**: `"vault/out-of-scope"` = `'vault/out-of-scope'`
+
+### noProject
+
+> `readonly` **noProject**: `"vault/no-project"` = `'vault/no-project'`
+
+`setOrder` in a loose file: there is no project to keep an order in (Epic 46).
 
 ### readFailed
 

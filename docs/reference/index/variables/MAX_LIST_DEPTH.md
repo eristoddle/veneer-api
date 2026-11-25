@@ -2,6 +2,6 @@
 
 > `const` **MAX\_LIST\_DEPTH**: `5` = `5`
 
-Defined in: [index.ts:1846](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1846)
+Defined in: [index.ts:2664](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2664)
 
 The deepest `ViewItem.depth` a list row can take (six heading levels: 0 to 5).

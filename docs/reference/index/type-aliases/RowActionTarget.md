@@ -2,6 +2,6 @@
 
 > **RowActionTarget** = [`RowKind`](RowKind.md) \| `"root"`
 
-Defined in: [index.ts:1684](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1684)
+Defined in: [index.ts:2454](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2454)
 
 Where a row action applies: a kind of row, or `root`, the view's empty space.

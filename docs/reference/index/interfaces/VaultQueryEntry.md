@@ -1,6 +1,6 @@
 # Interface: VaultQueryEntry
 
-Defined in: [index.ts:290](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L290)
+Defined in: [index.ts:340](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L340)
 
 One document the index answered with.
 
@@ -10,7 +10,7 @@ One document the index answered with.
 
 > **path**: `string`
 
-Defined in: [index.ts:292](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L292)
+Defined in: [index.ts:342](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L342)
 
 The document's API path.
 
@@ -20,7 +20,7 @@ The document's API path.
 
 > **frontmatter**: `Record`\<`string`, `unknown`\>
 
-Defined in: [index.ts:294](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L294)
+Defined in: [index.ts:344](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L344)
 
 Its YAML frontmatter as an object; empty without one.
 
@@ -30,7 +30,7 @@ Its YAML frontmatter as an object; empty without one.
 
 > **tags**: `string`[]
 
-Defined in: [index.ts:296](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L296)
+Defined in: [index.ts:346](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L346)
 
 Its tags, without the `#`.
 
@@ -40,6 +40,16 @@ Its tags, without the `#`.
 
 > **links**: `string`[]
 
-Defined in: [index.ts:298](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L298)
+Defined in: [index.ts:348](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L348)
 
 The API paths its relative links and images point to, each once.
+
+***
+
+### modified?
+
+> `optional` **modified?**: `number`
+
+Defined in: [index.ts:350](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L350)
+
+When the file was last modified, in milliseconds since the epoch; absent when unknown.

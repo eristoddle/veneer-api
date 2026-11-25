@@ -7,7 +7,7 @@
   "id": "word-goals",
   "name": "Word Goals",
   "version": "1.0.0",
-  "apiVersion": "^0.61.0",
+  "apiVersion": "^0.83.0",
   "main": "index.js",
   "contributes": {
     "commands": [{ "id": "word-goals:show", "title": "Show Word Goals" }],
@@ -42,8 +42,12 @@
 | `activationEvents` | Events that wake you before first use, e.g. `["vault:saved"]`. |
 | `needs` | Capabilities you say you use (shown to the writer as your word, not verified). |
 | `ai` | `"none"`, `"optional"`, or `"required"`: how much you depend on an AI model; see [AI features](#ai-features-the-writers-switch). |
-| `requiredProjectType` | A project type ID the open project must have; see [project types](project-types.md). |
+| `requiredProjectType` | A project type ID the open project must have, or a list of up to 8 IDs of which any one will do (a list is new in 0.70.0); see [project types](project-types.md). |
 | `description` | One line (at most 160 characters) shown under your name in Settings > Plugins and Browse (API 0.58.0). |
+| `speech` | `{ "reason": "...", "reads": true }`: one sentence (at most 120 characters) saying why you listen or read aloud. Needed to use `api.speech`; the details page shows it as "Uses the microphone" (API 0.67.0). Add `"reads": true` for a plugin that reads the document aloud with `api.speech.read` (API 0.79.0); such a plugin does not listen unless it also says `"listens": true`, and the Speech page in Settings shows while either kind is on. |
+| `programs` | `[{ "name": "git", "reason": "..." }]`: up to 8 programs the plugin runs with `api.programs`. `name` is a bare program name (no path), `reason` one sentence (at most 120 characters); the details page shows each as "Runs git on this Mac: ..." (API 0.68.0). |
+| `fileKinds` | `["docx"]`: 1 to 16 lowercase extensions (no dot) of files the plugin works with. The Files panel lists files of these kinds while the plugin is on. `md`, `markdown`, and images are refused (always listed); `docx`, `csv`, `json`, `pdf`, and `epub` are allowed. A `documentTypes` extension counts without being repeated. Added in 0.76.0. |
+| `documentTypes` | `[{ "extension": "fountain", "name": "Screenplay" }]`: up to 4 file types the plugin makes into documents. The file is plain text, saved and searched like markdown, with no front matter or live preview. Pair it with an editing mode that lists the extension in `extensions`, which applies to those files only. Added in 0.69.0. |
 
 ## Contributions
 
@@ -55,11 +59,12 @@ Contribution IDs are `<pluginId>:<name>`: `word-goals:show`. Each ID is declared
 - **`surfaces`**: `{ id, title, icon, side?, scope?, rowActions? }`: a side panel the kernel draws from data you hand over; see [views](views.md). `icon` is a Lucide icon name; `side` is `"left"` or `"right"`; leave it out and give `scope` (`"project"` opens left, `"file"` opens right), see [Which side](views.md#which-side).
 - **`topBarButtons`**: `{ id, title, icon, surface | command }`: a button the writer may turn on. It targets exactly one surface or command that you declare, and stays hidden until turned on.
 - **`rowActions`**: `{ surface, id, title, input, appliesTo, key?, prompt?, verb? }`: right-click items you add to a surface another plugin owns, such as the Files panel (`surface: "files:tree"`). `input` is `"confirm"` or `"none"` (runs at once). The items show after the owner's, and you handle them with `api.surfaces.onRowAction(surface, handler)`; the handler gets the row's ID (for the Files panel, the project-relative path). Turning your plugin off removes them.
+- **`rewriteMarks`**: `{ "label": "Typical AI phrasing" }` (label 1 to 40 characters; one per plugin): the plugin marks words in the selection box's rewrite options with `api.ai.onRewriteMarks`. See the "Marks on options" section of [Tools and results](tools-and-results.md).
 - **`imageDestination`**: `true`: the plugin chooses where pasted and dropped images are saved, with `api.vault.onImageDestination`. It is asked with the document, the file name, and whether a site root is set; it returns `{ folder, base: 'project' | 'site' }` or `undefined` for the default. See `shelf/plugins/image-year-folder`.
 - **`help`** (API 0.57.0): `{ "file": "HELP.md", "title": "My plugin" }`: your plugin's chapter in the in-app Help. `file` is a markdown file in your plugin folder (no leading `/`, no `..`, ending in `.md`); `title` defaults to your plugin's `name`. Veneer reads it only when the writer opens the chapter, so no plugin code runs and it works for a plugin that never activated. The chapter is listed under **Core plugins** or **Plugins**, found in the palette as "Help: <title>", and linked from your plugin's Settings page. A link `[New note](command:my-plugin:new-note)` renders as a button that closes Help and runs that command, with its current key after it; a command that is unknown or off shows as plain text. Only `command:` and `https:` links are live; the chapter is text only (no image paths). A theme-only package may declare it too.
 - **`paletteProviders`**: `{ id, title }`: a list of items you feed to the palette; see [views](views.md).
 - **`editingModes`, `editorHost`**: for plugins that supply the editor or an editing mode. Advanced; see `api.editor`.
-- **`syntax`**: `{ id, kind, pattern, end?, hide?, token?, look?, render?, callout? }`: markup the editor draws for you (a `#tag`, a `%%comment%%`, `$math$`), with no code needed for plain styling. `kind` is `inline`, `line`, or `block` (a block gives `pattern` for its opening line and `end` for its closing line). `pattern` is a JavaScript regular expression source (the kernel sets the flags, and a pattern that does not compile or backtracks badly is dropped with a notice). `hide` lists capture groups to hide off the caret; `token` is a `--vn-*` or your own `--vnp-*` color; `look` is `chip`, `faint`, or `superscript`. Add `render: true` and answer `api.editor.onRenderSyntax(id, handler)` with a text, sanitized HTML or SVG, or project image view that replaces the match off the caret (`api.editor.onSyntaxClick` handles a click on it). Code, front matter, HTML, and link addresses are never matched. Declare `activationEvents: ["app:started"]` so the plugin is loaded before the page is drawn.
+- **`syntax`**: `{ id, kind, pattern, end?, hide?, token?, look?, render?, callout?, inHtml?, tint? }`: markup the editor draws for you (a `#tag`, a `%%comment%%`, `$math$`), with no code needed for plain styling. `kind` is `inline`, `line`, or `block` (a block gives `pattern` for its opening line and `end` for its closing line). `pattern` is a JavaScript regular expression source (the kernel sets the flags, and a pattern that does not compile or backtracks badly is dropped with a notice). `hide` lists capture groups to hide off the caret; `token` is a `--vn-*` or your own `--vnp-*` color; `look` is `chip`, `faint`, or `superscript`. Add `render: true` and answer `api.editor.onRenderSyntax(id, handler)` with a text, sanitized HTML or SVG, or project image view that replaces the match off the caret (`api.editor.onSyntaxClick` handles a click on it). Code, front matter, HTML comments, and link addresses are never matched, and HTML is matched only by an `inline` or `line` entry that sets `inHtml: true` (for JSX tags in an MDX page); where it matches, the core stops drawing that HTML as a widget and your dress shows on the source. `tint` (on a `block`, a `--vn-kind-*` color, no `token`, `look`, `render`, or `hide`) washes every line of the block like a callout, while the lines inside still match your other entries. Declare `activationEvents: ["app:started"]` so the plugin is loaded before the page is drawn.
 - **`projectTypes`**: see [project types](project-types.md).
 - **`colors`**: your own color tokens, `--vnp-<pluginId>-<id>`, each with a light and dark default; see [colors and tokens](color-tokens.md).
 - **`themes`**: a light and dark pair of color values; see [colors and tokens](color-tokens.md).
@@ -85,8 +90,73 @@ Write it in plain markdown, text only. Say what the plugin is for, how to reach 
 
 - `api.net.permission(url)` resolves `allowed`, `ask`, `declined`, or `blocked` for your plugin and that address, without sending anything and without asking. `ask` means a fetch would raise the Allow question first, so a panel can say "Waiting for you to allow example.com" instead of looking stuck. It never grants anything.
 - `api.sources.search(id, query, options, signal)` takes an `AbortSignal`. Aborting rejects `canceled` and stops the folder walk at the next file.
-- A list or tree view can carry `noteAction: { id, label }`, a small text button after `note`; pressing it reaches `api.surfaces.onAction` with that ID. Research uses it for Stop.
+- A list or tree view can carry `noteAction: { id, label }`, a small button after `note`; pressing it reaches `api.surfaces.onAction` with that ID. Research uses it for Stop.
 - A project type can set `base: true`. Set it on a type that exists only so other types can `extend` it (the shared fields and settings of a family): the type picker never offers a base type and folder detection never assigns it. Leave it off for any type a writer might really choose. A project already set to a base type keeps working.
+
+## Keys a plugin can use but never read (API 0.62.0)
+
+A plugin that calls a paid service should not hold the writer's key. Declare it in the manifest and the key stays in the system keychain, in main, and only goes out with your request:
+
+```json
+"secrets": [
+  { "name": "service-key", "label": "Service API key", "hosts": ["api.example.com"], "description": "Find it in your dashboard under API." }
+]
+```
+
+- `contributes.secrets` entries are `{ name, label, hosts, description? }`. `hosts` are exact host names (no wildcard, port, or path; one to ten). A key for the writer's own site uses `writerHost` instead (below).
+- The writer stores the key in the plugin's section of Settings > Plugins, or you ask with `api.secrets.prompt('service-key')`, which opens a small window the app draws and resolves true when a key was saved. `api.secrets.has('service-key')` says whether one is stored, without reading it.
+- Use it with `api.net.fetch({ url, secretHeaders: { Authorization: { secret: 'service-key', prefix: 'Bearer ' } } })`. Main sets the header as it sends. The address must be `https:` and its host (and every redirect's) must be in `hosts`, or the call rejects `net/secret-host` and nothing is sent. A key with no stored value rejects `secrets/missing`. A header may not be in both `headers` and `secretHeaders`.
+- `api.secrets.get` and `set` on a sealed name reject `secrets/sealed`. Names the manifest does not list behave as before.
+
+**A key for the writer's own site (0.77.0).** A self-hosted blog's address is not known when you write the manifest, and WordPress wants HTTP Basic (`user:application password`). Two options cover it:
+
+```json
+"secrets": [
+  { "name": "wordpress-key", "label": "WordPress application password", "writerHost": true, "form": "basic" }
+]
+```
+
+- `writerHost: true` (instead of `hosts`; naming both is refused): the key prompt asks for the **Site address** above the key (https only, a bare host, no path or port; `localhost` and `*.local` only in a dev build). Main stores the host with the key, and that host is the key's only host, redirects included. Entering the key again can change it. Read the host (not secret) with `await api.secrets.host('wordpress-key')`, which is null until a key is stored.
+- `form: "basic"`: the prompt shows User name and Password fields and main stores them as `user:password`. A user name can't hold a colon.
+- `secretHeaders: { Authorization: { secret: 'wordpress-key', basic: true } }`: main sends `Basic ` plus the base64 of the stored value. `basic` and `prefix` together are refused. Then send to `https://${await api.secrets.host('wordpress-key')}/wp-json/wp/v2/posts`.
+- `secretHeaders: { Authorization: { secret: 'ghost-key', prefix: 'Ghost ', token: 'ghost-admin' } }` (0.83.0): for a Ghost site's Admin API key (`id:secret`), main signs a short-lived token (valid five minutes, fresh for every request and redirect) and sends `Ghost ` plus that token, so the key itself is never sent. A stored value that is not a Ghost Admin key rejects `secrets/invalid` and nothing is sent. `token` is refused with `basic` or `oauth`, and any other token name is `net/invalid`. Pair it with a `writerHost` secret and send to `https://${await api.secrets.host('ghost-key')}/ghost/api/admin/posts/`.
+
+**Signing in to a service through the browser (0.78.0).** For a service that uses OAuth 2 (Google Docs, for one), declare it and let main do the sign-in; no token ever reaches your code:
+
+```json
+"oauth": [
+  {
+    "name": "google",
+    "label": "Google",
+    "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+    "tokenUrl": "https://oauth2.googleapis.com/token",
+    "revokeUrl": "https://oauth2.googleapis.com/revoke",
+    "scopes": ["https://www.googleapis.com/auth/drive.file"],
+    "hosts": ["www.googleapis.com"]
+  }
+]
+```
+
+- `contributes.oauth` is one to three services: `name` (the secret name rule), `label`, `authorizeUrl`, `tokenUrl`, and an optional `revokeUrl` (all https), one to ten `scopes`, one to ten exact `hosts` (the only places the access token may go), and an optional `setupHelp`.
+- The writer uses their own OAuth client (a "Desktop app" client). `await api.oauth.signIn('google')` asks for the client ID and secret once, in a prompt the app draws, then opens the system browser (never an in-app window, which Google refuses). Main listens for the redirect on `127.0.0.1`, checks `state` and PKCE, and keeps the tokens sealed in the keychain. It resolves true when signed in, false when the writer cancels or five minutes pass. `api.oauth.signIn(name, { newClient: true })` asks for a new client.
+- `await api.oauth.status('google')` is `'needs-client'`, `'signed-out'`, or `'signed-in'`; `await api.oauth.signOut('google')` deletes the tokens (and revokes them at `revokeUrl`) and keeps the client.
+- Use it with `api.net.fetch({ url, secretHeaders: { Authorization: { oauth: 'google' } } })`. Main sends `Bearer <access token>`, refreshing it first when it is about to expire and once more on a 401, and only to the declared `hosts` (redirects too). A service the writer is not signed in to rejects `oauth/signed-out` and nothing is sent. `oauth` can't be combined with `secret`, `prefix`, or `basic`.
+
+## A website in its own window, and tables as pictures (API 0.82.0)
+
+A plugin that needs the writer to work inside a website (a blog platform with no API that takes drafts) can declare the site and open it in a window of its own. The writer signs in once by hand, and the login stays across restarts.
+
+```json
+"webSites": [
+  { "id": "medium", "name": "Medium", "domains": ["medium.com"], "start": "https://medium.com/" }
+]
+```
+
+- `contributes.webSites` is one to five sites: a lowercase-hyphen `id`, a `name`, one to ten plain host names in `domains` (each includes its subdomains), and an https `start` address on one of them. The writer sees the list when installing the plugin.
+- `await api.web.open('medium', 'https://medium.com/new-story')` opens the window, or brings it forward; without an address it stays where it is. The address must be https on a declared domain, or it rejects `web/undeclared-domain`; a site the manifest does not declare rejects `web/undeclared-site`.
+- The site runs with no Node, no preload, and no way to reach Veneer, in a store of its own for that plugin and site. Links to other domains open in the system browser. Downloads and permission requests are refused. Veneer draws a slim bar above the site with the site's name, Back, Reload, and a box to paste a sign-in link (emailed links are how most sites sign in; Google refuses sign-in inside an app window). Settings > Plugins > Web sign-ins lists each saved login with a Sign out.
+- The plugin never sees a cookie or the page. It cannot fill in or press anything in the site; put the text on the clipboard with `api.clipboard.write` and tell the writer to paste.
+- `await api.render.tableToPng(markdownTable)` draws one markdown table as a sharp PNG (scale 2 by default) and resolves `{ png, width, height, alt }`, where `alt` is the table as plain text. Save the bytes with `api.vault.saveImage(png, name)` so the image goes where the project's images go. It rejects `render/bad-table` for text that is not one table.
 
 ## Naming and limits
 
@@ -110,3 +180,17 @@ A hidden command rejects with `ai/off` if code runs it anyway, and `api.provider
 **What the switch promises.** That no AI feature is reachable while it is off, not that no AI code is in the app.
 
 **How the marketplace will use `ai`** (not built yet). The plugin list shows an "AI" badge on `optional` and `required` plugins. For a writer with AI off, `required` plugins are not listed and `optional` ones install with their AI parts hidden. Review checks that a plugin which reaches a model host through `api.net.fetch` declares it. The Plugins page in Settings already shows the badge, and "Needs AI features, which are off." for a `required` plugin that is waiting.
+
+## Row actions a row does not offer (API 0.63.0)
+
+A surface's row actions are declared once in the manifest, and they apply to a kind of row (`file`, `folder`, `image`, or `root`). When an action is right for most folders but not this one, the view says so instead of the manifest: `ViewItem.hideActions` lists the IDs of the actions not offered on that row right now, and `ItemsView.rootHideActions` does the same for the root (the empty space of the panel). The kernel leaves those actions out of the right-click menu, and a hidden action can't be started from its key either. An ID that names no action is ignored. Set the next view and the actions come back.
+
+```ts
+api.surfaces.setView('my-plugin:tree', {
+  kind: 'tree',
+  items: [{ id: 'drafts', label: 'drafts', kind: 'folder', hideActions: ['my-plugin:sort'] }],
+  rootHideActions: ['my-plugin:sort']
+})
+```
+
+`VaultQueryEntry.modified` is the file's last-modified time in milliseconds since the epoch, so a plugin that lists documents can show a date without reading each file.

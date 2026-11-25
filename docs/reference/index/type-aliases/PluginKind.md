@@ -2,6 +2,6 @@
 
 > **PluginKind** = `"plugin"` \| `"theme"`
 
-Defined in: [index.ts:4151](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L4151)
+Defined in: [index.ts:5781](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5781)
 
 Whether an installed package is a plugin or only a theme (Epic 35). Added in 0.60.0.

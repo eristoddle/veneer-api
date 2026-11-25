@@ -26,6 +26,7 @@ A **tool** is what the writer picks in the selection box after highlighting text
 - `appliesTo`: selection kinds the tool works on: `word`, `phrase`, `sentence`, `paragraph`, or `any`. The box lists only tools that apply. How Veneer decides what a selection is: no whitespace in it is a **word**; a newline in it, or more than one sentence, is a **paragraph**; exactly one sentence ending in `.`, `!` or `?` (a closing quote or bracket may follow) is a **sentence**; anything else is a **phrase**. So a multi-paragraph selection is a paragraph, and a tool that applies to `sentence` is not offered on it.
 - `context`: what the kernel assembles for your handler: any of `selection`, `paragraph`, `section`, `title`, `frontmatter`, `document`. Ask for the least you need; a bigger context is also what a remote model would be sent.
 - `needsProvider`: true if you call `api.providers`. The first send to a remote provider shows the writer a disclosure.
+- `projectRules` (0.80.0): the kernel adds the project's rules files (AGENTS.md and CLAUDE.md, nearest folder first, for the folders the writer said yes to) as a system message to every `api.providers` call your handler makes. Your handler never sees that text. Default true; set `false` for a tool whose calls rules make no sense in. A project with no rules files sends exactly what you wrote.
 - `worksWithoutSelection`: also offered with just a caret.
 - `readOnly`: the tool only reads; see below.
 
@@ -72,6 +73,23 @@ api.tools.handle('words:synonyms', async (input) => {
   }
 })
 ```
+
+## Marks on options
+
+A plugin can mark words in the options of a `replace` Result, whoever's tool made them (API 0.76.0). Declare one `rewriteMarks` in the manifest and answer `api.ai.onRewriteMarks`; the kernel asks once per finished run, with each option's `text` and the writer's `original` selection, and draws a wavy underline under each mark that sits on words the rewrite **added** (a phrase the writer already had is never underlined). Marks only explain: nothing is rewritten, and the writer picks or asks again. It runs with AI features on or off.
+
+```json
+"contributes": { "rewriteMarks": { "label": "Typical AI phrasing" } }
+```
+
+```ts
+api.ai.onRewriteMarks(({ text }) => {
+  const at = text.indexOf('delve')
+  return at === -1 ? [] : [{ from: at, to: at + 5, note: 'Stock word' }]
+})
+```
+
+`from` and `to` are offsets into `text`; `note` is at most 60 characters and shows on hover. The handler gets about a second and a half for all the options together.
 
 ## Tools with side effects
 

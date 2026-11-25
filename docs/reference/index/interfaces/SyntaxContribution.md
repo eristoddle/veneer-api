@@ -1,12 +1,12 @@
 # Interface: SyntaxContribution
 
-Defined in: [index.ts:1465](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1465)
+Defined in: [index.ts:2195](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2195)
 
 A syntax contribution (Story 22.4, AD-5, AD-7): a pattern the editor draws in the page, so a
 plugin can add markup (`#tags`, `%%comments%%`, `$math$`) without touching the editor. Declared
 in `contributes.syntax`; the kernel runs the patterns over the lines in view, never inside code,
-front matter, HTML, or comments the core draws, and only off the caret (the text under the caret
-always shows as source). The text in the file never changes. A pattern that does not compile, or
+front matter, or comments the core draws, and (unless the entry sets `inHtml`) never inside HTML,
+and only off the caret (the text under the caret always shows as source). The text in the file never changes. A pattern that does not compile, or
 is too slow on a test string, is dropped with a notice naming the plugin. Declare an activation
 event (such as `app:started`) so the plugin is loaded before the page is drawn.
 
@@ -32,7 +32,7 @@ core draws; it needs no `pattern`.
 
 > **id**: `string`
 
-Defined in: [index.ts:1467](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1467)
+Defined in: [index.ts:2197](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2197)
 
 The full contribution ID, `<pluginId>:<name>`.
 
@@ -42,7 +42,7 @@ The full contribution ID, `<pluginId>:<name>`.
 
 > **kind**: `"inline"` \| `"line"` \| `"block"`
 
-Defined in: [index.ts:1468](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1468)
+Defined in: [index.ts:2198](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2198)
 
 ***
 
@@ -50,7 +50,7 @@ Defined in: [index.ts:1468](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > `optional` **pattern?**: `string`
 
-Defined in: [index.ts:1470](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1470)
+Defined in: [index.ts:2200](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2200)
 
 A JavaScript regular expression source; the opening pattern for a `block`. Not needed with `callout`.
 
@@ -60,7 +60,7 @@ A JavaScript regular expression source; the opening pattern for a `block`. Not n
 
 > `optional` **end?**: `string`
 
-Defined in: [index.ts:1472](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1472)
+Defined in: [index.ts:2202](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2202)
 
 The closing pattern of a `block`.
 
@@ -70,7 +70,7 @@ The closing pattern of a `block`.
 
 > `optional` **hide?**: `number`[]
 
-Defined in: [index.ts:1474](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1474)
+Defined in: [index.ts:2204](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2204)
 
 Capture groups to hide off the caret line.
 
@@ -80,7 +80,7 @@ Capture groups to hide off the caret line.
 
 > `optional` **token?**: `string`
 
-Defined in: [index.ts:1476](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1476)
+Defined in: [index.ts:2206](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2206)
 
 A `--vn-*` or `--vnp-<pluginId>-*` color token for the match.
 
@@ -90,7 +90,7 @@ A `--vn-*` or `--vnp-<pluginId>-*` color token for the match.
 
 > `optional` **look?**: [`SyntaxLook`](../type-aliases/SyntaxLook.md)
 
-Defined in: [index.ts:1477](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1477)
+Defined in: [index.ts:2207](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2207)
 
 ***
 
@@ -98,7 +98,7 @@ Defined in: [index.ts:1477](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > `optional` **render?**: `boolean`
 
-Defined in: [index.ts:1479](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1479)
+Defined in: [index.ts:2209](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2209)
 
 True when the plugin draws the match through `api.editor.onRenderSyntax`.
 
@@ -108,7 +108,7 @@ True when the plugin draws the match through `api.editor.onRenderSyntax`.
 
 > `optional` **callout?**: `object`
 
-Defined in: [index.ts:1481](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1481)
+Defined in: [index.ts:2211](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2211)
 
 A callout kind the core draws: its lower-case name, its label, and a `--vn-kind-*` tint token.
 
@@ -123,3 +123,42 @@ A callout kind the core draws: its lower-case name, its label, and a `--vn-kind-
 #### tint
 
 > **tint**: `string`
+
+***
+
+### inHtml?
+
+> `optional` **inHtml?**: `boolean`
+
+Defined in: [index.ts:2221](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2221)
+
+True lets an `inline` or `line` entry also match inside HTML the core draws (an HTML block
+or an inline tag), such as the JSX tags of an MDX page. Code, front matter, HTML comments,
+URLs, and wikilinks stay out of reach. Where an entry matches, the core stops drawing that
+HTML as a widget or faint text, so the plugin's dress shows on the page's source. Refused on
+`block` and with `callout`.
+
+#### Example
+
+```ts
+{ "id": "docs:jsx-tag", "kind": "inline", "pattern": "</?[A-Z][A-Za-z0-9.]*[^>]*>", "look": "chip", "inHtml": true }
+```
+
+***
+
+### tint?
+
+> `optional` **tint?**: `string`
+
+Defined in: [index.ts:2230](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2230)
+
+A tinted region: on a `block` entry, a `--vn-kind-*` token that washes every line from the
+opening line to the closing line with that color and a thin rule at the left edge, on and off
+the caret (the same look as a callout). The region does not swallow its lines: line and
+inline entries still match inside it. Refused with `token`, `look`, `render`, and `hide`.
+
+#### Example
+
+```ts
+{ "id": "docs:admonition", "kind": "block", "pattern": "^:::note\\b", "end": "^:::\\s*$", "tint": "--vn-kind-note" }
+```

@@ -1,6 +1,6 @@
 # Interface: CardLabel
 
-Defined in: [index.ts:1837](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1837)
+Defined in: [index.ts:2655](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2655)
 
 `ViewItem.cardLabel`: a card's label text and an optional color number from 1 to 6.
 
@@ -10,7 +10,7 @@ Defined in: [index.ts:1837](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > **text**: `string`
 
-Defined in: [index.ts:1838](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1838)
+Defined in: [index.ts:2656](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2656)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:1838](https://github.com/eristoddle/veneer/blob/31f1846a69
 
 > `optional` **color?**: `5` \| `2` \| `4` \| `1` \| `3` \| `6`
 
-Defined in: [index.ts:1839](https://github.com/eristoddle/veneer/blob/31f1846a69ee4cc41d08aaffa7c4407318610262/packages/api/src/index.ts#L1839)
+Defined in: [index.ts:2657](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2657)
