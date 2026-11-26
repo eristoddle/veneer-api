@@ -1,6 +1,6 @@
 # Interface: OAuthSignInOptions
 
-Defined in: [index.ts:7166](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L7166)
+Defined in: [index.ts:7245](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L7245)
 
 Options for `api.oauth.signIn`.
 
@@ -10,6 +10,6 @@ Options for `api.oauth.signIn`.
 
 > `optional` **newClient?**: `boolean`
 
-Defined in: [index.ts:7168](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L7168)
+Defined in: [index.ts:7247](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L7247)
 
 Ask for the client ID and secret again, replacing the stored client (and signing out).

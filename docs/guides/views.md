@@ -128,6 +128,24 @@ The writer goes back with Esc (focus in the page), the Close button, `api.surfac
 
 `RowActionContribution.button: { icon }` (an action with `input: "none"`) also draws the action as a small icon button on the right of each row it applies to, shown while the pointer is over the row. It is a pointer shortcut; the menu entry stays the keyboard way.
 
+## The teleprompter (API 0.86.0)
+
+`{ kind: 'prompter', blocks: [{ id, text, label? }], wordsPerMinute, startAt? }` is a teleprompter the kernel draws and runs on the page (`"side": "page"`). Any other surface throws `plugin/bad-view` when given one, and a prompter cannot sit inside a `split`. `text` is plain text, `label` a quiet line above a block (a section title or a speaker), `wordsPerMinute` runs from 60 to 300, and `startAt` is the id of the block to open at. Up to 2,000 blocks and 300,000 characters.
+
+The kernel draws large type (56 px to start, 32 to 120) in the page font and the theme's page colors, a faint reading band a third of the way down, and scrolls the words past it at the given rate; a block takes as long as it has words. With Reduce Motion it advances a line at a time. A three-second countdown comes before the first start. The controls are kernel-drawn buttons that fade while playing and return when the mouse moves: Play or Pause, Slower, Faster, Smaller, Bigger, Mirror (flips the text for beam-splitter glass), Back to start, Full Screen, and Close. Keys: Space, Up and Down (speed, 10 words a minute a step), Left and Right (the previous or next block), `+` and `-` (size), `M`, Home, and Esc. While it shows, pinned side panels step aside and the header and top bar fade with the controls. Speed, size, and mirror stay for the session per surface; each open starts at `wordsPerMinute` unless the writer changed it.
+
+Set the header first, then the view, then show the page:
+
+```ts
+api.surfaces.setHeader('my-plugin:prompter', { title: 'My talk', detail: '7:12 at 150 words a minute' })
+api.surfaces.setView('my-plugin:prompter', {
+  kind: 'prompter',
+  wordsPerMinute: 150,
+  blocks: [{ id: 'hook', label: 'Hook', text: 'I had three notes apps and I trusted none of them.' }]
+})
+await api.surfaces.show('my-plugin:prompter')
+```
+
 ## Panels for one project type (API 0.58.0)
 
 `SurfaceContribution.projectType` (a full type id) hides a panel's tab unless the open project has that type or a type that extends it. See the project-types guide.

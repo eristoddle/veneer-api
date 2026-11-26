@@ -1,6 +1,6 @@
 # Interface: ProgramAvailability
 
-Defined in: [index.ts:6024](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L6024)
+Defined in: [index.ts:6103](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L6103)
 
 Whether a declared program is installed (see `ProgramsApi.available`). Added in 0.68.0.
 
@@ -10,7 +10,7 @@ Whether a declared program is installed (see `ProgramsApi.available`). Added in 
 
 > **found**: `boolean`
 
-Defined in: [index.ts:6026](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L6026)
+Defined in: [index.ts:6105](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L6105)
 
 True when the program was found on this Mac.
 
@@ -20,7 +20,7 @@ True when the program was found on this Mac.
 
 > `optional` **path?**: `string`
 
-Defined in: [index.ts:6028](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L6028)
+Defined in: [index.ts:6107](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L6107)
 
 Where it was found.
 
@@ -30,6 +30,6 @@ Where it was found.
 
 > `optional` **version?**: `string`
 
-Defined in: [index.ts:6030](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L6030)
+Defined in: [index.ts:6109](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L6109)
 
 The first line of `<name> --version`, when it printed one.

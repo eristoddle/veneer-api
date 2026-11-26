@@ -1,6 +1,6 @@
 # Interface: DiffView
 
-Defined in: [index.ts:2868](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2868)
+Defined in: [index.ts:2868](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L2868)
 
 A diff (Story 9.16): the segments of `wordDiff`, drawn in the page's type. Insertions sit on
 the `change` kind tint and are underlined; deletions sit on the `flag` tint and are struck
@@ -15,7 +15,7 @@ and a split's detail.
 
 > **kind**: `"diff"`
 
-Defined in: [index.ts:2869](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2869)
+Defined in: [index.ts:2869](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L2869)
 
 ***
 
@@ -23,7 +23,7 @@ Defined in: [index.ts:2869](https://github.com/eristoddle/veneer/blob/70a8e18716
 
 > **segments**: [`DiffSegment`](DiffSegment.md)[]
 
-Defined in: [index.ts:2870](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2870)
+Defined in: [index.ts:2870](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L2870)
 
 ***
 
@@ -31,6 +31,6 @@ Defined in: [index.ts:2870](https://github.com/eristoddle/veneer/blob/70a8e18716
 
 > `optional` **note?**: `string`
 
-Defined in: [index.ts:2872](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2872)
+Defined in: [index.ts:2872](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L2872)
 
 A line above the diff in the caption type.

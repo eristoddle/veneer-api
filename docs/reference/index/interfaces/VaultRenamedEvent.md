@@ -1,6 +1,6 @@
 # Interface: VaultRenamedEvent
 
-Defined in: [index.ts:218](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L218)
+Defined in: [index.ts:218](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L218)
 
 Emitted after a rename or move finished (FR-10): the file or folder moved, links into it were
 rewritten, and every rename participant ran. `kind` is `file` for a document or an image.
@@ -16,7 +16,7 @@ rewritten, and every rename participant ran. `kind` is `file` for a document or 
 
 > **from**: `string`
 
-Defined in: [index.ts:199](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L199)
+Defined in: [index.ts:199](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L199)
 
 #### Inherited from
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:199](https://github.com/eristoddle/veneer/blob/70a8e18716d
 
 > **to**: `string`
 
-Defined in: [index.ts:200](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L200)
+Defined in: [index.ts:200](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L200)
 
 #### Inherited from
 
@@ -40,7 +40,7 @@ Defined in: [index.ts:200](https://github.com/eristoddle/veneer/blob/70a8e18716d
 
 > **kind**: `"file"` \| `"folder"`
 
-Defined in: [index.ts:201](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L201)
+Defined in: [index.ts:201](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L201)
 
 #### Inherited from
 
@@ -52,7 +52,7 @@ Defined in: [index.ts:201](https://github.com/eristoddle/veneer/blob/70a8e18716d
 
 > `readonly` **type**: `"vault:renamed"`
 
-Defined in: [index.ts:219](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L219)
+Defined in: [index.ts:219](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L219)
 
 #### Overrides
 

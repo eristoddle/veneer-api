@@ -1,6 +1,6 @@
 # Interface: FrontmatterField
 
-Defined in: [index.ts:3319](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3319)
+Defined in: [index.ts:3373](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L3373)
 
 One frontmatter field a project type describes. Advisory only: nothing enforces it (AD-13).
 
@@ -10,7 +10,7 @@ One frontmatter field a project type describes. Advisory only: nothing enforces 
 
 > **key**: `string`
 
-Defined in: [index.ts:3321](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3321)
+Defined in: [index.ts:3375](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L3375)
 
 The frontmatter key, e.g. `pov`.
 
@@ -20,7 +20,7 @@ The frontmatter key, e.g. `pov`.
 
 > **type**: `"number"` \| `"boolean"` \| `"text"` \| `"list"` \| `"date"` \| `"choice"`
 
-Defined in: [index.ts:3322](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3322)
+Defined in: [index.ts:3376](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L3376)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:3322](https://github.com/eristoddle/veneer/blob/70a8e18716
 
 > `optional` **label?**: `string`
 
-Defined in: [index.ts:3324](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3324)
+Defined in: [index.ts:3378](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L3378)
 
 Shown in advice; defaults to the key.
 
@@ -38,7 +38,7 @@ Shown in advice; defaults to the key.
 
 > `optional` **required?**: `boolean`
 
-Defined in: [index.ts:3326](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3326)
+Defined in: [index.ts:3380](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L3380)
 
 A document without it is advised, never blocked.
 
@@ -48,7 +48,7 @@ A document without it is advised, never blocked.
 
 > `optional` **options?**: `string`[]
 
-Defined in: [index.ts:3328](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3328)
+Defined in: [index.ts:3382](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L3382)
 
 For `choice` (required there): the values the field offers. Epic 20.
 
@@ -58,7 +58,7 @@ For `choice` (required there): the values the field offers. Epic 20.
 
 > `optional` **default?**: [`FrontmatterValue`](../type-aliases/FrontmatterValue.md)
 
-Defined in: [index.ts:3333](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3333)
+Defined in: [index.ts:3387](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L3387)
 
 The value a document made from one of the type's templates starts with. Only a template
 writes it: Properties and opening a file never do. Epic 20.
@@ -69,7 +69,7 @@ writes it: Properties and opening a file never do. Epic 20.
 
 > `optional` **suggestions?**: `string`[]
 
-Defined in: [index.ts:3339](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3339)
+Defined in: [index.ts:3393](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L3393)
 
 Values the Properties form offers as the writer types, set by a plugin with
 `api.workspace.setFieldSuggestions`. Set only by the host on `projectType()`; a declaration

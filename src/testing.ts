@@ -472,7 +472,7 @@ export interface FakeHost {
    * Reading aloud (0.79.0): every `api.speech.read` that was allowed through (`from`), and every
    * control a live handle sent (`pause`, `setSpeed:1.5`, and so on), in order.
    */
-  readonly speechReads: { from: 'caret' | 'selection' }[]
+  readonly speechReads: { from: 'caret' | 'selection'; skip?: { from: number; to: number }[] }[]
   readonly speechReadControls: string[]
   /** Where the fake's read is now. */
   readonly speechReadStatus: SpeechReadStatus
@@ -945,7 +945,7 @@ export function createFakeHost(
   const chatEndHandlers = new Set<(event: ChatSessionEndedEvent) => void>()
   const speechHeard = [...(options.speech?.heard ?? [])]
   let speechListens = 0
-  const speechReads: { from: 'caret' | 'selection' }[] = []
+  const speechReads: { from: 'caret' | 'selection'; skip?: { from: number; to: number }[] }[] = []
   const speechReadControls: string[] = []
   let readStatus: SpeechReadStatus = { state: 'idle', speed: 1 }
   let readTurn = 0
@@ -2424,7 +2424,27 @@ export function createFakeHost(
           )
         }
         if (options.speech?.readNothing === true) return Promise.resolve(null)
-        speechReads.push({ from: readOptions.from })
+        const skip = readOptions.skip
+        if (
+          skip !== undefined &&
+          !(
+            Array.isArray(skip) &&
+            skip.length <= 5000 &&
+            skip.every(
+              (r) =>
+                Number.isInteger(r.from) && Number.isInteger(r.to) && r.from >= 0 && r.to >= r.from
+            )
+          )
+        ) {
+          return Promise.reject(
+            veneerError(
+              'speech/bad-skip',
+              '`skip` must be a list of at most 5,000 { from, to } ranges',
+              manifest.id
+            )
+          )
+        }
+        speechReads.push({ from: readOptions.from, ...(skip === undefined ? {} : { skip }) })
         readTurn += 1
         for (const watcher of [...readEndWatchers]) watcher()
         const turn = readTurn

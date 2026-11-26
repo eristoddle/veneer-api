@@ -1650,7 +1650,14 @@ export function createFakeHost(manifest, entry, options = {}) {
                 }
                 if (options.speech?.readNothing === true)
                     return Promise.resolve(null);
-                speechReads.push({ from: readOptions.from });
+                const skip = readOptions.skip;
+                if (skip !== undefined &&
+                    !(Array.isArray(skip) &&
+                        skip.length <= 5000 &&
+                        skip.every((r) => Number.isInteger(r.from) && Number.isInteger(r.to) && r.from >= 0 && r.to >= r.from))) {
+                    return Promise.reject(veneerError('speech/bad-skip', '`skip` must be a list of at most 5,000 { from, to } ranges', manifest.id));
+                }
+                speechReads.push({ from: readOptions.from, ...(skip === undefined ? {} : { skip }) });
                 readTurn += 1;
                 for (const watcher of [...readEndWatchers])
                     watcher();

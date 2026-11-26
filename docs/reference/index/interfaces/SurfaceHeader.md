@@ -1,6 +1,6 @@
 # Interface: SurfaceHeader
 
-Defined in: [index.ts:2923](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2923)
+Defined in: [index.ts:2977](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L2977)
 
 What the kernel draws at the top of a page or modal surface (`api.surfaces.setHeader`, 0.85.0).
 `title` is 1 to 120 characters; `detail` is at most 120. A `switch` has 2 to 4 options and a
@@ -14,7 +14,7 @@ switch and the actions.
 
 > **title**: `string`
 
-Defined in: [index.ts:2924](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2924)
+Defined in: [index.ts:2978](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L2978)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [index.ts:2924](https://github.com/eristoddle/veneer/blob/70a8e18716
 
 > `optional` **detail?**: `string`
 
-Defined in: [index.ts:2925](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2925)
+Defined in: [index.ts:2979](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L2979)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: [index.ts:2925](https://github.com/eristoddle/veneer/blob/70a8e18716
 
 > `optional` **switch?**: `object`
 
-Defined in: [index.ts:2926](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2926)
+Defined in: [index.ts:2980](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L2980)
 
 #### options
 
@@ -46,7 +46,7 @@ Defined in: [index.ts:2926](https://github.com/eristoddle/veneer/blob/70a8e18716
 
 > `optional` **actions?**: `object`[]
 
-Defined in: [index.ts:2927](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2927)
+Defined in: [index.ts:2981](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L2981)
 
 #### id
 

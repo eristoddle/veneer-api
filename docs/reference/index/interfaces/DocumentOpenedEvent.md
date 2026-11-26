@@ -1,6 +1,6 @@
 # Interface: DocumentOpenedEvent
 
-Defined in: [index.ts:142](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L142)
+Defined in: [index.ts:142](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L142)
 
 Emitted when a document becomes the open one (FR-10): a Finder open, `api.workspace.open`, or
 a window loading with a document open. `path` is the API path: project-relative with `/`, or
@@ -16,7 +16,7 @@ absolute for a loose file. `api.workspace.current()` already reports it when thi
 
 > `readonly` **type**: `"document:opened"`
 
-Defined in: [index.ts:143](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L143)
+Defined in: [index.ts:143](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L143)
 
 #### Overrides
 
@@ -28,4 +28,4 @@ Defined in: [index.ts:143](https://github.com/eristoddle/veneer/blob/70a8e18716d
 
 > `readonly` **path**: `string`
 
-Defined in: [index.ts:144](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L144)
+Defined in: [index.ts:144](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L144)

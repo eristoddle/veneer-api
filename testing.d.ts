@@ -332,6 +332,10 @@ export interface FakeHost {
      */
     readonly speechReads: {
         from: 'caret' | 'selection';
+        skip?: {
+            from: number;
+            to: number;
+        }[];
     }[];
     readonly speechReadControls: string[];
     /** Where the fake's read is now. */
