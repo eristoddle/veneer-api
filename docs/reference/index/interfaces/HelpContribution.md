@@ -1,6 +1,6 @@
 # Interface: HelpContribution
 
-Defined in: [index.ts:6320](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L6320)
+Defined in: [index.ts:6438](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L6438)
 
 `contributes.help` (Story 31.1, AD-5): the plugin's Help chapter. `file` is a markdown file
 inside the plugin folder (no leading `/`, no `..`, ending in `.md`); `title` defaults to the
@@ -15,7 +15,7 @@ runs that command (and closes Help); only `command:` and `https:` links are live
 
 > **file**: `string`
 
-Defined in: [index.ts:6321](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L6321)
+Defined in: [index.ts:6439](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L6439)
 
 ***
 
@@ -23,4 +23,4 @@ Defined in: [index.ts:6321](https://github.com/eristoddle/veneer/blob/5b2c11759a
 
 > `optional` **title?**: `string`
 
-Defined in: [index.ts:6322](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L6322)
+Defined in: [index.ts:6440](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L6440)

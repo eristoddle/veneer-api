@@ -1,6 +1,6 @@
 # Interface: HistoryBranch
 
-Defined in: [index.ts:7433](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L7433)
+Defined in: [index.ts:7551](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L7551)
 
 A branch in the project's history (Story 9.14).
 
@@ -10,7 +10,7 @@ A branch in the project's history (Story 9.14).
 
 > **name**: `string`
 
-Defined in: [index.ts:7434](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L7434)
+Defined in: [index.ts:7552](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L7552)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:7434](https://github.com/eristoddle/veneer/blob/5b2c11759a
 
 > **current**: `boolean`
 
-Defined in: [index.ts:7436](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L7436)
+Defined in: [index.ts:7554](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L7554)
 
 Whether the project's files are on this branch now.
 
@@ -28,6 +28,6 @@ Whether the project's files are on this branch now.
 
 > **commit**: `string` \| `null`
 
-Defined in: [index.ts:7438](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L7438)
+Defined in: [index.ts:7556](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L7556)
 
 Its newest commit, or null for a new repository's branch with no commit yet.

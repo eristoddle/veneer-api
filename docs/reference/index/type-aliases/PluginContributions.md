@@ -2,7 +2,7 @@
 
 > **PluginContributions** = `object` & `Record`\<`string`, `unknown`\>
 
-Defined in: [index.ts:3690](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L3690)
+Defined in: [index.ts:3690](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L3690)
 
 ## Type Declaration
 
@@ -136,6 +136,12 @@ Story context for the selection box in one project type (Epic 46.3).
 > `optional` **rewriteMarks?**: [`RewriteMarksContribution`](../interfaces/RewriteMarksContribution.md)
 
 Marks the plugin puts on the selection box's rewrite options, such as typical AI phrasing (Story 60.3).
+
+### contextProviders?
+
+> `optional` **contextProviders?**: [`ContextProviderContribution`](../interfaces/ContextProviderContribution.md)[]
+
+A block of text the plugin adds to selection-box and chat calls, and the files it may read (0.84.0).
 
 ### secrets?
 

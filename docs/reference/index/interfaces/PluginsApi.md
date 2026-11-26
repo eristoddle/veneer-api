@@ -1,6 +1,6 @@
 # Interface: PluginsApi
 
-Defined in: [index.ts:5804](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5804)
+Defined in: [index.ts:5814](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L5814)
 
 What is installed, read-only (Epic 35). Added in 0.60.0.
 
@@ -10,7 +10,7 @@ What is installed, read-only (Epic 35). Added in 0.60.0.
 
 > **list**(): `Promise`\<[`PluginSummary`](PluginSummary.md)[]\>
 
-Defined in: [index.ts:5815](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5815)
+Defined in: [index.ts:5825](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L5825)
 
 Lists every plugin and theme the app knows about, core and built-in ones included, with
 counts of what each contributes. It holds no code and no files. Added in 0.60.0.
@@ -32,7 +32,7 @@ const taken = plugins.some((plugin) => plugin.id === 'my-plugin')
 
 > **manifest**(`id`): `Promise`\<[`PluginManifest`](PluginManifest.md)\>
 
-Defined in: [index.ts:5826](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L5826)
+Defined in: [index.ts:5836](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L5836)
 
 The validated manifest of one plugin or theme, for copying a real pattern or checking what
 commands exist. Rejects `plugin/unknown-plugin` for an ID nothing has. Added in 0.60.0.

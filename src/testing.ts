@@ -59,6 +59,12 @@ import {
   type PromptContextRequest,
   type RewriteMark,
   type RewriteMarksHandler,
+  type ContextBlock,
+  type ContextChoice,
+  type ContextFile,
+  type ContextProvider,
+  type ContextRequest,
+  CONTEXT_PROVIDER_TIMEOUT_MS,
   CHAT_ERROR,
   type ChatOpenOptions,
   type ProgramResult,
@@ -399,6 +405,15 @@ export interface FakeHost {
    * no handler or answers nothing in `PROMPT_CONTEXT_TIMEOUT_MS`.
    */
   rewriteMarks(text: string, original?: string): Promise<RewriteMark[]>
+  /**
+   * Asks the provider attached with `api.context.provide` the way the kernel does (0.84.0): its
+   * block, or null when it has none, throws, or answers nothing in `CONTEXT_PROVIDER_TIMEOUT_MS`.
+   */
+  resolveContext(id: string, request: ContextRequest): Promise<ContextBlock | null>
+  /** The chip menu entries the provider's `choices` returns for the request. */
+  contextChoices(id: string, request: ContextRequest): Promise<ContextChoice[]>
+  /** Feeds `api.context.files` for the provider; a file whose folder is not '' sits in a subfolder. */
+  setContextFiles(id: string, files: ContextFile[]): void
   /** Every `api.net.fetch` request that was allowed through, in order. */
   readonly netRequests: NetRequest[]
   /** The secrets `api.secrets` holds for this plugin, by name (Story 9.8). */
@@ -1114,6 +1129,11 @@ export function createFakeHost(
   const modelToolHandlers = new Map<string, ModelToolHandler>()
   let promptContextHandler: PromptContextHandler | null = null
   let rewriteMarksHandler: RewriteMarksHandler | null = null
+  const contextProviders = new Map<string, ContextProvider>()
+  const contextFileSets = new Map<string, ContextFile[]>()
+  const declaredContext = new Map<string, string[]>(
+    (manifest.contributes.contextProviders ?? []).map((p) => [p.id, p.files ?? []])
+  )
   const modelToolDetails = new Map<string, string>()
   const declaredProviders = new Set((manifest.contributes.paletteProviders ?? []).map((d) => d.id))
   const paletteItems = new Map<string, PaletteItem[]>()
@@ -2666,6 +2686,42 @@ export function createFakeHost(
         }
       }
     },
+    context: {
+      provide(id, provider) {
+        if (!declaredContext.has(id)) throw undeclared(id)
+        contextProviders.set(id, provider)
+        return track(() => {
+          if (contextProviders.get(id) === provider) contextProviders.delete(id)
+        })
+      },
+      async files(id, request) {
+        if (!declaredContext.has(id)) throw undeclared(id)
+        const all = contextFileSets.get(id) ?? []
+        const declaredNames = declaredContext.get(id) ?? []
+        const wanted = Array.isArray(request.names)
+          ? declaredNames.filter((n) => request.names?.includes(n))
+          : declaredNames
+        const matches = (path: string, folder: string): boolean => {
+          const rel = folder === '' ? path : path.slice(folder.length + 1)
+          return wanted.some((w) =>
+            w.endsWith('/*.md')
+              ? rel.startsWith(w.slice(0, -4)) &&
+                rel.endsWith('.md') &&
+                !rel.slice(w.length - 4).includes('/')
+              : rel === w
+          )
+        }
+        const parts = request.path.split('/').slice(0, -1)
+        const chain: string[] = []
+        if (request.scope === 'project') {
+          return all.filter((f) => matches(f.path, f.folder)).slice(0, 50)
+        }
+        for (let n = parts.length; n >= 0; n--) chain.push(parts.slice(0, n).join('/'))
+        return chain.flatMap((folder) =>
+          all.filter((f) => f.folder === folder && matches(f.path, f.folder))
+        )
+      }
+    },
     sources: {
       async pickFolder() {
         sourceGate()
@@ -3387,6 +3443,29 @@ export function createFakeHost(
         new Promise<null>((resolve) => setTimeout(() => resolve(null), PROMPT_CONTEXT_TIMEOUT_MS))
       ])
       return answer
+    },
+    resolveContext: async (id, request) => {
+      const provider = contextProviders.get(id)
+      if (provider === undefined) return null
+      try {
+        const answer = await Promise.race([
+          Promise.resolve(provider.resolve(request, new AbortController().signal)),
+          new Promise<null>((resolve) =>
+            setTimeout(() => resolve(null), CONTEXT_PROVIDER_TIMEOUT_MS)
+          )
+        ])
+        return answer
+      } catch {
+        return null
+      }
+    },
+    contextChoices: async (id, request) => {
+      const provider = contextProviders.get(id)
+      return provider?.choices === undefined ? [] : await provider.choices(request)
+    },
+    setContextFiles: (id, files) => {
+      if (!declaredContext.has(id)) throw undeclared(id)
+      contextFileSets.set(id, files)
     },
     rewriteMarks: async (text, original = '') => {
       if (rewriteMarksHandler === null) return []

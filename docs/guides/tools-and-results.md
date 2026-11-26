@@ -27,6 +27,7 @@ A **tool** is what the writer picks in the selection box after highlighting text
 - `context`: what the kernel assembles for your handler: any of `selection`, `paragraph`, `section`, `title`, `frontmatter`, `document`. Ask for the least you need; a bigger context is also what a remote model would be sent.
 - `needsProvider`: true if you call `api.providers`. The first send to a remote provider shows the writer a disclosure.
 - `projectRules` (0.80.0): the kernel adds the project's rules files (AGENTS.md and CLAUDE.md, nearest folder first, for the folders the writer said yes to) as a system message to every `api.providers` call your handler makes. Your handler never sees that text. Default true; set `false` for a tool whose calls rules make no sense in. A project with no rules files sends exactly what you wrote.
+- `pluginContext` (0.84.0): the kernel also adds the blocks plugins provide (see Context providers below), for example the writer's voice, to every `api.providers` call your handler makes. Default true; set `false` for a tool whose model call returns no prose for the document (a check, a report).
 - `worksWithoutSelection`: also offered with just a caret.
 - `readOnly`: the tool only reads; see below.
 
@@ -98,6 +99,23 @@ A tool that is not `readOnly` and writes another file (`api.vault.create`, `crea
 A tool marked `readOnly: true` is never asked and is refused outright if it tries to write a file.
 
 Writes made outside a tool run (a command, an event handler) are not confirmed.
+
+## Context providers
+
+A plugin can add a block of text to every selection-box and chat request, such as a writing voice (0.84.0). Declare `contributes.contextProviders` with one entry: an `id`, a `title` (up to 24 characters, the chip's name), a `description` (up to 200, shown in the install warning), and optional `files`. `files` are the only files `api.context.files` can read, looked up in each folder from the document's folder to the project root (nearest first): a plain relative path such as `voice.md` or `.content-tools/voice-profile.md`, or one folder level of `*.md` such as `.content-tools/voice-samples/*.md`. No `..`, no leading `/`, no `**`. Dot-named files are allowed here and nowhere else in the API; a subfolder's files are read only when the writer has allowed that folder, and each file is read up to 64 KB.
+
+```ts
+api.context.provide('my-plugin:voice', {
+  async resolve({ path }) {
+    const found = await api.context.files('my-plugin:voice', { path: path ?? '' })
+    const nearest = found[0]
+    if (nearest === undefined) return null
+    return { label: 'House voice', text: nearest.text, detail: `from ${nearest.path}` }
+  }
+})
+```
+
+The kernel asks on every run and every chat message (nothing is cached), waits 3 seconds, cuts the text at 12,000 characters, heads it with the plugin's name, and puts it after the writer's rules; where the two disagree, the rules win. A throw or a timeout leaves the block out. The writer sees a chip with `label` and can change it or turn it off for one request. `choices` on the provider fills the chip's menu, and `request.choice` carries the pick (null for the default). A tool can opt out with `pluginContext: false`.
 
 ## Tools are commands too
 

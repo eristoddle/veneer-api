@@ -1,6 +1,6 @@
 # Interface: CommandContribution
 
-Defined in: [index.ts:2032](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2032)
+Defined in: [index.ts:2032](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2032)
 
 A command contribution. `id` is the full contribution ID, `<pluginId>:<name>`.
 
@@ -10,7 +10,7 @@ A command contribution. `id` is the full contribution ID, `<pluginId>:<name>`.
 
 > **id**: `string`
 
-Defined in: [index.ts:2033](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2033)
+Defined in: [index.ts:2033](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2033)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:2033](https://github.com/eristoddle/veneer/blob/5b2c11759a
 
 > **title**: `string`
 
-Defined in: [index.ts:2034](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2034)
+Defined in: [index.ts:2034](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2034)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [index.ts:2034](https://github.com/eristoddle/veneer/blob/5b2c11759a
 
 > `optional` **keywords?**: `string`[]
 
-Defined in: [index.ts:2039](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2039)
+Defined in: [index.ts:2039](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2039)
 
 Extra words the command palette matches as if they were in the title (Story 18.4): at most
 `MAX_KEYWORDS` (10), each 1 to `MAX_KEYWORD_LENGTH` (40) characters. Added in 0.47.0.
@@ -37,7 +37,7 @@ Extra words the command palette matches as if they were in the title (Story 18.4
 
 > `optional` **extensions?**: `string`[]
 
-Defined in: [index.ts:2049](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2049)
+Defined in: [index.ts:2049](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2049)
 
 List this command (in the palette and the menus) only while the open document's extension is
 one of these: 1 to 4 lowercase extensions, never `md` or `markdown`. With no document open
@@ -56,6 +56,6 @@ const command: CommandContribution = { id: 'script:export-pdf', title: 'Export P
 
 > `optional` **usesAI?**: `boolean`
 
-Defined in: [index.ts:2051](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L2051)
+Defined in: [index.ts:2051](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2051)
 
 True when this feature needs an AI model; hidden while AI features are off.

@@ -1,6 +1,6 @@
 # Interface: CompileSource
 
-Defined in: [index.ts:825](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L825)
+Defined in: [index.ts:825](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L825)
 
 What `joinDocuments` reads: the same three calls `api.vault` has. Added in 0.71.0.
 
@@ -10,7 +10,7 @@ What `joinDocuments` reads: the same three calls `api.vault` has. Added in 0.71.
 
 > **list**(): `Promise`\<[`VaultEntry`](VaultEntry.md)[]\>
 
-Defined in: [index.ts:826](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L826)
+Defined in: [index.ts:826](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L826)
 
 #### Returns
 
@@ -22,7 +22,7 @@ Defined in: [index.ts:826](https://github.com/eristoddle/veneer/blob/5b2c11759af
 
 > **order**(`folder`): `Promise`\<`string`[]\>
 
-Defined in: [index.ts:827](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L827)
+Defined in: [index.ts:827](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L827)
 
 #### Parameters
 
@@ -40,7 +40,7 @@ Defined in: [index.ts:827](https://github.com/eristoddle/veneer/blob/5b2c11759af
 
 > **read**(`path`): `Promise`\<`string`\>
 
-Defined in: [index.ts:828](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L828)
+Defined in: [index.ts:828](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L828)
 
 #### Parameters
 

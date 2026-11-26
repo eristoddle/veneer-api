@@ -50,7 +50,7 @@
  * document), and `setSelection`, or `workspace.open` with `select` (origin `find`), fires
  * `editor.onSelectionChanged` listeners while a document is open.
  */
-import { type PromptContext, type PromptContextRequest, type RewriteMark, type ChatOpenOptions, type ProgramResult, type ProgramRunOptions, type SpeechStatus, type SpeechReadStatus, type ChatSessionEndedEvent, type ObsidianDailyNotes, type PageLook, type TypingDetail, type TypingKind, type NetRequest, type NetAccess, type NetResponse, type PluginCompletion, type ModelToolArgs, type PluginImageRequest, type DiffAction, type FormValue, type Mark, type TextStyle, type EditorKey, type CompletionList, type ReorderEvent, type EditorHost, type BlockRenderer, type SyntaxClickHandler, type SyntaxRenderer, type EditingModeExtension, type ExportFile, type PdfExport, type AskOptions, type PickedImage, type HistoryCommit, type HistorySyncOptions, type HistorySyncResult, type PluginApi, type PluginEntry, type PaletteItem, type PluginManifest, type ProjectSwitchedEvent, type SelectionOrigin, type SettingValue, type SurfaceView, type TextChange, type ToolReport, type ToolInput, type ToolResult, type VeneerEvent, type ResolvedProjectType, type ImageDestination, type ImageDestinationRequest, type TextReplacement, type WorkspaceProject } from './index.js';
+import { type PromptContext, type PromptContextRequest, type RewriteMark, type ContextBlock, type ContextChoice, type ContextFile, type ContextRequest, type ChatOpenOptions, type ProgramResult, type ProgramRunOptions, type SpeechStatus, type SpeechReadStatus, type ChatSessionEndedEvent, type ObsidianDailyNotes, type PageLook, type TypingDetail, type TypingKind, type NetRequest, type NetAccess, type NetResponse, type PluginCompletion, type ModelToolArgs, type PluginImageRequest, type DiffAction, type FormValue, type Mark, type TextStyle, type EditorKey, type CompletionList, type ReorderEvent, type EditorHost, type BlockRenderer, type SyntaxClickHandler, type SyntaxRenderer, type EditingModeExtension, type ExportFile, type PdfExport, type AskOptions, type PickedImage, type HistoryCommit, type HistorySyncOptions, type HistorySyncResult, type PluginApi, type PluginEntry, type PaletteItem, type PluginManifest, type ProjectSwitchedEvent, type SelectionOrigin, type SettingValue, type SurfaceView, type TextChange, type ToolReport, type ToolInput, type ToolResult, type VeneerEvent, type ResolvedProjectType, type ImageDestination, type ImageDestinationRequest, type TextReplacement, type WorkspaceProject } from './index.js';
 export interface FakeHostOptions {
     /**
      * What `api.secrets.prompt` does per sealed secret name (Story 44.1): a string is the value the
@@ -247,6 +247,15 @@ export interface FakeHost {
      * no handler or answers nothing in `PROMPT_CONTEXT_TIMEOUT_MS`.
      */
     rewriteMarks(text: string, original?: string): Promise<RewriteMark[]>;
+    /**
+     * Asks the provider attached with `api.context.provide` the way the kernel does (0.84.0): its
+     * block, or null when it has none, throws, or answers nothing in `CONTEXT_PROVIDER_TIMEOUT_MS`.
+     */
+    resolveContext(id: string, request: ContextRequest): Promise<ContextBlock | null>;
+    /** The chip menu entries the provider's `choices` returns for the request. */
+    contextChoices(id: string, request: ContextRequest): Promise<ContextChoice[]>;
+    /** Feeds `api.context.files` for the provider; a file whose folder is not '' sits in a subfolder. */
+    setContextFiles(id: string, files: ContextFile[]): void;
     /** Every `api.net.fetch` request that was allowed through, in order. */
     readonly netRequests: NetRequest[];
     /** The secrets `api.secrets` holds for this plugin, by name (Story 9.8). */

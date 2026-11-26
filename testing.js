@@ -50,7 +50,7 @@
  * document), and `setSelection`, or `workspace.open` with `select` (origin `find`), fires
  * `editor.onSelectionChanged` listeners while a document is open.
  */
-import { API_VERSION, PROMPT_CONTEXT_TIMEOUT_MS, MAX_REWRITE_MARK_NOTE, CHAT_ERROR, formatDatePattern, EDITOR_ERROR, HISTORY_ERROR, MAX_PROJECT_DATA_KEY_BYTES, MAX_PROJECT_DATA_PLUGIN_BYTES, PROJECT_DATA_ERROR, MAX_ATTACHMENT_BYTES, MAX_HISTORY_LOG, MAX_NET_ACCESS_URLS, MAX_NET_BYTES, MAX_PDF_BYTES, MAX_TABLE_CHARS, RENDER_ERROR, WEB_ERROR, MAX_NOTICE_ACTION_LABEL, MAX_NOTICE_MESSAGE, NOTICE_LIMIT_PER_MINUTE, PLUGIN_ERROR, STORAGE_ERROR, VAULT_ERROR, WORKSPACE_ERROR, checkKeyEdit, checkCompletionList, checkMarks, checkTextStyles, cleanStatus, MAX_QUERY_KEYS, MAX_QUERY_RESULTS, MAX_QUERY_TEXT, MAX_SEARCH_MATCHES, MAX_SEARCH_QUERY, splitFrontmatter, joinDocuments, markdownToDocx, changedSpan, findInText, MAX_MODEL_TOOL_RESULT, MAX_SOURCE_HITS, SOURCES_ERROR, cleanPaletteItems, checkTextChanges, cleanSurfaceView, isRelativeSource, isRemoteSource, isToolResult, isVeneerError, veneerError, cleanFieldSuggestions, parseYaml, stringifyYaml, renderMarkdownHtml, CLIPBOARD_ERROR, MAX_CLIPBOARD_BYTES } from './index.js';
+import { API_VERSION, PROMPT_CONTEXT_TIMEOUT_MS, MAX_REWRITE_MARK_NOTE, CONTEXT_PROVIDER_TIMEOUT_MS, CHAT_ERROR, formatDatePattern, EDITOR_ERROR, HISTORY_ERROR, MAX_PROJECT_DATA_KEY_BYTES, MAX_PROJECT_DATA_PLUGIN_BYTES, PROJECT_DATA_ERROR, MAX_ATTACHMENT_BYTES, MAX_HISTORY_LOG, MAX_NET_ACCESS_URLS, MAX_NET_BYTES, MAX_PDF_BYTES, MAX_TABLE_CHARS, RENDER_ERROR, WEB_ERROR, MAX_NOTICE_ACTION_LABEL, MAX_NOTICE_MESSAGE, NOTICE_LIMIT_PER_MINUTE, PLUGIN_ERROR, STORAGE_ERROR, VAULT_ERROR, WORKSPACE_ERROR, checkKeyEdit, checkCompletionList, checkMarks, checkTextStyles, cleanStatus, MAX_QUERY_KEYS, MAX_QUERY_RESULTS, MAX_QUERY_TEXT, MAX_SEARCH_MATCHES, MAX_SEARCH_QUERY, splitFrontmatter, joinDocuments, markdownToDocx, changedSpan, findInText, MAX_MODEL_TOOL_RESULT, MAX_SOURCE_HITS, SOURCES_ERROR, cleanPaletteItems, checkTextChanges, cleanSurfaceView, isRelativeSource, isRemoteSource, isToolResult, isVeneerError, veneerError, cleanFieldSuggestions, parseYaml, stringifyYaml, renderMarkdownHtml, CLIPBOARD_ERROR, MAX_CLIPBOARD_BYTES } from './index.js';
 /** A project-data key as the real `api.projectData` checks it. */
 function projectDataKey(key) {
     if (typeof key !== 'string' || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(key) || key.includes('..')) {
@@ -463,6 +463,9 @@ export function createFakeHost(manifest, entry, options = {}) {
     const modelToolHandlers = new Map();
     let promptContextHandler = null;
     let rewriteMarksHandler = null;
+    const contextProviders = new Map();
+    const contextFileSets = new Map();
+    const declaredContext = new Map((manifest.contributes.contextProviders ?? []).map((p) => [p.id, p.files ?? []]));
     const modelToolDetails = new Map();
     const declaredProviders = new Set((manifest.contributes.paletteProviders ?? []).map((d) => d.id));
     const paletteItems = new Map();
@@ -1881,6 +1884,42 @@ export function createFakeHost(manifest, entry, options = {}) {
                 };
             }
         },
+        context: {
+            provide(id, provider) {
+                if (!declaredContext.has(id))
+                    throw undeclared(id);
+                contextProviders.set(id, provider);
+                return track(() => {
+                    if (contextProviders.get(id) === provider)
+                        contextProviders.delete(id);
+                });
+            },
+            async files(id, request) {
+                if (!declaredContext.has(id))
+                    throw undeclared(id);
+                const all = contextFileSets.get(id) ?? [];
+                const declaredNames = declaredContext.get(id) ?? [];
+                const wanted = Array.isArray(request.names)
+                    ? declaredNames.filter((n) => request.names?.includes(n))
+                    : declaredNames;
+                const matches = (path, folder) => {
+                    const rel = folder === '' ? path : path.slice(folder.length + 1);
+                    return wanted.some((w) => w.endsWith('/*.md')
+                        ? rel.startsWith(w.slice(0, -4)) &&
+                            rel.endsWith('.md') &&
+                            !rel.slice(w.length - 4).includes('/')
+                        : rel === w);
+                };
+                const parts = request.path.split('/').slice(0, -1);
+                const chain = [];
+                if (request.scope === 'project') {
+                    return all.filter((f) => matches(f.path, f.folder)).slice(0, 50);
+                }
+                for (let n = parts.length; n >= 0; n--)
+                    chain.push(parts.slice(0, n).join('/'));
+                return chain.flatMap((folder) => all.filter((f) => f.folder === folder && matches(f.path, f.folder)));
+            }
+        },
         sources: {
             async pickFolder() {
                 sourceGate();
@@ -2529,6 +2568,30 @@ export function createFakeHost(manifest, entry, options = {}) {
                 new Promise((resolve) => setTimeout(() => resolve(null), PROMPT_CONTEXT_TIMEOUT_MS))
             ]);
             return answer;
+        },
+        resolveContext: async (id, request) => {
+            const provider = contextProviders.get(id);
+            if (provider === undefined)
+                return null;
+            try {
+                const answer = await Promise.race([
+                    Promise.resolve(provider.resolve(request, new AbortController().signal)),
+                    new Promise((resolve) => setTimeout(() => resolve(null), CONTEXT_PROVIDER_TIMEOUT_MS))
+                ]);
+                return answer;
+            }
+            catch {
+                return null;
+            }
+        },
+        contextChoices: async (id, request) => {
+            const provider = contextProviders.get(id);
+            return provider?.choices === undefined ? [] : await provider.choices(request);
+        },
+        setContextFiles: (id, files) => {
+            if (!declaredContext.has(id))
+                throw undeclared(id);
+            contextFileSets.set(id, files);
         },
         rewriteMarks: async (text, original = '') => {
             if (rewriteMarksHandler === null)

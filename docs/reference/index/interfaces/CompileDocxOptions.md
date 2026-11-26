@@ -1,6 +1,6 @@
 # Interface: CompileDocxOptions
 
-Defined in: [index.ts:832](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L832)
+Defined in: [index.ts:832](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L832)
 
 Options for `api.compile.toDocx`. Added in 0.71.0.
 
@@ -10,7 +10,7 @@ Options for `api.compile.toDocx`. Added in 0.71.0.
 
 > `optional` **title?**: `string`
 
-Defined in: [index.ts:834](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L834)
+Defined in: [index.ts:834](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L834)
 
 The document's title in Word's properties. Left out, none is written.
 
@@ -20,6 +20,6 @@ The document's title in Word's properties. Left out, none is written.
 
 > `optional` **separator?**: `string`
 
-Defined in: [index.ts:836](https://github.com/eristoddle/veneer/blob/5b2c11759af2cfb743730e3eed6a31f2f17a3bf8/packages/api/src/index.ts#L836)
+Defined in: [index.ts:836](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L836)
 
 A line that is exactly this becomes a centered scene break instead of reading as a list item.
