@@ -1,6 +1,6 @@
 # Interface: NetFile
 
-Defined in: [index.ts:6797](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L6797)
+Defined in: [index.ts:6888](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6888)
 
 A file in a multipart upload (Story 9.8).
 
@@ -10,7 +10,7 @@ A file in a multipart upload (Story 9.8).
 
 > **name**: `string`
 
-Defined in: [index.ts:6799](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L6799)
+Defined in: [index.ts:6890](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6890)
 
 The file name the service sees.
 
@@ -20,7 +20,7 @@ The file name the service sees.
 
 > `optional` **type?**: `string`
 
-Defined in: [index.ts:6801](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L6801)
+Defined in: [index.ts:6892](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6892)
 
 Its media type; `application/octet-stream` when left out.
 
@@ -30,4 +30,4 @@ Its media type; `application/octet-stream` when left out.
 
 > **data**: `Uint8Array`
 
-Defined in: [index.ts:6802](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L6802)
+Defined in: [index.ts:6893](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6893)

@@ -1,6 +1,6 @@
 # Interface: YamlApi
 
-Defined in: [index.ts:6127](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L6127)
+Defined in: [index.ts:6218](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6218)
 
 YAML reading and writing (`api.yaml`). Added in 0.68.0.
 
@@ -10,7 +10,7 @@ YAML reading and writing (`api.yaml`). Added in 0.68.0.
 
 > **parse**(`text`): `unknown`
 
-Defined in: [index.ts:6137](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L6137)
+Defined in: [index.ts:6228](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6228)
 
 Parses YAML text to plain values, the same as `parseYaml`. Bad YAML rejects `yaml/invalid`
 with the line in the message.
@@ -37,7 +37,7 @@ const config = api.yaml.parse('title: Blog\n') as { title: string }
 
 > **stringify**(`value`): `string`
 
-Defined in: [index.ts:6146](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L6146)
+Defined in: [index.ts:6237](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6237)
 
 Writes a plain value as YAML text, the same as `stringifyYaml`.
 

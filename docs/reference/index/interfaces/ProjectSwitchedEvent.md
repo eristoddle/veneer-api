@@ -1,6 +1,6 @@
 # Interface: ProjectSwitchedEvent
 
-Defined in: [index.ts:131](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L131)
+Defined in: [index.ts:131](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L131)
 
 Emitted when the project changes (FR-2, AD-14): File > Open Folder…, or opening a file that
 belongs to another project or folder. Once per change of scope root or kind (a loose folder
@@ -19,7 +19,7 @@ plugins learn the current project. `name` is the folder's base name, never a pat
 
 > `readonly` **type**: `"project:switched"`
 
-Defined in: [index.ts:132](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L132)
+Defined in: [index.ts:132](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L132)
 
 #### Overrides
 
@@ -31,7 +31,7 @@ Defined in: [index.ts:132](https://github.com/eristoddle/veneer/blob/4fb26faaf8c
 
 > `readonly` **name**: `string`
 
-Defined in: [index.ts:133](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L133)
+Defined in: [index.ts:133](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L133)
 
 ***
 
@@ -39,4 +39,4 @@ Defined in: [index.ts:133](https://github.com/eristoddle/veneer/blob/4fb26faaf8c
 
 > `readonly` **kind**: `"project"` \| `"loose"`
 
-Defined in: [index.ts:134](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L134)
+Defined in: [index.ts:134](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L134)

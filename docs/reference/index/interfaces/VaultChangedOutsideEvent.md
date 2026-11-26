@@ -1,6 +1,6 @@
 # Interface: VaultChangedOutsideEvent
 
-Defined in: [index.ts:118](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L118)
+Defined in: [index.ts:118](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L118)
 
 Emitted when a markdown file in the open project (or the open loose file) changes on disk
 outside Veneer, e.g. by git, sync, or another editor (FR-55, Story 3.1). Veneer's own saves
@@ -17,7 +17,7 @@ page has already reloaded when this arrives, unless it held unsaved edits.
 
 > `readonly` **type**: `"vault:changed-outside"`
 
-Defined in: [index.ts:119](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L119)
+Defined in: [index.ts:119](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L119)
 
 #### Overrides
 
@@ -29,4 +29,4 @@ Defined in: [index.ts:119](https://github.com/eristoddle/veneer/blob/4fb26faaf8c
 
 > `readonly` **path**: `string`
 
-Defined in: [index.ts:120](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L120)
+Defined in: [index.ts:120](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L120)

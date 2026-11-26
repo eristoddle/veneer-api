@@ -50,7 +50,7 @@
  * document), and `setSelection`, or `workspace.open` with `select` (origin `find`), fires
  * `editor.onSelectionChanged` listeners while a document is open.
  */
-import { API_VERSION, PROMPT_CONTEXT_TIMEOUT_MS, MAX_REWRITE_MARK_NOTE, CONTEXT_PROVIDER_TIMEOUT_MS, CHAT_ERROR, formatDatePattern, EDITOR_ERROR, HISTORY_ERROR, MAX_PROJECT_DATA_KEY_BYTES, MAX_PROJECT_DATA_PLUGIN_BYTES, PROJECT_DATA_ERROR, MAX_ATTACHMENT_BYTES, MAX_HISTORY_LOG, MAX_NET_ACCESS_URLS, MAX_NET_BYTES, MAX_PDF_BYTES, MAX_TABLE_CHARS, RENDER_ERROR, WEB_ERROR, MAX_NOTICE_ACTION_LABEL, MAX_NOTICE_MESSAGE, NOTICE_LIMIT_PER_MINUTE, PLUGIN_ERROR, STORAGE_ERROR, VAULT_ERROR, WORKSPACE_ERROR, checkKeyEdit, checkCompletionList, checkMarks, checkTextStyles, cleanStatus, MAX_QUERY_KEYS, MAX_QUERY_RESULTS, MAX_QUERY_TEXT, MAX_SEARCH_MATCHES, MAX_SEARCH_QUERY, splitFrontmatter, joinDocuments, markdownToDocx, changedSpan, findInText, MAX_MODEL_TOOL_RESULT, MAX_SOURCE_HITS, SOURCES_ERROR, cleanPaletteItems, checkTextChanges, cleanSurfaceView, cleanSurfaceHeader, isRelativeSource, isRemoteSource, isToolResult, isVeneerError, veneerError, cleanFieldSuggestions, parseYaml, stringifyYaml, renderMarkdownHtml, CLIPBOARD_ERROR, MAX_CLIPBOARD_BYTES } from './index.js';
+import { API_VERSION, PROMPT_CONTEXT_TIMEOUT_MS, MAX_REWRITE_MARK_NOTE, CONTEXT_PROVIDER_TIMEOUT_MS, CHAT_ERROR, formatDatePattern, EDITOR_ERROR, HISTORY_ERROR, MAX_PROJECT_DATA_KEY_BYTES, MAX_PROJECT_DATA_PLUGIN_BYTES, PROJECT_DATA_ERROR, MAX_ATTACHMENT_BYTES, MAX_HISTORY_LOG, MAX_NET_ACCESS_URLS, MAX_NET_BYTES, MAX_PDF_BYTES, MAX_TABLE_CHARS, RENDER_ERROR, WEB_ERROR, MAX_NOTICE_ACTION_LABEL, MAX_NOTICE_MESSAGE, NOTICE_LIMIT_PER_MINUTE, PLUGIN_ERROR, STORAGE_ERROR, VAULT_ERROR, WORKSPACE_ERROR, checkKeyEdit, checkCompletionList, checkMarks, checkTextStyles, checkLineNotes, cleanStatus, MAX_QUERY_KEYS, MAX_QUERY_RESULTS, MAX_QUERY_TEXT, MAX_SEARCH_MATCHES, MAX_SEARCH_QUERY, splitFrontmatter, joinDocuments, markdownToDocx, changedSpan, findInText, MAX_MODEL_TOOL_RESULT, MAX_SOURCE_HITS, SOURCES_ERROR, cleanPaletteItems, checkTextChanges, cleanSurfaceView, cleanSurfaceHeader, isRelativeSource, isRemoteSource, isToolResult, isVeneerError, veneerError, cleanFieldSuggestions, parseYaml, stringifyYaml, renderMarkdownHtml, CLIPBOARD_ERROR, MAX_CLIPBOARD_BYTES } from './index.js';
 /** A project-data key as the real `api.projectData` checks it. */
 function projectDataKey(key) {
     if (typeof key !== 'string' || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(key) || key.includes('..')) {
@@ -263,6 +263,7 @@ export function createFakeHost(manifest, entry, options = {}) {
     const syntaxClicks = new Map();
     const marks = new Map();
     const textStyles = new Map();
+    const lineNotes = new Map();
     let statusText = '';
     const keyHandlers = new Set();
     const completeHandlers = new Set();
@@ -952,6 +953,20 @@ export function createFakeHost(manifest, entry, options = {}) {
                     textStyles.delete(setId);
                 else
                     textStyles.set(setId, checked.styles);
+            },
+            setLineNotes(setId, next) {
+                let others = 0;
+                for (const [id, set] of lineNotes)
+                    if (id !== setId)
+                        others += set.length;
+                const checked = checkLineNotes(next, others);
+                if (!checked.ok) {
+                    throw veneerError(PLUGIN_ERROR.badLineNotes, checked.message, manifest.id);
+                }
+                if (checked.notes.length === 0)
+                    lineNotes.delete(setId);
+                else
+                    lineNotes.set(setId, checked.notes);
             }
         },
         vault: {
@@ -1449,6 +1464,7 @@ export function createFakeHost(manifest, entry, options = {}) {
                 openPath = path;
                 marks.clear();
                 textStyles.clear();
+                lineNotes.clear();
                 statusText = '';
                 text = next;
                 opens.push(path);
@@ -2672,6 +2688,7 @@ export function createFakeHost(manifest, entry, options = {}) {
             openPath = next.openPath;
             marks.clear();
             textStyles.clear();
+            lineNotes.clear();
             statusText = '';
             text = next.openPath === undefined ? null : (next.text ?? null);
             const event = {
@@ -2725,6 +2742,7 @@ export function createFakeHost(manifest, entry, options = {}) {
         syntaxClicks,
         marks,
         textStyles,
+        lineNotes,
         get status() {
             return statusText;
         },

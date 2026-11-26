@@ -1,6 +1,6 @@
 # Interface: EditorMount
 
-Defined in: [index.ts:4264](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L4264)
+Defined in: [index.ts:4258](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L4258)
 
 The surface the kernel hands the editor: a raw DOM element (AD-4's escape hatch). The editor
 fills it and scrolls itself; the kernel never touches what it draws.
@@ -11,4 +11,4 @@ fills it and scrolls itself; the kernel never touches what it draws.
 
 > **parent**: `HTMLElement`
 
-Defined in: [index.ts:4265](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L4265)
+Defined in: [index.ts:4259](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L4259)

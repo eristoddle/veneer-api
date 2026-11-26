@@ -111,6 +111,7 @@ import {
   type FormValue,
   type Mark,
   type TextStyle,
+  type LineNote,
   type KeyEvent,
   type KeyEdit,
   type EditorKey,
@@ -120,6 +121,7 @@ import {
   checkCompletionList,
   checkMarks,
   checkTextStyles,
+  checkLineNotes,
   cleanStatus,
   type ReorderEvent,
   MAX_QUERY_KEYS,
@@ -549,6 +551,8 @@ export interface FakeHost {
    * its styles. Opening another document or switching project clears them, as the kernel does.
    */
   readonly textStyles: ReadonlyMap<string, TextStyle[]>
+  /** The line notes the plugin has set with `api.editor.setLineNotes` (API 0.87.0): set ID to its notes. Cleared when another document opens. */
+  readonly lineNotes: ReadonlyMap<string, LineNote[]>
   /** The line the plugin has shown with `api.editor.setStatus` (Story 53.5); empty when none. Cleared when another document opens. */
   readonly status: string
   /**
@@ -907,6 +911,7 @@ export function createFakeHost(
   const syntaxClicks = new Map<string, SyntaxClickHandler>()
   const marks = new Map<string, Mark[]>()
   const textStyles = new Map<string, TextStyle[]>()
+  const lineNotes = new Map<string, LineNote[]>()
   let statusText = ''
   const keyHandlers = new Set<(event: KeyEvent) => KeyEdit | null | undefined>()
   const completeHandlers = new Set<(event: CompleteEvent) => CompletionList | null | undefined>()
@@ -1688,6 +1693,16 @@ export function createFakeHost(
         }
         if (checked.styles.length === 0) textStyles.delete(setId)
         else textStyles.set(setId, checked.styles)
+      },
+      setLineNotes(setId, next) {
+        let others = 0
+        for (const [id, set] of lineNotes) if (id !== setId) others += set.length
+        const checked = checkLineNotes(next, others)
+        if (!checked.ok) {
+          throw veneerError(PLUGIN_ERROR.badLineNotes, checked.message, manifest.id)
+        }
+        if (checked.notes.length === 0) lineNotes.delete(setId)
+        else lineNotes.set(setId, checked.notes)
       }
     },
     vault: {
@@ -2197,6 +2212,7 @@ export function createFakeHost(
         openPath = path
         marks.clear()
         textStyles.clear()
+        lineNotes.clear()
         statusText = ''
         text = next
         opens.push(path)
@@ -3563,6 +3579,7 @@ export function createFakeHost(
       openPath = next.openPath
       marks.clear()
       textStyles.clear()
+      lineNotes.clear()
       statusText = ''
       text = next.openPath === undefined ? null : (next.text ?? null)
       const event: ProjectSwitchedEvent = {
@@ -3611,6 +3628,7 @@ export function createFakeHost(
     syntaxClicks,
     marks,
     textStyles,
+    lineNotes,
     get status() {
       return statusText
     },

@@ -1,6 +1,6 @@
 # Interface: SettingOption
 
-Defined in: [index.ts:2294](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L2294)
+Defined in: [index.ts:2294](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L2294)
 
 One choice of an `enum` setting.
 
@@ -10,7 +10,7 @@ One choice of an `enum` setting.
 
 > **value**: `string`
 
-Defined in: [index.ts:2295](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L2295)
+Defined in: [index.ts:2295](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L2295)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:2295](https://github.com/eristoddle/veneer/blob/4fb26faaf8
 
 > **label**: `string`
 
-Defined in: [index.ts:2296](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L2296)
+Defined in: [index.ts:2296](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L2296)

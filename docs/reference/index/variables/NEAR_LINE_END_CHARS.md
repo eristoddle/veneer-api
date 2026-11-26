@@ -2,7 +2,7 @@
 
 > `const` **NEAR\_LINE\_END\_CHARS**: `8` = `8`
 
-Defined in: [index.ts:7568](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L7568)
+Defined in: [index.ts:7659](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L7659)
 
 How many character widths from the right edge of the text column the caret may sit for
 `TypingDetail.nearLineEnd` to be true (Story 48.4, 0.65.0): where a typewriter's bell rings.

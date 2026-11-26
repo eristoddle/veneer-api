@@ -2,7 +2,7 @@
 
 > `const` **VAULT\_ERROR**: `object`
 
-Defined in: [index.ts:8491](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L8491)
+Defined in: [index.ts:8584](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L8584)
 
 Vault error codes a plugin can see from `api.vault` (AD-6, AD-8).
 

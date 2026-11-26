@@ -28,4 +28,6 @@ In the manifest, `documentTypes: [{ "extension": "fountain", "name": "Screenplay
 
 ## Test it
 
-The fake host in [testing](testing.md) records `setTextStyles`, `setStatus`, key and completion handlers, and PDF requests, and accepts files of a declared document type in `workspace.open`.
+**Margin notes, stress marks, tones, and chords above a line (API 0.87.0).** `api.editor.setLineNotes(setId, notes)` puts a faint note (at most 16 characters, one line) in the page margin beside a line: each `LineNote` is `{ at, text, tone? }`, `at` an offset anywhere in the line. Notes follow edits, are never clickable or copied, and sit at the end of the line when the window leaves no margin; up to `MAX_LINE_NOTES` (5000) per plugin, an empty list clears the set. A text `TextStyle` may also carry `accent` (`'stress'` or `'slack'`: a small mark above each character of the range, never changing the line height) and `tone` (`'accent'`, `'keyword'`, `'variable'`, `'function'`, `'string'`, or `'comment'`: the theme's color for it, so you never name a color). A syntax contribution's `look` may be `'above'`: the match is drawn small and muted above the text after it, takes no width, and shows raw while the caret is on it.
+
+The fake host in [testing](testing.md) records `setTextStyles`, `setLineNotes` (read back as `lineNotes`), `setStatus`, key and completion handlers, and PDF requests, and accepts files of a declared document type in `workspace.open`.

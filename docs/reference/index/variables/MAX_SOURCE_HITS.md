@@ -2,6 +2,6 @@
 
 > `const` **MAX\_SOURCE\_HITS**: `50` = `50`
 
-Defined in: [index.ts:6600](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L6600)
+Defined in: [index.ts:6691](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6691)
 
 `api.sources.search` returns at most this many hits.

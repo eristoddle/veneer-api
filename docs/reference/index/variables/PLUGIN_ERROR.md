@@ -2,7 +2,7 @@
 
 > `const` **PLUGIN\_ERROR**: `object`
 
-Defined in: [index.ts:7940](https://github.com/eristoddle/veneer/blob/4fb26faaf8c0337c80fe5b77c8819fcf0d8b631c/packages/api/src/index.ts#L7940)
+Defined in: [index.ts:8031](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L8031)
 
 Error codes the plugin host uses.
 
@@ -61,6 +61,12 @@ Error codes the plugin host uses.
 > `readonly` **badTextStyles**: `"plugin/bad-text-styles"` = `'plugin/bad-text-styles'`
 
 `api.editor.setTextStyles` got malformed styles or more than `MAX_TEXT_STYLES`; the message says which.
+
+### badLineNotes
+
+> `readonly` **badLineNotes**: `"plugin/bad-line-notes"` = `'plugin/bad-line-notes'`
+
+`api.editor.setLineNotes` got malformed notes or more than `MAX_LINE_NOTES`; the message says which.
 
 ### unknownTool
 
