@@ -1,6 +1,6 @@
 # Interface: PluginsChangedEvent
 
-Defined in: [index.ts:159](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L159)
+Defined in: [index.ts:159](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L159)
 
 Emitted when a plugin is switched on or off, installed, or removed (Story 60.4, 0.76.0), so a
 plugin that lists files by the kinds other plugins declare (`PluginManifest.fileKinds`) can
@@ -24,7 +24,7 @@ api.events.on('plugins:changed', async () => {
 
 > `readonly` **type**: `"plugins:changed"`
 
-Defined in: [index.ts:160](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L160)
+Defined in: [index.ts:160](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L160)
 
 #### Overrides
 

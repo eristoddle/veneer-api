@@ -1,6 +1,6 @@
 # Interface: PluginSummary
 
-Defined in: [index.ts:5797](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L5797)
+Defined in: [index.ts:5841](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L5841)
 
 A read-only summary of one plugin or theme the app knows about (Epic 35). Added in 0.60.0.
 
@@ -10,7 +10,7 @@ A read-only summary of one plugin or theme the app knows about (Epic 35). Added 
 
 > **id**: `string`
 
-Defined in: [index.ts:5799](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L5799)
+Defined in: [index.ts:5843](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L5843)
 
 Lowercase-hyphen ID.
 
@@ -20,7 +20,7 @@ Lowercase-hyphen ID.
 
 > **name**: `string`
 
-Defined in: [index.ts:5800](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L5800)
+Defined in: [index.ts:5844](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L5844)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:5800](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > **version**: `string`
 
-Defined in: [index.ts:5801](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L5801)
+Defined in: [index.ts:5845](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L5845)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [index.ts:5801](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > **description**: `string`
 
-Defined in: [index.ts:5803](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L5803)
+Defined in: [index.ts:5847](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L5847)
 
 The manifest's one-line description, or an empty string.
 
@@ -46,7 +46,7 @@ The manifest's one-line description, or an empty string.
 
 > **kind**: [`PluginKind`](../type-aliases/PluginKind.md)
 
-Defined in: [index.ts:5805](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L5805)
+Defined in: [index.ts:5849](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L5849)
 
 `theme` for a package that contributes only themes and colors, else `plugin`.
 
@@ -56,7 +56,7 @@ Defined in: [index.ts:5805](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > **tier**: [`PluginTier`](../type-aliases/PluginTier.md)
 
-Defined in: [index.ts:5806](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L5806)
+Defined in: [index.ts:5850](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L5850)
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: [index.ts:5806](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > **enabled**: `boolean`
 
-Defined in: [index.ts:5808](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L5808)
+Defined in: [index.ts:5852](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L5852)
 
 False while the writer has switched it off or it failed to load.
 
@@ -74,6 +74,6 @@ False while the writer has switched it off or it failed to load.
 
 > **contributions**: `Record`\<`string`, `number`\>
 
-Defined in: [index.ts:5810](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L5810)
+Defined in: [index.ts:5854](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L5854)
 
 How many of each contribution kind it declares (`commands: 3`); kinds with none are left out.

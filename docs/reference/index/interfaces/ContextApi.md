@@ -1,6 +1,6 @@
 # Interface: ContextApi
 
-Defined in: [index.ts:6390](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L6390)
+Defined in: [index.ts:6434](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L6434)
 
 Adds text to the selection box's and the chat's model calls (0.84.0). The manifest declares
 `contributes.contextProviders`; the kernel asks the provider on every run, heads its block with
@@ -13,7 +13,7 @@ block after the writer's rules (where the two disagree, the rules win).
 
 > **provide**(`id`, `provider`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:6402](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L6402)
+Defined in: [index.ts:6446](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L6446)
 
 Attach the provider for a declared ID. Rejects `plugin/undeclared-contribution` for an
 undeclared ID. The provider stops being asked when you dispose the returned subscription or
@@ -47,7 +47,7 @@ api.context.provide('my-plugin:voice', {
 
 > **files**(`id`, `request`): `Promise`\<[`ContextFile`](ContextFile.md)[]\>
 
-Defined in: [index.ts:6412](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L6412)
+Defined in: [index.ts:6456](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L6456)
 
 The files the provider declared, nearest folder first. Only declared names are read; a
 subfolder's files only when the writer allowed that folder; each file up to 64 KB.

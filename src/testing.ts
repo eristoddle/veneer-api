@@ -141,6 +141,7 @@ import {
   cleanPaletteItems,
   checkTextChanges,
   cleanSurfaceView,
+  cleanSurfaceHeader,
   isRelativeSource,
   isRemoteSource,
   isToolResult,
@@ -187,6 +188,7 @@ import {
   type SecretContribution,
   type SurfaceOpenHandler,
   type SurfaceView,
+  type SurfaceHeader,
   type TextChange,
   type ToolHandler,
   type ToolReport,
@@ -592,6 +594,8 @@ export interface FakeHost {
   setSetting(id: string, value: SettingValue | null): void
   /** The last view `api.surfaces.setView` gave each declared surface, by surface ID. */
   readonly views: ReadonlyMap<string, SurfaceView>
+  /** The last header `api.surfaces.setHeader` gave each declared surface, by surface ID (Story 87.1). */
+  readonly headers: ReadonlyMap<string, SurfaceHeader>
   /**
    * Opens a row the way the kernel does when the writer picks it: calls every live `onOpen`
    * handler for `surfaceId` with `itemId`, in registration order.
@@ -927,6 +931,7 @@ export function createFakeHost(
   const settingListeners = new Set<(id: string) => void>()
   const declaredSurfaces = new Set((manifest.contributes.surfaces ?? []).map((d) => d.id))
   const views = new Map<string, SurfaceView>()
+  const headers = new Map<string, SurfaceHeader>()
   const openHandlers = new Map<string, Set<SurfaceOpenHandler>>()
   const actionHandlers = new Map<string, Set<(actionId: string) => unknown>>()
   const refreshHandlers = new Map<string, Set<() => unknown>>()
@@ -3340,6 +3345,18 @@ export function createFakeHost(
         }
         views.set(id, clean)
       },
+      setHeader(id, header) {
+        checkSurface(id)
+        if (header === null) {
+          headers.delete(id)
+          return
+        }
+        const clean = cleanSurfaceHeader(header)
+        if (clean === null) {
+          throw veneerError(PLUGIN_ERROR.badView, `${id} got a malformed header`, manifest.id)
+        }
+        headers.set(id, clean)
+      },
       onOpen(id, handler) {
         checkSurface(id)
         return addHandler(openHandlers, id, handler)
@@ -3645,6 +3662,7 @@ export function createFakeHost(
       for (const listener of [...settingListeners]) listener(id)
     },
     views,
+    headers,
     async openItem(surfaceId, itemId) {
       checkSurface(surfaceId)
       for (const handler of [...(openHandlers.get(surfaceId) ?? [])]) await handler(itemId)

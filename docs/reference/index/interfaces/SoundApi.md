@@ -1,6 +1,6 @@
 # Interface: SoundApi
 
-Defined in: [index.ts:7397](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L7397)
+Defined in: [index.ts:7441](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L7441)
 
 Sounds a plugin bundles, played by the kernel (Story 28.2). The files come from the plugin's
 own folder, never a URL. Nothing plays while the writer's "Allow sounds from plugins" is off.
@@ -11,7 +11,7 @@ own folder, never a URL. Nothing plays while the writer's "Allow sounds from plu
 
 > **play**(`id`, `options?`): `void`
 
-Defined in: [index.ts:7408](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L7408)
+Defined in: [index.ts:7452](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L7452)
 
 Plays one of this plugin's declared sounds once. An undeclared ID throws
 `plugin/undeclared-contribution`. Silent while the writer turned plugin sounds off; at most
@@ -43,7 +43,7 @@ api.sound.play('my-plugin:bell', { volume: 0.5 })
 
 > **loop**(`id`, `options?`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:7419](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L7419)
+Defined in: [index.ts:7463](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L7463)
 
 Plays a declared sound over and over until the returned Disposable is disposed, the writer
 turns plugin sounds off, or the plugin is disabled or unloaded.

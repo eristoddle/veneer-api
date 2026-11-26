@@ -1,6 +1,6 @@
 # Interface: VaultQueryResult
 
-Defined in: [index.ts:354](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L354)
+Defined in: [index.ts:354](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L354)
 
 `api.vault.query`'s answer.
 
@@ -10,7 +10,7 @@ Defined in: [index.ts:354](https://github.com/eristoddle/veneer/blob/42e0723fe7f
 
 > **results**: [`VaultQueryEntry`](VaultQueryEntry.md)[]
 
-Defined in: [index.ts:356](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L356)
+Defined in: [index.ts:356](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L356)
 
 Matching documents sorted by path.
 
@@ -20,6 +20,6 @@ Matching documents sorted by path.
 
 > **truncated**: `boolean`
 
-Defined in: [index.ts:358](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L358)
+Defined in: [index.ts:358](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L358)
 
 True when more matched than were returned.

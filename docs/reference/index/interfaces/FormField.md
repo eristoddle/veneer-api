@@ -1,6 +1,6 @@
 # Interface: FormField
 
-Defined in: [index.ts:2794](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2794)
+Defined in: [index.ts:2804](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2804)
 
 One typed field of a `FormView`.
 
@@ -10,7 +10,7 @@ One typed field of a `FormView`.
 
 > **id**: `string`
 
-Defined in: [index.ts:2796](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2796)
+Defined in: [index.ts:2806](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2806)
 
 Unique within the form; reaches `onFormChange` and the submit values.
 
@@ -20,7 +20,7 @@ Unique within the form; reaches `onFormChange` and the submit values.
 
 > **type**: [`FormFieldType`](../type-aliases/FormFieldType.md)
 
-Defined in: [index.ts:2797](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2797)
+Defined in: [index.ts:2807](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2807)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:2797](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > **label**: `string`
 
-Defined in: [index.ts:2798](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2798)
+Defined in: [index.ts:2808](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2808)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [index.ts:2798](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > `optional` **hint?**: `string`
 
-Defined in: [index.ts:2800](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2800)
+Defined in: [index.ts:2810](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2810)
 
 A line under the field in the caption type.
 
@@ -46,7 +46,7 @@ A line under the field in the caption type.
 
 > `optional` **hintAction?**: `string`
 
-Defined in: [index.ts:2805](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2805)
+Defined in: [index.ts:2815](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2815)
 
 Makes the hint a link: clicking it reaches `api.surfaces.onAction` with this action ID (Story
 13.3). Ignored without a `hint`.
@@ -57,7 +57,7 @@ Makes the hint a link: clicking it reaches `api.surfaces.onAction` with this act
 
 > **value**: [`FormValue`](../type-aliases/FormValue.md)
 
-Defined in: [index.ts:2806](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2806)
+Defined in: [index.ts:2816](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2816)
 
 ***
 
@@ -65,7 +65,7 @@ Defined in: [index.ts:2806](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > `optional` **error?**: `string`
 
-Defined in: [index.ts:2808](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2808)
+Defined in: [index.ts:2818](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2818)
 
 Shown under the field in the emphasis color; the plugin sets and clears it.
 
@@ -75,7 +75,7 @@ Shown under the field in the emphasis color; the plugin sets and clears it.
 
 > `optional` **options?**: `object`[]
 
-Defined in: [index.ts:2810](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2810)
+Defined in: [index.ts:2820](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2820)
 
 The choices of a `choice` field.
 
@@ -93,7 +93,7 @@ The choices of a `choice` field.
 
 > `optional` **placeholder?**: `string`
 
-Defined in: [index.ts:2811](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2811)
+Defined in: [index.ts:2821](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2821)
 
 ***
 
@@ -101,7 +101,7 @@ Defined in: [index.ts:2811](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > `optional` **suggestions?**: `string`[]
 
-Defined in: [index.ts:2816](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2816)
+Defined in: [index.ts:2826](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2826)
 
 Values offered as the writer types in a `text` or `tags` field. The field still takes any
 value. Added in 0.68.0.

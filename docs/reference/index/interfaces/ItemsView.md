@@ -1,6 +1,6 @@
 # Interface: ItemsView
 
-Defined in: [index.ts:2687](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2687)
+Defined in: [index.ts:2697](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2697)
 
 A view the kernel draws (AD-4): rows, keyboard, filtering, and focus are the kernel's. `list`
 ignores `children`. `selectedId` marks the row that stands for "here" (the open file, the
@@ -12,7 +12,7 @@ current heading); the panel opens with focus on it.
 
 > **kind**: `"list"` \| `"tree"`
 
-Defined in: [index.ts:2688](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2688)
+Defined in: [index.ts:2698](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2698)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [index.ts:2688](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > **items**: [`ViewItem`](ViewItem.md)[]
 
-Defined in: [index.ts:2689](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2689)
+Defined in: [index.ts:2699](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2699)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:2689](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > `optional` **rootHideActions?**: `string`[]
 
-Defined in: [index.ts:2694](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2694)
+Defined in: [index.ts:2704](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2704)
 
 Like `ViewItem.hideActions`, for the root (the empty space of the panel, where a row action
 runs with an empty row ID): the IDs of row actions not offered there right now.
@@ -39,7 +39,7 @@ runs with an empty row ID): the IDs of row actions not offered there right now.
 
 > `optional` **selectedId?**: `string`
 
-Defined in: [index.ts:2695](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2695)
+Defined in: [index.ts:2705](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2705)
 
 ***
 
@@ -47,7 +47,7 @@ Defined in: [index.ts:2695](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > `optional` **layout?**: `"rows"` \| `"cards"`
 
-Defined in: [index.ts:2705](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2705)
+Defined in: [index.ts:2715](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2715)
 
 `cards` (Story 9.23) draws the items as a grid of cards (picture, label, one line of
 `detail`) when the panel is at least 360px wide, and as rows when it is narrower. Default
@@ -63,7 +63,7 @@ cards, or into another group, which reaches `surfaces.onReorder` with the new `p
 
 > `optional` **cardsWhenNarrow?**: `boolean`
 
-Defined in: [index.ts:2710](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2710)
+Defined in: [index.ts:2720](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2720)
 
 With `layout: 'cards'`, true draws cards however narrow the panel is (Story 29.3): one
 column below 520px, two from there. Default false: a panel under 360px draws rows.
@@ -74,7 +74,7 @@ column below 520px, two from there. Default false: a panel under 360px draws row
 
 > `optional` **reorderable?**: `boolean`
 
-Defined in: [index.ts:2717](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2717)
+Defined in: [index.ts:2727](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2727)
 
 True lets the writer rearrange the rows among their siblings (Story 9.24): drag a row, or
 press Alt+Up / Alt+Down on the highlighted one. The kernel reorders nothing itself; each move
@@ -87,7 +87,7 @@ the writer's type-to-filter is active.
 
 > `optional` **empty?**: [`ViewEmptyState`](ViewEmptyState.md)
 
-Defined in: [index.ts:2718](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2718)
+Defined in: [index.ts:2728](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2728)
 
 ***
 
@@ -95,7 +95,7 @@ Defined in: [index.ts:2718](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > `optional` **input?**: [`ViewInput`](ViewInput.md)
 
-Defined in: [index.ts:2727](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2727)
+Defined in: [index.ts:2737](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2737)
 
 A text field the kernel draws above the rows (Story 2.10), e.g. a search box. Typing goes
 to it, not to filtering the rows; each change reaches `api.surfaces.onInput`. `value` is
@@ -110,7 +110,7 @@ highlighted row.
 
 > `optional` **note?**: `string`
 
-Defined in: [index.ts:2729](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2729)
+Defined in: [index.ts:2739](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2739)
 
 Quiet text under the rows, shown whether or not there are rows.
 
@@ -120,7 +120,7 @@ Quiet text under the rows, shown whether or not there are rows.
 
 > `optional` **noteAction?**: `object`
 
-Defined in: [index.ts:2735](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2735)
+Defined in: [index.ts:2745](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2745)
 
 A small text button drawn after `note` (Epic 41), for something the note is about, such as
 "Stop" beside "Searching…". Pressing it reaches `api.surfaces.onAction(surfaceId, id)`.

@@ -50,7 +50,7 @@
  * document), and `setSelection`, or `workspace.open` with `select` (origin `find`), fires
  * `editor.onSelectionChanged` listeners while a document is open.
  */
-import { type PromptContext, type PromptContextRequest, type RewriteMark, type ContextBlock, type ContextChoice, type ContextFile, type ContextRequest, type ChatOpenOptions, type ProgramResult, type ProgramRunOptions, type SpeechStatus, type SpeechReadStatus, type ChatSessionEndedEvent, type ObsidianDailyNotes, type PageLook, type TypingDetail, type TypingKind, type NetRequest, type NetAccess, type NetResponse, type PluginCompletion, type ModelToolArgs, type PluginImageRequest, type DiffAction, type FormValue, type Mark, type TextStyle, type EditorKey, type CompletionList, type ReorderEvent, type EditorHost, type BlockRenderer, type SyntaxClickHandler, type SyntaxRenderer, type EditingModeExtension, type ExportFile, type PdfExport, type AskOptions, type PickedImage, type HistoryCommit, type HistorySyncOptions, type HistorySyncResult, type PluginApi, type PluginEntry, type PaletteItem, type PluginManifest, type ProjectSwitchedEvent, type SelectionOrigin, type SettingValue, type SurfaceView, type TextChange, type ToolReport, type ToolInput, type ToolResult, type VeneerEvent, type ResolvedProjectType, type ImageDestination, type ImageDestinationRequest, type TextReplacement, type WorkspaceProject } from './index.js';
+import { type PromptContext, type PromptContextRequest, type RewriteMark, type ContextBlock, type ContextChoice, type ContextFile, type ContextRequest, type ChatOpenOptions, type ProgramResult, type ProgramRunOptions, type SpeechStatus, type SpeechReadStatus, type ChatSessionEndedEvent, type ObsidianDailyNotes, type PageLook, type TypingDetail, type TypingKind, type NetRequest, type NetAccess, type NetResponse, type PluginCompletion, type ModelToolArgs, type PluginImageRequest, type DiffAction, type FormValue, type Mark, type TextStyle, type EditorKey, type CompletionList, type ReorderEvent, type EditorHost, type BlockRenderer, type SyntaxClickHandler, type SyntaxRenderer, type EditingModeExtension, type ExportFile, type PdfExport, type AskOptions, type PickedImage, type HistoryCommit, type HistorySyncOptions, type HistorySyncResult, type PluginApi, type PluginEntry, type PaletteItem, type PluginManifest, type ProjectSwitchedEvent, type SelectionOrigin, type SettingValue, type SurfaceView, type SurfaceHeader, type TextChange, type ToolReport, type ToolInput, type ToolResult, type VeneerEvent, type ResolvedProjectType, type ImageDestination, type ImageDestinationRequest, type TextReplacement, type WorkspaceProject } from './index.js';
 export interface FakeHostOptions {
     /**
      * What `api.secrets.prompt` does per sealed secret name (Story 44.1): a string is the value the
@@ -466,6 +466,8 @@ export interface FakeHost {
     setSetting(id: string, value: SettingValue | null): void;
     /** The last view `api.surfaces.setView` gave each declared surface, by surface ID. */
     readonly views: ReadonlyMap<string, SurfaceView>;
+    /** The last header `api.surfaces.setHeader` gave each declared surface, by surface ID (Story 87.1). */
+    readonly headers: ReadonlyMap<string, SurfaceHeader>;
     /**
      * Opens a row the way the kernel does when the writer picks it: calls every live `onOpen`
      * handler for `surfaceId` with `itemId`, in registration order.

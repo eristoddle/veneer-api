@@ -1,6 +1,6 @@
 # Interface: ThemeFont
 
-Defined in: [index.ts:3685](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L3685)
+Defined in: [index.ts:3729](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3729)
 
 A font a theme names (Epic 19, 0.48.0). `family` is the CSS family name; `files` are font files
 inside the package (`.woff2`, `.woff`, `.ttf`, or `.otf`) the kernel loads under a name private
@@ -21,7 +21,7 @@ const font: ThemeFont = {
 
 > **family**: `string`
 
-Defined in: [index.ts:3686](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L3686)
+Defined in: [index.ts:3730](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3730)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [index.ts:3686](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > `optional` **files?**: `object`[]
 
-Defined in: [index.ts:3687](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L3687)
+Defined in: [index.ts:3731](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3731)
 
 #### path
 

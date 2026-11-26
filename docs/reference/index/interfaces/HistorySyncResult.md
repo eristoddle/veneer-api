@@ -1,6 +1,6 @@
 # Interface: HistorySyncResult
 
-Defined in: [index.ts:7593](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L7593)
+Defined in: [index.ts:7637](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L7637)
 
 What a sync did (Story 9.18).
 
@@ -10,7 +10,7 @@ What a sync did (Story 9.18).
 
 > **fetched**: `boolean`
 
-Defined in: [index.ts:7595](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L7595)
+Defined in: [index.ts:7639](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L7639)
 
 The remote had commits this project did not.
 
@@ -20,7 +20,7 @@ The remote had commits this project did not.
 
 > **merged**: `"none"` \| `"fast-forward"` \| `"merge"`
 
-Defined in: [index.ts:7597](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L7597)
+Defined in: [index.ts:7641](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L7641)
 
 How they came in: not at all, by fast-forward, or by a merge commit.
 
@@ -30,7 +30,7 @@ How they came in: not at all, by fast-forward, or by a merge commit.
 
 > **pushed**: `boolean`
 
-Defined in: [index.ts:7599](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L7599)
+Defined in: [index.ts:7643](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L7643)
 
 This project's commits went to the remote.
 
@@ -40,7 +40,7 @@ This project's commits went to the remote.
 
 > **upToDate**: `boolean`
 
-Defined in: [index.ts:7601](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L7601)
+Defined in: [index.ts:7645](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L7645)
 
 Nothing moved either way.
 
@@ -50,6 +50,6 @@ Nothing moved either way.
 
 > **commit**: [`HistoryCommit`](HistoryCommit.md) \| `null`
 
-Defined in: [index.ts:7603](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L7603)
+Defined in: [index.ts:7647](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L7647)
 
 The merge commit, when `merged` is `merge`; otherwise null.

@@ -1,6 +1,6 @@
 # Interface: TextStyle
 
-Defined in: [index.ts:4484](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L4484)
+Defined in: [index.ts:4528](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L4528)
 
 How the kernel draws a range of the open document (Story 53.3, API 0.69.0, AD-4, AD-7): a
 closed vocabulary, never CSS and never a color, so the host's look and the writer's theme stay
@@ -16,7 +16,7 @@ the text.
 
 > **from**: `number`
 
-Defined in: [index.ts:4485](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L4485)
+Defined in: [index.ts:4529](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L4529)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [index.ts:4485](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > **to**: `number`
 
-Defined in: [index.ts:4486](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L4486)
+Defined in: [index.ts:4530](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L4530)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [index.ts:4486](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > `optional` **scope?**: `"line"` \| `"text"`
 
-Defined in: [index.ts:4488](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L4488)
+Defined in: [index.ts:4532](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L4532)
 
 `line` styles whole lines; `text` (the default) only the range.
 
@@ -42,7 +42,7 @@ Defined in: [index.ts:4488](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > `optional` **face?**: `"typewriter"`
 
-Defined in: [index.ts:4490](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L4490)
+Defined in: [index.ts:4534](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L4534)
 
 Line only: `typewriter` draws the line in a Courier-style face (a screenplay page).
 
@@ -52,7 +52,7 @@ Line only: `typewriter` draws the line in a Courier-style face (a screenplay pag
 
 > `optional` **indent?**: `number`
 
-Defined in: [index.ts:4492](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L4492)
+Defined in: [index.ts:4536](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L4536)
 
 Line only: columns of space on the left, in characters of the line's face (0 to 120).
 
@@ -62,7 +62,7 @@ Line only: columns of space on the left, in characters of the line's face (0 to 
 
 > `optional` **width?**: `number`
 
-Defined in: [index.ts:4494](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L4494)
+Defined in: [index.ts:4538](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L4538)
 
 Line only: the line's text is at most this many characters wide after the indent (1 to 200); the block is centered on the page.
 
@@ -72,7 +72,7 @@ Line only: the line's text is at most this many characters wide after the indent
 
 > `optional` **align?**: `"left"` \| `"right"` \| `"center"`
 
-Defined in: [index.ts:4496](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L4496)
+Defined in: [index.ts:4540](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L4540)
 
 Line only: where the text sits inside its width.
 
@@ -82,7 +82,7 @@ Line only: where the text sits inside its width.
 
 > `optional` **weight?**: `"bold"`
 
-Defined in: [index.ts:4497](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L4497)
+Defined in: [index.ts:4541](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L4541)
 
 ***
 
@@ -90,7 +90,7 @@ Defined in: [index.ts:4497](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > `optional` **caps?**: `boolean`
 
-Defined in: [index.ts:4498](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L4498)
+Defined in: [index.ts:4542](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L4542)
 
 ***
 
@@ -98,6 +98,6 @@ Defined in: [index.ts:4498](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > `optional` **dim?**: `boolean` \| `"off-caret"`
 
-Defined in: [index.ts:4500](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L4500)
+Defined in: [index.ts:4544](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L4544)
 
 Draw the text in the muted color; `off-caret` only while the caret is not on the range's line, so it shows raw where the writer is typing.

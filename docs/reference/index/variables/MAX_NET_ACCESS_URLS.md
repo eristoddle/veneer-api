@@ -2,6 +2,6 @@
 
 > `const` **MAX\_NET\_ACCESS\_URLS**: `200` = `200`
 
-Defined in: [index.ts:6795](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L6795)
+Defined in: [index.ts:6839](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L6839)
 
 The most addresses one `api.net.requestAccess` call may ask about. Added in 0.73.0.

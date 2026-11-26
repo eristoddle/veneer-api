@@ -1,6 +1,6 @@
 # Interface: SurfacesApi
 
-Defined in: [index.ts:2913](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2913)
+Defined in: [index.ts:2938](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2938)
 
 A plugin's side-panel surfaces (FR-7, AD-4, AD-15). Every ID must be declared in this
 plugin's `contributes.surfaces`; others throw `plugin/undeclared-contribution`. The kernel
@@ -12,7 +12,7 @@ decides when a panel opens and closes; showing a surface activates its plugin fi
 
 > **setView**(`id`, `view`): `void`
 
-Defined in: [index.ts:2926](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2926)
+Defined in: [index.ts:2951](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2951)
 
 Hands the kernel what the surface shows, replacing the previous view. Call it again with a
 new view whenever the data changes. A malformed view throws `plugin/bad-view`.
@@ -42,11 +42,50 @@ api.surfaces.setView('my-plugin:list', {
 
 ***
 
+### setHeader()
+
+> **setHeader**(`id`, `header`): `void`
+
+Defined in: [index.ts:2969](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2969)
+
+Sets the header the kernel draws over a page or modal surface (Story 87.1): a title, a quiet
+detail, a segmented switch, up to four action buttons, then Close. A switch pick or an action
+press reaches `onAction` with the option's or action's ID; the kernel redraws the switch only
+when you call `setHeader` again. `null` clears it (the manifest `title` shows alone). Side
+panels ignore a header. A bad header throws `plugin/bad-view`. Added in 0.85.0.
+
+#### Parameters
+
+##### id
+
+`string`
+
+##### header
+
+[`SurfaceHeader`](SurfaceHeader.md) \| `null`
+
+#### Returns
+
+`void`
+
+#### Example
+
+```ts
+api.surfaces.setHeader('my-plugin:page', {
+  title: 'Chapters',
+  detail: '5 documents',
+  switch: { options: [{ id: 'cards', label: 'Cards' }, { id: 'page', label: 'Page' }], value: 'cards' },
+  actions: [{ id: 'up', label: 'Up', icon: 'arrow-up' }]
+})
+```
+
+***
+
 ### onOpen()
 
 > **onOpen**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:2940](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2940)
+Defined in: [index.ts:2983](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2983)
 
 Called when the writer opens a row; the floating panel has already closed. Group rows never
 reach it: they expand and collapse.
@@ -81,7 +120,7 @@ api.surfaces.onOpen('my-plugin:list', (id) => {
 
 > **onAction**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:2952](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2952)
+Defined in: [index.ts:2995](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2995)
 
 Called with the action's ID when the writer presses the view's `empty.action` button.
 Returns a Disposable. The kernel disposes it when the plugin unloads or is turned off; dispose it earlier to stop.
@@ -114,7 +153,7 @@ api.surfaces.onAction('my-plugin:list', (actionId) => {
 
 > **onRefresh**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:2967](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2967)
+Defined in: [index.ts:3010](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3010)
 
 Called when the kernel wants a fresh view of the surface, e.g. before it draws it again.
 Nothing about when or why: hand over a new view with `setView` if the data changed. The
@@ -150,7 +189,7 @@ api.surfaces.onRefresh('my-plugin:list', async () => {
 
 > **onRowAction**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:2981](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2981)
+Defined in: [index.ts:3024](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3024)
 
 Called when the writer finishes one of the surface's row actions (Story 2.8): from the
 row's right-click menu, its key, or `beginRowAction`. See `RowActionHandler`.
@@ -185,7 +224,7 @@ api.surfaces.onRowAction('my-plugin:list', async (actionId, rowId, value) => {
 
 > **beginRowAction**(`id`, `actionId`, `rowId`): `void`
 
-Defined in: [index.ts:2997](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2997)
+Defined in: [index.ts:3040](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3040)
 
 Starts a declared row action as if the writer had picked it on `rowId` (`''` for the
 root): the kernel opens the surface's panel on that row and asks for the value. For
@@ -226,7 +265,7 @@ api.commands.handle('my-plugin:rename-open', () => {
 
 > **onInput**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:3015](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L3015)
+Defined in: [index.ts:3058](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3058)
 
 Called with the whole text of the view's input field (`ItemsView.input`) each time the
 writer changes it (Story 2.10).
@@ -265,7 +304,7 @@ api.surfaces.onInput('my-plugin:search', async (value) => {
 
 > **onReorder**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:3037](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L3037)
+Defined in: [index.ts:3080](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3080)
 
 Called when the writer moves a row in a `reorderable` view (Story 9.24), by dragging it or
 with Alt+Up / Alt+Down. Set the next view to show the new order; a handler that sets none
@@ -308,7 +347,7 @@ api.surfaces.onReorder('my-plugin:chapters', ({ movedId, beforeId }) => {
 
 > **onItemEdit**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:3054](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L3054)
+Defined in: [index.ts:3097](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3097)
 
 Called when the writer edits a card's synopsis in place (Story 29.1): double-click it, or
 press Enter on a focused card, then Enter to save (Shift+Enter is a new line, Escape
@@ -346,7 +385,7 @@ api.surfaces.onItemEdit('my-plugin:scenes', (itemId, field, value) => {
 
 > **onFormChange**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:3082](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L3082)
+Defined in: [index.ts:3125](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3125)
 
 Called when the writer changes a field of a `form` view (Story 9.25): text fields as they
 type (debounced), the others at once. Set the next view to change the form; a handler that
@@ -392,7 +431,7 @@ api.surfaces.onFormChange('my-plugin:character', (fieldId, value) => {
 
 > **onFormSubmit**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:3109](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L3109)
+Defined in: [index.ts:3152](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3152)
 
 Called with every field's value, by field ID, when the writer submits a `form` view with
 Cmd+Enter or the submit button (Story 9.25).
@@ -440,7 +479,7 @@ api.surfaces.onFormSubmit('my-plugin:character', (values) => {
 
 > **onDiffAction**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:3131](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L3131)
+Defined in: [index.ts:3174](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3174)
 
 Called when the writer chooses Accept or Reject on a change of a `diff` view (Story 9.16),
 with the action and the change's `id`. The kernel changes nothing; set the next view to
@@ -483,7 +522,7 @@ api.surfaces.onDiffAction('my-plugin:compare', (action, changeId) => {
 
 > **show**(`id`, `options?`): `void`
 
-Defined in: [index.ts:3145](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L3145)
+Defined in: [index.ts:3189](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3189)
 
 Opens the surface's panel with the surface selected and focus in it: on its input field
 when the view has one, else on the highlighted row (Story 2.10). For a palette command
@@ -512,7 +551,8 @@ api.commands.handle('my-plugin:open-panel', () => api.surfaces.show('my-plugin:l
 ```
 
 `options.focus` is a row ID: the panel opens with that row highlighted and scrolled into
-view (a tree expands its ancestors). An unknown ID changes nothing.
+view (a tree expands its ancestors). An unknown ID changes nothing. On a `read` view it is a
+section ID: the view opens with that section scrolled to the top (0.85.0).
 
 ***
 
@@ -520,7 +560,7 @@ view (a tree expands its ancestors). An unknown ID changes nothing.
 
 > **close**(`id`): `void`
 
-Defined in: [index.ts:3157](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L3157)
+Defined in: [index.ts:3201](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3201)
 
 Closes the surface if it is showing, and focus returns to the caret: a modal surface after
 its job is done (Story 9.22), or a side panel that isn't pinned. Not showing, it does
@@ -549,7 +589,7 @@ api.surfaces.onOpen('my-plugin:browser', () => api.surfaces.close('my-plugin:bro
 
 > **closeSignal**(`id`): `AbortSignal`
 
-Defined in: [index.ts:3175](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L3175)
+Defined in: [index.ts:3219](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L3219)
 
 An `AbortSignal` that aborts when the surface stops showing: the writer closes it, another
 surface takes its place, or the plugin calls `close`. Call it while the surface shows, and

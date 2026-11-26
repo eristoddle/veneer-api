@@ -77,6 +77,7 @@
 - [DiffView](interfaces/DiffView.md)
 - [ReadSection](interfaces/ReadSection.md)
 - [ReadView](interfaces/ReadView.md)
+- [SurfaceHeader](interfaces/SurfaceHeader.md)
 - [SurfacesApi](interfaces/SurfacesApi.md)
 - [PaletteProviderContribution](interfaces/PaletteProviderContribution.md)
 - [PaletteItem](interfaces/PaletteItem.md)

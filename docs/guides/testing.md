@@ -35,3 +35,26 @@ it('replaces the selection with an upper-case version', async () => {
 A plugin that passes against the fake host and loads in the app behaves the same. Write tests for your handlers' logic; reserve the real app for the final check.
 
 The reference for every option and record is generated from the types in [`reference/testing`](../reference/testing/README.md).
+
+## Check your plugin's types (no build step)
+
+A plain JavaScript plugin can still be type-checked against the API, with no build step. Put JSDoc types on your code (`@param {import('@veneer/api').PluginApi} api` on `onload`), add `// @ts-check` at the top of each file, and add a `jsconfig.json` next to your plugin:
+
+```json
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2022",
+    "lib": ["ESNext", "DOM"]
+  },
+  "include": ["*.js"]
+}
+```
+
+Install the `@veneer/api` types package from GitHub as a dev dependency and run `npx tsc --noEmit -p jsconfig.json`. A wrong command argument, a misspelled API method, or a missing field in a surface view is reported before you load the plugin. If strict mode reports too many untyped parameters at first, add `"noImplicitAny": false` and tighten later; Veneer's own shelf plugins are checked that way.
+
+A type check does not catch data from files, the network, or a model: it can have the wrong shape at runtime whatever the types say. Check it where it comes in.

@@ -112,7 +112,21 @@ An items view with `layout: 'cards'` draws each item as a card. Besides the titl
 
 In a `tree` view with `layout: 'cards'`, an item with `group: true` and `children` draws as a heading across the grid with its children as cards under it: a chapter and its scenes. Clicking the heading collapses it. With `reorderable`, a card moves among its group's cards, and a card dropped in another group reaches `surfaces.onReorder` with that group as `parentId`.
 
-`{ kind: 'read', sections: [{ id, title?, markdown }] }` is a read-only page of markdown drawn the way Help is drawn, best in a `side: "modal"` surface: a chapter, or a whole book, to read straight through. Clicking a section title, or double-clicking inside a section, reaches `surfaces.onOpen` with the section's `id`, so the plugin can open that file. `api.workspace.createFromTemplate` also takes `folder`, a project-relative folder that replaces the template's for one call.
+`{ kind: 'read', sections: [{ id, title?, markdown }] }` is a read-only page of markdown drawn the way Help is drawn, best on the page (`side: "page"`) or in a `side: "modal"` surface: a chapter, or a whole book, to read straight through. Clicking a section title, or double-clicking inside a section, reaches `surfaces.onOpen` with the section's `id`, so the plugin can open that file. `api.workspace.createFromTemplate` also takes `folder`, a project-relative folder that replaces the template's for one call.
+
+## The page (API 0.85.0)
+
+A surface with `"side": "page"` draws over the whole editor area, between any pinned side panels, with the open document waiting untouched underneath (its text, selection, scroll, and undo stay as they were). Use it for something the writer reads or browses at length, such as a folder's cards or a whole chapter; a side panel suits a short list beside the text, and the modal suits a short task. One page shows at a time: showing a second replaces the first.
+
+Any view kind draws on the page. A `read` view uses the editor's own page type; cards use a wider grid. While the page shows, the selection box, the selection pill, find, and the page status line step aside, since they are about the text underneath.
+
+The writer goes back with Esc (focus in the page), the Close button, `api.surfaces.close(id)`, a document opening by any path, or a project switch. Pinned and floating side panels, the modal, Settings, and Help still draw over it.
+
+`api.surfaces.setHeader(id, header)` gives a page or modal surface a header the kernel draws: a title, a quiet `detail`, a segmented `switch` of 2 to 4 options, up to 4 `actions` (icon buttons when they have an `icon`), then Close. A switch pick or an action press reaches `api.surfaces.onAction(id, actionId)` with the option's or action's id; the switch redraws only when you call `setHeader` again. `setHeader(id, null)` clears it.
+
+`api.surfaces.show(id, { focus })` on a `read` view takes a section id and scrolls that section to the top.
+
+`RowActionContribution.button: { icon }` (an action with `input: "none"`) also draws the action as a small icon button on the right of each row it applies to, shown while the pointer is over the row. It is a pointer shortcut; the menu entry stays the keyboard way.
 
 ## Panels for one project type (API 0.58.0)
 

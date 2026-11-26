@@ -1,6 +1,6 @@
 # Interface: SurfaceContribution
 
-Defined in: [index.ts:2378](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2378)
+Defined in: [index.ts:2381](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2381)
 
 A side-panel surface contribution (FR-7, AD-4, AD-15). `id` is the full contribution ID,
 `<pluginId>:<name>`; `title` names it for assistive tech and tooltips; `icon` is a Lucide icon
@@ -14,7 +14,7 @@ panel frame, the tab, and the rows; the plugin only hands it a view (`api.surfac
 
 > **id**: `string`
 
-Defined in: [index.ts:2379](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2379)
+Defined in: [index.ts:2382](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2382)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [index.ts:2379](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > **title**: `string`
 
-Defined in: [index.ts:2380](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2380)
+Defined in: [index.ts:2383](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2383)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: [index.ts:2380](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > **icon**: `string`
 
-Defined in: [index.ts:2381](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2381)
+Defined in: [index.ts:2384](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2384)
 
 ***
 
@@ -38,7 +38,7 @@ Defined in: [index.ts:2381](https://github.com/eristoddle/veneer/blob/42e0723fe7
 
 > `optional` **side?**: [`SurfaceSide`](../type-aliases/SurfaceSide.md)
 
-Defined in: [index.ts:2387](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2387)
+Defined in: [index.ts:2390](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2390)
 
 The panel it opens in. Optional since 0.49.0 (Story 20.1): leave it out and `scope` picks the
 default (`project` is left, `file` is right). A surface with neither is refused. When both
@@ -50,7 +50,7 @@ are given, `side` wins. The writer can still move a panel, and the move is remem
 
 > `optional` **scope?**: [`SurfaceScope`](../type-aliases/SurfaceScope.md)
 
-Defined in: [index.ts:2397](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2397)
+Defined in: [index.ts:2400](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2400)
 
 Whether the panel is about the whole project (`project`: left, like Files and Search) or the
 file being written (`file`: right, like Outline and Properties). With no `side`, this sets
@@ -69,7 +69,7 @@ const scope: SurfaceScope = 'project'
 
 > `optional` **width?**: [`SurfaceWidth`](../type-aliases/SurfaceWidth.md)
 
-Defined in: [index.ts:2402](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2402)
+Defined in: [index.ts:2405](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2405)
 
 `wide` (Story 9.23) opens the panel at twice a side's width, for cards: the writer drags
 its edge to resize it, and the width is remembered for this surface alone. Default `normal`.
@@ -80,7 +80,7 @@ its edge to resize it, and the width is remembered for this surface alone. Defau
 
 > `optional` **stayOpenOnOpen?**: `boolean`
 
-Defined in: [index.ts:2409](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2409)
+Defined in: [index.ts:2412](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2412)
 
 Opening a row (Enter or a click) keeps the panel open and focus where it is (Story 17.4), so
 a list of hits can be stepped through: Enter opens the highlighted row and moves the
@@ -93,7 +93,7 @@ panel as usual. Default false: opening closes a floating panel and returns the c
 
 > `optional` **acceptsFolderDrops?**: `boolean`
 
-Defined in: [index.ts:2419](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2419)
+Defined in: [index.ts:2422](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2422)
 
 A tree whose rows are project paths takes a drop on a folder row (or the empty space, the top
 level) as "move it there": `onReorder` then hears a `parentId` for the folder. Default false.
@@ -112,7 +112,7 @@ const accepts: boolean = true
 
 > `optional` **rowActions?**: [`RowActionContribution`](RowActionContribution.md)[]
 
-Defined in: [index.ts:2421](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2421)
+Defined in: [index.ts:2424](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2424)
 
 Actions on the surface's rows, drawn and run by the kernel (Story 2.8, AD-4).
 
@@ -122,7 +122,7 @@ Actions on the surface's rows, drawn and run by the kernel (Story 2.8, AD-4).
 
 > `optional` **projectType?**: `string`
 
-Defined in: [index.ts:2431](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2431)
+Defined in: [index.ts:2434](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2434)
 
 Show this panel only in a project of this type (a full id, `<pluginId>/<type>`) or a type
 that `extends` it. In a project with another type, or none, its tab is not drawn. Commands
@@ -141,7 +141,7 @@ const type: string = 'notes/notes-project'
 
 > `optional` **extensions?**: `string`[]
 
-Defined in: [index.ts:2442](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2442)
+Defined in: [index.ts:2445](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2445)
 
 Show this panel (and its "Show X" palette entry) only while the open document's extension is
 one of these: 1 to 4 lowercase extensions, never `md` or `markdown`. With no document open
@@ -161,6 +161,6 @@ const surface: Pick<SurfaceContribution, 'extensions'> = { extensions: ['fountai
 
 > `optional` **usesAI?**: `boolean`
 
-Defined in: [index.ts:2444](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2444)
+Defined in: [index.ts:2447](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2447)
 
 True when this feature needs an AI model; hidden while AI features are off.

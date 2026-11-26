@@ -2,6 +2,6 @@
 
 > `const` **VIEW\_ITEM\_ROLES**: readonly [`ViewItemRole`](../type-aliases/ViewItemRole.md)[]
 
-Defined in: [index.ts:2542](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L2542)
+Defined in: [index.ts:2552](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L2552)
 
 The values `ViewItem.role` takes; the kernel ignores any other.

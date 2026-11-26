@@ -1,6 +1,6 @@
 # Interface: VaultQuery
 
-Defined in: [index.ts:326](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L326)
+Defined in: [index.ts:326](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L326)
 
 What `api.vault.query` asks of the project index (Story 9.27). Every given condition must hold.
 
@@ -10,7 +10,7 @@ What `api.vault.query` asks of the project index (Story 9.27). Every given condi
 
 > `optional` **frontmatter?**: `Record`\<`string`, [`VaultQueryValue`](../type-aliases/VaultQueryValue.md)\>
 
-Defined in: [index.ts:328](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L328)
+Defined in: [index.ts:328](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L328)
 
 Each key must equal the document's frontmatter value, or be in it when that value is a list.
 
@@ -20,7 +20,7 @@ Each key must equal the document's frontmatter value, or be in it when that valu
 
 > `optional` **tag?**: `string`
 
-Defined in: [index.ts:330](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L330)
+Defined in: [index.ts:330](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L330)
 
 A tag the document has, from frontmatter `tags` or an inline `#tag`; case-insensitive.
 
@@ -30,7 +30,7 @@ A tag the document has, from frontmatter `tags` or an inline `#tag`; case-insens
 
 > `optional` **linksTo?**: `string`
 
-Defined in: [index.ts:332](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L332)
+Defined in: [index.ts:332](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L332)
 
 Keeps documents whose relative links include exactly this API path (a folder path matches nothing; `backlinks` also matches links into a folder).
 
@@ -40,7 +40,7 @@ Keeps documents whose relative links include exactly this API path (a folder pat
 
 > `optional` **linkedFrom?**: `string`
 
-Defined in: [index.ts:334](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L334)
+Defined in: [index.ts:334](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L334)
 
 Keeps documents that this API path links to.
 
@@ -50,6 +50,6 @@ Keeps documents that this API path links to.
 
 > `optional` **limit?**: `number`
 
-Defined in: [index.ts:336](https://github.com/eristoddle/veneer/blob/42e0723fe7fc96eea17b5d4a8f7aa08fc20b99c1/packages/api/src/index.ts#L336)
+Defined in: [index.ts:336](https://github.com/eristoddle/veneer/blob/70a8e18716dd7e709f48755ee9655073d48a1a29/packages/api/src/index.ts#L336)
 
 At most this many results; default 200, capped at `MAX_QUERY_RESULTS`.
