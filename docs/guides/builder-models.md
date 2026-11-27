@@ -23,7 +23,27 @@ The table is waiting on the first live test run, so for now it is empty.
 
 <!-- builder-models:start -->
 
-No models have been tested yet.
+Last run 2026-11-27, 6 tasks per model, Builder skill as of that date.
+
+| Model | Passed | Average cost per build | Verdict |
+|---|---|---|---|
+| Claude Haiku 5.5 | 3 of 6 | $0.035 | Good for small plugins |
+| Claude Sonnet 5.5 | 5 of 6 | $0.393 | Recommended |
+| DeepSeek V4 Pro | 6 of 6 | $0.054 | Recommended |
+| Gemini 2.5 Pro | 1 of 6 | $0.174 | Not recommended |
+| Gemini 3.8 Flash | 6 of 6 | $0.071 | Recommended |
+| Kimi K3 | 1 of 6 | $0.157 | Not recommended |
+| GPT 5.6 Terra | 2 of 6 | $0.116 | Not recommended |
+| Qwen3 Coder | 4 of 6 | $0.017 | Good for small plugins |
+
+Still doubtful:
+
+- Each cell is one run, and a model can vary from run to run: Claude Haiku built the count-paragraphs plugin on one try and failed it on two others.
+- These cells were not re-run and are from the first run (an 8 turn cap and the click race that made accepting files fail): Claude Sonnet on the side panel, Gemini 2.5 Pro on the side panel, the selection-box tool, and the git plugin, Kimi on the side panel.
+- Kimi on the project type and the git plugin was cut off partway by the re-run budget cap, so those two are not a fair fail.
+- Claude Haiku and GPT 5.6 Terra often put the files in plugins/<id>/ instead of a folder named <id> at the top of the project, which the Builder skill asks for. They score as a fail; the plugin might work if placed by hand.
+- Gemini 2.5 Pro and Kimi often stopped with "Invalid arguments for providers:stream" after long tool loops (about 50 requests). That is probably the app's limit of 100 messages in one chat, but it is not confirmed.
+- Qwen3 Coder's selection-box tool and git plugin each fail the "works" check; they were not looked at by hand, so the check could still be wrong for how Qwen wrote them.
 
 <!-- builder-models:end -->
 
