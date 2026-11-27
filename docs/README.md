@@ -27,6 +27,7 @@
 | [Events](guides/events.md) | every event and payload, save events and history plugins |
 | [Colors and tokens](guides/color-tokens.md) | `--vn-*` and `--vnp-<pluginId>-<token>` |
 | [Unstable parts](guides/unstable.md) | the escape hatches and the CSS override layer |
+| [Models that build plugins](guides/builder-models.md) | which models did best on the Builder's test tasks, how they are tested, and how to run the evals |
 | [Testing](guides/testing.md) | the fake host in `@veneer/api/testing` |
 
 ## More pages
