@@ -2,7 +2,7 @@
 
 > **PluginContributions** = `object` & `Record`\<`string`, `unknown`\>
 
-Defined in: [index.ts:3782](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L3782)
+Defined in: index.ts:3782
 
 ## Type Declaration
 
@@ -82,6 +82,14 @@ Editing modes (FR-12, AD-7). The first mode declared by the plugin that declares
 > `optional` **blockRenderers?**: [`BlockRendererContribution`](../interfaces/BlockRendererContribution.md)[]
 
 Fenced-block renderers (Story 9.4, AD-19).
+
+### widgets?
+
+> `optional` **widgets?**: [`WidgetContribution`](../interfaces/WidgetContribution.md)[]
+
+A widget: one small card in the Widgets panel (Epic 90). A widget package declares exactly
+one entry here and nothing else (no commands, surfaces, tools, settings, row actions, syntax,
+or project types). Added in 0.88.0.
 
 ### syntax?
 

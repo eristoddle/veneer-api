@@ -1,6 +1,6 @@
 # Interface: PluginSummary
 
-Defined in: [index.ts:5991](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L5991)
+Defined in: index.ts:6006
 
 A read-only summary of one plugin or theme the app knows about (Epic 35). Added in 0.60.0.
 
@@ -10,7 +10,7 @@ A read-only summary of one plugin or theme the app knows about (Epic 35). Added 
 
 > **id**: `string`
 
-Defined in: [index.ts:5993](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L5993)
+Defined in: index.ts:6008
 
 Lowercase-hyphen ID.
 
@@ -20,7 +20,7 @@ Lowercase-hyphen ID.
 
 > **name**: `string`
 
-Defined in: [index.ts:5994](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L5994)
+Defined in: index.ts:6009
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:5994](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > **version**: `string`
 
-Defined in: [index.ts:5995](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L5995)
+Defined in: index.ts:6010
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [index.ts:5995](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > **description**: `string`
 
-Defined in: [index.ts:5997](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L5997)
+Defined in: index.ts:6012
 
 The manifest's one-line description, or an empty string.
 
@@ -46,7 +46,7 @@ The manifest's one-line description, or an empty string.
 
 > **kind**: [`PluginKind`](../type-aliases/PluginKind.md)
 
-Defined in: [index.ts:5999](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L5999)
+Defined in: index.ts:6014
 
 `theme` for a package that contributes only themes and colors, else `plugin`.
 
@@ -56,7 +56,7 @@ Defined in: [index.ts:5999](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > **tier**: [`PluginTier`](../type-aliases/PluginTier.md)
 
-Defined in: [index.ts:6000](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6000)
+Defined in: index.ts:6015
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: [index.ts:6000](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > **enabled**: `boolean`
 
-Defined in: [index.ts:6002](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6002)
+Defined in: index.ts:6017
 
 False while the writer has switched it off or it failed to load.
 
@@ -74,6 +74,6 @@ False while the writer has switched it off or it failed to load.
 
 > **contributions**: `Record`\<`string`, `number`\>
 
-Defined in: [index.ts:6004](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6004)
+Defined in: index.ts:6019
 
 How many of each contribution kind it declares (`commands: 3`); kinds with none are left out.

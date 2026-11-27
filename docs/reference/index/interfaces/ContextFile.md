@@ -1,6 +1,6 @@
 # Interface: ContextFile
 
-Defined in: [index.ts:6572](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6572)
+Defined in: index.ts:6628
 
 A file read for a provider; `path` and `folder` are project-relative.
 
@@ -10,7 +10,7 @@ A file read for a provider; `path` and `folder` are project-relative.
 
 > **path**: `string`
 
-Defined in: [index.ts:6573](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6573)
+Defined in: index.ts:6629
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:6573](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > **folder**: `string`
 
-Defined in: [index.ts:6574](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6574)
+Defined in: index.ts:6630
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [index.ts:6574](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > **text**: `string`
 
-Defined in: [index.ts:6575](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6575)
+Defined in: index.ts:6631

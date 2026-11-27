@@ -1,6 +1,6 @@
 # Interface: ToolInput
 
-Defined in: [index.ts:4053](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L4053)
+Defined in: index.ts:4059
 
 What a tool handler receives; the fields it declared in `context` are present.
 
@@ -10,7 +10,7 @@ What a tool handler receives; the fields it declared in `context` are present.
 
 > **selection**: \{ `text`: `string`; `from`: `number`; `to`: `number`; \} \| `null`
 
-Defined in: [index.ts:4055](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L4055)
+Defined in: index.ts:4061
 
 The selected text and its range, or null with nothing selected.
 
@@ -20,7 +20,7 @@ The selected text and its range, or null with nothing selected.
 
 > `optional` **more?**: `boolean`
 
-Defined in: [index.ts:4060](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L4060)
+Defined in: index.ts:4066
 
 True when the writer picked the `more` row of this tool's earlier `replace` Result: answer
 with only the extra options (as one or more `groups`), not the first ones again.
@@ -31,7 +31,7 @@ with only the extra options (as one or more `groups`), not the first ones again.
 
 > `optional` **paragraph?**: `string`
 
-Defined in: [index.ts:4061](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L4061)
+Defined in: index.ts:4067
 
 ***
 
@@ -39,7 +39,7 @@ Defined in: [index.ts:4061](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > `optional` **section?**: `string`
 
-Defined in: [index.ts:4062](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L4062)
+Defined in: index.ts:4068
 
 ***
 
@@ -47,7 +47,7 @@ Defined in: [index.ts:4062](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > `optional` **title?**: `string`
 
-Defined in: [index.ts:4063](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L4063)
+Defined in: index.ts:4069
 
 ***
 
@@ -55,7 +55,7 @@ Defined in: [index.ts:4063](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > `optional` **frontmatter?**: `string`
 
-Defined in: [index.ts:4064](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L4064)
+Defined in: index.ts:4070
 
 ***
 
@@ -63,4 +63,4 @@ Defined in: [index.ts:4064](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > `optional` **document?**: `string`
 
-Defined in: [index.ts:4065](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L4065)
+Defined in: index.ts:4071

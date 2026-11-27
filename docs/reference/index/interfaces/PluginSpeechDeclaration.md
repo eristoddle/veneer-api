@@ -1,6 +1,6 @@
 # Interface: PluginSpeechDeclaration
 
-Defined in: [index.ts:3853](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L3853)
+Defined in: index.ts:3859
 
 The manifest's `speech` line (Epic 50, 66): what the plugin does with the speech engines.
 `reason` is one sentence (1 to 120 characters) the plugin's details page shows. `listens` (the
@@ -22,7 +22,7 @@ const reader: PluginSpeechDeclaration = { reason: 'To read your draft aloud.', r
 
 > **reason**: `string`
 
-Defined in: [index.ts:3855](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L3855)
+Defined in: index.ts:3861
 
 One line, 1 to 120 characters.
 
@@ -32,7 +32,7 @@ One line, 1 to 120 characters.
 
 > `optional` **reads?**: `boolean`
 
-Defined in: [index.ts:3857](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L3857)
+Defined in: index.ts:3863
 
 The plugin reads the document aloud with `api.speech.read` (0.79.0).
 
@@ -42,6 +42,6 @@ The plugin reads the document aloud with `api.speech.read` (0.79.0).
 
 > `optional` **listens?**: `boolean`
 
-Defined in: [index.ts:3859](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L3859)
+Defined in: index.ts:3865
 
 The plugin listens with `api.speech.listen`; true unless `reads` is set and this is not (0.79.0).

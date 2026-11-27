@@ -1,6 +1,6 @@
 # Interface: VaultRenamedEvent
 
-Defined in: [index.ts:218](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L218)
+Defined in: index.ts:218
 
 Emitted after a rename or move finished (FR-10): the file or folder moved, links into it were
 rewritten, and every rename participant ran. `kind` is `file` for a document or an image.
@@ -16,7 +16,7 @@ rewritten, and every rename participant ran. `kind` is `file` for a document or 
 
 > **from**: `string`
 
-Defined in: [index.ts:199](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L199)
+Defined in: index.ts:199
 
 #### Inherited from
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:199](https://github.com/eristoddle/veneer/blob/0e7624310b8
 
 > **to**: `string`
 
-Defined in: [index.ts:200](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L200)
+Defined in: index.ts:200
 
 #### Inherited from
 
@@ -40,7 +40,7 @@ Defined in: [index.ts:200](https://github.com/eristoddle/veneer/blob/0e7624310b8
 
 > **kind**: `"file"` \| `"folder"`
 
-Defined in: [index.ts:201](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L201)
+Defined in: index.ts:201
 
 #### Inherited from
 
@@ -52,7 +52,7 @@ Defined in: [index.ts:201](https://github.com/eristoddle/veneer/blob/0e7624310b8
 
 > `readonly` **type**: `"vault:renamed"`
 
-Defined in: [index.ts:219](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L219)
+Defined in: index.ts:219
 
 #### Overrides
 

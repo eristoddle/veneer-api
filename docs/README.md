@@ -2,7 +2,7 @@
 
 `@veneer/api` is the plugin API for Veneer, a desktop writing app where everything, the editor included, is a plugin. This is the reference for building one. It is meant to be read by a person or an agent with nothing else: the guides below explain how the parts fit together, and the generated [reference](reference/README.md) lists every type and method with its signature, notes, and an example.
 
-**API version: 0.87.0** (`API_VERSION` in `@veneer/api`). It follows [semantic versioning](https://semver.org): while the major version is 0, a *minor* bump may include breaking changes, and each one is listed under Breaking changes below with a migration note; a *patch* bump never breaks. A plugin's `apiVersion` (`^0.34.0` or an exact `0.34.0`) must accept the running version, or it is installed but not enabled. Both `@veneer/api` (the types package) and the manifest carry this number.
+**API version: 0.89.0** (`API_VERSION` in `@veneer/api`). It follows [semantic versioning](https://semver.org): while the major version is 0, a *minor* bump may include breaking changes, and each one is listed under Breaking changes below with a migration note; a *patch* bump never breaks. A plugin's `apiVersion` (`^0.34.0` or an exact `0.34.0`) must accept the running version, or it is installed but not enabled. Both `@veneer/api` (the types package) and the manifest carry this number.
 
 ## Start here
 
@@ -22,6 +22,7 @@
 | [Models and the network](guides/providers.md) | `api.providers`, errors, disclosure, and `api.net.fetch` |
 | [Running programs](guides/programs.md) | declaring `programs`, `api.programs.available` and `run`, errors, limits |
 | [Your own file type](guides/documents-and-editor-input.md) | `documentTypes`, a mode for it, `setTextStyles`, `onKey`, `onComplete`, `setStatus`, `exportPdf` |
+| [Widgets](guides/widgets.md) | `contributes.widgets`, `api.widgets`, refresh, notices, read-only by default, granted folders, the interpreter gate |
 | [Skills](guides/skills.md) | extending Veneer with a markdown file and no code |
 | [Project types](guides/project-types.md) | declaring types, inheritance, `api.workspace.projectType()`, plugins that need a type |
 | [Events](guides/events.md) | every event and payload, save events and history plugins |

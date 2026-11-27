@@ -50,7 +50,7 @@
  * document), and `setSelection`, or `workspace.open` with `select` (origin `find`), fires
  * `editor.onSelectionChanged` listeners while a document is open.
  */
-import { type PromptContext, type PromptContextRequest, type RewriteMark, type ContextBlock, type ContextChoice, type ContextFile, type ContextRequest, type ChatOpenOptions, type ProgramResult, type ProgramRunOptions, type SpeechStatus, type SpeechReadStatus, type ChatSessionEndedEvent, type ObsidianDailyNotes, type PageLook, type TypingDetail, type TypingKind, type NetRequest, type NetAccess, type NetResponse, type PluginCompletion, type ModelToolArgs, type PluginImageRequest, type DiffAction, type FormValue, type Mark, type TextStyle, type LineNote, type EditorKey, type CompletionList, type ReorderEvent, type EditorHost, type BlockRenderer, type SyntaxClickHandler, type SyntaxRenderer, type EditingModeExtension, type ExportFile, type PdfExport, type AskOptions, type PickedImage, type HistoryCommit, type HistorySyncOptions, type HistorySyncResult, type PluginApi, type PluginEntry, type PaletteItem, type PluginManifest, type ProjectSwitchedEvent, type SelectionOrigin, type SettingValue, type SurfaceView, type SurfaceHeader, type TextChange, type ToolReport, type ToolInput, type ToolResult, type VeneerEvent, type ResolvedProjectType, type ImageDestination, type ImageDestinationRequest, type TextReplacement, type WorkspaceProject } from './index.js';
+import { type PromptContext, type PromptContextRequest, type RewriteMark, type ContextBlock, type ContextChoice, type ContextFile, type ContextRequest, type ChatOpenOptions, type ProgramResult, type ProgramRunOptions, type SpeechStatus, type SpeechReadStatus, type ChatSessionEndedEvent, type ObsidianDailyNotes, type PageLook, type TypingDetail, type TypingKind, type NetRequest, type NetAccess, type NetResponse, type PluginCompletion, type ModelToolArgs, type PluginImageRequest, type DiffAction, type FormValue, type Mark, type TextStyle, type LineNote, type EditorKey, type CompletionList, type ReorderEvent, type ViewItem, type EditorHost, type BlockRenderer, type SyntaxClickHandler, type SyntaxRenderer, type EditingModeExtension, type ExportFile, type PdfExport, type AskOptions, type PickedImage, type HistoryCommit, type HistorySyncOptions, type HistorySyncResult, type PluginApi, type PluginEntry, type PaletteItem, type PluginManifest, type ProjectSwitchedEvent, type SelectionOrigin, type SettingValue, type SurfaceView, type SurfaceHeader, type TextChange, type ToolReport, type ToolInput, type ToolResult, type VeneerEvent, type ResolvedProjectType, type ImageDestination, type ImageDestinationRequest, type TextReplacement, type WorkspaceProject } from './index.js';
 export interface FakeHostOptions {
     /**
      * What `api.secrets.prompt` does per sealed secret name (Story 44.1): a string is the value the
@@ -87,6 +87,8 @@ export interface FakeHostOptions {
         failure?: string;
         readNothing?: boolean;
         readFailure?: string;
+        /** Words already on the project's pronunciation list (0.89.0). */
+        pronunciations?: Record<string, string>;
     };
     /**
      * How `api.programs` answers (0.68.0). Every declared program counts as installed unless it is
@@ -153,6 +155,8 @@ export interface FakeHostOptions {
         name: string;
         files: Record<string, string>;
         markers?: string[];
+        /** Modified times (ms since the epoch) by relative path; 0 when a path is not listed (0.88.0). */
+        modified?: Record<string, number>;
     }[];
     /** Whether AI features are on (default true). Off, `api.providers` rejects `ai/off` and `api.ai.enabled()` is false. */
     aiFeatures?: boolean;
@@ -338,6 +342,10 @@ export interface FakeHost {
         }[];
     }[];
     readonly speechReadControls: string[];
+    /** The pronunciations the plugin has taught (0.89.0): word to sounds-like text. `speech.pronunciations` seeds it. */
+    readonly pronunciations: Map<string, string>;
+    /** The phrases `api.speech.sayOnce` was asked to say (0.89.0), in order. */
+    readonly said: string[];
     /** Where the fake's read is now. */
     readonly speechReadStatus: SpeechReadStatus;
     /** Ends the read the way finishing the document does, so `ended` resolves and listeners hear `idle`. */
@@ -588,6 +596,19 @@ export interface FakeHost {
      * live `onDiffAction` handler for `surfaceId` with the action and the change's ID, in order.
      */
     diffAction(surfaceId: string, action: DiffAction, changeId: string): Promise<void>;
+    /** The last rows `api.widgets.setView` gave each declared widget, by widget id (0.88.0). */
+    readonly widgetViews: ReadonlyMap<string, ViewItem[]>;
+    /** Every `api.widgets.notify` call, in order (0.88.0). */
+    readonly widgetNotices: {
+        id: string;
+        message: string;
+    }[];
+    /** Calls every live `api.widgets.onRefresh` handler for `id`, as the kernel does on a refresh (0.88.0). */
+    refreshWidget(id: string, context?: {
+        document: string | null;
+    }): Promise<void>;
+    /** Presses a button on a widget's card: calls every live `api.widgets.onAction` handler (0.88.0). */
+    widgetAction(id: string, actionId: string): Promise<void>;
     /** Every `surfaces.show` call, by surface ID, in order. */
     readonly shown: string[];
     /** The `focus` option of every `surfaces.show` call, one entry per call (Story 9.23). */

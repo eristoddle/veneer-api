@@ -1,6 +1,6 @@
 # Interface: ContextBlock
 
-Defined in: [index.ts:6555](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6555)
+Defined in: index.ts:6611
 
 The text a provider adds to a call.
 
@@ -10,7 +10,7 @@ The text a provider adds to a call.
 
 > **label**: `string`
 
-Defined in: [index.ts:6557](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6557)
+Defined in: index.ts:6613
 
 One line, up to 40 characters: what the chip shows.
 
@@ -20,7 +20,7 @@ One line, up to 40 characters: what the chip shows.
 
 > **text**: `string`
 
-Defined in: [index.ts:6559](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6559)
+Defined in: index.ts:6615
 
 The text added as a system message; cut at 12,000 characters.
 
@@ -30,6 +30,6 @@ The text added as a system message; cut at 12,000 characters.
 
 > `optional` **detail?**: `string`
 
-Defined in: [index.ts:6561](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6561)
+Defined in: index.ts:6617
 
 A tooltip line, such as where the text came from.

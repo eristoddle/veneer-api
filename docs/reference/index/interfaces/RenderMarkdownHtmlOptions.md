@@ -1,6 +1,6 @@
 # Interface: RenderMarkdownHtmlOptions
 
-Defined in: [index.ts:579](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L579)
+Defined in: index.ts:579
 
 What `renderMarkdownHtml` can be told (0.74.0).
 
@@ -10,6 +10,6 @@ What `renderMarkdownHtml` can be told (0.74.0).
 
 > `optional` **breaks?**: `boolean`
 
-Defined in: [index.ts:581](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L581)
+Defined in: index.ts:581
 
 Turn a single line break inside a paragraph into `<br>` (default false, as in a document).

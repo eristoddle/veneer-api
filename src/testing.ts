@@ -124,6 +124,7 @@ import {
   checkLineNotes,
   cleanStatus,
   type ReorderEvent,
+  type ViewItem,
   MAX_QUERY_KEYS,
   MAX_QUERY_RESULTS,
   MAX_QUERY_TEXT,
@@ -144,6 +145,8 @@ import {
   checkTextChanges,
   cleanSurfaceView,
   cleanSurfaceHeader,
+  cleanWidgetRows,
+  WIDGET_ERROR,
   isRelativeSource,
   isRemoteSource,
   isToolResult,
@@ -242,6 +245,8 @@ export interface FakeHostOptions {
     failure?: string
     readNothing?: boolean
     readFailure?: string
+    /** Words already on the project's pronunciation list (0.89.0). */
+    pronunciations?: Record<string, string>
   }
   /**
    * How `api.programs` answers (0.68.0). Every declared program counts as installed unless it is
@@ -305,7 +310,13 @@ export interface FakeHostOptions {
    * files (text by relative path). Once they are used up the pick is canceled. `api.sources`
    * needs the manifest's `needs` to include `sourceFolders`, as the kernel does (Story 27.1).
    */
-  sourceFolders?: { name: string; files: Record<string, string>; markers?: string[] }[]
+  sourceFolders?: {
+    name: string
+    files: Record<string, string>
+    markers?: string[]
+    /** Modified times (ms since the epoch) by relative path; 0 when a path is not listed (0.88.0). */
+    modified?: Record<string, number>
+  }[]
   /** Whether AI features are on (default true). Off, `api.providers` rejects `ai/off` and `api.ai.enabled()` is false. */
   aiFeatures?: boolean
   /** Makes `api.providers` calls reject with this code and sentence instead of answering. */
@@ -476,6 +487,10 @@ export interface FakeHost {
    */
   readonly speechReads: { from: 'caret' | 'selection'; skip?: { from: number; to: number }[] }[]
   readonly speechReadControls: string[]
+  /** The pronunciations the plugin has taught (0.89.0): word to sounds-like text. `speech.pronunciations` seeds it. */
+  readonly pronunciations: Map<string, string>
+  /** The phrases `api.speech.sayOnce` was asked to say (0.89.0), in order. */
+  readonly said: string[]
   /** Where the fake's read is now. */
   readonly speechReadStatus: SpeechReadStatus
   /** Ends the read the way finishing the document does, so `ended` resolves and listeners hear `idle`. */
@@ -701,6 +716,14 @@ export interface FakeHost {
    * live `onDiffAction` handler for `surfaceId` with the action and the change's ID, in order.
    */
   diffAction(surfaceId: string, action: DiffAction, changeId: string): Promise<void>
+  /** The last rows `api.widgets.setView` gave each declared widget, by widget id (0.88.0). */
+  readonly widgetViews: ReadonlyMap<string, ViewItem[]>
+  /** Every `api.widgets.notify` call, in order (0.88.0). */
+  readonly widgetNotices: { id: string; message: string }[]
+  /** Calls every live `api.widgets.onRefresh` handler for `id`, as the kernel does on a refresh (0.88.0). */
+  refreshWidget(id: string, context?: { document: string | null }): Promise<void>
+  /** Presses a button on a widget's card: calls every live `api.widgets.onAction` handler (0.88.0). */
+  widgetAction(id: string, actionId: string): Promise<void>
   /** Every `surfaces.show` call, by surface ID, in order. */
   readonly shown: string[]
   /** The `focus` option of every `surfaces.show` call, one entry per call (Story 9.23). */
@@ -939,6 +962,23 @@ export function createFakeHost(
   const headers = new Map<string, SurfaceHeader>()
   const openHandlers = new Map<string, Set<SurfaceOpenHandler>>()
   const actionHandlers = new Map<string, Set<(actionId: string) => unknown>>()
+  const widgetViews = new Map<string, ViewItem[]>()
+  const widgetNotices: { id: string; message: string }[] = []
+  const widgetRefreshHandlers = new Map<
+    string,
+    Set<(context: { document: string | null }) => void | Promise<void>>
+  >()
+  const widgetActionHandlers = new Map<string, Set<(actionId: string) => unknown>>()
+  const declaredWidgets = new Set((manifest.contributes.widgets ?? []).map((w) => w.id))
+  const checkWidget = (id: string): void => {
+    if (!declaredWidgets.has(id)) {
+      throw veneerError(
+        WIDGET_ERROR.undeclared,
+        `${id} is not a widget this plugin declares`,
+        manifest.id
+      )
+    }
+  }
   const refreshHandlers = new Map<string, Set<() => unknown>>()
   const declaredTools = new Set((manifest.contributes.tools ?? []).map((t) => t.id))
   const needsModel = (manifest.contributes.tools ?? []).some(
@@ -952,6 +992,8 @@ export function createFakeHost(
   let speechListens = 0
   const speechReads: { from: 'caret' | 'selection'; skip?: { from: number; to: number }[] }[] = []
   const speechReadControls: string[] = []
+  const pronunciations = new Map(Object.entries(options.speech?.pronunciations ?? {}))
+  const said: string[] = []
   let readStatus: SpeechReadStatus = { state: 'idle', speed: 1 }
   let readTurn = 0
   const readListeners = new Set<(status: SpeechReadStatus) => void>()
@@ -1005,6 +1047,10 @@ export function createFakeHost(
       throw veneerError(SOURCES_ERROR.unknownFolder, 'That folder is not granted.', manifest.id)
     }
     return folder.files
+  }
+  const sourceTimes = (id: string): Record<string, number> => {
+    sourceFiles(id)
+    return (options.sourceFolders ?? [])[Number(id.slice(4)) - 1]?.modified ?? {}
   }
   let imageCalls = 0
   let modelCalls = 0
@@ -2503,6 +2549,42 @@ export function createFakeHost(
         if (!speechCanRead()) throw undeclared('speech')
         readListeners.add(handler)
         return track(() => readListeners.delete(handler))
+      },
+      pronunciations() {
+        if (!speechCanRead()) return Promise.reject(undeclared('speech'))
+        return Promise.resolve(Object.fromEntries(pronunciations))
+      },
+      setPronunciation(word, soundsLike) {
+        if (!speechCanRead()) return Promise.reject(undeclared('speech'))
+        const key = typeof word === 'string' ? word.trim().toLowerCase() : ''
+        const says =
+          typeof soundsLike === 'string'
+            ? soundsLike.trim().toLowerCase().replace(/\s+/g, ' ')
+            : null
+        const plain = /^[a-z]+(?:'[a-z]+)*$/
+        if (
+          key.length > 40 ||
+          !plain.test(key) ||
+          (soundsLike !== null &&
+            (says === null || says.length > 60 || !/^[a-z' -]*[a-z][a-z' -]*$/.test(says)))
+        ) {
+          return Promise.reject(
+            veneerError('speech/bad-word', 'That is not a word to teach the voice', manifest.id)
+          )
+        }
+        if (says === null) pronunciations.delete(key)
+        else pronunciations.set(key, says)
+        return Promise.resolve()
+      },
+      sayOnce(text) {
+        if (!speechCanRead()) return Promise.reject(undeclared('speech'))
+        if (typeof text !== 'string' || text.trim() === '' || text.length > 100) {
+          return Promise.reject(
+            veneerError('speech/bad-word', 'Say a phrase of up to 100 characters', manifest.id)
+          )
+        }
+        said.push(text)
+        return Promise.resolve()
       }
     },
     markdown: {
@@ -2782,8 +2864,10 @@ export function createFakeHost(
         const at = grantedSources.findIndex((f) => f.id === id)
         if (at !== -1) grantedSources.splice(at, 1)
       },
-      async list(id, dir = '') {
+      async list(id, dir = '', listOptions) {
         const files = sourceFiles(id)
+        const times = sourceTimes(id)
+        const all = listOptions?.files === 'all'
         const clean = sourcePath(dir)
         const prefix = clean === '' ? '' : `${clean}/`
         const seen = new Map<string, 'file' | 'folder'>()
@@ -2791,14 +2875,33 @@ export function createFakeHost(
           if (!path.startsWith(prefix)) continue
           const rest = path.slice(prefix.length)
           const slash = rest.indexOf('/')
-          if (slash === -1) seen.set(rest, 'file')
-          else seen.set(rest.slice(0, slash), 'folder')
+          if (slash === -1) {
+            if (all || /\.(md|markdown|txt)$/i.test(rest)) seen.set(rest, 'file')
+          } else seen.set(rest.slice(0, slash), 'folder')
         }
         return [...seen]
-          .map(([name, kind]) => ({ name, path: prefix + name, kind }))
+          .map(([name, kind]) => ({
+            name,
+            path: prefix + name,
+            kind,
+            modified: times[prefix + name] ?? 0,
+            ...(kind === 'file' ? { size: (files[prefix + name] ?? '').length } : {})
+          }))
           .sort((a, b) =>
             a.kind === b.kind ? a.name.localeCompare(b.name) : a.kind === 'folder' ? -1 : 1
           )
+      },
+      async stat(id, path) {
+        const files = sourceFiles(id)
+        const clean = sourcePath(path)
+        const times = sourceTimes(id)
+        if (files[clean] !== undefined) {
+          return { kind: 'file', size: files[clean].length, modified: times[clean] ?? 0 }
+        }
+        if (Object.keys(files).some((f) => f.startsWith(`${clean}/`))) {
+          return { kind: 'folder', size: 0, modified: times[clean] ?? 0 }
+        }
+        throw veneerError(SOURCES_ERROR.notFound, 'That is not in the folder.', manifest.id)
       },
       async read(id, path) {
         const files = sourceFiles(id)
@@ -3372,6 +3475,35 @@ export function createFakeHost(
         return track(() => settingListeners.delete(listener))
       }
     },
+    widgets: {
+      setView(id, rows) {
+        checkWidget(id)
+        const clean = cleanWidgetRows(rows)
+        if (clean === null) {
+          throw veneerError(WIDGET_ERROR.badView, `${id} got malformed rows`, manifest.id)
+        }
+        widgetViews.set(id, clean)
+      },
+      onRefresh(id, handler) {
+        checkWidget(id)
+        return addHandler(widgetRefreshHandlers, id, handler)
+      },
+      onAction(id, handler) {
+        checkWidget(id)
+        return addHandler(widgetActionHandlers, id, handler)
+      },
+      notify(id, message) {
+        checkWidget(id)
+        if (typeof message !== 'string' || message.trim() === '' || /[\r\n]/.test(message)) {
+          throw veneerError(
+            PLUGIN_ERROR.badNotice,
+            'A notice needs one plain sentence.',
+            manifest.id
+          )
+        }
+        widgetNotices.push({ id, message: message.trim() })
+      }
+    },
     surfaces: {
       setView(id, view) {
         checkSurface(id)
@@ -3472,6 +3604,8 @@ export function createFakeHost(
       return speechListens
     },
     speechReads,
+    pronunciations,
+    said,
     speechReadControls,
     get speechReadStatus() {
       return { ...readStatus }
@@ -3700,6 +3834,16 @@ export function createFakeHost(
       for (const listener of [...settingListeners]) listener(id)
     },
     views,
+    widgetViews,
+    widgetNotices,
+    async refreshWidget(id, context = { document: null }) {
+      checkWidget(id)
+      for (const handler of [...(widgetRefreshHandlers.get(id) ?? [])]) await handler(context)
+    },
+    async widgetAction(id, actionId) {
+      checkWidget(id)
+      for (const handler of [...(widgetActionHandlers.get(id) ?? [])]) await handler(actionId)
+    },
     headers,
     async openItem(surfaceId, itemId) {
       checkSurface(surfaceId)

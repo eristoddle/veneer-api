@@ -2,7 +2,7 @@
 
 > `const` **SPEECH\_ERROR**: `object`
 
-Defined in: [index.ts:6176](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6176)
+Defined in: index.ts:6230
 
 Error codes `api.speech` rejects with (Epic 50). Added in 0.67.0.
 
@@ -49,3 +49,9 @@ Speech has no build for this computer.
 > `readonly` **badSkip**: `"speech/bad-skip"` = `'speech/bad-skip'`
 
 `SpeechReadOptions.skip` is not a list of at most 5,000 `{ from, to }` ranges with whole, ordered offsets. Added in 0.86.0.
+
+### badWord
+
+> `readonly` **badWord**: `"speech/bad-word"` = `'speech/bad-word'`
+
+A pronunciation's word or sounds-like text is not plain words, or a phrase to say is empty or over 100 characters. Added in 0.89.0.

@@ -50,7 +50,7 @@
  * document), and `setSelection`, or `workspace.open` with `select` (origin `find`), fires
  * `editor.onSelectionChanged` listeners while a document is open.
  */
-import { API_VERSION, PROMPT_CONTEXT_TIMEOUT_MS, MAX_REWRITE_MARK_NOTE, CONTEXT_PROVIDER_TIMEOUT_MS, CHAT_ERROR, formatDatePattern, EDITOR_ERROR, HISTORY_ERROR, MAX_PROJECT_DATA_KEY_BYTES, MAX_PROJECT_DATA_PLUGIN_BYTES, PROJECT_DATA_ERROR, MAX_ATTACHMENT_BYTES, MAX_HISTORY_LOG, MAX_NET_ACCESS_URLS, MAX_NET_BYTES, MAX_PDF_BYTES, MAX_TABLE_CHARS, RENDER_ERROR, WEB_ERROR, MAX_NOTICE_ACTION_LABEL, MAX_NOTICE_MESSAGE, NOTICE_LIMIT_PER_MINUTE, PLUGIN_ERROR, STORAGE_ERROR, VAULT_ERROR, WORKSPACE_ERROR, checkKeyEdit, checkCompletionList, checkMarks, checkTextStyles, checkLineNotes, cleanStatus, MAX_QUERY_KEYS, MAX_QUERY_RESULTS, MAX_QUERY_TEXT, MAX_SEARCH_MATCHES, MAX_SEARCH_QUERY, splitFrontmatter, joinDocuments, markdownToDocx, changedSpan, findInText, MAX_MODEL_TOOL_RESULT, MAX_SOURCE_HITS, SOURCES_ERROR, cleanPaletteItems, checkTextChanges, cleanSurfaceView, cleanSurfaceHeader, isRelativeSource, isRemoteSource, isToolResult, isVeneerError, veneerError, cleanFieldSuggestions, parseYaml, stringifyYaml, renderMarkdownHtml, CLIPBOARD_ERROR, MAX_CLIPBOARD_BYTES } from './index.js';
+import { API_VERSION, PROMPT_CONTEXT_TIMEOUT_MS, MAX_REWRITE_MARK_NOTE, CONTEXT_PROVIDER_TIMEOUT_MS, CHAT_ERROR, formatDatePattern, EDITOR_ERROR, HISTORY_ERROR, MAX_PROJECT_DATA_KEY_BYTES, MAX_PROJECT_DATA_PLUGIN_BYTES, PROJECT_DATA_ERROR, MAX_ATTACHMENT_BYTES, MAX_HISTORY_LOG, MAX_NET_ACCESS_URLS, MAX_NET_BYTES, MAX_PDF_BYTES, MAX_TABLE_CHARS, RENDER_ERROR, WEB_ERROR, MAX_NOTICE_ACTION_LABEL, MAX_NOTICE_MESSAGE, NOTICE_LIMIT_PER_MINUTE, PLUGIN_ERROR, STORAGE_ERROR, VAULT_ERROR, WORKSPACE_ERROR, checkKeyEdit, checkCompletionList, checkMarks, checkTextStyles, checkLineNotes, cleanStatus, MAX_QUERY_KEYS, MAX_QUERY_RESULTS, MAX_QUERY_TEXT, MAX_SEARCH_MATCHES, MAX_SEARCH_QUERY, splitFrontmatter, joinDocuments, markdownToDocx, changedSpan, findInText, MAX_MODEL_TOOL_RESULT, MAX_SOURCE_HITS, SOURCES_ERROR, cleanPaletteItems, checkTextChanges, cleanSurfaceView, cleanSurfaceHeader, cleanWidgetRows, WIDGET_ERROR, isRelativeSource, isRemoteSource, isToolResult, isVeneerError, veneerError, cleanFieldSuggestions, parseYaml, stringifyYaml, renderMarkdownHtml, CLIPBOARD_ERROR, MAX_CLIPBOARD_BYTES } from './index.js';
 /** A project-data key as the real `api.projectData` checks it. */
 function projectDataKey(key) {
     if (typeof key !== 'string' || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(key) || key.includes('..')) {
@@ -291,6 +291,16 @@ export function createFakeHost(manifest, entry, options = {}) {
     const headers = new Map();
     const openHandlers = new Map();
     const actionHandlers = new Map();
+    const widgetViews = new Map();
+    const widgetNotices = [];
+    const widgetRefreshHandlers = new Map();
+    const widgetActionHandlers = new Map();
+    const declaredWidgets = new Set((manifest.contributes.widgets ?? []).map((w) => w.id));
+    const checkWidget = (id) => {
+        if (!declaredWidgets.has(id)) {
+            throw veneerError(WIDGET_ERROR.undeclared, `${id} is not a widget this plugin declares`, manifest.id);
+        }
+    };
     const refreshHandlers = new Map();
     const declaredTools = new Set((manifest.contributes.tools ?? []).map((t) => t.id));
     const needsModel = (manifest.contributes.tools ?? []).some((t) => t.needsProvider === true || t.canAskModel === true);
@@ -302,6 +312,8 @@ export function createFakeHost(manifest, entry, options = {}) {
     let speechListens = 0;
     const speechReads = [];
     const speechReadControls = [];
+    const pronunciations = new Map(Object.entries(options.speech?.pronunciations ?? {}));
+    const said = [];
     let readStatus = { state: 'idle', speed: 1 };
     let readTurn = 0;
     const readListeners = new Set();
@@ -349,6 +361,10 @@ export function createFakeHost(manifest, entry, options = {}) {
             throw veneerError(SOURCES_ERROR.unknownFolder, 'That folder is not granted.', manifest.id);
         }
         return folder.files;
+    };
+    const sourceTimes = (id) => {
+        sourceFiles(id);
+        return (options.sourceFolders ?? [])[Number(id.slice(4)) - 1]?.modified ?? {};
     };
     let imageCalls = 0;
     let modelCalls = 0;
@@ -1717,6 +1733,40 @@ export function createFakeHost(manifest, entry, options = {}) {
                     throw undeclared('speech');
                 readListeners.add(handler);
                 return track(() => readListeners.delete(handler));
+            },
+            pronunciations() {
+                if (!speechCanRead())
+                    return Promise.reject(undeclared('speech'));
+                return Promise.resolve(Object.fromEntries(pronunciations));
+            },
+            setPronunciation(word, soundsLike) {
+                if (!speechCanRead())
+                    return Promise.reject(undeclared('speech'));
+                const key = typeof word === 'string' ? word.trim().toLowerCase() : '';
+                const says = typeof soundsLike === 'string'
+                    ? soundsLike.trim().toLowerCase().replace(/\s+/g, ' ')
+                    : null;
+                const plain = /^[a-z]+(?:'[a-z]+)*$/;
+                if (key.length > 40 ||
+                    !plain.test(key) ||
+                    (soundsLike !== null &&
+                        (says === null || says.length > 60 || !/^[a-z' -]*[a-z][a-z' -]*$/.test(says)))) {
+                    return Promise.reject(veneerError('speech/bad-word', 'That is not a word to teach the voice', manifest.id));
+                }
+                if (says === null)
+                    pronunciations.delete(key);
+                else
+                    pronunciations.set(key, says);
+                return Promise.resolve();
+            },
+            sayOnce(text) {
+                if (!speechCanRead())
+                    return Promise.reject(undeclared('speech'));
+                if (typeof text !== 'string' || text.trim() === '' || text.length > 100) {
+                    return Promise.reject(veneerError('speech/bad-word', 'Say a phrase of up to 100 characters', manifest.id));
+                }
+                said.push(text);
+                return Promise.resolve();
             }
         },
         markdown: {
@@ -1965,8 +2015,10 @@ export function createFakeHost(manifest, entry, options = {}) {
                 if (at !== -1)
                     grantedSources.splice(at, 1);
             },
-            async list(id, dir = '') {
+            async list(id, dir = '', listOptions) {
                 const files = sourceFiles(id);
+                const times = sourceTimes(id);
+                const all = listOptions?.files === 'all';
                 const clean = sourcePath(dir);
                 const prefix = clean === '' ? '' : `${clean}/`;
                 const seen = new Map();
@@ -1975,14 +2027,34 @@ export function createFakeHost(manifest, entry, options = {}) {
                         continue;
                     const rest = path.slice(prefix.length);
                     const slash = rest.indexOf('/');
-                    if (slash === -1)
-                        seen.set(rest, 'file');
+                    if (slash === -1) {
+                        if (all || /\.(md|markdown|txt)$/i.test(rest))
+                            seen.set(rest, 'file');
+                    }
                     else
                         seen.set(rest.slice(0, slash), 'folder');
                 }
                 return [...seen]
-                    .map(([name, kind]) => ({ name, path: prefix + name, kind }))
+                    .map(([name, kind]) => ({
+                    name,
+                    path: prefix + name,
+                    kind,
+                    modified: times[prefix + name] ?? 0,
+                    ...(kind === 'file' ? { size: (files[prefix + name] ?? '').length } : {})
+                }))
                     .sort((a, b) => a.kind === b.kind ? a.name.localeCompare(b.name) : a.kind === 'folder' ? -1 : 1);
+            },
+            async stat(id, path) {
+                const files = sourceFiles(id);
+                const clean = sourcePath(path);
+                const times = sourceTimes(id);
+                if (files[clean] !== undefined) {
+                    return { kind: 'file', size: files[clean].length, modified: times[clean] ?? 0 };
+                }
+                if (Object.keys(files).some((f) => f.startsWith(`${clean}/`))) {
+                    return { kind: 'folder', size: 0, modified: times[clean] ?? 0 };
+                }
+                throw veneerError(SOURCES_ERROR.notFound, 'That is not in the folder.', manifest.id);
             },
             async read(id, path) {
                 const files = sourceFiles(id);
@@ -2478,6 +2550,31 @@ export function createFakeHost(manifest, entry, options = {}) {
                 return track(() => settingListeners.delete(listener));
             }
         },
+        widgets: {
+            setView(id, rows) {
+                checkWidget(id);
+                const clean = cleanWidgetRows(rows);
+                if (clean === null) {
+                    throw veneerError(WIDGET_ERROR.badView, `${id} got malformed rows`, manifest.id);
+                }
+                widgetViews.set(id, clean);
+            },
+            onRefresh(id, handler) {
+                checkWidget(id);
+                return addHandler(widgetRefreshHandlers, id, handler);
+            },
+            onAction(id, handler) {
+                checkWidget(id);
+                return addHandler(widgetActionHandlers, id, handler);
+            },
+            notify(id, message) {
+                checkWidget(id);
+                if (typeof message !== 'string' || message.trim() === '' || /[\r\n]/.test(message)) {
+                    throw veneerError(PLUGIN_ERROR.badNotice, 'A notice needs one plain sentence.', manifest.id);
+                }
+                widgetNotices.push({ id, message: message.trim() });
+            }
+        },
         surfaces: {
             setView(id, view) {
                 checkSurface(id);
@@ -2578,6 +2675,8 @@ export function createFakeHost(manifest, entry, options = {}) {
             return speechListens;
         },
         speechReads,
+        pronunciations,
+        said,
         speechReadControls,
         get speechReadStatus() {
             return { ...readStatus };
@@ -2826,6 +2925,18 @@ export function createFakeHost(manifest, entry, options = {}) {
                 listener(id);
         },
         views,
+        widgetViews,
+        widgetNotices,
+        async refreshWidget(id, context = { document: null }) {
+            checkWidget(id);
+            for (const handler of [...(widgetRefreshHandlers.get(id) ?? [])])
+                await handler(context);
+        },
+        async widgetAction(id, actionId) {
+            checkWidget(id);
+            for (const handler of [...(widgetActionHandlers.get(id) ?? [])])
+                await handler(actionId);
+        },
         headers,
         async openItem(surfaceId, itemId) {
             checkSurface(surfaceId);

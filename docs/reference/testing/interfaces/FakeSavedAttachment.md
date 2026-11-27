@@ -1,6 +1,6 @@
 # Interface: FakeSavedAttachment
 
-Defined in: [testing.ts:345](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/testing.ts#L345)
+Defined in: testing.ts:356
 
 One `api.vault.saveAttachment` call, as the fake host recorded it.
 
@@ -10,7 +10,7 @@ One `api.vault.saveAttachment` call, as the fake host recorded it.
 
 > **bytes**: `Uint8Array`
 
-Defined in: [testing.ts:346](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/testing.ts#L346)
+Defined in: testing.ts:357
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [testing.ts:346](https://github.com/eristoddle/veneer/blob/0e7624310
 
 > **name**: `string`
 
-Defined in: [testing.ts:347](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/testing.ts#L347)
+Defined in: testing.ts:358
 
 ***
 
@@ -26,6 +26,6 @@ Defined in: [testing.ts:347](https://github.com/eristoddle/veneer/blob/0e7624310
 
 > **link**: `string` \| `null`
 
-Defined in: [testing.ts:349](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/testing.ts#L349)
+Defined in: testing.ts:360
 
 The link the fake returned, or null when the call was made to fail.

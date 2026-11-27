@@ -1,6 +1,6 @@
 # Interface: HistorySwitchedEvent
 
-Defined in: [index.ts:7783](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L7783)
+Defined in: index.ts:7881
 
 Emitted after `api.history.switchTo` changes the project's files to another branch.
 
@@ -14,7 +14,7 @@ Emitted after `api.history.switchTo` changes the project's files to another bran
 
 > `readonly` **type**: `"history:switched"`
 
-Defined in: [index.ts:7784](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L7784)
+Defined in: index.ts:7882
 
 #### Overrides
 
@@ -26,4 +26,4 @@ Defined in: [index.ts:7784](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > `readonly` **branch**: `string`
 
-Defined in: [index.ts:7785](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L7785)
+Defined in: index.ts:7883

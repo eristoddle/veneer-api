@@ -1,6 +1,6 @@
 # Interface: NetApi
 
-Defined in: [index.ts:7025](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L7025)
+Defined in: index.ts:7123
 
 The network (FR-51, AD-6). Plugins never reach the network themselves: the renderer is
 sandboxed, and this is main's proxied fetch. A tool marked `readOnly` is refused
@@ -21,7 +21,7 @@ form, and an answer may be read as bytes (see `NetRequest`). Failures reject wit
 
 > **permission**(`url`): `Promise`\<[`NetPermission`](../type-aliases/NetPermission.md)\>
 
-Defined in: [index.ts:7038](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L7038)
+Defined in: index.ts:7136
 
 Whether a fetch of `url` would go ahead, without sending anything and without asking:
 `allowed` (the writer has said yes for this plugin and address), `ask` (a fetch would raise
@@ -52,7 +52,7 @@ if (state === 'ask') console.log('Waiting for you to allow example.com')
 
 > **requestAccess**(`urls`, `reason`): `Promise`\<[`NetAccess`](../type-aliases/NetAccess.md)[]\>
 
-Defined in: [index.ts:7061](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L7061)
+Defined in: index.ts:7159
 
 Asks the writer once for every address in `urls` that is not decided yet, so a link checker
 with 30 links on 30 sites asks one question, not 30. From a command or an event the question
@@ -96,7 +96,7 @@ const offline = answers.includes('offline')
 
 > **fetch**(`request`, `signal?`): `Promise`\<[`NetResponse`](NetResponse.md)\>
 
-Defined in: [index.ts:7070](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L7070)
+Defined in: index.ts:7168
 
 One request, answered in full.
 

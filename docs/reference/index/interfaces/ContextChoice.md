@@ -1,6 +1,6 @@
 # Interface: ContextChoice
 
-Defined in: [index.ts:6565](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6565)
+Defined in: index.ts:6621
 
 One entry of the chip's menu.
 
@@ -10,7 +10,7 @@ One entry of the chip's menu.
 
 > **id**: `string`
 
-Defined in: [index.ts:6566](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6566)
+Defined in: index.ts:6622
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:6566](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > **label**: `string`
 
-Defined in: [index.ts:6567](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6567)
+Defined in: index.ts:6623
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [index.ts:6567](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > `optional` **detail?**: `string`
 
-Defined in: [index.ts:6568](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6568)
+Defined in: index.ts:6624

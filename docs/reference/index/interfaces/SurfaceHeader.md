@@ -1,6 +1,6 @@
 # Interface: SurfaceHeader
 
-Defined in: [index.ts:2971](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L2971)
+Defined in: index.ts:2971
 
 What the kernel draws at the top of a page or modal surface (`api.surfaces.setHeader`, 0.85.0).
 `title` is 1 to 120 characters; `detail` is at most 120. A `switch` has 2 to 4 options and a
@@ -14,7 +14,7 @@ switch and the actions.
 
 > **title**: `string`
 
-Defined in: [index.ts:2972](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L2972)
+Defined in: index.ts:2972
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [index.ts:2972](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > `optional` **detail?**: `string`
 
-Defined in: [index.ts:2973](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L2973)
+Defined in: index.ts:2973
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: [index.ts:2973](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > `optional` **switch?**: `object`
 
-Defined in: [index.ts:2974](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L2974)
+Defined in: index.ts:2974
 
 #### options
 
@@ -46,7 +46,7 @@ Defined in: [index.ts:2974](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > `optional` **actions?**: `object`[]
 
-Defined in: [index.ts:2975](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L2975)
+Defined in: index.ts:2975
 
 #### id
 

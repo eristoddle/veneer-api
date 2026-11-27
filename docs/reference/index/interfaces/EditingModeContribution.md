@@ -1,6 +1,6 @@
 # Interface: EditingModeContribution
 
-Defined in: [index.ts:2059](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L2059)
+Defined in: index.ts:2059
 
 An editing mode contribution (FR-12, AD-7): a way of drawing the same file text, such as live
 preview. `id` is the full contribution ID, `<pluginId>:<name>`; `title` is what the View menu
@@ -12,7 +12,7 @@ shows. The plugin attaches the mode's extension set with `api.editor.registerMod
 
 > **id**: `string`
 
-Defined in: [index.ts:2060](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L2060)
+Defined in: index.ts:2060
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [index.ts:2060](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > **title**: `string`
 
-Defined in: [index.ts:2061](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L2061)
+Defined in: index.ts:2061
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:2061](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > `optional` **extensions?**: `string`[]
 
-Defined in: [index.ts:2072](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L2072)
+Defined in: index.ts:2072
 
 File extensions (lowercase, no dot, 1 to 4, each also declared in the plugin's
 `documentTypes`) this mode draws. A mode with `extensions` applies automatically while a file

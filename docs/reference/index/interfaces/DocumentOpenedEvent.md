@@ -1,6 +1,6 @@
 # Interface: DocumentOpenedEvent
 
-Defined in: [index.ts:142](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L142)
+Defined in: index.ts:142
 
 Emitted when a document becomes the open one (FR-10): a Finder open, `api.workspace.open`, or
 a window loading with a document open. `path` is the API path: project-relative with `/`, or
@@ -16,7 +16,7 @@ absolute for a loose file. `api.workspace.current()` already reports it when thi
 
 > `readonly` **type**: `"document:opened"`
 
-Defined in: [index.ts:143](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L143)
+Defined in: index.ts:143
 
 #### Overrides
 
@@ -28,4 +28,4 @@ Defined in: [index.ts:143](https://github.com/eristoddle/veneer/blob/0e7624310b8
 
 > `readonly` **path**: `string`
 
-Defined in: [index.ts:144](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L144)
+Defined in: index.ts:144

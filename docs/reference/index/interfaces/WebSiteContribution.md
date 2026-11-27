@@ -1,6 +1,6 @@
 # Interface: WebSiteContribution
 
-Defined in: [index.ts:7391](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L7391)
+Defined in: index.ts:7489
 
 One `contributes.webSites` entry (0.82.0, AD-5, AD-6): a website the plugin may open in a window
 of its own. `id` is lowercase-hyphen; `name` is what the writer sees; `domains` is one to ten
@@ -14,7 +14,7 @@ sees the list in the plugin's details. Anything else a page links to opens in th
 
 > **id**: `string`
 
-Defined in: [index.ts:7392](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L7392)
+Defined in: index.ts:7490
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [index.ts:7392](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > **name**: `string`
 
-Defined in: [index.ts:7393](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L7393)
+Defined in: index.ts:7491
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: [index.ts:7393](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > **domains**: `string`[]
 
-Defined in: [index.ts:7394](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L7394)
+Defined in: index.ts:7492
 
 ***
 
@@ -38,4 +38,4 @@ Defined in: [index.ts:7394](https://github.com/eristoddle/veneer/blob/0e7624310b
 
 > **start**: `string`
 
-Defined in: [index.ts:7395](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L7395)
+Defined in: index.ts:7493

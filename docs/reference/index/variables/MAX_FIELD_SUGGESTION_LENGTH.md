@@ -2,6 +2,6 @@
 
 > `const` **MAX\_FIELD\_SUGGESTION\_LENGTH**: `80` = `80`
 
-Defined in: [index.ts:689](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L689)
+Defined in: index.ts:689
 
 Longest suggested value, in characters. Added in 0.68.0.

@@ -1,6 +1,6 @@
 # Interface: SourcesApi
 
-Defined in: [index.ts:6740](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6740)
+Defined in: index.ts:6825
 
 Read-only folders the writer grants a plugin (Story 27.1, AD-6): a notes vault, a research
 folder. The manifest must say `needs: ["sourceFolders"]` (the install warning shows it as
@@ -15,7 +15,7 @@ Removing the plugin removes its grants.
 
 > **pickFolder**(`label?`): `Promise`\<[`SourceFolder`](SourceFolder.md) \| `null`\>
 
-Defined in: [index.ts:6750](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6750)
+Defined in: index.ts:6835
 
 Opens the folder dialog; resolves with the granted folder, or null when the writer cancels.
 Choosing a folder the plugin already has returns the existing grant.
@@ -43,7 +43,7 @@ if (vault) console.log(`Granted ${vault.name}`)
 
 > **folders**(): `Promise`\<[`SourceFolder`](SourceFolder.md)[]\>
 
-Defined in: [index.ts:6758](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6758)
+Defined in: index.ts:6843
 
 The folders this plugin was granted.
 
@@ -63,7 +63,7 @@ for (const folder of await api.sources.folders()) console.log(folder.name)
 
 > **remove**(`id`): `Promise`\<`void`\>
 
-Defined in: [index.ts:6767](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6767)
+Defined in: index.ts:6852
 
 Forgets a grant; the folder itself is untouched. An unknown ID is ignored.
 
@@ -88,13 +88,15 @@ await api.sources.remove(folderId)
 
 ### list()
 
-> **list**(`id`, `dir?`): `Promise`\<[`SourceEntry`](SourceEntry.md)[]\>
+> **list**(`id`, `dir?`, `options?`): `Promise`\<[`SourceEntry`](SourceEntry.md)[]\>
 
-Defined in: [index.ts:6779](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6779)
+Defined in: index.ts:6866
 
 The folders and markdown or text files directly inside `dir` (the granted folder's top when
 left out), folders first, skipping `.obsidian`, `.git`, `.trash`, `node_modules`, and hidden
-files. Rejects `sources/out-of-scope` for a path that leaves the folder.
+files. Rejects `sources/out-of-scope` for a path that leaves the folder. Each entry carries
+`modified` and `size`. With `{ files: 'all' }` (0.88.0) every file kind is listed, not only
+notes; hidden files and the skipped folders stay skipped.
 
 #### Parameters
 
@@ -106,6 +108,10 @@ files. Rejects `sources/out-of-scope` for a path that leaves the folder.
 
 `string`
 
+##### options?
+
+[`SourceListOptions`](SourceListOptions.md)
+
 #### Returns
 
 `Promise`\<[`SourceEntry`](SourceEntry.md)[]\>
@@ -114,8 +120,41 @@ files. Rejects `sources/out-of-scope` for a path that leaves the folder.
 
 ```ts
 const [{ id: folderId }] = await api.sources.folders()
-const entries = await api.sources.list(folderId, 'Projects')
+const entries = await api.sources.list(folderId, 'Projects', { files: 'all' })
 console.log(entries.map((e) => e.name))
+```
+
+***
+
+### stat()
+
+> **stat**(`id`, `path`): `Promise`\<[`SourceStat`](SourceStat.md)\>
+
+Defined in: index.ts:6877
+
+The kind, size, and modified time of one file or folder, such as a token file whose age a
+widget shows. Rejects `sources/out-of-scope` or `sources/not-found`. Added in 0.88.0.
+
+#### Parameters
+
+##### id
+
+`string`
+
+##### path
+
+`string`
+
+#### Returns
+
+`Promise`\<[`SourceStat`](SourceStat.md)\>
+
+#### Example
+
+```ts
+const [{ id: folderId }] = await api.sources.folders()
+const info = await api.sources.stat(folderId, 'token.json')
+console.log(info.modified)
 ```
 
 ***
@@ -124,7 +163,7 @@ console.log(entries.map((e) => e.name))
 
 > **read**(`id`, `path`): `Promise`\<`string`\>
 
-Defined in: [index.ts:6790](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6790)
+Defined in: index.ts:6888
 
 One markdown or plain-text file's text, up to `MAX_SOURCE_READ_BYTES`. Rejects
 `sources/out-of-scope`, `sources/not-found`, or `sources/unreadable`.
@@ -157,7 +196,7 @@ console.log(text.length)
 
 > **search**(`id`, `query`, `options?`, `signal?`): `Promise`\<[`SourceHit`](SourceHit.md)[]\>
 
-Defined in: [index.ts:6804](https://github.com/eristoddle/veneer/blob/0e7624310b80156da0b3398190bb60529718f2e1/packages/api/src/index.ts#L6804)
+Defined in: index.ts:6902
 
 Searches the folder's `.md` files for `query` (case-insensitive, literal) in their text and
 titles, skipping the folders `list` skips. It gives up after about two seconds per folder

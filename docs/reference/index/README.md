@@ -170,6 +170,8 @@
 - [ModelToolContribution](interfaces/ModelToolContribution.md)
 - [SourceFolder](interfaces/SourceFolder.md)
 - [SourceEntry](interfaces/SourceEntry.md)
+- [SourceListOptions](interfaces/SourceListOptions.md)
+- [SourceStat](interfaces/SourceStat.md)
 - [SourceHit](interfaces/SourceHit.md)
 - [SourceSearchOptions](interfaces/SourceSearchOptions.md)
 - [SourcesApi](interfaces/SourcesApi.md)
@@ -216,6 +218,9 @@
 - [HistorySavedEvent](interfaces/HistorySavedEvent.md)
 - [HistoryApi](interfaces/HistoryApi.md)
 - [PluginEntry](interfaces/PluginEntry.md)
+- [WidgetContribution](interfaces/WidgetContribution.md)
+- [WidgetRefreshContext](interfaces/WidgetRefreshContext.md)
+- [WidgetsApi](interfaces/WidgetsApi.md)
 
 ## Type Aliases
 
@@ -282,6 +287,7 @@
 - [OAuthStatus](type-aliases/OAuthStatus.md)
 - [TypingKind](type-aliases/TypingKind.md)
 - [ClipboardPathForm](type-aliases/ClipboardPathForm.md)
+- [WidgetRefresh](type-aliases/WidgetRefresh.md)
 
 ## Variables
 
@@ -334,6 +340,7 @@
 - [CONTEXT\_PROVIDER\_TIMEOUT\_MS](variables/CONTEXT_PROVIDER_TIMEOUT_MS.md)
 - [MAX\_REWRITE\_MARK\_NOTE](variables/MAX_REWRITE_MARK_NOTE.md)
 - [SOURCES\_ERROR](variables/SOURCES_ERROR.md)
+- [WIDGET\_ERROR](variables/WIDGET_ERROR.md)
 - [MAX\_SOURCE\_READ\_BYTES](variables/MAX_SOURCE_READ_BYTES.md)
 - [MAX\_SOURCE\_HITS](variables/MAX_SOURCE_HITS.md)
 - [MAX\_NET\_BYTES](variables/MAX_NET_BYTES.md)
@@ -356,6 +363,8 @@
 - [MAX\_NOTICE\_MESSAGE](variables/MAX_NOTICE_MESSAGE.md)
 - [MAX\_NOTICE\_ACTION\_LABEL](variables/MAX_NOTICE_ACTION_LABEL.md)
 - [NOTICE\_LIMIT\_PER\_MINUTE](variables/NOTICE_LIMIT_PER_MINUTE.md)
+- [WIDGET\_MINUTES\_MIN](variables/WIDGET_MINUTES_MIN.md)
+- [WIDGET\_MINUTES\_MAX](variables/WIDGET_MINUTES_MAX.md)
 - [MAX\_VIEW\_ITEMS](variables/MAX_VIEW_ITEMS.md)
 - [MAX\_VIEW\_DEPTH](variables/MAX_VIEW_DEPTH.md)
 - [MAX\_VIEW\_TEXT](variables/MAX_VIEW_TEXT.md)
