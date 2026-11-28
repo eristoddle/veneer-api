@@ -1,6 +1,6 @@
 # Interface: FakeSavedImage
 
-Defined in: testing.ts:364
+Defined in: [testing.ts:364](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L364)
 
 One `api.vault.saveImage` call, as the fake host recorded it.
 
@@ -10,7 +10,7 @@ One `api.vault.saveImage` call, as the fake host recorded it.
 
 > **bytes**: `Uint8Array`
 
-Defined in: testing.ts:365
+Defined in: [testing.ts:365](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L365)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: testing.ts:365
 
 > **name**: `string` \| `undefined`
 
-Defined in: testing.ts:367
+Defined in: [testing.ts:367](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L367)
 
 The dropped file's name; undefined for a paste.
 
@@ -28,6 +28,6 @@ The dropped file's name; undefined for a paste.
 
 > **link**: `string` \| `null`
 
-Defined in: testing.ts:369
+Defined in: [testing.ts:369](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L369)
 
 The link the fake returned, or null when the call was made to fail.

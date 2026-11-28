@@ -2,7 +2,7 @@
 
 > `const` **PROJECT\_DATA\_ERROR**: `object`
 
-Defined in: index.ts:7194
+Defined in: [index.ts:7204](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7204)
 
 Error codes for `api.projectData` (Story 9.26).
 

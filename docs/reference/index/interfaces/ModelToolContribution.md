@@ -1,6 +1,6 @@
 # Interface: ModelToolContribution
 
-Defined in: index.ts:6719
+Defined in: [index.ts:6729](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6729)
 
 One `contributes.modelTools` entry (Story 27.2, AD-5). `id` is `<pluginId>:<name>`; `name` is
 what the permission question shows ("Let the model use <plugin>: <name>?"); `description`
@@ -13,7 +13,7 @@ number properties).
 
 > **id**: `string`
 
-Defined in: index.ts:6720
+Defined in: [index.ts:6730](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6730)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: index.ts:6720
 
 > **name**: `string`
 
-Defined in: index.ts:6721
+Defined in: [index.ts:6731](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6731)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: index.ts:6721
 
 > **description**: `string`
 
-Defined in: index.ts:6722
+Defined in: [index.ts:6732](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6732)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: index.ts:6722
 
 > **parameters**: `object`
 
-Defined in: index.ts:6723
+Defined in: [index.ts:6733](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6733)
 
 #### type
 

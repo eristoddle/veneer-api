@@ -2,7 +2,7 @@
 
 > **ToolReport** = (`options`) => `void`
 
-Defined in: index.ts:4121
+Defined in: [index.ts:4131](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L4131)
 
 Shows options that have arrived so far while the handler is still running (Story 5.6). Each
 call replaces the earlier one; the returned Result is the final answer. The last row is shown

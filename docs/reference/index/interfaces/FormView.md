@@ -1,6 +1,6 @@
 # Interface: FormView
 
-Defined in: index.ts:2836
+Defined in: [index.ts:2846](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L2846)
 
 A form (Story 9.25): typed fields the kernel draws, so a plugin never draws its own inputs
 (AD-4). Each change reaches `api.surfaces.onFormChange`; Cmd+Enter or the submit button
@@ -14,7 +14,7 @@ until a view brings a different `value` for it. Works in a panel, the modal, and
 
 > **kind**: `"form"`
 
-Defined in: index.ts:2837
+Defined in: [index.ts:2847](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L2847)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: index.ts:2837
 
 > **fields**: [`FormField`](FormField.md)[]
 
-Defined in: index.ts:2838
+Defined in: [index.ts:2848](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L2848)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: index.ts:2838
 
 > `optional` **submitLabel?**: `string`
 
-Defined in: index.ts:2839
+Defined in: [index.ts:2849](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L2849)
 
 ***
 
@@ -38,7 +38,7 @@ Defined in: index.ts:2839
 
 > `optional` **note?**: `string`
 
-Defined in: index.ts:2841
+Defined in: [index.ts:2851](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L2851)
 
 A line above the fields.
 
@@ -48,7 +48,7 @@ A line above the fields.
 
 > `optional` **noteAction?**: `object`
 
-Defined in: index.ts:2847
+Defined in: [index.ts:2857](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L2857)
 
 A small button the kernel draws above the fields (Story 58.10), for something the whole form is
 about, such as "Edit in page" on a form of front matter. Pressing it reaches

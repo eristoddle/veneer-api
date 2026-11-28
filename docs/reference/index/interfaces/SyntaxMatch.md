@@ -1,6 +1,6 @@
 # Interface: SyntaxMatch
 
-Defined in: index.ts:2234
+Defined in: [index.ts:2244](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L2244)
 
 What a syntax handler is given: the matched text and its capture groups (`''` for an unmatched group).
 
@@ -10,7 +10,7 @@ What a syntax handler is given: the matched text and its capture groups (`''` fo
 
 > **text**: `string`
 
-Defined in: index.ts:2236
+Defined in: [index.ts:2246](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L2246)
 
 The whole match, as written.
 
@@ -20,7 +20,7 @@ The whole match, as written.
 
 > **groups**: `string`[]
 
-Defined in: index.ts:2238
+Defined in: [index.ts:2248](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L2248)
 
 The capture groups, in order.
 
@@ -30,6 +30,6 @@ The capture groups, in order.
 
 > **theme**: `"light"` \| `"dark"`
 
-Defined in: index.ts:2240
+Defined in: [index.ts:2250](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L2250)
 
 Which Veneer theme is showing.

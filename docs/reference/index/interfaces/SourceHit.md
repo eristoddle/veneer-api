@@ -1,6 +1,6 @@
 # Interface: SourceHit
 
-Defined in: index.ts:6800
+Defined in: [index.ts:6810](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6810)
 
 One note found by `api.sources.search`.
 
@@ -10,7 +10,7 @@ One note found by `api.sources.search`.
 
 > **path**: `string`
 
-Defined in: index.ts:6802
+Defined in: [index.ts:6812](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6812)
 
 Relative to the granted folder, with `/` separators.
 
@@ -20,7 +20,7 @@ Relative to the granted folder, with `/` separators.
 
 > **title**: `string`
 
-Defined in: index.ts:6804
+Defined in: [index.ts:6814](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6814)
 
 The note's first heading, or its file name without the extension.
 
@@ -30,7 +30,7 @@ The note's first heading, or its file name without the extension.
 
 > **line**: `number`
 
-Defined in: index.ts:6806
+Defined in: [index.ts:6816](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6816)
 
 One-based line of the match; 1 when only the title matched.
 
@@ -40,6 +40,6 @@ One-based line of the match; 1 when only the title matched.
 
 > **snippet**: `string`
 
-Defined in: index.ts:6808
+Defined in: [index.ts:6818](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6818)
 
 The matching line shortened around the hit, as `api.vault.search` does.

@@ -1,6 +1,6 @@
 # Interface: ProgramRunOptions
 
-Defined in: index.ts:6297
+Defined in: [index.ts:6307](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6307)
 
 Options for `api.programs.run`. Added in 0.68.0.
 
@@ -10,7 +10,7 @@ Options for `api.programs.run`. Added in 0.68.0.
 
 > `optional` **cwd?**: `string`
 
-Defined in: index.ts:6299
+Defined in: [index.ts:6309](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6309)
 
 A folder inside the project, relative to the project root. Default: the project root.
 
@@ -20,7 +20,7 @@ A folder inside the project, relative to the project root. Default: the project 
 
 > `optional` **input?**: `string`
 
-Defined in: index.ts:6301
+Defined in: [index.ts:6311](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6311)
 
 Text written to the program's standard input.
 
@@ -30,7 +30,7 @@ Text written to the program's standard input.
 
 > `optional` **timeoutMs?**: `number`
 
-Defined in: index.ts:6303
+Defined in: [index.ts:6313](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6313)
 
 How long it may run, in milliseconds. Default 30,000; at most 120,000.
 
@@ -40,6 +40,6 @@ How long it may run, in milliseconds. Default 30,000; at most 120,000.
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: index.ts:6305
+Defined in: [index.ts:6315](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6315)
 
 Aborting stops the program and rejects `program/failed`.

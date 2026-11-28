@@ -1,6 +1,6 @@
 # Interface: OAuthContribution
 
-Defined in: index.ts:7419
+Defined in: [index.ts:7429](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7429)
 
 One `contributes.oauth` entry (0.78.0, AD-5, AD-11): a service the writer signs in to through
 their system browser with an OAuth 2 desktop flow (a loopback redirect and PKCE), using the
@@ -16,7 +16,7 @@ links to for the steps to make a client.
 
 > **name**: `string`
 
-Defined in: index.ts:7420
+Defined in: [index.ts:7430](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7430)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: index.ts:7420
 
 > **label**: `string`
 
-Defined in: index.ts:7421
+Defined in: [index.ts:7431](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7431)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: index.ts:7421
 
 > **authorizeUrl**: `string`
 
-Defined in: index.ts:7422
+Defined in: [index.ts:7432](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7432)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: index.ts:7422
 
 > **tokenUrl**: `string`
 
-Defined in: index.ts:7423
+Defined in: [index.ts:7433](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7433)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: index.ts:7423
 
 > `optional` **revokeUrl?**: `string`
 
-Defined in: index.ts:7424
+Defined in: [index.ts:7434](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7434)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: index.ts:7424
 
 > **scopes**: `string`[]
 
-Defined in: index.ts:7425
+Defined in: [index.ts:7435](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7435)
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: index.ts:7425
 
 > **hosts**: `string`[]
 
-Defined in: index.ts:7426
+Defined in: [index.ts:7436](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7436)
 
 ***
 
@@ -72,4 +72,4 @@ Defined in: index.ts:7426
 
 > `optional` **setupHelp?**: `string`
 
-Defined in: index.ts:7427
+Defined in: [index.ts:7437](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7437)

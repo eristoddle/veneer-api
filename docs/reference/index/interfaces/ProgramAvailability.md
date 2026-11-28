@@ -1,6 +1,6 @@
 # Interface: ProgramAvailability
 
-Defined in: index.ts:6250
+Defined in: [index.ts:6260](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6260)
 
 Whether a declared program is installed (see `ProgramsApi.available`). Added in 0.68.0.
 
@@ -10,7 +10,7 @@ Whether a declared program is installed (see `ProgramsApi.available`). Added in 
 
 > **found**: `boolean`
 
-Defined in: index.ts:6252
+Defined in: [index.ts:6262](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6262)
 
 True when the program was found on this Mac.
 
@@ -20,7 +20,7 @@ True when the program was found on this Mac.
 
 > `optional` **path?**: `string`
 
-Defined in: index.ts:6254
+Defined in: [index.ts:6264](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6264)
 
 Where it was found.
 
@@ -30,6 +30,6 @@ Where it was found.
 
 > `optional` **version?**: `string`
 
-Defined in: index.ts:6256
+Defined in: [index.ts:6266](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6266)
 
 The first line of `<name> --version`, when it printed one.

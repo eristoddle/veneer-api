@@ -1,6 +1,6 @@
 # Interface: DiffSegment
 
-Defined in: index.ts:2855
+Defined in: [index.ts:2865](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L2865)
 
 One piece of a `DiffView`: a `wordDiff` segment, with an optional `id` on the insert and
 delete segments that make up one change. Neighbouring segments with the same `id` are one
@@ -16,7 +16,7 @@ change, so a replaced word (a delete then an insert) is accepted or rejected as 
 
 > **kind**: `"equal"` \| `"insert"` \| `"delete"`
 
-Defined in: index.ts:1199
+Defined in: [index.ts:1199](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L1199)
 
 #### Inherited from
 
@@ -28,7 +28,7 @@ Defined in: index.ts:1199
 
 > **text**: `string`
 
-Defined in: index.ts:1200
+Defined in: [index.ts:1200](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L1200)
 
 #### Inherited from
 
@@ -40,6 +40,6 @@ Defined in: index.ts:1200
 
 > `optional` **id?**: `string`
 
-Defined in: index.ts:2857
+Defined in: [index.ts:2867](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L2867)
 
 Names the change this segment belongs to; ignored on `equal` segments.

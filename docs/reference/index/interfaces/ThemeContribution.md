@@ -1,6 +1,6 @@
 # Interface: ThemeContribution
 
-Defined in: index.ts:3747
+Defined in: [index.ts:3757](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3757)
 
 A theme a plugin offers (FR-45, AD-5): a light and dark pair of color values. The ID is
 `<pluginId>:<name>`. A token a mode leaves out keeps Veneer's own value for that mode, so a
@@ -18,7 +18,7 @@ lays over whichever theme is showing.
 
 > **id**: `string`
 
-Defined in: index.ts:3748
+Defined in: [index.ts:3758](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3758)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: index.ts:3748
 
 > **name**: `string`
 
-Defined in: index.ts:3749
+Defined in: [index.ts:3759](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3759)
 
 ***
 
@@ -34,7 +34,7 @@ Defined in: index.ts:3749
 
 > `optional` **scope?**: `"code"`
 
-Defined in: index.ts:3750
+Defined in: [index.ts:3760](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3760)
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: index.ts:3750
 
 > `optional` **fonts?**: `object`
 
-Defined in: index.ts:3756
+Defined in: [index.ts:3766](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3766)
 
 The page fonts this theme brings (Epic 19, 0.48.0): body text, headings, and code. The face
 the writer chose in page settings still wins. Ignored on a code-scope theme. Interface
@@ -66,7 +66,7 @@ controls are never restyled.
 
 > `optional` **codeTheme?**: `string`
 
-Defined in: index.ts:3761
+Defined in: [index.ts:3771](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3771)
 
 The ID of a `scope: 'code'` theme in the same package that goes with this page theme (Epic
 19, 0.48.0). Used while the Code theme setting is on "Match page theme".
@@ -77,7 +77,7 @@ The ID of a `scope: 'code'` theme in the same package that goes with this page t
 
 > **light**: [`ThemeColors`](../type-aliases/ThemeColors.md)
 
-Defined in: index.ts:3762
+Defined in: [index.ts:3772](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3772)
 
 ***
 
@@ -85,4 +85,4 @@ Defined in: index.ts:3762
 
 > **dark**: [`ThemeColors`](../type-aliases/ThemeColors.md)
 
-Defined in: index.ts:3763
+Defined in: [index.ts:3773](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3773)

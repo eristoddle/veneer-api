@@ -1,6 +1,6 @@
 # Interface: ProjectTypeContribution
 
-Defined in: index.ts:3429
+Defined in: [index.ts:3439](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3439)
 
 A kind of project a plugin offers (FR-36, AD-13). The ID is `<pluginId>/<typeId>`. A project has
 exactly one type; the schema covers frontmatter fields and default settings only, and only
@@ -13,7 +13,7 @@ frontmatter fields and default settings, and satisfies a `requiredProjectType` o
 
 > **id**: `string`
 
-Defined in: index.ts:3430
+Defined in: [index.ts:3440](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3440)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: index.ts:3430
 
 > **name**: `string`
 
-Defined in: index.ts:3431
+Defined in: [index.ts:3441](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3441)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: index.ts:3431
 
 > `optional` **description?**: `string`
 
-Defined in: index.ts:3432
+Defined in: [index.ts:3442](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3442)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: index.ts:3432
 
 > `optional` **extends?**: `string`
 
-Defined in: index.ts:3433
+Defined in: [index.ts:3443](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3443)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: index.ts:3433
 
 > `optional` **base?**: `boolean`
 
-Defined in: index.ts:3439
+Defined in: [index.ts:3449](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3449)
 
 True for a type that exists only for other types to `extend` (Epic 41): the type picker
 never offers it and folder detection never assigns it. A project already set to it keeps
@@ -57,7 +57,7 @@ working. Leave it off for a type a writer might really choose.
 
 > `optional` **frontmatter?**: [`FrontmatterField`](FrontmatterField.md)[]
 
-Defined in: index.ts:3440
+Defined in: [index.ts:3450](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3450)
 
 ***
 
@@ -65,7 +65,7 @@ Defined in: index.ts:3440
 
 > `optional` **settings?**: `Record`\<`string`, [`SettingValue`](../type-aliases/SettingValue.md)\>
 
-Defined in: index.ts:3442
+Defined in: [index.ts:3452](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3452)
 
 Default values for declared settings, by setting ID, while a project has this type.
 
@@ -75,7 +75,7 @@ Default values for declared settings, by setting ID, while a project has this ty
 
 > `optional` **homePanel?**: `string`
 
-Defined in: index.ts:3450
+Defined in: [index.ts:3460](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3460)
 
 The surface ID of the panel that is this type's home (Epic 20): when a project of the type
 opens, the left sidebar shows it in place of Files (Files stays one click away in the
@@ -89,7 +89,7 @@ writer can set a project's home back to Files in Settings.
 
 > `optional` **templates?**: [`DocumentTemplate`](DocumentTemplate.md)[]
 
-Defined in: index.ts:3452
+Defined in: [index.ts:3462](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3462)
 
 Documents this type can make from New Document (Epic 20).
 
@@ -99,7 +99,7 @@ Documents this type can make from New Document (Epic 20).
 
 > `optional` **folders?**: `string`[]
 
-Defined in: index.ts:3457
+Defined in: [index.ts:3467](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3467)
 
 Project-relative folders the type expects (at most 20, no `..`). When the type is assigned,
 the writer is asked once whether to create the missing ones; nothing else checks them.
@@ -110,7 +110,7 @@ the writer is asked once whether to create the missing ones; nothing else checks
 
 > `optional` **detect?**: [`ProjectTypeDetect`](ProjectTypeDetect.md)
 
-Defined in: index.ts:3459
+Defined in: [index.ts:3469](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3469)
 
 How the type recognizes a folder it fits.
 
@@ -120,7 +120,7 @@ How the type recognizes a folder it fits.
 
 > `optional` **cards?**: [`ProjectTypeCards`](ProjectTypeCards.md)
 
-Defined in: index.ts:3464
+Defined in: [index.ts:3474](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3474)
 
 How Files cards are filled for this type, and which folders show as cards (Story 29.4). A
 child type inherits this and overrides it per key. The writer can swap any slot.
@@ -131,7 +131,7 @@ child type inherits this and overrides it per key. The writer can swap any slot.
 
 > `optional` **chatTranscripts?**: [`ProjectTypeChatTranscripts`](ProjectTypeChatTranscripts.md)
 
-Defined in: index.ts:3474
+Defined in: [index.ts:3484](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3484)
 
 Lets a saved chat become one of this type's documents (the diary type: today's entry). Save
 then offers "Save as today's entry" first, filled through `template`. A child type inherits
@@ -150,7 +150,7 @@ const transcripts: ProjectTypeChatTranscripts = { template: 'chat' }
 
 > `optional` **keepFromModels?**: [`ProjectTypeKeepRule`](ProjectTypeKeepRule.md)[]
 
-Defined in: index.ts:3486
+Defined in: [index.ts:3496](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3496)
 
 Files this type keeps from every model (Story 49.1): a document whose front matter has one of
 these key and value pairs (the value is a string or a list that contains it, ignoring case) is

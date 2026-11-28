@@ -125,6 +125,18 @@ const advice = adviseFrontmatter(frontmatterText, type.frontmatter)
 
 `adviseFrontmatter` returns plain sentences and never throws.
 
+## What shows where
+
+Five rules say where a plugin's parts show up, so a Diary project carries no Fiction panels and a novel carries no stray Verse tabs:
+
+1. **Installed app-wide, on or off per project.** A plugin is installed once. Settings > Plugins turns it on or off for you, and the Project level of that page turns it on or off for one project ("On in this project", "Off in this project", or "Use my setting").
+2. **Made for one type, names that type.** A surface made for one project type names it (`"projectType": "verse/poetry"`) and shows only in projects of that type or a type that extends it. A plugin made only for one type uses `requiredProjectType` instead, and all of it stays off elsewhere.
+3. **Works anywhere, names no type.** A surface or command that works in any project (cross-posting, Rhymes, Dialogue, the Developmental editor) names no type and shows wherever the plugin is on. A plugin that offers project types and also has such general surfaces keeps them on a short list with a reason each (`tests/unit/what-shows-where.test.ts`).
+4. **Settings pages follow the same line.** In Settings, the **User** level lists every plugin's page, since that is where defaults are set. The **Project** level lists a type-bound plugin's page only in a project of its type or a type that extends it, or when the plugin is explicitly "On in this project". A plugin is type-bound for this rule when it has `requiredProjectType`, or when it offers project types and every one of its settings has `"scope": "project"`.
+5. **Both-level settings stay.** A setting with scope `both` (or a user-level setting such as a default) is right where a project may differ from the default; leave it where it is.
+
+Every panel tab on one side of the window has its own icon: two panels that can show together never share one (the unit test checks every shelf plugin). Commands are not gated by project type; keep a command that only makes sense in one type guarded in its code.
+
 ## Plugins that need a type
 
 ```json

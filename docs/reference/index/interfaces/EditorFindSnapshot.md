@@ -1,6 +1,6 @@
 # Interface: EditorFindSnapshot
 
-Defined in: index.ts:4269
+Defined in: [index.ts:4279](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L4279)
 
 Session-only literal, case-insensitive find over the entire markdown source (FR-59).
 
@@ -10,7 +10,7 @@ Session-only literal, case-insensitive find over the entire markdown source (FR-
 
 > **query**: `string`
 
-Defined in: index.ts:4270
+Defined in: [index.ts:4280](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L4280)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: index.ts:4270
 
 > **count**: `number`
 
-Defined in: index.ts:4271
+Defined in: [index.ts:4281](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L4281)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: index.ts:4271
 
 > **current**: `number`
 
-Defined in: index.ts:4273
+Defined in: [index.ts:4283](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L4283)
 
 One-based current match, or zero when there is no current match.
 
@@ -36,4 +36,4 @@ One-based current match, or zero when there is no current match.
 
 > **readOnly**: `boolean`
 
-Defined in: index.ts:4274
+Defined in: [index.ts:4284](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L4284)

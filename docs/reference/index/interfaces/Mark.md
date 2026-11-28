@@ -1,6 +1,6 @@
 # Interface: Mark
 
-Defined in: index.ts:4499
+Defined in: [index.ts:4509](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L4509)
 
 A range of the open document a plugin marks (Story 9.17). `from` and `to` are character
 offsets into the text `api.editor.getText` returns (`\n` endings); `id` is unique within the set.
@@ -12,7 +12,7 @@ offsets into the text `api.editor.getText` returns (`\n` endings); `id` is uniqu
 
 > **id**: `string`
 
-Defined in: index.ts:4500
+Defined in: [index.ts:4510](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L4510)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: index.ts:4500
 
 > **from**: `number`
 
-Defined in: index.ts:4501
+Defined in: [index.ts:4511](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L4511)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: index.ts:4501
 
 > **to**: `number`
 
-Defined in: index.ts:4502
+Defined in: [index.ts:4512](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L4512)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: index.ts:4502
 
 > **kind**: [`MarkKind`](../type-aliases/MarkKind.md)
 
-Defined in: index.ts:4503
+Defined in: [index.ts:4513](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L4513)
 
 ***
 
@@ -44,6 +44,6 @@ Defined in: index.ts:4503
 
 > `optional` **label?**: `string`
 
-Defined in: index.ts:4505
+Defined in: [index.ts:4515](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L4515)
 
 Shown as a tooltip on the marked text.

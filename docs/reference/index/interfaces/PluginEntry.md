@@ -1,6 +1,6 @@
 # Interface: PluginEntry
 
-Defined in: index.ts:8123
+Defined in: [index.ts:8133](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L8133)
 
 The entry module's exports.
 
@@ -10,7 +10,7 @@ The entry module's exports.
 
 > **onload**(`api`): `void` \| `Promise`\<`void`\>
 
-Defined in: index.ts:8124
+Defined in: [index.ts:8134](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L8134)
 
 #### Parameters
 
@@ -28,7 +28,7 @@ Defined in: index.ts:8124
 
 > `optional` **onunload**(): `void` \| `Promise`\<`void`\>
 
-Defined in: index.ts:8125
+Defined in: [index.ts:8135](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L8135)
 
 #### Returns
 

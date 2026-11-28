@@ -1,6 +1,6 @@
 # Interface: ChatApi
 
-Defined in: index.ts:6389
+Defined in: [index.ts:6399](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6399)
 
 The project chat (Epic 33). Added in 0.59.0.
 
@@ -10,7 +10,7 @@ The project chat (Epic 33). Added in 0.59.0.
 
 > **open**(`options?`): `Promise`\<`void`\>
 
-Defined in: index.ts:6400
+Defined in: [index.ts:6410](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6410)
 
 Opens the chat panel. With a `skill` it starts a new session with that skill loaded, after
 the writer has dealt with a live one (Done, Discard, or cancel: a cancel rejects
@@ -38,7 +38,7 @@ await api.chat.open({ skill: 'my-plugin:interview', prompt: 'Start with my main 
 
 > **onSessionEnded**(`handler`): [`Disposable`](Disposable.md)
 
-Defined in: index.ts:6411
+Defined in: [index.ts:6421](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6421)
 
 Calls `handler` when a session ends with Done or Discard. It carries no text from the
 conversation. The subscription ends when you dispose it or the plugin unloads. Added in 0.59.0.

@@ -1,6 +1,6 @@
 # Interface: TextReplacement
 
-Defined in: index.ts:1992
+Defined in: [index.ts:1992](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L1992)
 
 One macOS text replacement: typing `shortcut` and a space becomes `phrase`.
 
@@ -10,7 +10,7 @@ One macOS text replacement: typing `shortcut` and a space becomes `phrase`.
 
 > **shortcut**: `string`
 
-Defined in: index.ts:1993
+Defined in: [index.ts:1993](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L1993)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: index.ts:1993
 
 > **phrase**: `string`
 
-Defined in: index.ts:1994
+Defined in: [index.ts:1994](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L1994)

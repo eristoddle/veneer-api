@@ -1,6 +1,6 @@
 # Interface: DocumentTemplate
 
-Defined in: index.ts:3400
+Defined in: [index.ts:3410](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3410)
 
 A document a project type can make (Epic 20). `pattern` is the file name, ending in `.md`, with
 `{{date:FORMAT}}` (tokens `YYYY`, `MM`, `DD`, `HH`, `mm`; anything else is literal) and
@@ -14,7 +14,7 @@ variables work in `body` and in the frontmatter values.
 
 > **id**: `string`
 
-Defined in: index.ts:3402
+Defined in: [index.ts:3412](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3412)
 
 Unique within the type; a child type's template of the same ID replaces its parent's.
 
@@ -24,7 +24,7 @@ Unique within the type; a child type's template of the same ID replaces its pare
 
 > **name**: `string`
 
-Defined in: index.ts:3403
+Defined in: [index.ts:3413](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3413)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: index.ts:3403
 
 > **pattern**: `string`
 
-Defined in: index.ts:3404
+Defined in: [index.ts:3414](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3414)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: index.ts:3404
 
 > `optional` **folder?**: `string`
 
-Defined in: index.ts:3406
+Defined in: [index.ts:3416](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3416)
 
 A project-relative folder; created if missing. Default: the project root.
 
@@ -50,7 +50,7 @@ A project-relative folder; created if missing. Default: the project root.
 
 > `optional` **frontmatter?**: `Record`\<`string`, [`FrontmatterValue`](../type-aliases/FrontmatterValue.md)\>
 
-Defined in: index.ts:3407
+Defined in: [index.ts:3417](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3417)
 
 ***
 
@@ -58,6 +58,6 @@ Defined in: index.ts:3407
 
 > `optional` **body?**: `string`
 
-Defined in: index.ts:3409
+Defined in: [index.ts:3419](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3419)
 
 The text after the frontmatter.

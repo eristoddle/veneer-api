@@ -1,6 +1,6 @@
 # Interface: CardSlots
 
-Defined in: index.ts:3525
+Defined in: [index.ts:3535](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3535)
 
 What fills each slot of a card in the Files panel (Story 29.4): the name of a front matter
 field, or `@words` (the document's word count) or `@modified` (its last-modified date, a short
@@ -12,7 +12,7 @@ date in the writer's locale) in `tags`. At most three tags show.
 
 > `optional` **title?**: `string`
 
-Defined in: index.ts:3526
+Defined in: [index.ts:3536](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3536)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: index.ts:3526
 
 > `optional` **synopsis?**: `string`
 
-Defined in: index.ts:3527
+Defined in: [index.ts:3537](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3537)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: index.ts:3527
 
 > `optional` **image?**: `string`
 
-Defined in: index.ts:3528
+Defined in: [index.ts:3538](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3538)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: index.ts:3528
 
 > `optional` **label?**: `string`
 
-Defined in: index.ts:3529
+Defined in: [index.ts:3539](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3539)
 
 ***
 
@@ -44,4 +44,4 @@ Defined in: index.ts:3529
 
 > `optional` **tags?**: `string`[]
 
-Defined in: index.ts:3530
+Defined in: [index.ts:3540](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3540)

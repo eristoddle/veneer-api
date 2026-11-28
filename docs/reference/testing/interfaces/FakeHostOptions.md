@@ -1,6 +1,6 @@
 # Interface: FakeHostOptions
 
-Defined in: testing.ts:212
+Defined in: [testing.ts:212](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L212)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: testing.ts:212
 
 > `optional` **secretPrompts?**: `Record`\<`string`, `string` \| `null`\>
 
-Defined in: testing.ts:217
+Defined in: [testing.ts:217](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L217)
 
 What `api.secrets.prompt` does per sealed secret name (Story 44.1): a string is the value the
 writer typed (stored, resolves true); null (or a name left out) is Cancel (resolves false).
@@ -19,7 +19,7 @@ writer typed (stored, resolves true); null (or a name left out) is Cancel (resol
 
 > `optional` **secretSites?**: `Record`\<`string`, `string`\>
 
-Defined in: testing.ts:223
+Defined in: [testing.ts:223](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L223)
 
 The site address the writer types with a `writerHost` secret (0.77.0), per secret name, such as
 `https://example.com`. A secret with `writerHost` whose address is left out (or not an https
@@ -31,7 +31,7 @@ address) is Cancel.
 
 > `optional` **oauthSignIn?**: `Record`\<`string`, `boolean`\>
 
-Defined in: testing.ts:228
+Defined in: [testing.ts:228](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L228)
 
 What `api.oauth.signIn` does per service name (0.78.0): `true` (the default) signs in, `false`
 is the writer cancelling. The fake never opens a browser or holds a token.
@@ -42,7 +42,7 @@ is the writer cancelling. The fake never opens a browser or holds a token.
 
 > `optional` **oauthSignedIn?**: `string`[]
 
-Defined in: testing.ts:230
+Defined in: [testing.ts:230](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L230)
 
 Services already signed in (a client stored), by name (0.78.0).
 
@@ -52,7 +52,7 @@ Services already signed in (a client stored), by name (0.78.0).
 
 > `optional` **installedPlugins?**: [`PluginManifest`](../../index/interfaces/PluginManifest.md)[]
 
-Defined in: testing.ts:232
+Defined in: [testing.ts:232](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L232)
 
 Other plugins `api.plugins` reports besides this one (Epic 35), as installed and on.
 
@@ -62,7 +62,7 @@ Other plugins `api.plugins` reports besides this one (Epic 35), as installed and
 
 > `optional` **speech?**: `object`
 
-Defined in: testing.ts:242
+Defined in: [testing.ts:242](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L242)
 
 What `api.speech.status` answers (default `ready`), and what `api.speech.listen` says next, in
 order (0.67.0): a string is the words heard, `null` is the writer cancelling. When the list
@@ -104,7 +104,7 @@ Words already on the project's pronunciation list (0.89.0).
 
 > `optional` **programs?**: `object`
 
-Defined in: testing.ts:257
+Defined in: [testing.ts:257](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L257)
 
 How `api.programs` answers (0.68.0). Every declared program counts as installed unless it is
 in `missing` (then `available` says not found and `run` rejects `program/not-found`).
@@ -151,7 +151,7 @@ no output); `run` computes a result instead. `failure` makes every run reject wi
 
 > `optional` **obsidianDailyNotes?**: [`ObsidianDailyNotes`](../../index/interfaces/ObsidianDailyNotes.md) \| `null`
 
-Defined in: testing.ts:268
+Defined in: [testing.ts:268](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L268)
 
 What `api.workspace.obsidianDailyNotes` resolves; null (the default) means the project has none.
 
@@ -161,7 +161,7 @@ What `api.workspace.obsidianDailyNotes` resolves; null (the default) means the p
 
 > `optional` **text?**: `string` \| `null`
 
-Defined in: testing.ts:270
+Defined in: [testing.ts:270](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L270)
 
 The open document's text; null (the default) means no document.
 
@@ -171,7 +171,7 @@ The open document's text; null (the default) means no document.
 
 > `optional` **openPath?**: `string`
 
-Defined in: testing.ts:272
+Defined in: [testing.ts:272](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L272)
 
 The API path of the open document, for `vault.process`.
 
@@ -181,7 +181,7 @@ The API path of the open document, for `vault.process`.
 
 > `optional` **files?**: `Record`\<`string`, `string`\>
 
-Defined in: testing.ts:274
+Defined in: [testing.ts:274](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L274)
 
 Closed files by API path, for `vault.process`.
 
@@ -191,7 +191,7 @@ Closed files by API path, for `vault.process`.
 
 > `optional` **binaryFiles?**: `Record`\<`string`, `Uint8Array`\<`ArrayBufferLike`\>\>
 
-Defined in: testing.ts:276
+Defined in: [testing.ts:276](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L276)
 
 Image files' bytes by API path, for `vault.readFile` (Story 9.19).
 
@@ -201,7 +201,7 @@ Image files' bytes by API path, for `vault.readFile` (Story 9.19).
 
 > `optional` **remoteAllowed?**: `boolean`
 
-Defined in: testing.ts:278
+Defined in: [testing.ts:278](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L278)
 
 Whether `resources.imageSource` lets remote images through (default false).
 
@@ -211,7 +211,7 @@ Whether `resources.imageSource` lets remote images through (default false).
 
 > `optional` **imageFailure?**: `string` \| `null`
 
-Defined in: testing.ts:283
+Defined in: [testing.ts:283](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L283)
 
 Makes `vault.saveImage` reject with this code (e.g. `vault/not-image`) instead of saving.
 `setImageFailure` changes it later.
@@ -222,7 +222,7 @@ Makes `vault.saveImage` reject with this code (e.g. `vault/not-image`) instead o
 
 > `optional` **settings?**: `Record`\<`string`, [`SettingValue`](../../index/type-aliases/SettingValue.md)\>
 
-Defined in: testing.ts:285
+Defined in: [testing.ts:285](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L285)
 
 Setting values by ID, standing in for what the writer set (FR-44).
 
@@ -232,7 +232,7 @@ Setting values by ID, standing in for what the writer set (FR-44).
 
 > `optional` **project?**: [`WorkspaceProject`](../../index/interfaces/WorkspaceProject.md) \| `null`
 
-Defined in: testing.ts:287
+Defined in: [testing.ts:287](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L287)
 
 The open project for `workspace.current()`; null (the default) means nothing is open.
 
@@ -242,7 +242,7 @@ The open project for `workspace.current()`; null (the default) means nothing is 
 
 > `optional` **projectType?**: [`ResolvedProjectType`](../../index/interfaces/ResolvedProjectType.md) \| `null`
 
-Defined in: testing.ts:289
+Defined in: [testing.ts:289](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L289)
 
 What `workspace.projectType()` answers (Story 7.4); null (the default) means no type.
 
@@ -252,7 +252,7 @@ What `workspace.projectType()` answers (Story 7.4); null (the default) means no 
 
 > `optional` **replies?**: (`string` \| `string`[])[]
 
-Defined in: testing.ts:295
+Defined in: [testing.ts:295](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L295)
 
 What `api.providers` answers, one entry per call in order (the last repeats). A string is the
 whole reply, an array its pieces. An empty list (the default) has no provider: each call
@@ -264,7 +264,7 @@ rejects `provider/none`.
 
 > `optional` **slowModel?**: `boolean`
 
-Defined in: testing.ts:301
+Defined in: [testing.ts:301](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L301)
 
 When true, each `api.providers` call is slow: it waits until its `signal` aborts (it then
 rejects `canceled`) or the test calls `releaseModel()`, which lets every waiting call answer
@@ -276,7 +276,7 @@ from `replies`. For testing a plugin that cancels a pending call (Story 67.5).
 
 > `optional` **imageReplies?**: (`"ok"` \| \{ `code`: `string`; `message`: `string`; \})[]
 
-Defined in: testing.ts:307
+Defined in: [testing.ts:307](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L307)
 
 What `api.providers.image` answers, one entry per call in order (the last repeats): the
 number of pictures is the request's `count`, each a tiny PNG whose first byte after the
@@ -288,7 +288,7 @@ signature is the entry's index. An empty list (the default) has no image provide
 
 > `optional` **sourceFolders?**: `object`[]
 
-Defined in: testing.ts:313
+Defined in: [testing.ts:313](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L313)
 
 The folders the writer would pick for `api.sources.pickFolder`, in order: a name and its
 files (text by relative path). Once they are used up the pick is canceled. `api.sources`
@@ -318,7 +318,7 @@ Modified times (ms since the epoch) by relative path; 0 when a path is not liste
 
 > `optional` **aiFeatures?**: `boolean`
 
-Defined in: testing.ts:321
+Defined in: [testing.ts:321](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L321)
 
 Whether AI features are on (default true). Off, `api.providers` rejects `ai/off` and `api.ai.enabled()` is false.
 
@@ -328,7 +328,7 @@ Whether AI features are on (default true). Off, `api.providers` rejects `ai/off`
 
 > `optional` **providerFailure?**: \{ `code`: `string`; `message`: `string`; \} \| `null`
 
-Defined in: testing.ts:323
+Defined in: [testing.ts:323](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L323)
 
 Makes `api.providers` calls reject with this code and sentence instead of answering.
 
@@ -338,7 +338,7 @@ Makes `api.providers` calls reject with this code and sentence instead of answer
 
 > `optional` **netReplies?**: (`string` \| `Partial`\<[`NetResponse`](../../index/interfaces/NetResponse.md)\>)[]
 
-Defined in: testing.ts:329
+Defined in: [testing.ts:329](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L329)
 
 What `api.net.fetch` answers, one entry per call in order (the last repeats). A string is the
 body of a 200 answer. An empty list (the default) has no network: each call rejects `offline`.
@@ -350,7 +350,7 @@ The fake does not gate by tool: the real host refuses read-only tools and asks t
 
 > `optional` **netPermission?**: [`NetAccess`](../../index/type-aliases/NetAccess.md) \| `Record`\<`string`, [`NetAccess`](../../index/type-aliases/NetAccess.md)\>
 
-Defined in: testing.ts:336
+Defined in: [testing.ts:336](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L336)
 
 What `api.net.permission` answers (default `'allowed'`): one answer for every address, or a
 map from host (`example.com` or `localhost:8080`) to an answer; an address not in the map is
