@@ -1,6 +1,6 @@
 # Interface: NetRequest
 
-Defined in: [index.ts:7023](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7023)
+Defined in: [index.ts:7031](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L7031)
 
 A request for `api.net.fetch` (FR-51, AD-6).
 
@@ -10,7 +10,7 @@ A request for `api.net.fetch` (FR-51, AD-6).
 
 > **url**: `string`
 
-Defined in: [index.ts:7025](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7025)
+Defined in: [index.ts:7033](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L7033)
 
 An `http:` or `https:` address with no username or password.
 
@@ -20,7 +20,7 @@ An `http:` or `https:` address with no username or password.
 
 > `optional` **method?**: `"GET"` \| `"HEAD"` \| `"POST"` \| `"PUT"` \| `"PATCH"` \| `"DELETE"`
 
-Defined in: [index.ts:7027](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7027)
+Defined in: [index.ts:7035](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L7035)
 
 Defaults to `GET`.
 
@@ -30,7 +30,7 @@ Defaults to `GET`.
 
 > `optional` **headers?**: `Record`\<`string`, `string`\>
 
-Defined in: [index.ts:7029](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7029)
+Defined in: [index.ts:7037](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L7037)
 
 Request headers. `Cookie` and `Host` are not passed on.
 
@@ -40,7 +40,7 @@ Request headers. `Cookie` and `Host` are not passed on.
 
 > `optional` **body?**: `string` \| `Uint8Array`\<`ArrayBufferLike`\> \| [`NetForm`](NetForm.md)
 
-Defined in: [index.ts:7034](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7034)
+Defined in: [index.ts:7042](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L7042)
 
 The body, for methods that take one: text, raw bytes (up to `MAX_NET_BYTES`), or a multipart
 form (`{ form: [...] }`, files included, up to `MAX_NET_BYTES` in all).
@@ -51,7 +51,7 @@ form (`{ form: [...] }`, files included, up to `MAX_NET_BYTES` in all).
 
 > `optional` **as?**: `"text"` \| `"bytes"`
 
-Defined in: [index.ts:7039](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7039)
+Defined in: [index.ts:7047](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L7047)
 
 How to read the answer: `text` (the default; `NetResponse.text`, cut off at 5 MB) or `bytes`
 (`NetResponse.data`, up to `MAX_NET_BYTES`, for a downloaded file).
@@ -62,7 +62,7 @@ How to read the answer: `text` (the default; `NetResponse.text`, cut off at 5 MB
 
 > `optional` **secretHeaders?**: `Record`\<`string`, [`SecretHeaderUse`](../type-aliases/SecretHeaderUse.md)\>
 
-Defined in: [index.ts:7064](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7064)
+Defined in: [index.ts:7072](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L7072)
 
 Headers whose value is a sealed secret (`contributes.secrets`, Story 44.1): header name to
 `{ secret, prefix? }`. Main reads the key and sets the header to `prefix + key` as it sends,
@@ -93,7 +93,7 @@ no other token name is accepted (`net/invalid`).
 
 > `optional` **redirect?**: `"follow"` \| `"manual"`
 
-Defined in: [index.ts:7077](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7077)
+Defined in: [index.ts:7085](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L7085)
 
 What to do with a redirect: `follow` (the default; up to five hops, each checked) or `manual`,
 which hands a 3xx answer back as it is, with its `location` header, so the plugin can follow

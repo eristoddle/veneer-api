@@ -52,6 +52,16 @@
  */
 import {
   API_VERSION,
+  PROJECTS_ERROR,
+  PROJECT_READER_MAX_BYTES,
+  PROJECT_READER_MAX_FILES,
+  cleanProjectSummary,
+  type ProjectListEntry,
+  type ProjectReader,
+  type ProjectSummary,
+  type ProjectSummaryContext,
+  type ProjectUpdate,
+  type RecentCandidate,
   PROMPT_CONTEXT_TIMEOUT_MS,
   MAX_REWRITE_MARK_NOTE,
   type PromptContext,
@@ -209,7 +219,32 @@ import {
   type WorkspaceProject
 } from './index'
 
+/**
+ * One project in the fake's list (`FakeHostOptions.projects`): a folder name, its type, the
+ * files a summary may read (text by relative path), and the writer's own group and color.
+ */
+export interface FakeProject {
+  name: string
+  type?: string | null
+  files?: Record<string, string>
+  group?: string
+  color?: number
+  /** True for the project open in the fake's window. */
+  current?: boolean
+  /** True for a folder that is gone. */
+  missing?: boolean
+}
+
 export interface FakeHostOptions {
+  /**
+   * The writer's list of projects for `api.projects` (Epic 94). Each is listed with an id
+   * `p1`, `p2`, ... in order. `runSummary` runs a registered summary against one of them.
+   */
+  projects?: FakeProject[]
+  /** Folders `api.projects.add` would pick, in order; once used up the pick is canceled. */
+  projectPicks?: FakeProject[]
+  /** Recent folders `api.projects.addFromRecent` offers, with the ids `r1`, `r2`, ... */
+  recentProjects?: FakeProject[]
   /**
    * What `api.secrets.prompt` does per sealed secret name (Story 44.1): a string is the value the
    * writer typed (stored, resolves true); null (or a name left out) is Cancel (resolves false).
@@ -716,6 +751,15 @@ export interface FakeHost {
    * live `onDiffAction` handler for `surfaceId` with the action and the change's ID, in order.
    */
   diffAction(surfaceId: string, action: DiffAction, changeId: string): Promise<void>
+  /**
+   * Runs the summary handler registered for `id` against a listed project, the way the kernel
+   * does: a read-only reader over that project's `files`, the 1 MB file cap, the 2,000-read cap,
+   * and the same check of the answer (a malformed one rejects `projects/bad-summary`). `today`
+   * defaults to `2026-01-15`. Rejects `projects/unknown` for a project not in the list.
+   */
+  runSummary(id: string, projectName: string, today?: string): Promise<ProjectSummary>
+  /** The projects as the fake lists them now, in order (0.91.0). */
+  readonly projectList: readonly ProjectListEntry[]
   /** The last rows `api.widgets.setView` gave each declared widget, by widget id (0.88.0). */
   readonly widgetViews: ReadonlyMap<string, ViewItem[]>
   /** Every `api.widgets.notify` call, in order (0.88.0). */
@@ -970,6 +1014,107 @@ export function createFakeHost(
   >()
   const widgetActionHandlers = new Map<string, Set<(actionId: string) => unknown>>()
   const declaredWidgets = new Set((manifest.contributes.widgets ?? []).map((w) => w.id))
+  const declaredSummaries = new Set((manifest.contributes.projectSummaries ?? []).map((x) => x.id))
+  const summaryHandlers = new Map<
+    string,
+    (reader: ProjectReader, context: ProjectSummaryContext) => Promise<ProjectSummary>
+  >()
+  const projectSources: { id: string; project: FakeProject }[] = (options.projects ?? []).map(
+    (project, i) => ({ id: `p${i + 1}`, project: { ...project } })
+  )
+  let nextProject = projectSources.length + 1
+  const picks = [...(options.projectPicks ?? [])]
+  const recents = (options.recentProjects ?? []).map((project, i) => ({
+    id: `r${i + 1}`,
+    project
+  }))
+  const projectListeners = new Set<() => void>()
+  /** The list names the writer's projects, so the manifest says `needs: ["projects"]`, as the kernel checks. */
+  const needsProjects = (): void => {
+    if (manifest.needs?.includes('projects') !== true) {
+      throw veneerError(
+        PROJECTS_ERROR.undeclared,
+        'api.projects needs the manifest to say needs: ["projects"]',
+        manifest.id
+      )
+    }
+  }
+  const projectEntry = (item: { id: string; project: FakeProject }): ProjectListEntry => ({
+    id: item.id,
+    name: item.project.name,
+    type: item.project.type ?? null,
+    typeTitle: item.project.type ?? null,
+    group: item.project.group ?? null,
+    color: item.project.color ?? null,
+    missing: item.project.missing === true,
+    isCurrent: item.project.current === true
+  })
+  const projectsChanged = (): void => {
+    for (const listener of [...projectListeners]) listener()
+  }
+  const fakeReader = (project: FakeProject): ProjectReader => {
+    let reads = 0
+    const files = project.files ?? {}
+    const check = (path: unknown): string => {
+      const text = typeof path === 'string' ? path.replace(/\\/g, '/') : ''
+      const parts = text.split('/').filter((p) => p !== '' && p !== '.')
+      if (
+        text === '' ||
+        text.startsWith('/') ||
+        /^[a-zA-Z]:/.test(text) ||
+        parts.some((p) => p === '..' || p.startsWith('.'))
+      ) {
+        throw veneerError(
+          PROJECTS_ERROR.outside,
+          'That path is not inside the project.',
+          manifest.id
+        )
+      }
+      return parts.join('/')
+    }
+    return {
+      async list() {
+        return Object.keys(files)
+          .sort()
+          .map((path) => ({ path, size: files[path]?.length ?? 0, modified: 0 }))
+      },
+      async read(path) {
+        const clean = check(path)
+        const text = files[clean]
+        if (text === undefined) {
+          throw veneerError(
+            PROJECTS_ERROR.unreadable,
+            'That file is not in the project.',
+            manifest.id
+          )
+        }
+        if (reads >= PROJECT_READER_MAX_FILES) {
+          throw veneerError(PROJECTS_ERROR.tooMany, 'Too many files read.', manifest.id)
+        }
+        reads++
+        if (text.length > PROJECT_READER_MAX_BYTES) {
+          throw veneerError(
+            PROJECTS_ERROR.unreadable,
+            'That file is too large to read.',
+            manifest.id
+          )
+        }
+        return text.replace(/\r\n?/g, '\n')
+      },
+      async query(query) {
+        const clean = fakeQueryCheck(query)
+        if (clean === null || clean.linksTo !== undefined || clean.linkedFrom !== undefined) {
+          throw veneerError(PROJECTS_ERROR.outside, 'That query is not valid', manifest.id)
+        }
+        return fakeQuery(
+          Object.entries(files)
+            .filter(([path]) => FAKE_MARKDOWN.test(path))
+            .map(([path, content]) => fakeIndexEntry(path, content)),
+          clean
+        )
+      }
+    }
+  }
   const checkWidget = (id: string): void => {
     if (!declaredWidgets.has(id)) {
       throw veneerError(
@@ -3475,6 +3620,95 @@ export function createFakeHost(
         return track(() => settingListeners.delete(listener))
       }
     },
+    projects: {
+      async list() {
+        needsProjects()
+        return projectSources.map(projectEntry)
+      },
+      async add() {
+        needsProjects()
+        const next = picks.shift()
+        if (next === undefined) return null
+        const item = { id: `p${nextProject++}`, project: { ...next } }
+        projectSources.push(item)
+        projectsChanged()
+        return projectEntry(item)
+      },
+      async addCurrent() {
+        needsProjects()
+        const item = projectSources.find((p) => p.project.current === true)
+        return item === undefined ? null : projectEntry(item)
+      },
+      async addFromRecent() {
+        needsProjects()
+        return recents.map((r): RecentCandidate => ({ id: r.id, name: r.project.name }))
+      },
+      async addRecent(candidateId) {
+        needsProjects()
+        const at = recents.findIndex((r) => r.id === candidateId)
+        const found = recents[at]
+        if (found === undefined) return null
+        recents.splice(at, 1)
+        const item = { id: `p${nextProject++}`, project: { ...found.project } }
+        projectSources.push(item)
+        projectsChanged()
+        return projectEntry(item)
+      },
+      async remove(id) {
+        needsProjects()
+        const at = projectSources.findIndex((p) => p.id === id)
+        if (at === -1) return
+        projectSources.splice(at, 1)
+        projectsChanged()
+      },
+      async update(id, patch: ProjectUpdate) {
+        needsProjects()
+        const item = projectSources.find((p) => p.id === id)
+        if (item === undefined) {
+          throw veneerError(PROJECTS_ERROR.unknown, 'That project is not in the list.', manifest.id)
+        }
+        if (patch.group !== undefined) {
+          if (patch.group === null) delete item.project.group
+          else item.project.group = patch.group
+        }
+        if (patch.color !== undefined) {
+          if (patch.color === null) delete item.project.color
+          else item.project.color = patch.color
+        }
+        projectsChanged()
+        return projectEntry(item)
+      },
+      async open(id) {
+        needsProjects()
+        if (!projectSources.some((p) => p.id === id)) {
+          throw veneerError(PROJECTS_ERROR.unknown, 'That project is not in the list.', manifest.id)
+        }
+      },
+      async reveal(id) {
+        needsProjects()
+        if (!projectSources.some((p) => p.id === id)) {
+          throw veneerError(PROJECTS_ERROR.unknown, 'That project is not in the list.', manifest.id)
+        }
+      },
+      onChanged(listener) {
+        needsProjects()
+        projectListeners.add(listener)
+        return track(() => projectListeners.delete(listener))
+      },
+      registerSummary(id, handler) {
+        if (!declaredSummaries.has(id)) {
+          throw veneerError(
+            PROJECTS_ERROR.undeclared,
+            `${id} is not a project summary this plugin declares`,
+            manifest.id
+          )
+        }
+        summaryHandlers.set(id, handler)
+        return track(() => {
+          if (summaryHandlers.get(id) === handler) summaryHandlers.delete(id)
+        })
+      }
+    },
     widgets: {
       setView(id, rows) {
         checkWidget(id)
@@ -3839,6 +4073,24 @@ export function createFakeHost(
     async refreshWidget(id, context = { document: null }) {
       checkWidget(id)
       for (const handler of [...(widgetRefreshHandlers.get(id) ?? [])]) await handler(context)
+    },
+    async runSummary(id, projectName, today = '2026-01-15') {
+      const handler = summaryHandlers.get(id)
+      if (handler === undefined) {
+        throw veneerError(PROJECTS_ERROR.undeclared, `${id} has no handler`, manifest.id)
+      }
+      const item = projectSources.find((p) => p.project.name === projectName)
+      if (item === undefined) {
+        throw veneerError(PROJECTS_ERROR.unknown, 'That project is not in the list.', manifest.id)
+      }
+      const summary = cleanProjectSummary(await handler(fakeReader(item.project), { today }))
+      if (summary === null) {
+        throw veneerError(PROJECTS_ERROR.badSummary, `${id} returned malformed data`, manifest.id)
+      }
+      return summary
+    },
+    get projectList() {
+      return projectSources.map(projectEntry)
     },
     async widgetAction(id, actionId) {
       checkWidget(id)

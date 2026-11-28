@@ -1,6 +1,6 @@
 # Interface: ContextFilesRequest
 
-Defined in: [index.ts:6655](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6655)
+Defined in: [index.ts:6663](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6663)
 
 What `api.context.files` takes.
 
@@ -10,7 +10,7 @@ What `api.context.files` takes.
 
 > **path**: `string`
 
-Defined in: [index.ts:6657](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6657)
+Defined in: [index.ts:6665](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6665)
 
 The open document's project-relative path.
 
@@ -20,7 +20,7 @@ The open document's project-relative path.
 
 > `optional` **scope?**: `"project"` \| `"path"`
 
-Defined in: [index.ts:6659](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6659)
+Defined in: [index.ts:6667](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6667)
 
 `'path'` (default): the document's folder up to the root. `'project'`: every folder (at most 50 files).
 
@@ -30,6 +30,6 @@ Defined in: [index.ts:6659](https://github.com/eristoddle/veneer/blob/00df7b93cc
 
 > `optional` **names?**: `string`[]
 
-Defined in: [index.ts:6661](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6661)
+Defined in: [index.ts:6669](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6669)
 
 Read only these of the declared names (a smaller read, such as just the voice files, not its samples).

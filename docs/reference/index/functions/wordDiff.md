@@ -2,7 +2,7 @@
 
 > **wordDiff**(`before`, `after`): [`WordDiffSegment`](../interfaces/WordDiffSegment.md)[]
 
-Defined in: [index.ts:1412](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L1412)
+Defined in: [index.ts:1412](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L1412)
 
 A word-by-word diff of two texts, for compare views (a history plugin showing what changed
 between versions). Returns segments in order: joining every `equal` and `delete` gives

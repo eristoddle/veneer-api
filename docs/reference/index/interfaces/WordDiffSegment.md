@@ -1,6 +1,6 @@
 # Interface: WordDiffSegment
 
-Defined in: [index.ts:1198](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L1198)
+Defined in: [index.ts:1198](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L1198)
 
 One piece of a `wordDiff` result. `equal` text is in both versions, `delete` text only in the
 first, `insert` text only in the second.
@@ -15,7 +15,7 @@ first, `insert` text only in the second.
 
 > **kind**: `"equal"` \| `"insert"` \| `"delete"`
 
-Defined in: [index.ts:1199](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L1199)
+Defined in: [index.ts:1199](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L1199)
 
 ***
 
@@ -23,4 +23,4 @@ Defined in: [index.ts:1199](https://github.com/eristoddle/veneer/blob/00df7b93cc
 
 > **text**: `string`
 
-Defined in: [index.ts:1200](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L1200)
+Defined in: [index.ts:1200](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L1200)

@@ -1,6 +1,6 @@
 # Interface: WorkspaceOpenFolderOptions
 
-Defined in: [index.ts:284](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L284)
+Defined in: [index.ts:284](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L284)
 
 How `api.workspace.openFolder` opens a project folder (Story 18.1).
 
@@ -10,6 +10,6 @@ How `api.workspace.openFolder` opens a project folder (Story 18.1).
 
 > `optional` **newWindow?**: `boolean`
 
-Defined in: [index.ts:286](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L286)
+Defined in: [index.ts:286](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L286)
 
 Open it in a new window; a window that already has the project comes forward instead.

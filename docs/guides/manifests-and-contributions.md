@@ -7,7 +7,7 @@
   "id": "word-goals",
   "name": "Word Goals",
   "version": "1.0.0",
-  "apiVersion": "^0.90.0",
+  "apiVersion": "^0.91.0",
   "main": "index.js",
   "contributes": {
     "commands": [{ "id": "word-goals:show", "title": "Show Word Goals" }],
@@ -153,6 +153,7 @@ A plugin that needs the writer to work inside a website (a blog platform with no
 ```
 
 - `contributes.webSites` is one to five sites: a lowercase-hyphen `id`, a `name`, one to ten plain host names in `domains` (each includes its subdomains), and an https `start` address on one of them. The writer sees the list when installing the plugin.
+- `contributes.projectSummaries` (API 0.91.0) is up to eight `{ id, projectType }` entries: `id` is `<pluginId>:<name>` and `projectType` a project type id or a list of one to eight. A project whose type is one of them, or extends one, gets the summary; attach the handler with `api.projects.registerSummary` (see [Projects and summaries](project-summaries.md)).
 - `await api.web.open('medium', 'https://medium.com/new-story')` opens the window, or brings it forward; without an address it stays where it is. The address must be https on a declared domain, or it rejects `web/undeclared-domain`; a site the manifest does not declare rejects `web/undeclared-site`.
 - The site runs with no Node, no preload, and no way to reach Veneer, in a store of its own for that plugin and site. Links to other domains open in the system browser. Downloads and permission requests are refused. Veneer draws a slim bar above the site with the site's name, Back, Reload, and a box to paste a sign-in link (emailed links are how most sites sign in; Google refuses sign-in inside an app window). Settings > Plugins > Web sign-ins lists each saved login with a Sign out.
 - The plugin never sees a cookie or the page. It cannot fill in or press anything in the site; put the text on the clipboard with `api.clipboard.write` and tell the writer to paste.

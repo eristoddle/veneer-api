@@ -2,7 +2,7 @@
 
 > **PluginContributions** = `object` & `Record`\<`string`, `unknown`\>
 
-Defined in: [index.ts:3792](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L3792)
+Defined in: [index.ts:3792](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L3792)
 
 ## Type Declaration
 
@@ -90,6 +90,14 @@ Fenced-block renderers (Story 9.4, AD-19).
 A widget: one small card in the Widgets panel (Epic 90). A widget package declares exactly
 one entry here and nothing else (no commands, surfaces, tools, settings, row actions, syntax,
 or project types). Added in 0.88.0.
+
+### projectSummaries?
+
+> `optional` **projectSummaries?**: [`ProjectSummaryContribution`](../interfaces/ProjectSummaryContribution.md)[]
+
+Summaries of a whole project, for the Projects list and dashboard (Epic 94): a plugin
+declares which project types it can summarize and answers with `api.projects.registerSummary`.
+Added in 0.91.0.
 
 ### syntax?
 

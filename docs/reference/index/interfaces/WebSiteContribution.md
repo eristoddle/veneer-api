@@ -1,6 +1,6 @@
 # Interface: WebSiteContribution
 
-Defined in: [index.ts:7499](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7499)
+Defined in: [index.ts:7507](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L7507)
 
 One `contributes.webSites` entry (0.82.0, AD-5, AD-6): a website the plugin may open in a window
 of its own. `id` is lowercase-hyphen; `name` is what the writer sees; `domains` is one to ten
@@ -14,7 +14,7 @@ sees the list in the plugin's details. Anything else a page links to opens in th
 
 > **id**: `string`
 
-Defined in: [index.ts:7500](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7500)
+Defined in: [index.ts:7508](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L7508)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [index.ts:7500](https://github.com/eristoddle/veneer/blob/00df7b93cc
 
 > **name**: `string`
 
-Defined in: [index.ts:7501](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7501)
+Defined in: [index.ts:7509](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L7509)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: [index.ts:7501](https://github.com/eristoddle/veneer/blob/00df7b93cc
 
 > **domains**: `string`[]
 
-Defined in: [index.ts:7502](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7502)
+Defined in: [index.ts:7510](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L7510)
 
 ***
 
@@ -38,4 +38,4 @@ Defined in: [index.ts:7502](https://github.com/eristoddle/veneer/blob/00df7b93cc
 
 > **start**: `string`
 
-Defined in: [index.ts:7503](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L7503)
+Defined in: [index.ts:7511](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L7511)

@@ -2,6 +2,7 @@
 
 ## Interfaces
 
+- [FakeProject](interfaces/FakeProject.md)
 - [FakeHostOptions](interfaces/FakeHostOptions.md)
 - [FakeSavedAttachment](interfaces/FakeSavedAttachment.md)
 - [FakeSavedImage](interfaces/FakeSavedImage.md)

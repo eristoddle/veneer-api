@@ -1,6 +1,6 @@
 # Interface: FakeSavedAttachment
 
-Defined in: [testing.ts:356](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L356)
+Defined in: [testing.ts:391](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/testing.ts#L391)
 
 One `api.vault.saveAttachment` call, as the fake host recorded it.
 
@@ -10,7 +10,7 @@ One `api.vault.saveAttachment` call, as the fake host recorded it.
 
 > **bytes**: `Uint8Array`
 
-Defined in: [testing.ts:357](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L357)
+Defined in: [testing.ts:392](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/testing.ts#L392)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [testing.ts:357](https://github.com/eristoddle/veneer/blob/00df7b93c
 
 > **name**: `string`
 
-Defined in: [testing.ts:358](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L358)
+Defined in: [testing.ts:393](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/testing.ts#L393)
 
 ***
 
@@ -26,6 +26,6 @@ Defined in: [testing.ts:358](https://github.com/eristoddle/veneer/blob/00df7b93c
 
 > **link**: `string` \| `null`
 
-Defined in: [testing.ts:360](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/testing.ts#L360)
+Defined in: [testing.ts:395](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/testing.ts#L395)
 
 The link the fake returned, or null when the call was made to fail.

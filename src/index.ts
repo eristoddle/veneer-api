@@ -36,11 +36,11 @@ import { Marked } from 'marked'
  * `api.providers` (`complete`, `stream`; FR-34, AD-11), so 0.12.0. Story 5.6 adds the optional `report`
  * argument to `ToolHandler`, for options that arrive while a tool runs (FR-39), so 0.13.0. Story 6.7 adds `contributes.keybindings`, keys a plugin suggests and the writer accepts
  * in Settings (FR-27, AD-5), so 0.14.0. Story 7.6 adds `api.vault.read`, a document's text as of its last save (FR-55), so 0.15.0. Story 7.4 adds `contributes.projectTypes` and `api.workspace.projectType()` (FR-36, FR-37,
- * AD-13), so 0.16.0. Story 7.5 adds the manifest's `requiredProjectType` (FR-38, AD-13), so 0.17.0. Story 8.3 adds `contributes.themes` (a light and dark pair of color values; FR-45, AD-5), so 0.18.0. Story 8.4 adds `contributes.colors` (a plugin's own color tokens, `--vnp-<pluginId>-<token>`; FR-57), so 0.19.0. Story 6.8 adds `api.net.fetch`, a plugin's only way onto the network (FR-51, AD-6), so 0.20.0. A setting's optional `category` (a page for it in Settings, FR-44), so 0.23.0. Story 9.4 adds fenced-block renderers (`contributes.blockRenderers`, `api.editor.registerBlockRenderer`, `EditorHost.setBlockRenderers`; AD-19), so 0.22.0. Story 9.5 adds the syntax color tokens and code themes (`ThemeContribution.scope: 'code'`; AD-19), so 0.23.0. Story 9.6 adds `api.resources.sanitizeSvg` and the `svg` block result (AD-16, AD-19), so 0.24.0. Story 9.8 adds `api.secrets`, `api.export`, binary and multipart `api.net.fetch` bodies, and network use from commands and events, so 0.25.0. Story 9.15 adds `wordDiff`, a word-by-word diff for compare views, so 0.26.0. Story 9.13 adds `api.history` and `history:saved` (AD-20), so 0.27.0. Story 9.14 adds branches, tags, merge, `commitOn`, and `history:switched`, so 0.28.0. Story 9.18 adds `remotes`, `setRemote`, and `sync`, so 0.29.0. Story 9.19 adds `vault.saveNow`, `vault.readFile`, and `splitFrontmatter`, so 0.30.0. Story 9.22 adds modal surfaces, the `split` view, and `surfaces.close`, so 0.31.0. Story 9.23 adds wide panels (`SurfaceContribution.width`), card layout (`ItemsView.layout`, `ViewItem.image`), and `surfaces.show(id, { focus })`, so 0.32.0. Story 9.24 adds reorderable lists (`ItemsView.reorderable`, `surfaces.onReorder`), so 0.33.0. Story 9.25 adds the `form` view (`FormView`, `surfaces.onFormChange`, `surfaces.onFormSubmit`), so 0.34.0. Story 9.26 adds `api.projectData` and its change event (first named `projectData:changed`), so 0.35.0. Story 9.27 adds `api.vault.query` and `api.vault.backlinks`, the project index made readable, so 0.36.0. Story 9.20 adds `api.notify`, a limited, kernel-drawn notice a plugin may request (AD-21), so 0.37.0. Story 9.16 adds the `diff` view (`DiffView`, `surfaces.onDiffAction`), so 0.38.0. Story 9.17 adds `api.editor.setMarks` and `onMarkClick`, marks on the text in the page (`Mark`, `EditorHost.setMarks`), so 0.39.0. The project-data change event is renamed `project-data:changed`, so a plugin can list it in `activationEvents`, so 0.40.0. Story 11.2 adds `api.clipboard`, the system clipboard through main (AD-6), so 0.41.0. Story 11.8 adds `api.workspace.pickGrid`, a kernel-drawn rows-by-columns picker (AD-4), so 0.44.0.  Epic 13 adds the `open` tool Result (Story 13.2), `api.vault.saveAttachment` and `api.vault.copy` (13.4, 13.5), and an optional form-field action (13.3), so 0.45.0. Epic 17 adds `api.clipboard.writePath`, the `none` row-action input, and `contributes.rowActions` (Story 17.1), `api.vault.onImageDestination` (Story 17.2), and `SurfaceContribution.stayOpenOnOpen` (Story 17.4), `api.workspace.textReplacements` and `SettingContribution.macOnly` (Story 17.8), so 0.46.0. Epic 18 adds `api.workspace.reveal`, `api.workspace.openFolder`, `WorkspaceOpenOptions.newWindow` (Story 18.1), `api.vault.search`'s `folder` option (18.2), and `keywords` on commands and tools (18.4), so 0.47.0. Epic 19 makes `main` optional for a package that only contributes themes and colors, and adds `ThemeContribution.fonts` and `codeTheme` (Story 19.1), so 0.48.0. Epic 20 adds `DocumentTemplate`, `api.workspace.createFromTemplate` and `pick`, `folders`, `detect`, and the `choice` field kind (Stories 20.3 to 20.6), and starts with `SurfaceContribution.scope` (`project` or `file`), which sets a panel's default side when it names no `side` (Story 20.1), and `ProjectTypeContribution.homePanel` (Story 20.2), so 0.49.0. Epic 21 adds `PluginCompletion.role` and `ProviderRole` (Story 21.8), so 0.50.0. Epic 22 adds `contributes.syntax`, `api.editor.onRenderSyntax`, `onSyntaxClick`, `EditorHost.setSyntax` (Story 22.4) and the wikilink helpers `parseWikiInner`, `createWikiResolver`, `wikiTargetFor` (Story 22.3), so 0.51.0. Epic 25 adds `ResultGroup`, the `groups` and `more` fields of the `replace` Result, `ToolInput.more`, and `ToolContribution.canAskModel` (Stories 25.2 and 25.3), so 0.52.0. Epic 26 adds `api.providers.image`, `PluginImageRequest`, and `PluginImages` (Story 26.1), so 0.53.0. Epic 27 adds `api.sources` (read-only folders the writer grants a plugin, Story 27.1), `contributes.modelTools` with `api.ai.onModelTool` (Story 27.2), and `api.workspace.openExternal` (Story 27.3), so 0.54.0. Epic 28 (lazy pages, sounds, page looks, typing pulses) is 0.55.0. Epic 29 adds richer cards (`ViewItem.synopsis`, `cardLabel`, `tags`, `editable`, `api.surfaces.onItemEdit`; Story 29.1) and `ProjectTypeContribution.cards` (Story 29.4), so 0.56.0. Epic 31 adds `contributes.help` (`HelpContribution`, Story 31.1), so 0.57.0. Epic 32 adds `SurfaceContribution.projectType` (Story 32.1) and `PluginManifest.description` (Story 32.3), so 0.58.0. Epic 33 adds `api.chat` (`open`, `onSessionEnded`; Story 33.6) and `ProjectTypeContribution.chatTranscripts`, so 0.59.0. Epic 35 adds `api.plugins` (`list` and `manifest`, `PluginSummary`; Story 35.1), so 0.60.0. Epic 41 adds `api.net.permission`, the `signal` of `api.sources.search`, `ItemsView.noteAction`, and `ProjectTypeContribution.base` (Story 41.2), so 0.61.0. Epic 44 adds sealed secrets (`contributes.secrets`, `NetRequest.secretHeaders`, `api.secrets.has` and `prompt`; Story 44.1), keys a plugin can use but never read, so 0.62.0. Epic 45 adds `ViewItem.hideActions` and `ItemsView.rootHideActions` (row actions a row does not offer right now) and `VaultQueryEntry.modified` (Story 45.5), so 0.63.0. Epic 46 adds `api.vault.order`, `setOrder`, `orders`, and `vault:order-changed` (the project owns document order; Story 46.1), card groups (`ViewItem.group` and `children` in a cards `ItemsView`) and the `read` view (`ReadView`, Story 46.2), `CreateFromTemplateOptions.folder` (Story 46.2), and `contributes.promptContext` with `api.ai.onPromptContext` (Story 46.3), so 0.64.0. Epic 48 adds `TypingDetail` and `NEAR_LINE_END_CHARS`, the second argument of `api.editor.onTyping` (`nearLineEnd`, Story 48.4), so 0.65.0. Epic 49 adds `ProjectTypeContribution.keepFromModels` (files a project type keeps from every model, including the project chat; Story 49.1), so 0.66.0. Epic 50 adds `api.speech` (`status`, `listen`; speech to text on this Mac, Story 50.4) and `PluginManifest.speech`, so 0.67.0. Epic 51 adds `api.programs` (`available`, `run`; run the programs the writer has installed, Story 51.1) and `PluginManifest.programs`, so 0.68.0. Story 51.2 adds `api.vault.readText`, `parseYaml`, `stringifyYaml` and `api.yaml`, `api.workspace.setFieldSuggestions` and `onFieldSuggestionsChanged`, `FormField.suggestions`, and `FrontmatterField.suggestions`, still 0.68.0. Story 53.1 adds `PluginManifest.documentTypes` (a plugin's own file type opens as a document) and `EditingModeContribution.extensions` (a mode that applies to those files only), so 0.69.0. Story 53.3 adds `api.editor.setTextStyles`, `TextStyle`, and `EditorHost.setTextStyles` (a plugin's editing mode styles lines and text from a closed vocabulary), still 0.69.0. Story 53.4 adds `api.editor.onKey` and `onComplete` (`KeyEdit`, `CompletionList`, `EditorHost.setInputHooks`: a plugin's editing mode answers Enter and Tab with an edit as data, and offers a kernel-drawn completion popup), still 0.69.0. Story 53.5 adds `api.editor.setStatus` (one host-drawn readout line at the foot of the page, such as a page count) and `cleanStatus`, still 0.69.0. Story 53.8 adds `api.export.exportPdf`, `PdfExport`, and `PdfFont` (a PDF drawn from a plugin's HTML in a hidden window with no scripts and no network, saved where the writer picks), still 0.69.0. Story 58.1 lets `PluginManifest.requiredProjectType` be a list of types (any one will do) and adds `ViewItem.button` (a row the kernel draws as a small button) and `ViewItem.meter` (a fill bar the kernel draws under the row's text), so 0.70.0. Story 58.10 adds `FormView.noteAction` (a button the kernel draws above a form's fields), still 0.70.0. Story 54.1 adds `api.compile` (`join`, `toDocx`; the shared join-in-order compile and Word writer), `joinDocuments`, `markdownToDocx`, and lets `api.vault.readText` read `.bib`, `.bibtex`, and `.csl` files, so 0.71.0. Story 54.4 asks `api.editor.onComplete` handlers in markdown notes too (a project type's plugin completes citations), still 0.71.0. Story 54.6 lets `api.vault.readFile` read an `.epub` and a `.pdf` a program wrote into the project, and raises the argument cap of `api.programs.run` to 128,000 characters (a long pandoc command line), still 0.71.0. Story 55.1 adds `api.vault.writeText` (a small config file, such as a JSON or YAML file, written atomically inside the project) and the manifest's `documentTypes[].markdown` (a declared extension opens as a markdown document), so 0.72.0. Story 55.3 lets `api.vault.readText` read a Docusaurus `sidebars` file (read-only), still 0.72.0. Story 57.1 adds `NetRequest.redirect` (`'manual'` hands back a 3xx with its `location`), `NetResponse.url` and `redirected`, and `api.net.requestAccess` (one question for many sites; its answers add `unresolved` and `offline`, the `NetAccess` type), so 0.73.0. The Epic 55 review adds `SurfaceContribution.acceptsFolderDrops` (a tree that takes a row dropped on a folder), still 0.73.0. Story 56.3 adds `renderMarkdownHtml` and `api.markdown.renderHtml` (markdown to safe HTML, raw HTML escaped, for an email preview or a copy for paste), so 0.74.0. Story 59.3 adds `extensions` on `SurfaceContribution` and `CommandContribution` (a panel or command shown only while a document of that type is open), so 0.75.0. Story 60.3 adds `contributes.rewriteMarks` and `api.ai.onRewriteMarks` (`RewriteMark`; marks a plugin puts on a selection box option, such as typical AI phrasing), so 0.76.0. Story 60.4 adds `PluginManifest.fileKinds`, `VaultListOptions` (`api.vault.list({ extensions, all })`), and the `plugins:changed` event, still 0.76.0. Story 62.1 adds `SecretContribution.writerHost` and `api.secrets.host` (a key for a site the writer names when entering it), `SecretContribution.form`, and `basic` on a `secretHeaders` entry, so 0.77.0. Story 63.1 adds `contributes.oauth` and `api.oauth` (`signIn`, `status`, `signOut`; sign-in to a service through the system browser, tokens kept in main) and `oauth` on a `secretHeaders` entry, so 0.78.0. Story 66.4 adds `api.speech.read` (a read-aloud handle), `readStatus`, `onReadChanged`, and `reads` and `listens` on the manifest's `speech`, so 0.79.0. Story 67.3 adds `ToolContribution.projectRules` (the kernel sends the project's rules files to a tool's model calls unless the tool opts out), and Story 67.5 adds `api.editor.select` and `api.surfaces.closeSignal`, so 0.80.0. Story 74.1 adds `token: 'ghost-admin'` on a `secretHeaders` entry (main signs a short-lived Ghost Admin token from an `id:secret` key), so 0.83.0. Story 77.1 adds `contributes.contextProviders` and `api.context` (a plugin adds a block to selection-box and chat calls, reading only files it declares), and `pluginContext` on a tool, so 0.84.0. Story 77.3 adds `ContextFilesRequest.names` (read only some of the declared names), still 0.84.0. Epic 87 adds the page placement (`SurfaceSide` `'page'`, Story 87.1), `api.surfaces.setHeader` and `SurfaceHeader` (a title, a quiet detail, a switch, and actions drawn by the kernel over page and modal surfaces), and `RowActionContribution.button` (a row action also drawn as a small button on the row), so 0.85.0. Story 84.4 adds `SpeechReadOptions.skip` (ranges the reader leaves out, such as a script's cues) and `SPEECH_ERROR.badSkip`, so 0.86.0. Story 84.6 adds the `prompter` view (`PrompterView`, `PrompterBlock`; a teleprompter on a page surface the kernel scrolls), still 0.86.0. Story 85.1 adds `api.editor.setLineNotes` (`LineNote`, margin notes beside a line), `TextStyle.accent` (stress marks) and `TextStyle.tone` (syntax colors), and the `above` syntax look, so 0.87.0. Epic 90 adds `contributes.widgets` (`WidgetContribution`) and `api.widgets` (`WidgetsApi`: `setView`, `onRefresh`, `onAction`, `notify`; small panels the writer makes from a prompt, drawn as cards by the kernel), and widens `api.sources` (`SourceEntry.modified` and `size`, `SourceListOptions.files`, `api.sources.stat`, `SourceStat`), so 0.88.0. Epic 92 adds `api.speech.pronunciations`, `setPronunciation`, and `sayOnce` (the words the writer taught the read-aloud voice, kept per project, and a short phrase said with the current voice) and `SPEECH_ERROR.badWord`, so 0.89.0. Story 93.6 adds `CommandContribution.menu` (`"export"` lists the command in File > Export as well as the palette), so 0.90.0.
+ * AD-13), so 0.16.0. Story 7.5 adds the manifest's `requiredProjectType` (FR-38, AD-13), so 0.17.0. Story 8.3 adds `contributes.themes` (a light and dark pair of color values; FR-45, AD-5), so 0.18.0. Story 8.4 adds `contributes.colors` (a plugin's own color tokens, `--vnp-<pluginId>-<token>`; FR-57), so 0.19.0. Story 6.8 adds `api.net.fetch`, a plugin's only way onto the network (FR-51, AD-6), so 0.20.0. A setting's optional `category` (a page for it in Settings, FR-44), so 0.23.0. Story 9.4 adds fenced-block renderers (`contributes.blockRenderers`, `api.editor.registerBlockRenderer`, `EditorHost.setBlockRenderers`; AD-19), so 0.22.0. Story 9.5 adds the syntax color tokens and code themes (`ThemeContribution.scope: 'code'`; AD-19), so 0.23.0. Story 9.6 adds `api.resources.sanitizeSvg` and the `svg` block result (AD-16, AD-19), so 0.24.0. Story 9.8 adds `api.secrets`, `api.export`, binary and multipart `api.net.fetch` bodies, and network use from commands and events, so 0.25.0. Story 9.15 adds `wordDiff`, a word-by-word diff for compare views, so 0.26.0. Story 9.13 adds `api.history` and `history:saved` (AD-20), so 0.27.0. Story 9.14 adds branches, tags, merge, `commitOn`, and `history:switched`, so 0.28.0. Story 9.18 adds `remotes`, `setRemote`, and `sync`, so 0.29.0. Story 9.19 adds `vault.saveNow`, `vault.readFile`, and `splitFrontmatter`, so 0.30.0. Story 9.22 adds modal surfaces, the `split` view, and `surfaces.close`, so 0.31.0. Story 9.23 adds wide panels (`SurfaceContribution.width`), card layout (`ItemsView.layout`, `ViewItem.image`), and `surfaces.show(id, { focus })`, so 0.32.0. Story 9.24 adds reorderable lists (`ItemsView.reorderable`, `surfaces.onReorder`), so 0.33.0. Story 9.25 adds the `form` view (`FormView`, `surfaces.onFormChange`, `surfaces.onFormSubmit`), so 0.34.0. Story 9.26 adds `api.projectData` and its change event (first named `projectData:changed`), so 0.35.0. Story 9.27 adds `api.vault.query` and `api.vault.backlinks`, the project index made readable, so 0.36.0. Story 9.20 adds `api.notify`, a limited, kernel-drawn notice a plugin may request (AD-21), so 0.37.0. Story 9.16 adds the `diff` view (`DiffView`, `surfaces.onDiffAction`), so 0.38.0. Story 9.17 adds `api.editor.setMarks` and `onMarkClick`, marks on the text in the page (`Mark`, `EditorHost.setMarks`), so 0.39.0. The project-data change event is renamed `project-data:changed`, so a plugin can list it in `activationEvents`, so 0.40.0. Story 11.2 adds `api.clipboard`, the system clipboard through main (AD-6), so 0.41.0. Story 11.8 adds `api.workspace.pickGrid`, a kernel-drawn rows-by-columns picker (AD-4), so 0.44.0.  Epic 13 adds the `open` tool Result (Story 13.2), `api.vault.saveAttachment` and `api.vault.copy` (13.4, 13.5), and an optional form-field action (13.3), so 0.45.0. Epic 17 adds `api.clipboard.writePath`, the `none` row-action input, and `contributes.rowActions` (Story 17.1), `api.vault.onImageDestination` (Story 17.2), and `SurfaceContribution.stayOpenOnOpen` (Story 17.4), `api.workspace.textReplacements` and `SettingContribution.macOnly` (Story 17.8), so 0.46.0. Epic 18 adds `api.workspace.reveal`, `api.workspace.openFolder`, `WorkspaceOpenOptions.newWindow` (Story 18.1), `api.vault.search`'s `folder` option (18.2), and `keywords` on commands and tools (18.4), so 0.47.0. Epic 19 makes `main` optional for a package that only contributes themes and colors, and adds `ThemeContribution.fonts` and `codeTheme` (Story 19.1), so 0.48.0. Epic 20 adds `DocumentTemplate`, `api.workspace.createFromTemplate` and `pick`, `folders`, `detect`, and the `choice` field kind (Stories 20.3 to 20.6), and starts with `SurfaceContribution.scope` (`project` or `file`), which sets a panel's default side when it names no `side` (Story 20.1), and `ProjectTypeContribution.homePanel` (Story 20.2), so 0.49.0. Epic 21 adds `PluginCompletion.role` and `ProviderRole` (Story 21.8), so 0.50.0. Epic 22 adds `contributes.syntax`, `api.editor.onRenderSyntax`, `onSyntaxClick`, `EditorHost.setSyntax` (Story 22.4) and the wikilink helpers `parseWikiInner`, `createWikiResolver`, `wikiTargetFor` (Story 22.3), so 0.51.0. Epic 25 adds `ResultGroup`, the `groups` and `more` fields of the `replace` Result, `ToolInput.more`, and `ToolContribution.canAskModel` (Stories 25.2 and 25.3), so 0.52.0. Epic 26 adds `api.providers.image`, `PluginImageRequest`, and `PluginImages` (Story 26.1), so 0.53.0. Epic 27 adds `api.sources` (read-only folders the writer grants a plugin, Story 27.1), `contributes.modelTools` with `api.ai.onModelTool` (Story 27.2), and `api.workspace.openExternal` (Story 27.3), so 0.54.0. Epic 28 (lazy pages, sounds, page looks, typing pulses) is 0.55.0. Epic 29 adds richer cards (`ViewItem.synopsis`, `cardLabel`, `tags`, `editable`, `api.surfaces.onItemEdit`; Story 29.1) and `ProjectTypeContribution.cards` (Story 29.4), so 0.56.0. Epic 31 adds `contributes.help` (`HelpContribution`, Story 31.1), so 0.57.0. Epic 32 adds `SurfaceContribution.projectType` (Story 32.1) and `PluginManifest.description` (Story 32.3), so 0.58.0. Epic 33 adds `api.chat` (`open`, `onSessionEnded`; Story 33.6) and `ProjectTypeContribution.chatTranscripts`, so 0.59.0. Epic 35 adds `api.plugins` (`list` and `manifest`, `PluginSummary`; Story 35.1), so 0.60.0. Epic 41 adds `api.net.permission`, the `signal` of `api.sources.search`, `ItemsView.noteAction`, and `ProjectTypeContribution.base` (Story 41.2), so 0.61.0. Epic 44 adds sealed secrets (`contributes.secrets`, `NetRequest.secretHeaders`, `api.secrets.has` and `prompt`; Story 44.1), keys a plugin can use but never read, so 0.62.0. Epic 45 adds `ViewItem.hideActions` and `ItemsView.rootHideActions` (row actions a row does not offer right now) and `VaultQueryEntry.modified` (Story 45.5), so 0.63.0. Epic 46 adds `api.vault.order`, `setOrder`, `orders`, and `vault:order-changed` (the project owns document order; Story 46.1), card groups (`ViewItem.group` and `children` in a cards `ItemsView`) and the `read` view (`ReadView`, Story 46.2), `CreateFromTemplateOptions.folder` (Story 46.2), and `contributes.promptContext` with `api.ai.onPromptContext` (Story 46.3), so 0.64.0. Epic 48 adds `TypingDetail` and `NEAR_LINE_END_CHARS`, the second argument of `api.editor.onTyping` (`nearLineEnd`, Story 48.4), so 0.65.0. Epic 49 adds `ProjectTypeContribution.keepFromModels` (files a project type keeps from every model, including the project chat; Story 49.1), so 0.66.0. Epic 50 adds `api.speech` (`status`, `listen`; speech to text on this Mac, Story 50.4) and `PluginManifest.speech`, so 0.67.0. Epic 51 adds `api.programs` (`available`, `run`; run the programs the writer has installed, Story 51.1) and `PluginManifest.programs`, so 0.68.0. Story 51.2 adds `api.vault.readText`, `parseYaml`, `stringifyYaml` and `api.yaml`, `api.workspace.setFieldSuggestions` and `onFieldSuggestionsChanged`, `FormField.suggestions`, and `FrontmatterField.suggestions`, still 0.68.0. Story 53.1 adds `PluginManifest.documentTypes` (a plugin's own file type opens as a document) and `EditingModeContribution.extensions` (a mode that applies to those files only), so 0.69.0. Story 53.3 adds `api.editor.setTextStyles`, `TextStyle`, and `EditorHost.setTextStyles` (a plugin's editing mode styles lines and text from a closed vocabulary), still 0.69.0. Story 53.4 adds `api.editor.onKey` and `onComplete` (`KeyEdit`, `CompletionList`, `EditorHost.setInputHooks`: a plugin's editing mode answers Enter and Tab with an edit as data, and offers a kernel-drawn completion popup), still 0.69.0. Story 53.5 adds `api.editor.setStatus` (one host-drawn readout line at the foot of the page, such as a page count) and `cleanStatus`, still 0.69.0. Story 53.8 adds `api.export.exportPdf`, `PdfExport`, and `PdfFont` (a PDF drawn from a plugin's HTML in a hidden window with no scripts and no network, saved where the writer picks), still 0.69.0. Story 58.1 lets `PluginManifest.requiredProjectType` be a list of types (any one will do) and adds `ViewItem.button` (a row the kernel draws as a small button) and `ViewItem.meter` (a fill bar the kernel draws under the row's text), so 0.70.0. Story 58.10 adds `FormView.noteAction` (a button the kernel draws above a form's fields), still 0.70.0. Story 54.1 adds `api.compile` (`join`, `toDocx`; the shared join-in-order compile and Word writer), `joinDocuments`, `markdownToDocx`, and lets `api.vault.readText` read `.bib`, `.bibtex`, and `.csl` files, so 0.71.0. Story 54.4 asks `api.editor.onComplete` handlers in markdown notes too (a project type's plugin completes citations), still 0.71.0. Story 54.6 lets `api.vault.readFile` read an `.epub` and a `.pdf` a program wrote into the project, and raises the argument cap of `api.programs.run` to 128,000 characters (a long pandoc command line), still 0.71.0. Story 55.1 adds `api.vault.writeText` (a small config file, such as a JSON or YAML file, written atomically inside the project) and the manifest's `documentTypes[].markdown` (a declared extension opens as a markdown document), so 0.72.0. Story 55.3 lets `api.vault.readText` read a Docusaurus `sidebars` file (read-only), still 0.72.0. Story 57.1 adds `NetRequest.redirect` (`'manual'` hands back a 3xx with its `location`), `NetResponse.url` and `redirected`, and `api.net.requestAccess` (one question for many sites; its answers add `unresolved` and `offline`, the `NetAccess` type), so 0.73.0. The Epic 55 review adds `SurfaceContribution.acceptsFolderDrops` (a tree that takes a row dropped on a folder), still 0.73.0. Story 56.3 adds `renderMarkdownHtml` and `api.markdown.renderHtml` (markdown to safe HTML, raw HTML escaped, for an email preview or a copy for paste), so 0.74.0. Story 59.3 adds `extensions` on `SurfaceContribution` and `CommandContribution` (a panel or command shown only while a document of that type is open), so 0.75.0. Story 60.3 adds `contributes.rewriteMarks` and `api.ai.onRewriteMarks` (`RewriteMark`; marks a plugin puts on a selection box option, such as typical AI phrasing), so 0.76.0. Story 60.4 adds `PluginManifest.fileKinds`, `VaultListOptions` (`api.vault.list({ extensions, all })`), and the `plugins:changed` event, still 0.76.0. Story 62.1 adds `SecretContribution.writerHost` and `api.secrets.host` (a key for a site the writer names when entering it), `SecretContribution.form`, and `basic` on a `secretHeaders` entry, so 0.77.0. Story 63.1 adds `contributes.oauth` and `api.oauth` (`signIn`, `status`, `signOut`; sign-in to a service through the system browser, tokens kept in main) and `oauth` on a `secretHeaders` entry, so 0.78.0. Story 66.4 adds `api.speech.read` (a read-aloud handle), `readStatus`, `onReadChanged`, and `reads` and `listens` on the manifest's `speech`, so 0.79.0. Story 67.3 adds `ToolContribution.projectRules` (the kernel sends the project's rules files to a tool's model calls unless the tool opts out), and Story 67.5 adds `api.editor.select` and `api.surfaces.closeSignal`, so 0.80.0. Story 74.1 adds `token: 'ghost-admin'` on a `secretHeaders` entry (main signs a short-lived Ghost Admin token from an `id:secret` key), so 0.83.0. Story 77.1 adds `contributes.contextProviders` and `api.context` (a plugin adds a block to selection-box and chat calls, reading only files it declares), and `pluginContext` on a tool, so 0.84.0. Story 77.3 adds `ContextFilesRequest.names` (read only some of the declared names), still 0.84.0. Epic 87 adds the page placement (`SurfaceSide` `'page'`, Story 87.1), `api.surfaces.setHeader` and `SurfaceHeader` (a title, a quiet detail, a switch, and actions drawn by the kernel over page and modal surfaces), and `RowActionContribution.button` (a row action also drawn as a small button on the row), so 0.85.0. Story 84.4 adds `SpeechReadOptions.skip` (ranges the reader leaves out, such as a script's cues) and `SPEECH_ERROR.badSkip`, so 0.86.0. Story 84.6 adds the `prompter` view (`PrompterView`, `PrompterBlock`; a teleprompter on a page surface the kernel scrolls), still 0.86.0. Story 85.1 adds `api.editor.setLineNotes` (`LineNote`, margin notes beside a line), `TextStyle.accent` (stress marks) and `TextStyle.tone` (syntax colors), and the `above` syntax look, so 0.87.0. Epic 90 adds `contributes.widgets` (`WidgetContribution`) and `api.widgets` (`WidgetsApi`: `setView`, `onRefresh`, `onAction`, `notify`; small panels the writer makes from a prompt, drawn as cards by the kernel), and widens `api.sources` (`SourceEntry.modified` and `size`, `SourceListOptions.files`, `api.sources.stat`, `SourceStat`), so 0.88.0. Epic 92 adds `api.speech.pronunciations`, `setPronunciation`, and `sayOnce` (the words the writer taught the read-aloud voice, kept per project, and a short phrase said with the current voice) and `SPEECH_ERROR.badWord`, so 0.89.0. Story 93.6 adds `CommandContribution.menu` (`"export"` lists the command in File > Export as well as the palette), so 0.90.0. Epic 94 adds `api.projects` (the writer's own list of projects: `list`, `add`, `addCurrent`, `addFromRecent`, `addRecent`, `remove`, `update`, `open`, `reveal`, `onChanged`), `contributes.projectSummaries` with `api.projects.registerSummary`, and `ProjectReader`, `ProjectSummary` (a plugin summarizes a project of its type through a read-only reader scoped to that one folder), so 0.91.0.
  */
 
 /** The running API version. A manifest's `apiVersion` must accept it (AD-5: Compatibility). */
-export const API_VERSION = '0.90.0'
+export const API_VERSION = '0.91.0'
 
 /** Plugin IDs are lowercase-hyphen, e.g. `word-count` (spine: naming). */
 export const PLUGIN_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -3824,6 +3824,12 @@ export type PluginContributions = {
    * or project types). Added in 0.88.0.
    */
   widgets?: WidgetContribution[]
+  /**
+   * Summaries of a whole project, for the Projects list and dashboard (Epic 94): a plugin
+   * declares which project types it can summarize and answers with `api.projects.registerSummary`.
+   * Added in 0.91.0.
+   */
+  projectSummaries?: ProjectSummaryContribution[]
   /** Markup the editor draws for the plugin: patterns, their look, and rendered views (Story 22.4). */
   syntax?: SyntaxContribution[]
   /** Tools the model may call on a typed ask, after the writer's say-so (Story 27.2). */
@@ -5898,6 +5904,8 @@ export interface PluginApi {
   readonly sources: SourcesApi
   /** Hand a widget's card its rows, refresh it, and tell the writer something changed (Epic 90, 0.88.0). */
   readonly widgets: WidgetsApi
+  /** The writer's list of projects, and summaries of them across projects (Epic 94, 0.91.0). */
+  readonly projects: ProjectsApi
   /** Saving a produced file where the writer chooses (Story 9.8). */
   readonly export: ExportApi
   /** The system clipboard, read and written through the app (Story 11.2, AD-6). */
@@ -8820,3 +8828,382 @@ export const VAULT_ERROR = {
   /** `search`: a newer search started before this one finished (Story 2.10). */
   superseded: 'vault/superseded'
 } as const
+
+/** Error codes for `api.projects` and a project summary (Epic 94, 0.91.0). */
+export const PROJECTS_ERROR = {
+  /** A path that leaves the project's folder (`..`, absolute) or that is not a readable kind of file. */
+  outside: 'projects/outside',
+  /** An id that is not in the writer's list. */
+  unknown: 'projects/unknown',
+  /** A summary id the manifest does not declare. */
+  undeclared: 'projects/undeclared',
+  /** A summary that is not the plain data `ProjectSummary` describes. */
+  badSummary: 'projects/bad-summary',
+  /** The per-run cap on files read was reached. */
+  tooMany: 'projects/too-many',
+  /** A file that cannot be read: too large, a kind the reader does not read, or gone. */
+  unreadable: 'projects/unreadable',
+  /** A value `update` does not accept. */
+  badValue: 'projects/bad-value'
+} as const
+
+/** The largest file the project reader returns, in bytes. */
+export const PROJECT_READER_MAX_BYTES = 1024 * 1024
+/** The most files one summary run may read; past it the summary is marked `partial`. */
+export const PROJECT_READER_MAX_FILES = 2000
+/** How long one project's summary may run before the kernel gives up on it, in milliseconds. */
+export const PROJECT_SUMMARY_TIMEOUT_MS = 10_000
+/** The most documents the generic count walks in one project; past it the count shows "20,000+". */
+export const PROJECT_COUNT_CAP = 20_000
+/** The most characters in a group name. */
+export const PROJECT_GROUP_MAX = 60
+
+/**
+ * One summary a plugin offers: which project types it summarizes. The handler is attached with
+ * `api.projects.registerSummary`. Added in 0.91.0.
+ *
+ * @example
+ * // manifest.json: { "contributes": { "projectSummaries": [{ "id": "my-plugin:summary", "projectType": "my-plugin/notes" }] } }
+ * const summary: ProjectSummaryContribution = { id: 'my-plugin:summary', projectType: 'my-plugin/notes' }
+ */
+export interface ProjectSummaryContribution {
+  /** `<pluginId>:<name>`. */
+  id: string
+  /** The project type id (or several) this summary is for; a project whose type extends it is included. */
+  projectType: string | string[]
+}
+
+/**
+ * One project in the writer's list. A plugin sees the folder's name, never its path.
+ *
+ * @example
+ * const entry: ProjectListEntry = { id: 'p1', name: 'Pepper', type: 'freelance/freelance-agency', typeTitle: 'Freelance (agency)', group: null, color: null, missing: false, isCurrent: true }
+ */
+export interface ProjectListEntry {
+  /** An opaque id, stable while the project stays in the list. */
+  id: string
+  /** The folder's name. */
+  name: string
+  /** The project type id from the project's own `.veneer/project.json`; null for a folder with none. */
+  type: string | null
+  /** The type's name when a plugin that is on offers it, else the id; null with no type. */
+  typeTitle: string | null
+  /** The writer's own group for the project; null when none. */
+  group: string | null
+  /** The writer's color, a card label color number 1 to 6; null when none. */
+  color: number | null
+  /** True when the folder is gone. */
+  missing: boolean
+  /** True for the project open in this window. */
+  isCurrent: boolean
+}
+
+/**
+ * A recent folder that is not in the list yet, offered by `addFromRecent`. The id is only good
+ * for `addRecent`, which is how a plugin names a folder without ever holding its path.
+ *
+ * @example
+ * const candidate: RecentCandidate = { id: 'rc-1', name: 'Notes' }
+ */
+export interface RecentCandidate {
+  id: string
+  /** The folder's name. */
+  name: string
+}
+
+/** What a writer may change on a listed project. `null` clears it. */
+export interface ProjectUpdate {
+  group?: string | null
+  color?: number | null
+}
+
+/** A file or folder the project reader lists: files only, with `/` separators, relative to the project. */
+export interface ProjectReaderEntry {
+  path: string
+  /** Size in bytes. */
+  size: number
+  /** Modified time, ms since the epoch. */
+  modified: number
+}
+
+/** What `ProjectReader.query` accepts: the frontmatter and tag part of `VaultQuery`. */
+export interface ProjectReaderQuery {
+  frontmatter?: Record<string, VaultQueryValue>
+  tag?: string
+  limit?: number
+}
+
+/**
+ * A read-only view of one listed project's folder, handed to a summary handler. It cannot write,
+ * watch, or leave the folder: `..` and absolute paths reject `projects/outside`. Hidden
+ * folders, links, and `node_modules` are never listed or read. Each file read is capped at
+ * `PROJECT_READER_MAX_BYTES`, and a run reads at most `PROJECT_READER_MAX_FILES` files.
+ */
+export interface ProjectReader {
+  /**
+   * Every readable file in the project, sorted by path. Listing does not
+   * count against the read cap.
+   * @example
+   * ```ts
+   * const logs = (await reader.list()).filter((f) => f.path.endsWith('log.csv'))
+   * ```
+   */
+  list(): Promise<ProjectReaderEntry[]>
+  /**
+   * A markdown, text, CSV, JSON, or YAML file's text, with `\n` line endings. A path outside the
+   * project rejects `projects/outside`; one that is too large or gone rejects `projects/unreadable`.
+   * @example
+   * ```ts
+   * const csv = await reader.read('invoices/ledger.csv')
+   * ```
+   */
+  read(path: string): Promise<string>
+  /**
+   * Markdown files whose frontmatter or tags match, as `api.vault.query` answers for the open project.
+   * @example
+   * ```ts
+   * const { results } = await reader.query({ frontmatter: { status: 'open' } })
+   * ```
+   */
+  query(query: ProjectReaderQuery): Promise<VaultQueryResult>
+}
+
+/** The unit of a summary figure. */
+export type ProjectFigureUnit = 'money' | 'hours' | 'words' | 'count' | 'days' | 'rate'
+
+/** One number on a project's card. */
+export interface ProjectFigure {
+  label: string
+  value: number
+  unit: ProjectFigureUnit
+}
+
+/** One series of numbers by month, for the dashboard's month table and chart. */
+export interface ProjectMonthSeries {
+  /** What the series is: a payer or a measure. */
+  series: string
+  /** Numbers by `YYYY-MM`. */
+  values: Record<string, number>
+  unit: ProjectFigureUnit
+}
+
+/** One dated item in a summary: an assignment that is due. */
+export interface ProjectDue {
+  title: string
+  /** `YYYY-MM-DD`. */
+  due: string
+  /** A sub-group such as an end client. */
+  group?: string
+  /** A path in that project to open. */
+  open: string
+}
+
+/**
+ * What a plugin says about one project: plain data the kernel draws (AD-4).
+ *
+ * @example
+ * const summary: ProjectSummary = { figures: [{ label: 'Entries', value: 12, unit: 'count' }] }
+ */
+export interface ProjectSummary {
+  figures: ProjectFigure[]
+  months?: ProjectMonthSeries[]
+  due?: ProjectDue[]
+  /** True when the plugin could not look at everything (a read cap, a row it could not read). */
+  partial?: boolean
+}
+
+/** What a summary handler is told besides the reader. */
+export interface ProjectSummaryContext {
+  /** Today, `YYYY-MM-DD`, in the writer's time zone. */
+  today: string
+}
+
+/**
+ * The writer's list of projects (Epic 94), kept in the app, never in a project. A plugin sees
+ * names and ids, never paths; main shows every folder picker and opens every folder. The list
+ * names the writer's projects, so the manifest must say `needs: ["projects"]` (the install
+ * warning shows it as "See and change your list of projects"); without it each call rejects
+ * `projects/undeclared`. `registerSummary` needs no such word: its handler is only handed a
+ * read-only reader on one project.
+ */
+export interface ProjectsApi {
+  /**
+   * The listed projects, in the writer's order.
+   * @example
+   * ```ts
+   * const all = await api.projects.list()
+   * ```
+   */
+  list(): Promise<ProjectListEntry[]>
+  /**
+   * Shows the folder picker and lists the folder chosen; null when canceled.
+   * @example
+   * ```ts
+   * const added = await api.projects.add()
+   * ```
+   */
+  add(): Promise<ProjectListEntry | null>
+  /**
+   * Lists the project open in this window; null when the window has none.
+   * @example
+   * ```ts
+   * await api.projects.addCurrent()
+   * ```
+   */
+  addCurrent(): Promise<ProjectListEntry | null>
+  /**
+   * The recent folders that are not listed yet.
+   * @example
+   * ```ts
+   * const candidates = await api.projects.addFromRecent()
+   * ```
+   */
+  addFromRecent(): Promise<RecentCandidate[]>
+  /**
+   * Lists one of the folders `addFromRecent` offered; null when it is gone or already listed.
+   * @example
+   * ```ts
+   * const [first] = await api.projects.addFromRecent()
+   * if (first !== undefined) await api.projects.addRecent(first.id)
+   * ```
+   */
+  addRecent(candidateId: string): Promise<ProjectListEntry | null>
+  /**
+   * Takes a project off the list. The folder itself is never touched.
+   * @example
+   * ```ts
+   * await api.projects.remove('p1')
+   * ```
+   */
+  remove(id: string): Promise<void>
+  /**
+   * Sets or clears a project's group or color. An unknown id rejects `projects/unknown`.
+   * @example
+   * ```ts
+   * await api.projects.update('p1', { group: 'Clients', color: 2 })
+   * ```
+   */
+  update(id: string, patch: ProjectUpdate): Promise<ProjectListEntry>
+  /**
+   * Opens a listed project in this window, or in a new one.
+   * @example
+   * ```ts
+   * await api.projects.open('p1', { newWindow: true })
+   * ```
+   */
+  open(id: string, options?: { newWindow?: boolean }): Promise<void>
+  /**
+   * Shows a listed project's folder in the system file manager.
+   * @example
+   * ```ts
+   * await api.projects.reveal('p1')
+   * ```
+   */
+  reveal(id: string): Promise<void>
+  /**
+   * Called when the list changes in any window (an add, a remove, an update, or a folder that went
+   * missing). Returns a Disposable; it ends when the plugin unloads.
+   * @example
+   * ```ts
+   * api.projects.onChanged(() => void api.projects.list())
+   * ```
+   */
+  onChanged(handler: () => void): Disposable
+  /**
+   * Attaches the handler for a summary the manifest declares in `contributes.projectSummaries`.
+   * The kernel calls it with a read-only reader on one listed project of a matching type, and gives
+   * up after `PROJECT_SUMMARY_TIMEOUT_MS`. A throw gives that project a "Couldn't summarize" note.
+   * Returns a Disposable; it ends when the plugin unloads.
+   * @example
+   * ```ts
+   * api.projects.registerSummary('my-plugin:summary', async (reader) => {
+   *   const files = await reader.list()
+   *   return { figures: [{ label: 'Files', value: files.length, unit: 'count' }] }
+   * })
+   * ```
+   */
+  registerSummary(
+    id: string,
+    handler: (reader: ProjectReader, context: ProjectSummaryContext) => Promise<ProjectSummary>
+  ): Disposable
+}
+
+const FIGURE_UNITS: readonly ProjectFigureUnit[] = [
+  'money',
+  'hours',
+  'words',
+  'count',
+  'days',
+  'rate'
+]
+const MONTH_KEY = /^\d{4}-(0[1-9]|1[0-2])$/
+const DAY_KEY = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/
+const MAX_SUMMARY_ITEMS = 500
+
+/**
+ * Checks a summary a handler returned and copies it. Returns null when it is not the plain data
+ * `ProjectSummary` describes (an unknown unit, a non-finite number, a bad date, a path that leaves
+ * the project, or far too many items).
+ *
+ * @internal
+ */
+export function cleanProjectSummary(raw: unknown): ProjectSummary | null {
+  const isRec = (v: unknown): v is Record<string, unknown> =>
+    typeof v === 'object' && v !== null && !Array.isArray(v)
+  const text = (v: unknown, max = 200): v is string =>
+    typeof v === 'string' && v.trim() !== '' && v.length <= max
+  const unit = (v: unknown): v is ProjectFigureUnit => FIGURE_UNITS.includes(v as ProjectFigureUnit)
+  if (!isRec(raw) || !Array.isArray(raw.figures) || raw.figures.length > MAX_SUMMARY_ITEMS)
+    return null
+  const figures: ProjectFigure[] = []
+  for (const f of raw.figures) {
+    if (!isRec(f) || !text(f.label) || typeof f.value !== 'number' || !Number.isFinite(f.value)) {
+      return null
+    }
+    if (!unit(f.unit)) return null
+    figures.push({ label: f.label, value: f.value, unit: f.unit })
+  }
+  const out: ProjectSummary = { figures }
+  if (raw.months !== undefined) {
+    if (!Array.isArray(raw.months) || raw.months.length > MAX_SUMMARY_ITEMS) return null
+    const months: ProjectMonthSeries[] = []
+    for (const m of raw.months) {
+      if (!isRec(m) || !text(m.series) || !unit(m.unit) || !isRec(m.values)) return null
+      const values: Record<string, number> = {}
+      const entries = Object.entries(m.values)
+      if (entries.length > 1200) return null
+      for (const [key, value] of entries) {
+        if (!MONTH_KEY.test(key) || typeof value !== 'number' || !Number.isFinite(value))
+          return null
+        values[key] = value
+      }
+      months.push({ series: m.series, values, unit: m.unit })
+    }
+    out.months = months
+  }
+  if (raw.due !== undefined) {
+    if (!Array.isArray(raw.due) || raw.due.length > MAX_SUMMARY_ITEMS) return null
+    const due: ProjectDue[] = []
+    for (const d of raw.due) {
+      if (!isRec(d) || !text(d.title, 300) || typeof d.due !== 'string' || !DAY_KEY.test(d.due)) {
+        return null
+      }
+      if (!text(d.open, 1000) || d.open.startsWith('/') || d.open.split(/[\\/]/).includes('..')) {
+        return null
+      }
+      if (d.group !== undefined && !text(d.group)) return null
+      due.push({
+        title: d.title,
+        due: d.due,
+        open: d.open,
+        ...(d.group === undefined ? {} : { group: d.group as string })
+      })
+    }
+    out.due = due
+  }
+  if (raw.partial !== undefined) {
+    if (typeof raw.partial !== 'boolean') return null
+    if (raw.partial) out.partial = true
+  }
+  return out
+}

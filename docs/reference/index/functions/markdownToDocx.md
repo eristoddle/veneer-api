@@ -2,7 +2,7 @@
 
 > **markdownToDocx**(`markdown`, `options?`): `Uint8Array`
 
-Defined in: [index.ts:1125](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L1125)
+Defined in: [index.ts:1125](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L1125)
 
 The bytes of a minimal Word document (.docx) for markdown: headings, paragraphs, bold, italic,
 code, quotes, and bullets, with no pictures or tables. Citations such as `[@key]` stay as text.

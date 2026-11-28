@@ -50,7 +50,7 @@
  * document), and `setSelection`, or `workspace.open` with `select` (origin `find`), fires
  * `editor.onSelectionChanged` listeners while a document is open.
  */
-import { API_VERSION, PROMPT_CONTEXT_TIMEOUT_MS, MAX_REWRITE_MARK_NOTE, CONTEXT_PROVIDER_TIMEOUT_MS, CHAT_ERROR, formatDatePattern, EDITOR_ERROR, HISTORY_ERROR, MAX_PROJECT_DATA_KEY_BYTES, MAX_PROJECT_DATA_PLUGIN_BYTES, PROJECT_DATA_ERROR, MAX_ATTACHMENT_BYTES, MAX_HISTORY_LOG, MAX_NET_ACCESS_URLS, MAX_NET_BYTES, MAX_PDF_BYTES, MAX_TABLE_CHARS, RENDER_ERROR, WEB_ERROR, MAX_NOTICE_ACTION_LABEL, MAX_NOTICE_MESSAGE, NOTICE_LIMIT_PER_MINUTE, PLUGIN_ERROR, STORAGE_ERROR, VAULT_ERROR, WORKSPACE_ERROR, checkKeyEdit, checkCompletionList, checkMarks, checkTextStyles, checkLineNotes, cleanStatus, MAX_QUERY_KEYS, MAX_QUERY_RESULTS, MAX_QUERY_TEXT, MAX_SEARCH_MATCHES, MAX_SEARCH_QUERY, splitFrontmatter, joinDocuments, markdownToDocx, changedSpan, findInText, MAX_MODEL_TOOL_RESULT, MAX_SOURCE_HITS, SOURCES_ERROR, cleanPaletteItems, checkTextChanges, cleanSurfaceView, cleanSurfaceHeader, cleanWidgetRows, WIDGET_ERROR, isRelativeSource, isRemoteSource, isToolResult, isVeneerError, veneerError, cleanFieldSuggestions, parseYaml, stringifyYaml, renderMarkdownHtml, CLIPBOARD_ERROR, MAX_CLIPBOARD_BYTES } from './index.js';
+import { API_VERSION, PROJECTS_ERROR, PROJECT_READER_MAX_BYTES, PROJECT_READER_MAX_FILES, cleanProjectSummary, PROMPT_CONTEXT_TIMEOUT_MS, MAX_REWRITE_MARK_NOTE, CONTEXT_PROVIDER_TIMEOUT_MS, CHAT_ERROR, formatDatePattern, EDITOR_ERROR, HISTORY_ERROR, MAX_PROJECT_DATA_KEY_BYTES, MAX_PROJECT_DATA_PLUGIN_BYTES, PROJECT_DATA_ERROR, MAX_ATTACHMENT_BYTES, MAX_HISTORY_LOG, MAX_NET_ACCESS_URLS, MAX_NET_BYTES, MAX_PDF_BYTES, MAX_TABLE_CHARS, RENDER_ERROR, WEB_ERROR, MAX_NOTICE_ACTION_LABEL, MAX_NOTICE_MESSAGE, NOTICE_LIMIT_PER_MINUTE, PLUGIN_ERROR, STORAGE_ERROR, VAULT_ERROR, WORKSPACE_ERROR, checkKeyEdit, checkCompletionList, checkMarks, checkTextStyles, checkLineNotes, cleanStatus, MAX_QUERY_KEYS, MAX_QUERY_RESULTS, MAX_QUERY_TEXT, MAX_SEARCH_MATCHES, MAX_SEARCH_QUERY, splitFrontmatter, joinDocuments, markdownToDocx, changedSpan, findInText, MAX_MODEL_TOOL_RESULT, MAX_SOURCE_HITS, SOURCES_ERROR, cleanPaletteItems, checkTextChanges, cleanSurfaceView, cleanSurfaceHeader, cleanWidgetRows, WIDGET_ERROR, isRelativeSource, isRemoteSource, isToolResult, isVeneerError, veneerError, cleanFieldSuggestions, parseYaml, stringifyYaml, renderMarkdownHtml, CLIPBOARD_ERROR, MAX_CLIPBOARD_BYTES } from './index.js';
 /** A project-data key as the real `api.projectData` checks it. */
 function projectDataKey(key) {
     if (typeof key !== 'string' || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(key) || key.includes('..')) {
@@ -296,6 +296,82 @@ export function createFakeHost(manifest, entry, options = {}) {
     const widgetRefreshHandlers = new Map();
     const widgetActionHandlers = new Map();
     const declaredWidgets = new Set((manifest.contributes.widgets ?? []).map((w) => w.id));
+    const declaredSummaries = new Set((manifest.contributes.projectSummaries ?? []).map((x) => x.id));
+    const summaryHandlers = new Map();
+    const projectSources = (options.projects ?? []).map((project, i) => ({ id: `p${i + 1}`, project: { ...project } }));
+    let nextProject = projectSources.length + 1;
+    const picks = [...(options.projectPicks ?? [])];
+    const recents = (options.recentProjects ?? []).map((project, i) => ({
+        id: `r${i + 1}`,
+        project
+    }));
+    const projectListeners = new Set();
+    /** The list names the writer's projects, so the manifest says `needs: ["projects"]`, as the kernel checks. */
+    const needsProjects = () => {
+        if (manifest.needs?.includes('projects') !== true) {
+            throw veneerError(PROJECTS_ERROR.undeclared, 'api.projects needs the manifest to say needs: ["projects"]', manifest.id);
+        }
+    };
+    const projectEntry = (item) => ({
+        id: item.id,
+        name: item.project.name,
+        type: item.project.type ?? null,
+        typeTitle: item.project.type ?? null,
+        group: item.project.group ?? null,
+        color: item.project.color ?? null,
+        missing: item.project.missing === true,
+        isCurrent: item.project.current === true
+    });
+    const projectsChanged = () => {
+        for (const listener of [...projectListeners])
+            listener();
+    };
+    const fakeReader = (project) => {
+        let reads = 0;
+        const files = project.files ?? {};
+        const check = (path) => {
+            const text = typeof path === 'string' ? path.replace(/\\/g, '/') : '';
+            const parts = text.split('/').filter((p) => p !== '' && p !== '.');
+            if (text === '' ||
+                text.startsWith('/') ||
+                /^[a-zA-Z]:/.test(text) ||
+                parts.some((p) => p === '..' || p.startsWith('.'))) {
+                throw veneerError(PROJECTS_ERROR.outside, 'That path is not inside the project.', manifest.id);
+            }
+            return parts.join('/');
+        };
+        return {
+            async list() {
+                return Object.keys(files)
+                    .sort()
+                    .map((path) => ({ path, size: files[path]?.length ?? 0, modified: 0 }));
+            },
+            async read(path) {
+                const clean = check(path);
+                const text = files[clean];
+                if (text === undefined) {
+                    throw veneerError(PROJECTS_ERROR.unreadable, 'That file is not in the project.', manifest.id);
+                }
+                if (reads >= PROJECT_READER_MAX_FILES) {
+                    throw veneerError(PROJECTS_ERROR.tooMany, 'Too many files read.', manifest.id);
+                }
+                reads++;
+                if (text.length > PROJECT_READER_MAX_BYTES) {
+                    throw veneerError(PROJECTS_ERROR.unreadable, 'That file is too large to read.', manifest.id);
+                }
+                return text.replace(/\r\n?/g, '\n');
+            },
+            async query(query) {
+                const clean = fakeQueryCheck(query);
+                if (clean === null || clean.linksTo !== undefined || clean.linkedFrom !== undefined) {
+                    throw veneerError(PROJECTS_ERROR.outside, 'That query is not valid', manifest.id);
+                }
+                return fakeQuery(Object.entries(files)
+                    .filter(([path]) => FAKE_MARKDOWN.test(path))
+                    .map(([path, content]) => fakeIndexEntry(path, content)), clean);
+            }
+        };
+    };
     const checkWidget = (id) => {
         if (!declaredWidgets.has(id)) {
             throw veneerError(WIDGET_ERROR.undeclared, `${id} is not a widget this plugin declares`, manifest.id);
@@ -2550,6 +2626,99 @@ export function createFakeHost(manifest, entry, options = {}) {
                 return track(() => settingListeners.delete(listener));
             }
         },
+        projects: {
+            async list() {
+                needsProjects();
+                return projectSources.map(projectEntry);
+            },
+            async add() {
+                needsProjects();
+                const next = picks.shift();
+                if (next === undefined)
+                    return null;
+                const item = { id: `p${nextProject++}`, project: { ...next } };
+                projectSources.push(item);
+                projectsChanged();
+                return projectEntry(item);
+            },
+            async addCurrent() {
+                needsProjects();
+                const item = projectSources.find((p) => p.project.current === true);
+                return item === undefined ? null : projectEntry(item);
+            },
+            async addFromRecent() {
+                needsProjects();
+                return recents.map((r) => ({ id: r.id, name: r.project.name }));
+            },
+            async addRecent(candidateId) {
+                needsProjects();
+                const at = recents.findIndex((r) => r.id === candidateId);
+                const found = recents[at];
+                if (found === undefined)
+                    return null;
+                recents.splice(at, 1);
+                const item = { id: `p${nextProject++}`, project: { ...found.project } };
+                projectSources.push(item);
+                projectsChanged();
+                return projectEntry(item);
+            },
+            async remove(id) {
+                needsProjects();
+                const at = projectSources.findIndex((p) => p.id === id);
+                if (at === -1)
+                    return;
+                projectSources.splice(at, 1);
+                projectsChanged();
+            },
+            async update(id, patch) {
+                needsProjects();
+                const item = projectSources.find((p) => p.id === id);
+                if (item === undefined) {
+                    throw veneerError(PROJECTS_ERROR.unknown, 'That project is not in the list.', manifest.id);
+                }
+                if (patch.group !== undefined) {
+                    if (patch.group === null)
+                        delete item.project.group;
+                    else
+                        item.project.group = patch.group;
+                }
+                if (patch.color !== undefined) {
+                    if (patch.color === null)
+                        delete item.project.color;
+                    else
+                        item.project.color = patch.color;
+                }
+                projectsChanged();
+                return projectEntry(item);
+            },
+            async open(id) {
+                needsProjects();
+                if (!projectSources.some((p) => p.id === id)) {
+                    throw veneerError(PROJECTS_ERROR.unknown, 'That project is not in the list.', manifest.id);
+                }
+            },
+            async reveal(id) {
+                needsProjects();
+                if (!projectSources.some((p) => p.id === id)) {
+                    throw veneerError(PROJECTS_ERROR.unknown, 'That project is not in the list.', manifest.id);
+                }
+            },
+            onChanged(listener) {
+                needsProjects();
+                projectListeners.add(listener);
+                return track(() => projectListeners.delete(listener));
+            },
+            registerSummary(id, handler) {
+                if (!declaredSummaries.has(id)) {
+                    throw veneerError(PROJECTS_ERROR.undeclared, `${id} is not a project summary this plugin declares`, manifest.id);
+                }
+                summaryHandlers.set(id, handler);
+                return track(() => {
+                    if (summaryHandlers.get(id) === handler)
+                        summaryHandlers.delete(id);
+                });
+            }
+        },
         widgets: {
             setView(id, rows) {
                 checkWidget(id);
@@ -2931,6 +3100,24 @@ export function createFakeHost(manifest, entry, options = {}) {
             checkWidget(id);
             for (const handler of [...(widgetRefreshHandlers.get(id) ?? [])])
                 await handler(context);
+        },
+        async runSummary(id, projectName, today = '2026-01-15') {
+            const handler = summaryHandlers.get(id);
+            if (handler === undefined) {
+                throw veneerError(PROJECTS_ERROR.undeclared, `${id} has no handler`, manifest.id);
+            }
+            const item = projectSources.find((p) => p.project.name === projectName);
+            if (item === undefined) {
+                throw veneerError(PROJECTS_ERROR.unknown, 'That project is not in the list.', manifest.id);
+            }
+            const summary = cleanProjectSummary(await handler(fakeReader(item.project), { today }));
+            if (summary === null) {
+                throw veneerError(PROJECTS_ERROR.badSummary, `${id} returned malformed data`, manifest.id);
+            }
+            return summary;
+        },
+        get projectList() {
+            return projectSources.map(projectEntry);
         },
         async widgetAction(id, actionId) {
             checkWidget(id);

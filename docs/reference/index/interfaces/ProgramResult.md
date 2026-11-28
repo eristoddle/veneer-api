@@ -1,6 +1,6 @@
 # Interface: ProgramResult
 
-Defined in: [index.ts:6319](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6319)
+Defined in: [index.ts:6327](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6327)
 
 What a program printed and how it ended. Added in 0.68.0.
 
@@ -10,7 +10,7 @@ What a program printed and how it ended. Added in 0.68.0.
 
 > **code**: `number`
 
-Defined in: [index.ts:6321](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6321)
+Defined in: [index.ts:6329](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6329)
 
 The exit code (a non-zero code resolves; it does not reject).
 
@@ -20,7 +20,7 @@ The exit code (a non-zero code resolves; it does not reject).
 
 > **stdout**: `string`
 
-Defined in: [index.ts:6323](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6323)
+Defined in: [index.ts:6331](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6331)
 
 Standard output, as UTF-8 text.
 
@@ -30,6 +30,6 @@ Standard output, as UTF-8 text.
 
 > **stderr**: `string`
 
-Defined in: [index.ts:6325](https://github.com/eristoddle/veneer/blob/00df7b93cc88969976d9df948b66c3d29861c289/packages/api/src/index.ts#L6325)
+Defined in: [index.ts:6333](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6333)
 
 Standard error, as UTF-8 text.

@@ -50,8 +50,32 @@
  * document), and `setSelection`, or `workspace.open` with `select` (origin `find`), fires
  * `editor.onSelectionChanged` listeners while a document is open.
  */
-import { type PromptContext, type PromptContextRequest, type RewriteMark, type ContextBlock, type ContextChoice, type ContextFile, type ContextRequest, type ChatOpenOptions, type ProgramResult, type ProgramRunOptions, type SpeechStatus, type SpeechReadStatus, type ChatSessionEndedEvent, type ObsidianDailyNotes, type PageLook, type TypingDetail, type TypingKind, type NetRequest, type NetAccess, type NetResponse, type PluginCompletion, type ModelToolArgs, type PluginImageRequest, type DiffAction, type FormValue, type Mark, type TextStyle, type LineNote, type EditorKey, type CompletionList, type ReorderEvent, type ViewItem, type EditorHost, type BlockRenderer, type SyntaxClickHandler, type SyntaxRenderer, type EditingModeExtension, type ExportFile, type PdfExport, type AskOptions, type PickedImage, type HistoryCommit, type HistorySyncOptions, type HistorySyncResult, type PluginApi, type PluginEntry, type PaletteItem, type PluginManifest, type ProjectSwitchedEvent, type SelectionOrigin, type SettingValue, type SurfaceView, type SurfaceHeader, type TextChange, type ToolReport, type ToolInput, type ToolResult, type VeneerEvent, type ResolvedProjectType, type ImageDestination, type ImageDestinationRequest, type TextReplacement, type WorkspaceProject } from './index.js';
+import { type ProjectListEntry, type ProjectSummary, type PromptContext, type PromptContextRequest, type RewriteMark, type ContextBlock, type ContextChoice, type ContextFile, type ContextRequest, type ChatOpenOptions, type ProgramResult, type ProgramRunOptions, type SpeechStatus, type SpeechReadStatus, type ChatSessionEndedEvent, type ObsidianDailyNotes, type PageLook, type TypingDetail, type TypingKind, type NetRequest, type NetAccess, type NetResponse, type PluginCompletion, type ModelToolArgs, type PluginImageRequest, type DiffAction, type FormValue, type Mark, type TextStyle, type LineNote, type EditorKey, type CompletionList, type ReorderEvent, type ViewItem, type EditorHost, type BlockRenderer, type SyntaxClickHandler, type SyntaxRenderer, type EditingModeExtension, type ExportFile, type PdfExport, type AskOptions, type PickedImage, type HistoryCommit, type HistorySyncOptions, type HistorySyncResult, type PluginApi, type PluginEntry, type PaletteItem, type PluginManifest, type ProjectSwitchedEvent, type SelectionOrigin, type SettingValue, type SurfaceView, type SurfaceHeader, type TextChange, type ToolReport, type ToolInput, type ToolResult, type VeneerEvent, type ResolvedProjectType, type ImageDestination, type ImageDestinationRequest, type TextReplacement, type WorkspaceProject } from './index.js';
+/**
+ * One project in the fake's list (`FakeHostOptions.projects`): a folder name, its type, the
+ * files a summary may read (text by relative path), and the writer's own group and color.
+ */
+export interface FakeProject {
+    name: string;
+    type?: string | null;
+    files?: Record<string, string>;
+    group?: string;
+    color?: number;
+    /** True for the project open in the fake's window. */
+    current?: boolean;
+    /** True for a folder that is gone. */
+    missing?: boolean;
+}
 export interface FakeHostOptions {
+    /**
+     * The writer's list of projects for `api.projects` (Epic 94). Each is listed with an id
+     * `p1`, `p2`, ... in order. `runSummary` runs a registered summary against one of them.
+     */
+    projects?: FakeProject[];
+    /** Folders `api.projects.add` would pick, in order; once used up the pick is canceled. */
+    projectPicks?: FakeProject[];
+    /** Recent folders `api.projects.addFromRecent` offers, with the ids `r1`, `r2`, ... */
+    recentProjects?: FakeProject[];
     /**
      * What `api.secrets.prompt` does per sealed secret name (Story 44.1): a string is the value the
      * writer typed (stored, resolves true); null (or a name left out) is Cancel (resolves false).
@@ -596,6 +620,15 @@ export interface FakeHost {
      * live `onDiffAction` handler for `surfaceId` with the action and the change's ID, in order.
      */
     diffAction(surfaceId: string, action: DiffAction, changeId: string): Promise<void>;
+    /**
+     * Runs the summary handler registered for `id` against a listed project, the way the kernel
+     * does: a read-only reader over that project's `files`, the 1 MB file cap, the 2,000-read cap,
+     * and the same check of the answer (a malformed one rejects `projects/bad-summary`). `today`
+     * defaults to `2026-01-15`. Rejects `projects/unknown` for a project not in the list.
+     */
+    runSummary(id: string, projectName: string, today?: string): Promise<ProjectSummary>;
+    /** The projects as the fake lists them now, in order (0.91.0). */
+    readonly projectList: readonly ProjectListEntry[];
     /** The last rows `api.widgets.setView` gave each declared widget, by widget id (0.88.0). */
     readonly widgetViews: ReadonlyMap<string, ViewItem[]>;
     /** Every `api.widgets.notify` call, in order (0.88.0). */

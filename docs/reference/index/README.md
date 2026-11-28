@@ -221,6 +221,19 @@
 - [WidgetContribution](interfaces/WidgetContribution.md)
 - [WidgetRefreshContext](interfaces/WidgetRefreshContext.md)
 - [WidgetsApi](interfaces/WidgetsApi.md)
+- [ProjectSummaryContribution](interfaces/ProjectSummaryContribution.md)
+- [ProjectListEntry](interfaces/ProjectListEntry.md)
+- [RecentCandidate](interfaces/RecentCandidate.md)
+- [ProjectUpdate](interfaces/ProjectUpdate.md)
+- [ProjectReaderEntry](interfaces/ProjectReaderEntry.md)
+- [ProjectReaderQuery](interfaces/ProjectReaderQuery.md)
+- [ProjectReader](interfaces/ProjectReader.md)
+- [ProjectFigure](interfaces/ProjectFigure.md)
+- [ProjectMonthSeries](interfaces/ProjectMonthSeries.md)
+- [ProjectDue](interfaces/ProjectDue.md)
+- [ProjectSummary](interfaces/ProjectSummary.md)
+- [ProjectSummaryContext](interfaces/ProjectSummaryContext.md)
+- [ProjectsApi](interfaces/ProjectsApi.md)
 
 ## Type Aliases
 
@@ -288,6 +301,7 @@
 - [TypingKind](type-aliases/TypingKind.md)
 - [ClipboardPathForm](type-aliases/ClipboardPathForm.md)
 - [WidgetRefresh](type-aliases/WidgetRefresh.md)
+- [ProjectFigureUnit](type-aliases/ProjectFigureUnit.md)
 
 ## Variables
 
@@ -371,6 +385,12 @@
 - [EDITOR\_ERROR](variables/EDITOR_ERROR.md)
 - [WORKSPACE\_ERROR](variables/WORKSPACE_ERROR.md)
 - [VAULT\_ERROR](variables/VAULT_ERROR.md)
+- [PROJECTS\_ERROR](variables/PROJECTS_ERROR.md)
+- [PROJECT\_READER\_MAX\_BYTES](variables/PROJECT_READER_MAX_BYTES.md)
+- [PROJECT\_READER\_MAX\_FILES](variables/PROJECT_READER_MAX_FILES.md)
+- [PROJECT\_SUMMARY\_TIMEOUT\_MS](variables/PROJECT_SUMMARY_TIMEOUT_MS.md)
+- [PROJECT\_COUNT\_CAP](variables/PROJECT_COUNT_CAP.md)
+- [PROJECT\_GROUP\_MAX](variables/PROJECT_GROUP_MAX.md)
 
 ## Functions
 
