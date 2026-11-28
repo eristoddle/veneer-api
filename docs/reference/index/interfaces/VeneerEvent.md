@@ -1,6 +1,6 @@
 # Interface: VeneerEvent
 
-Defined in: [index.ts:98](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L98)
+Defined in: [index.ts:98](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L98)
 
 Every event carries its name in `type`; payload fields sit beside it.
 
@@ -25,4 +25,4 @@ Every event carries its name in `type`; payload fields sit beside it.
 
 > `readonly` **type**: `` `${string}:${string}` ``
 
-Defined in: [index.ts:99](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L99)
+Defined in: [index.ts:99](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L99)

@@ -1,6 +1,6 @@
 # Projects and project summaries
 
-The writer keeps a list of their projects, and a plugin can summarize a project of its own type for a card or a dashboard across projects. Added in API 0.91.0.
+The writer keeps a list of their projects, and a plugin can summarize a project of its own type for a card or a dashboard across projects. Added in API 0.91.0; `api.projects.reports` in 0.92.0.
 
 ## The list
 
@@ -58,6 +58,10 @@ Plain data the kernel draws (AD-4):
 - `partial` (optional): true when the plugin could not look at everything. Say so rather than dropping rows silently.
 
 Every project also shows generic numbers that main counts, not a plugin: its type, markdown documents, words, and last edited. Counts follow the vault's ignore rules, are cached per file by modified time, and stop at 20,000 files ("20,000+").
+
+## Reading the summaries (a dashboard across projects)
+
+`api.projects.reports({ refresh? })` (API 0.92.0, needs `needs: ["projects"]`) returns one `ProjectReport` per listed project: the project's list entry, its generic `counts` (`documents`, `words`, `lastEdited`, `capped`; null when the folder is gone), and an `items` entry for each summary the kernel ran, with the plugin's `summary` or a `note` ("Couldn't summarize (Plugin)") when it failed. Results are cached until a project changes; `refresh: true` runs everything again. The Projects plugin's dashboard is built on it: a plugin draws what it likes from the plain data, in a modal or on a page, and never gets a path.
 
 ## Testing a summary
 

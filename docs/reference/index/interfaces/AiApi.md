@@ -1,6 +1,6 @@
 # Interface: AiApi
 
-Defined in: [index.ts:6439](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6439)
+Defined in: [index.ts:6439](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L6439)
 
 Whether AI features are on (Epic 12).
 
@@ -10,7 +10,7 @@ Whether AI features are on (Epic 12).
 
 > **enabled**(): `boolean`
 
-Defined in: [index.ts:6450](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6450)
+Defined in: [index.ts:6450](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L6450)
 
 Whether AI features are on. While they are off the kernel already hides every contribution
 the manifest marks `usesAI`; use this to leave AI rows out of data you hand the kernel, such
@@ -33,7 +33,7 @@ if (api.ai.enabled()) rows.push({ id: 'ask', label: 'Ask the model' })
 
 > **onChanged**(`listener`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:6459](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6459)
+Defined in: [index.ts:6459](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L6459)
 
 Calls `listener` each time the writer turns AI features on or off, with the new state. The
 subscription ends when you dispose it or the plugin unloads.
@@ -60,7 +60,7 @@ api.ai.onChanged((on) => console.log(on ? 'AI is on' : 'AI is off'))
 
 > **onModelTool**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:6475](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6475)
+Defined in: [index.ts:6475](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L6475)
 
 Answers the model's calls to one of this plugin's declared `contributes.modelTools`. The
 handler gets the arguments the model gave (checked against the declared parameters: strings
@@ -98,7 +98,7 @@ api.ai.onModelTool('notes:find', async (args) => `Found nothing for ${String(arg
 
 > **onPromptContext**(`handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:6495](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6495)
+Defined in: [index.ts:6495](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L6495)
 
 Adds this plugin's project-type context to a plain-words request in the selection box (Epic
 46.3, 0.64.0). The manifest names the type in `contributes.promptContext`; when the open
@@ -136,7 +136,7 @@ api.ai.onPromptContext(({ path }) => {
 
 > **onRewriteMarks**(`handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:6516](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6516)
+Defined in: [index.ts:6516](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L6516)
 
 Marks words in each rewrite option the selection box offers (Story 60.3, 0.76.0), such as
 typical AI phrasing. The manifest declares `contributes.rewriteMarks` (one per plugin, with a
@@ -175,7 +175,7 @@ api.ai.onRewriteMarks(({ text }) => {
 
 > **describeModelTool**(`id`, `detail`): `void`
 
-Defined in: [index.ts:6528](https://github.com/eristoddle/veneer/blob/058f75cca8ca9435ba2615f5a23659d965a67a2b/packages/api/src/index.ts#L6528)
+Defined in: [index.ts:6528](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L6528)
 
 Says what a model tool will reach right now, for the writer's permission question: the card
 asks "Let the model use <plugin>: <tool name>?" and adds "It would search <detail>." Keep it

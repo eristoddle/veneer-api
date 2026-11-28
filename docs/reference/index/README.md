@@ -233,6 +233,9 @@
 - [ProjectDue](interfaces/ProjectDue.md)
 - [ProjectSummary](interfaces/ProjectSummary.md)
 - [ProjectSummaryContext](interfaces/ProjectSummaryContext.md)
+- [ProjectCounts](interfaces/ProjectCounts.md)
+- [ProjectReportItem](interfaces/ProjectReportItem.md)
+- [ProjectReport](interfaces/ProjectReport.md)
 - [ProjectsApi](interfaces/ProjectsApi.md)
 
 ## Type Aliases

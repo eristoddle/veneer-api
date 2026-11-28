@@ -58,6 +58,8 @@ import {
   cleanProjectSummary,
   type ProjectListEntry,
   type ProjectReader,
+  type ProjectReport,
+  type ProjectReportItem,
   type ProjectSummary,
   type ProjectSummaryContext,
   type ProjectUpdate,
@@ -3633,6 +3635,51 @@ export function createFakeHost(
         projectSources.push(item)
         projectsChanged()
         return projectEntry(item)
+      },
+      async reports() {
+        needsProjects()
+        const out: ProjectReport[] = []
+        for (const item of projectSources) {
+          const files = item.project.files ?? {}
+          const docs = Object.entries(files).filter(([path]) => path.endsWith('.md'))
+          const counts =
+            item.project.missing === true
+              ? null
+              : {
+                  documents: docs.length,
+                  words: docs.reduce((n, [, text]) => n + (text.match(/\S+/g)?.length ?? 0), 0),
+                  lastEdited: null,
+                  capped: false
+                }
+          const items: ProjectReportItem[] = []
+          for (const contribution of manifest.contributes.projectSummaries ?? []) {
+            const types =
+              typeof contribution.projectType === 'string'
+                ? [contribution.projectType]
+                : contribution.projectType
+            const handler = summaryHandlers.get(contribution.id)
+            const projectType = item.project.type
+            if (handler === undefined || projectType === undefined || projectType === null) continue
+            if (!types.includes(projectType) || item.project.missing === true) continue
+            let summary: ProjectSummary | null
+            try {
+              summary = cleanProjectSummary(
+                await handler(fakeReader(item.project), { today: '2026-01-15' })
+              )
+            } catch {
+              summary = null
+            }
+            items.push({
+              summaryId: contribution.id,
+              pluginId: manifest.id,
+              pluginName: manifest.name,
+              summary,
+              note: summary === null ? `Couldn't summarize (${manifest.name})` : null
+            })
+          }
+          out.push({ project: projectEntry(item), counts, items })
+        }
+        return out
       },
       async addCurrent() {
         needsProjects()
