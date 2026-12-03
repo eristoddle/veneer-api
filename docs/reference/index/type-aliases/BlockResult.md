@@ -2,7 +2,7 @@
 
 > **BlockResult** = \{ `kind`: `"tokens"`; `tokens`: [`BlockTokenSpan`](../interfaces/BlockTokenSpan.md)[]; \} \| \{ `kind`: `"html"`; `html`: `string`; \} \| \{ `kind`: `"svg"`; `svg`: `string`; \} \| `null`
 
-Defined in: [index.ts:2150](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L2150)
+Defined in: [index.ts:2161](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2161)
 
 What a renderer returns for a block (AD-19, AD-4): `tokens` colors the block's real text, which
 stays editable; `html` replaces the block with a picture while the cursor is outside it, and

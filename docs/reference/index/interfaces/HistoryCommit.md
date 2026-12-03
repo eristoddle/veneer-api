@@ -1,6 +1,6 @@
 # Interface: HistoryCommit
 
-Defined in: [index.ts:7856](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7856)
+Defined in: [index.ts:7867](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7867)
 
 One save point in a project's history (Story 9.13).
 
@@ -14,7 +14,7 @@ One save point in a project's history (Story 9.13).
 
 > **id**: `string`
 
-Defined in: [index.ts:7858](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7858)
+Defined in: [index.ts:7869](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7869)
 
 The full commit ID (40 hex characters).
 
@@ -24,7 +24,7 @@ The full commit ID (40 hex characters).
 
 > **message**: `string`
 
-Defined in: [index.ts:7860](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7860)
+Defined in: [index.ts:7871](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7871)
 
 The message's first line.
 
@@ -34,7 +34,7 @@ The message's first line.
 
 > **body**: `string`
 
-Defined in: [index.ts:7862](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7862)
+Defined in: [index.ts:7873](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7873)
 
 The rest of the message after the first line and the blank line after it, or `''`.
 
@@ -44,7 +44,7 @@ The rest of the message after the first line and the blank line after it, or `''
 
 > **author**: `object`
 
-Defined in: [index.ts:7863](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7863)
+Defined in: [index.ts:7874](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7874)
 
 #### name
 
@@ -60,7 +60,7 @@ Defined in: [index.ts:7863](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > **date**: `string`
 
-Defined in: [index.ts:7865](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7865)
+Defined in: [index.ts:7876](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7876)
 
 When it was made, as an ISO 8601 string.
 
@@ -70,6 +70,6 @@ When it was made, as an ISO 8601 string.
 
 > **parents**: `string`[]
 
-Defined in: [index.ts:7867](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7867)
+Defined in: [index.ts:7878](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7878)
 
 The commits it follows: none for the first, two for a merge.

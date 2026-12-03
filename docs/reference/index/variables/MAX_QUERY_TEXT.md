@@ -2,4 +2,4 @@
 
 > `const` **MAX\_QUERY\_TEXT**: `500` = `500`
 
-Defined in: [index.ts:320](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L320)
+Defined in: [index.ts:320](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L320)

@@ -1,6 +1,6 @@
 # Interface: ThemeContribution
 
-Defined in: [index.ts:3757](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3757)
+Defined in: [index.ts:3768](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3768)
 
 A theme a plugin offers (FR-45, AD-5): a light and dark pair of color values. The ID is
 `<pluginId>:<name>`. A token a mode leaves out keeps Veneer's own value for that mode, so a
@@ -18,7 +18,7 @@ lays over whichever theme is showing.
 
 > **id**: `string`
 
-Defined in: [index.ts:3758](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3758)
+Defined in: [index.ts:3769](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3769)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [index.ts:3758](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > **name**: `string`
 
-Defined in: [index.ts:3759](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3759)
+Defined in: [index.ts:3770](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3770)
 
 ***
 
@@ -34,7 +34,7 @@ Defined in: [index.ts:3759](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > `optional` **scope?**: `"code"`
 
-Defined in: [index.ts:3760](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3760)
+Defined in: [index.ts:3771](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3771)
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: [index.ts:3760](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > `optional` **fonts?**: `object`
 
-Defined in: [index.ts:3766](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3766)
+Defined in: [index.ts:3777](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3777)
 
 The page fonts this theme brings (Epic 19, 0.48.0): body text, headings, and code. The face
 the writer chose in page settings still wins. Ignored on a code-scope theme. Interface
@@ -66,7 +66,7 @@ controls are never restyled.
 
 > `optional` **codeTheme?**: `string`
 
-Defined in: [index.ts:3771](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3771)
+Defined in: [index.ts:3782](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3782)
 
 The ID of a `scope: 'code'` theme in the same package that goes with this page theme (Epic
 19, 0.48.0). Used while the Code theme setting is on "Match page theme".
@@ -77,7 +77,7 @@ The ID of a `scope: 'code'` theme in the same package that goes with this page t
 
 > **light**: [`ThemeColors`](../type-aliases/ThemeColors.md)
 
-Defined in: [index.ts:3772](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3772)
+Defined in: [index.ts:3783](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3783)
 
 ***
 
@@ -85,4 +85,4 @@ Defined in: [index.ts:3772](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > **dark**: [`ThemeColors`](../type-aliases/ThemeColors.md)
 
-Defined in: [index.ts:3773](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3773)
+Defined in: [index.ts:3784](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3784)

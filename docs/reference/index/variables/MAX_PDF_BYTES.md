@@ -2,6 +2,6 @@
 
 > `const` **MAX\_PDF\_BYTES**: `number`
 
-Defined in: [index.ts:7646](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7646)
+Defined in: [index.ts:7657](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7657)
 
 The most HTML, CSS, and font bytes one `api.export.exportPdf` call takes.

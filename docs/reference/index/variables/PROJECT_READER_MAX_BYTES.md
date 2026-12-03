@@ -2,6 +2,6 @@
 
 > `const` **PROJECT\_READER\_MAX\_BYTES**: `number`
 
-Defined in: [index.ts:8851](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L8851)
+Defined in: [index.ts:8862](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L8862)
 
 The largest file the project reader returns, in bytes.

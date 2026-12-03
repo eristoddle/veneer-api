@@ -1,6 +1,6 @@
 # Interface: SecretContribution
 
-Defined in: [index.ts:7408](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7408)
+Defined in: [index.ts:7419](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7419)
 
 One `contributes.secrets` entry (Story 44.1, AD-5, AD-11): a key the plugin can use but never
 read. `name` follows the `api.secrets` name rule; `label` is what the key field says; `hosts`
@@ -13,7 +13,7 @@ Example: `{ "name": "service-key", "label": "Service API key", "hosts": ["api.ex
 
 > **name**: `string`
 
-Defined in: [index.ts:7409](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7409)
+Defined in: [index.ts:7420](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7420)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [index.ts:7409](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > **label**: `string`
 
-Defined in: [index.ts:7410](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7410)
+Defined in: [index.ts:7421](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7421)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [index.ts:7410](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > `optional` **hosts?**: `string`[]
 
-Defined in: [index.ts:7412](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7412)
+Defined in: [index.ts:7423](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7423)
 
 The exact hosts the key may go to. Absent when `writerHost` is true (the writer names it).
 
@@ -39,7 +39,7 @@ The exact hosts the key may go to. Absent when `writerHost` is true (the writer 
 
 > `optional` **writerHost?**: `true`
 
-Defined in: [index.ts:7419](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7419)
+Defined in: [index.ts:7430](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7430)
 
 0.77.0: the key belongs to the writer's own site, whose address is unknown when the manifest
 is written (a self-hosted blog). `hosts` must then be left out: the key prompt asks for the
@@ -52,7 +52,7 @@ the key's only host. Read it with `api.secrets.host`.
 
 > `optional` **form?**: `"basic"`
 
-Defined in: [index.ts:7424](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7424)
+Defined in: [index.ts:7435](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7435)
 
 0.77.0: `'basic'` makes the key prompt ask for a user name and a password in two fields;
 main stores them as `user:password`, for `secretHeaders` with `basic: true`.
@@ -63,4 +63,4 @@ main stores them as `user:password`, for `secretHeaders` with `basic: true`.
 
 > `optional` **description?**: `string`
 
-Defined in: [index.ts:7425](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7425)
+Defined in: [index.ts:7436](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7436)

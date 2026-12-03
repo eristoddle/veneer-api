@@ -2,6 +2,6 @@
 
 > **ProviderRole** = `"writing"` \| `"quick"` \| `"building"`
 
-Defined in: [index.ts:5960](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L5960)
+Defined in: [index.ts:5971](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L5971)
 
 The jobs the writer can give a model to: writing, quick small jobs, and building skills and plugins.

@@ -1,6 +1,6 @@
 # Interface: PluginManifest
 
-Defined in: [index.ts:3885](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3885)
+Defined in: [index.ts:3896](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3896)
 
 `manifest.json` (AD-5).
 
@@ -10,7 +10,7 @@ Defined in: [index.ts:3885](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > **id**: `string`
 
-Defined in: [index.ts:3887](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3887)
+Defined in: [index.ts:3898](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3898)
 
 Lowercase-hyphen, e.g. `word-count`.
 
@@ -20,7 +20,7 @@ Lowercase-hyphen, e.g. `word-count`.
 
 > **name**: `string`
 
-Defined in: [index.ts:3889](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3889)
+Defined in: [index.ts:3900](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3900)
 
 Display name, used in notices ("<name> failed to load: ...").
 
@@ -30,7 +30,7 @@ Display name, used in notices ("<name> failed to load: ...").
 
 > **version**: `string`
 
-Defined in: [index.ts:3890](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3890)
+Defined in: [index.ts:3901](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3901)
 
 ***
 
@@ -38,7 +38,7 @@ Defined in: [index.ts:3890](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > **apiVersion**: `string`
 
-Defined in: [index.ts:3892](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3892)
+Defined in: [index.ts:3903](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3903)
 
 The API versions this plugin accepts: `^x.y.z` or an exact `x.y.z`.
 
@@ -48,7 +48,7 @@ The API versions this plugin accepts: `^x.y.z` or an exact `x.y.z`.
 
 > `optional` **main?**: `string`
 
-Defined in: [index.ts:3899](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3899)
+Defined in: [index.ts:3910](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3910)
 
 Entry module path, relative to the plugin folder. Bundled plugins must use `index.ts`: the
 composition root (`src/renderer/plugins.ts`) globs only that file. Optional only for a
@@ -61,7 +61,7 @@ has no code and nothing runs.
 
 > **contributes**: [`PluginContributions`](../type-aliases/PluginContributions.md)
 
-Defined in: [index.ts:3900](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3900)
+Defined in: [index.ts:3911](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3911)
 
 ***
 
@@ -69,7 +69,7 @@ Defined in: [index.ts:3900](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > `optional` **requiredProjectType?**: `string` \| `string`[]
 
-Defined in: [index.ts:3909](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3909)
+Defined in: [index.ts:3920](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3920)
 
 A project type (`<pluginId>/<typeId>`) the open project must have, or have a type that
 `extends` it, for the plugin to be active (FR-38, AD-13). Elsewhere it stays inactive and
@@ -84,7 +84,7 @@ them: the plugin is active when the open project is, or extends, any of the list
 
 > `optional` **description?**: `string`
 
-Defined in: [index.ts:3918](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3918)
+Defined in: [index.ts:3929](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3929)
 
 One line (at most 160 characters) saying what the plugin or theme does; Settings > Plugins
 and Browse show it under the name. Added in 0.58.0.
@@ -102,7 +102,7 @@ const description: string = 'Daily notes with a calendar.'
 
 > `optional` **activationEvents?**: `` `${string}:${string}` ``[]
 
-Defined in: [index.ts:3920](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3920)
+Defined in: [index.ts:3931](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3931)
 
 Events that activate the plugin before first use of a contribution.
 
@@ -112,7 +112,7 @@ Events that activate the plugin before first use of a contribution.
 
 > `optional` **needs?**: `string`[]
 
-Defined in: [index.ts:3922](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3922)
+Defined in: [index.ts:3933](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3933)
 
 Declared capabilities. Recorded, not enforced, until Epic 6.
 
@@ -122,7 +122,7 @@ Declared capabilities. Recorded, not enforced, until Epic 6.
 
 > `optional` **ai?**: [`PluginAiLevel`](../type-aliases/PluginAiLevel.md)
 
-Defined in: [index.ts:3929](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3929)
+Defined in: [index.ts:3940](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3940)
 
 How much the plugin depends on an AI model. `none` has no AI contribution; `optional` has
 some, which are hidden while AI features are off; `required` is useless without AI and does
@@ -135,7 +135,7 @@ not load while it is off. When absent it is derived: `optional` if any contribut
 
 > `optional` **speech?**: [`PluginSpeechDeclaration`](PluginSpeechDeclaration.md)
 
-Defined in: [index.ts:3941](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3941)
+Defined in: [index.ts:3952](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3952)
 
 Declares that the plugin listens to the writer through `api.speech`. `reason` is one sentence
 (1 to 120 characters) the plugin's details page shows beside "Uses the microphone". Without
@@ -156,7 +156,7 @@ const speech: PluginManifest['speech'] = { reason: 'To turn what you say into te
 
 > `optional` **programs?**: [`ProgramDeclaration`](ProgramDeclaration.md)[]
 
-Defined in: [index.ts:3952](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3952)
+Defined in: [index.ts:3963](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3963)
 
 Declares the programs the plugin runs through `api.programs` (up to 8). `name` is a bare
 program name (no path), `reason` one sentence (1 to 120 characters) the details page shows as
@@ -176,7 +176,7 @@ const programs: PluginManifest['programs'] = [{ name: 'git', reason: 'To commit 
 
 > `optional` **documentTypes?**: [`DocumentTypeDeclaration`](DocumentTypeDeclaration.md)[]
 
-Defined in: [index.ts:3969](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3969)
+Defined in: [index.ts:3980](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3980)
 
 Declares file types the plugin makes into documents (up to 4). A file with a declared
 `extension` opens like a markdown file: plain text, saved by the same atomic write (line
@@ -202,7 +202,7 @@ const documentTypes: PluginManifest['documentTypes'] = [{ extension: 'fountain',
 
 > `optional` **fileKinds?**: `string`[]
 
-Defined in: [index.ts:3981](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3981)
+Defined in: [index.ts:3992](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3992)
 
 File kinds the plugin works with (up to 16 lowercase extensions, no dot): the Files panel
 lists files of these kinds while the plugin is switched on. `md`, `markdown`, and the image

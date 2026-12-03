@@ -2,7 +2,7 @@
 
 > **RowActionHandler** = (`actionId`, `rowId`, `value?`) => `unknown`
 
-Defined in: [index.ts:2537](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L2537)
+Defined in: [index.ts:2548](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2548)
 
 A row action's handler: `rowId` is the row it was started on (`''` for the root); `value` is
 what the kernel asked for (see `RowActionInput`). It may resolve to the ID of a row to focus

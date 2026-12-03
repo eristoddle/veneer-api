@@ -7,7 +7,7 @@
   "id": "word-goals",
   "name": "Word Goals",
   "version": "1.0.0",
-  "apiVersion": "^0.92.0",
+  "apiVersion": "^0.93.0",
   "main": "index.js",
   "contributes": {
     "commands": [{ "id": "word-goals:show", "title": "Show Word Goals" }],
@@ -171,6 +171,7 @@ Say which of your contributions use a model, in the manifest, so the kernel can 
 
 - `"usesAI": true` on a command, setting, surface, top-bar button, or palette provider. A tool that sets `needsProvider` is already marked; a key suggestion follows its command.
 - `"menu": "export"` on a command (API 0.90.0): the command is also listed in File > Export, so a writer finds every export in one place. It shows there only while its plugin is on, and dimmed when its `extensions` do not match the open file.
+- `"projectType": "jekyll/blog"` on a command (API 0.93.0; a list of up to 8 IDs also works): the command is listed (palette and File > Export) only while the open project's type, or a type it extends, is one of them. Use it when one plugin works in two kinds of project and each kind wants its own wording. A command without it shows wherever the plugin is on.
 - `"ai"` on the plugin: `"none"` (nothing uses AI), `"optional"` (some contributions do; they are hidden while AI is off), or `"required"` (the plugin is useless without AI; it does not load while AI is off and none of it shows). When you leave `ai` out it is derived: `optional` if anything uses AI or a tool needs a provider, otherwise `none`. `"ai": "none"` beside an AI contribution is rejected.
 
 A hidden command rejects with `ai/off` if code runs it anyway, and `api.providers` rejects with `ai/off` too. Use `api.ai.enabled()` and `api.ai.onChanged(fn)` to leave AI rows out of data you hand the kernel, such as a surface's items.

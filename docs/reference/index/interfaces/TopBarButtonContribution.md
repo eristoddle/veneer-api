@@ -1,6 +1,6 @@
 # Interface: TopBarButtonContribution
 
-Defined in: [index.ts:2547](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L2547)
+Defined in: [index.ts:2558](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2558)
 
 A top-bar button a plugin offers (FR-53, AD-15, UX-DR7). `id` is `<pluginId>:<name>`; `title`
 names it in its tooltip and in the "Show in top bar" checklist; `icon` is a Lucide name drawn
@@ -15,7 +15,7 @@ never told whether it is shown.
 
 > **id**: `string`
 
-Defined in: [index.ts:2548](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L2548)
+Defined in: [index.ts:2559](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2559)
 
 ***
 
@@ -23,7 +23,7 @@ Defined in: [index.ts:2548](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > **title**: `string`
 
-Defined in: [index.ts:2549](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L2549)
+Defined in: [index.ts:2560](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2560)
 
 ***
 
@@ -31,7 +31,7 @@ Defined in: [index.ts:2549](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > **icon**: `string`
 
-Defined in: [index.ts:2550](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L2550)
+Defined in: [index.ts:2561](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2561)
 
 ***
 
@@ -39,7 +39,7 @@ Defined in: [index.ts:2550](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > `optional` **surface?**: `string`
 
-Defined in: [index.ts:2551](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L2551)
+Defined in: [index.ts:2562](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2562)
 
 ***
 
@@ -47,7 +47,7 @@ Defined in: [index.ts:2551](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > `optional` **command?**: `string`
 
-Defined in: [index.ts:2552](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L2552)
+Defined in: [index.ts:2563](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2563)
 
 ***
 
@@ -55,6 +55,6 @@ Defined in: [index.ts:2552](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > `optional` **usesAI?**: `boolean`
 
-Defined in: [index.ts:2554](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L2554)
+Defined in: [index.ts:2565](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2565)
 
 True when this feature needs an AI model; hidden while AI features are off.

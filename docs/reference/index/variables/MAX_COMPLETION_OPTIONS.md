@@ -2,6 +2,6 @@
 
 > `const` **MAX\_COMPLETION\_OPTIONS**: `30` = `30`
 
-Defined in: [index.ts:4809](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L4809)
+Defined in: [index.ts:4820](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4820)
 
 At most this many options in one completion list (Story 53.4).

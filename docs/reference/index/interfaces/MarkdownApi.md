@@ -1,6 +1,6 @@
 # Interface: MarkdownApi
 
-Defined in: [index.ts:6278](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L6278)
+Defined in: [index.ts:6289](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L6289)
 
 Markdown to HTML (`api.markdown`). Added in 0.74.0.
 
@@ -10,7 +10,7 @@ Markdown to HTML (`api.markdown`). Added in 0.74.0.
 
 > **renderHtml**(`markdown`, `options?`): `string`
 
-Defined in: [index.ts:6288](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L6288)
+Defined in: [index.ts:6299](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L6299)
 
 Renders markdown to HTML, the same as `renderMarkdownHtml`: raw HTML in the text is escaped
 and a link or image with a script-like address is dropped to its text.

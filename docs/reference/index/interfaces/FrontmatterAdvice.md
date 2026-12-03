@@ -1,6 +1,6 @@
 # Interface: FrontmatterAdvice
 
-Defined in: [index.ts:3594](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3594)
+Defined in: [index.ts:3605](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3605)
 
 One way a document's frontmatter differs from a project type's schema. Advice, never a rule.
 
@@ -10,7 +10,7 @@ One way a document's frontmatter differs from a project type's schema. Advice, n
 
 > **key**: `string`
 
-Defined in: [index.ts:3595](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3595)
+Defined in: [index.ts:3606](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3606)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:3595](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > **problem**: `"missing"` \| `"wrong-type"`
 
-Defined in: [index.ts:3596](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3596)
+Defined in: [index.ts:3607](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3607)
 
 ***
 
@@ -26,6 +26,6 @@ Defined in: [index.ts:3596](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > **message**: `string`
 
-Defined in: [index.ts:3598](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L3598)
+Defined in: [index.ts:3609](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L3609)
 
 A plain sentence, e.g. `Point of view is missing.`

@@ -2,7 +2,7 @@
 
 > `const` **HISTORY\_ERROR**: `object`
 
-Defined in: [index.ts:7190](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L7190)
+Defined in: [index.ts:7201](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L7201)
 
 Error codes for `api.history` (Story 9.13).
 

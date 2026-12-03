@@ -2,6 +2,6 @@
 
 > `const` **NOTICE\_LIMIT\_PER\_MINUTE**: `3` = `3`
 
-Defined in: [index.ts:8178](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L8178)
+Defined in: [index.ts:8189](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L8189)
 
 How many notices one plugin may raise in a minute; the rest are dropped (Story 9.20, AD-21).

@@ -2,6 +2,6 @@
 
 > `const` **SYNTAX\_RENDER\_TIMEOUT\_MS**: `2000` = `2000`
 
-Defined in: [index.ts:2276](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L2276)
+Defined in: [index.ts:2287](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2287)
 
 How long a syntax handler may take.

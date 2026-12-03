@@ -1,6 +1,6 @@
 # Interface: TextStyle
 
-Defined in: [index.ts:4611](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L4611)
+Defined in: [index.ts:4622](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4622)
 
 How the kernel draws a range of the open document (Story 53.3, API 0.69.0, AD-4, AD-7): a
 closed vocabulary, never CSS and never a color, so the host's look and the writer's theme stay
@@ -16,7 +16,7 @@ the text.
 
 > **from**: `number`
 
-Defined in: [index.ts:4612](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L4612)
+Defined in: [index.ts:4623](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4623)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [index.ts:4612](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > **to**: `number`
 
-Defined in: [index.ts:4613](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L4613)
+Defined in: [index.ts:4624](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4624)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [index.ts:4613](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > `optional` **scope?**: `"line"` \| `"text"`
 
-Defined in: [index.ts:4615](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L4615)
+Defined in: [index.ts:4626](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4626)
 
 `line` styles whole lines; `text` (the default) only the range.
 
@@ -42,7 +42,7 @@ Defined in: [index.ts:4615](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > `optional` **face?**: `"typewriter"`
 
-Defined in: [index.ts:4617](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L4617)
+Defined in: [index.ts:4628](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4628)
 
 Line only: `typewriter` draws the line in a Courier-style face (a screenplay page).
 
@@ -52,7 +52,7 @@ Line only: `typewriter` draws the line in a Courier-style face (a screenplay pag
 
 > `optional` **indent?**: `number`
 
-Defined in: [index.ts:4619](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L4619)
+Defined in: [index.ts:4630](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4630)
 
 Line only: columns of space on the left, in characters of the line's face (0 to 120).
 
@@ -62,7 +62,7 @@ Line only: columns of space on the left, in characters of the line's face (0 to 
 
 > `optional` **width?**: `number`
 
-Defined in: [index.ts:4621](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L4621)
+Defined in: [index.ts:4632](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4632)
 
 Line only: the line's text is at most this many characters wide after the indent (1 to 200); the block is centered on the page.
 
@@ -72,7 +72,7 @@ Line only: the line's text is at most this many characters wide after the indent
 
 > `optional` **align?**: `"left"` \| `"right"` \| `"center"`
 
-Defined in: [index.ts:4623](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L4623)
+Defined in: [index.ts:4634](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4634)
 
 Line only: where the text sits inside its width.
 
@@ -82,7 +82,7 @@ Line only: where the text sits inside its width.
 
 > `optional` **weight?**: `"bold"`
 
-Defined in: [index.ts:4624](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L4624)
+Defined in: [index.ts:4635](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4635)
 
 ***
 
@@ -90,7 +90,7 @@ Defined in: [index.ts:4624](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > `optional` **caps?**: `boolean`
 
-Defined in: [index.ts:4625](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L4625)
+Defined in: [index.ts:4636](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4636)
 
 ***
 
@@ -98,7 +98,7 @@ Defined in: [index.ts:4625](https://github.com/eristoddle/veneer/blob/c6b7b80005
 
 > `optional` **dim?**: `boolean` \| `"off-caret"`
 
-Defined in: [index.ts:4627](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L4627)
+Defined in: [index.ts:4638](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4638)
 
 Draw the text in the muted color; `off-caret` only while the caret is not on the range's line, so it shows raw where the writer is typing.
 
@@ -108,7 +108,7 @@ Draw the text in the muted color; `off-caret` only while the caret is not on the
 
 > `optional` **accent?**: `"stress"` \| `"slack"`
 
-Defined in: [index.ts:4629](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L4629)
+Defined in: [index.ts:4640](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4640)
 
 Text only (API 0.87.0): a small mark above each character of the range, for stress marks in a poem. `stress` is a solid mark, `slack` an open one. Never changes the line height.
 
@@ -118,6 +118,6 @@ Text only (API 0.87.0): a small mark above each character of the range, for stre
 
 > `optional` **tone?**: `"string"` \| `"function"` \| `"keyword"` \| `"comment"` \| `"variable"` \| `"accent"`
 
-Defined in: [index.ts:4631](https://github.com/eristoddle/veneer/blob/c6b7b8000559bd98d7da1a88cba5a9380b8b3a36/packages/api/src/index.ts#L4631)
+Defined in: [index.ts:4642](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4642)
 
 Text only (API 0.87.0): the range's color from the theme's syntax colors, so a mode can color its syntax without naming a color.
