@@ -82,5 +82,5 @@ Skills written for Claude Code, OpenCode, or similar tools often assume a shell,
 
 ## Opening the chat from a plugin (API 0.59.0)
 
-`api.chat.open({ skill, prompt })` opens the project chat panel. `skill` may be one this plugin bundles (`<pluginId>:<name>`) or one of the writer's own (`skill.user:<name>`, `skill.project:<name>`); another plugin's skill is refused with `chat/skill-not-allowed`. `prompt` only fills the message box: the writer reads it and sends it. A plugin cannot read the conversation or send a turn. `api.chat.onSessionEnded` tells you when the session ended with Done or Discard and whether the writer saved it (`{ saved, path? }`); no text comes with it.
+`api.chat.open({ skill, prompt })` opens the project chat panel. `skill` may be one this plugin bundles (`<pluginId>:<name>`) or one of the writer's own (`skill.user:<name>`, `skill.project:<name>`); another plugin's skill is refused with `chat/skill-not-allowed`. `prompt` only fills the message box: the writer reads it and sends it. A plugin cannot read the conversation or send a turn. `api.chat.onSessionEnded` tells you when a chat is saved as markdown or deleted, and which (`{ saved, path? }`: `saved` is false for a deleted chat); a skill always starts a new chat and leaves the writer's open chat in their list of past chats; no text comes with it.
 

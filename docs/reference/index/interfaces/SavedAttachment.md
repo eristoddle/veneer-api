@@ -1,6 +1,6 @@
 # Interface: SavedAttachment
 
-Defined in: [index.ts:5069](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L5069)
+Defined in: [index.ts:5069](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L5069)
 
 What `api.vault.saveAttachment` resolves to: the pieces of `[label](link)` (Story 13.4).
 
@@ -10,7 +10,7 @@ What `api.vault.saveAttachment` resolves to: the pieces of `[label](link)` (Stor
 
 > **link**: `string`
 
-Defined in: [index.ts:5071](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L5071)
+Defined in: [index.ts:5071](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L5071)
 
 Ready for `(...)`: relative to the document, wrapped in `<...>` when the path has a space.
 
@@ -20,6 +20,6 @@ Ready for `(...)`: relative to the document, wrapped in `<...>` when the path ha
 
 > **label**: `string`
 
-Defined in: [index.ts:5073](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L5073)
+Defined in: [index.ts:5073](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L5073)
 
 The saved file's name, escaped for `[...]`.

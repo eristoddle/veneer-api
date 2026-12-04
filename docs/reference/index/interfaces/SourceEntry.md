@@ -1,6 +1,6 @@
 # Interface: SourceEntry
 
-Defined in: [index.ts:6802](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L6802)
+Defined in: [index.ts:6803](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L6803)
 
 One entry of `api.sources.list`.
 
@@ -10,7 +10,7 @@ One entry of `api.sources.list`.
 
 > **name**: `string`
 
-Defined in: [index.ts:6803](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L6803)
+Defined in: [index.ts:6804](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L6804)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:6803](https://github.com/eristoddle/veneer/blob/baa8a2e4b5
 
 > **path**: `string`
 
-Defined in: [index.ts:6805](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L6805)
+Defined in: [index.ts:6806](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L6806)
 
 Relative to the granted folder, with `/` separators; pass it to `read` or `list`.
 
@@ -28,7 +28,7 @@ Relative to the granted folder, with `/` separators; pass it to `read` or `list`
 
 > **kind**: `"file"` \| `"folder"`
 
-Defined in: [index.ts:6806](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L6806)
+Defined in: [index.ts:6807](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L6807)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [index.ts:6806](https://github.com/eristoddle/veneer/blob/baa8a2e4b5
 
 > `optional` **modified?**: `number`
 
-Defined in: [index.ts:6808](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L6808)
+Defined in: [index.ts:6809](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L6809)
 
 When the file or folder last changed, in milliseconds since the epoch. Added in 0.88.0.
 
@@ -46,6 +46,6 @@ When the file or folder last changed, in milliseconds since the epoch. Added in 
 
 > `optional` **size?**: `number`
 
-Defined in: [index.ts:6810](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L6810)
+Defined in: [index.ts:6811](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L6811)
 
 A file's size in bytes (folders have none). Added in 0.88.0.

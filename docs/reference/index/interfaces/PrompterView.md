@@ -1,6 +1,6 @@
 # Interface: PrompterView
 
-Defined in: [index.ts:2974](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2974)
+Defined in: [index.ts:2974](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L2974)
 
 A teleprompter (Epic 84, 0.86.0): large type on the page that the kernel scrolls by itself, at a
 speed set in words a minute, with a countdown, a reading band, and kernel-drawn buttons (play,
@@ -31,7 +31,7 @@ await api.surfaces.show('my-plugin:prompter')
 
 > **kind**: `"prompter"`
 
-Defined in: [index.ts:2975](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2975)
+Defined in: [index.ts:2975](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L2975)
 
 ***
 
@@ -39,7 +39,7 @@ Defined in: [index.ts:2975](https://github.com/eristoddle/veneer/blob/baa8a2e4b5
 
 > **blocks**: [`PrompterBlock`](PrompterBlock.md)[]
 
-Defined in: [index.ts:2976](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2976)
+Defined in: [index.ts:2976](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L2976)
 
 ***
 
@@ -47,7 +47,7 @@ Defined in: [index.ts:2976](https://github.com/eristoddle/veneer/blob/baa8a2e4b5
 
 > **wordsPerMinute**: `number`
 
-Defined in: [index.ts:2977](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2977)
+Defined in: [index.ts:2977](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L2977)
 
 ***
 
@@ -55,4 +55,4 @@ Defined in: [index.ts:2977](https://github.com/eristoddle/veneer/blob/baa8a2e4b5
 
 > `optional` **startAt?**: `string`
 
-Defined in: [index.ts:2978](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L2978)
+Defined in: [index.ts:2978](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L2978)

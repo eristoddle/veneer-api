@@ -2,7 +2,7 @@
   "id": "tone-shift",
   "name": "Tone Shift",
   "version": "1.0.0",
-  "apiVersion": "^0.93.0",
+  "apiVersion": "^0.94.0",
   "main": "index.js",
   "needs": ["model provider"],
   "contributes": {

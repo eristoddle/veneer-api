@@ -2,6 +2,6 @@
 
 > `const` **MAX\_VIEW\_ITEMS**: `20000` = `20000`
 
-Defined in: [index.ts:8297](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L8297)
+Defined in: [index.ts:8458](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L8458)
 
 Bounds on a view: only a guard against runaway input.

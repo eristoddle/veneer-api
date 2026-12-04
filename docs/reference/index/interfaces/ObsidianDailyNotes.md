@@ -1,6 +1,6 @@
 # Interface: ObsidianDailyNotes
 
-Defined in: [index.ts:1697](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L1697)
+Defined in: [index.ts:1697](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L1697)
 
 Obsidian's daily-notes settings in the open project (`.obsidian/daily-notes.json`), as
 `api.workspace.obsidianDailyNotes` reads them (Story 28.4). Obsidian's own defaults fill what
@@ -12,7 +12,7 @@ the file leaves out.
 
 > **folder**: `string`
 
-Defined in: [index.ts:1699](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L1699)
+Defined in: [index.ts:1699](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L1699)
 
 The folder daily notes live in, project-relative, no slashes at the ends; '' for the root.
 
@@ -22,7 +22,7 @@ The folder daily notes live in, project-relative, no slashes at the ends; '' for
 
 > **format**: `string`
 
-Defined in: [index.ts:1701](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L1701)
+Defined in: [index.ts:1701](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L1701)
 
 A moment-style date format, `YYYY-MM-DD` by default; may hold `/` for sub-folders.
 
@@ -32,6 +32,6 @@ A moment-style date format, `YYYY-MM-DD` by default; may hold `/` for sub-folder
 
 > **template**: `string`
 
-Defined in: [index.ts:1703](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L1703)
+Defined in: [index.ts:1703](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L1703)
 
 A project-relative path to the template note, or '' for none.

@@ -188,6 +188,11 @@ import {
   type HistorySyncOptions,
   type HistorySyncResult,
   type ProjectDataChangedEvent,
+  type ReportEntry,
+  type ReportsChangedEvent,
+  type SavedReport,
+  MAX_REPORT_BYTES,
+  REPORTS_ERROR,
   type EditorSelection,
   type EventListener,
   type EventName,
@@ -444,6 +449,8 @@ export interface FakeHost {
   readonly notices: { message: string; action?: { label: string; surface: string } }[]
   /** The JSON text `api.projectData` holds for this plugin, by key (Story 9.26). */
   readonly projectData: Map<string, string>
+  /** The reports `api.reports` holds for this plugin, by id (Epic 104). */
+  readonly reports: Map<string, SavedReport>
   /** Simulates a pull or checkout changing `key` on disk: emits `project-data:changed` to the plugin. */
   projectDataChanged(key: string): Promise<void>
   /**
@@ -1296,6 +1303,34 @@ export function createFakeHost(
     }
   }
   const projectData = new Map<string, string>()
+  const reports = new Map<string, SavedReport>()
+  const reportListeners = new Set<(event: ReportsChangedEvent) => void>()
+  let reportCount = 0
+  /** Saved reports need a declared need and a project, as the real ones do. */
+  const reportsReady = (): void => {
+    if (manifest.needs?.includes('reports') !== true) {
+      throw veneerError(
+        REPORTS_ERROR.undeclared,
+        'api.reports needs the manifest to say needs: ["reports"]',
+        manifest.id
+      )
+    }
+    if (project?.kind === 'loose') {
+      throw veneerError(
+        REPORTS_ERROR.noProject,
+        'Saved reports need a project folder; a single file has none.',
+        manifest.id
+      )
+    }
+  }
+  const reportsChanged = (docPath: string): void => {
+    for (const listener of [...reportListeners]) listener({ docPath })
+  }
+  const reportEntry = (report: SavedReport): ReportEntry => {
+    const { data: _data, ...entry } = report
+    void _data
+    return entry
+  }
   const notices: FakeHost['notices'] = []
   let noticeTimes: number[] = []
   const exported: ExportFile[] = []
@@ -3214,6 +3249,90 @@ export function createFakeHost(
         return [...projectData.keys()].sort()
       }
     },
+    reports: {
+      async save(docPath, report) {
+        reportsReady()
+        if (typeof docPath !== 'string' || docPath === '' || docPath.split('/').includes('..')) {
+          throw veneerError(REPORTS_ERROR.invalid, 'That document path is not valid.', manifest.id)
+        }
+        if (typeof report?.title !== 'string' || report.title.trim() === '') {
+          throw veneerError(REPORTS_ERROR.invalid, 'A report needs a title.', manifest.id)
+        }
+        const text = JSON.stringify(report.data === undefined ? null : report.data)
+        if (text === undefined || text.length > MAX_REPORT_BYTES) {
+          throw veneerError(
+            text === undefined ? REPORTS_ERROR.invalid : REPORTS_ERROR.tooBig,
+            'That report cannot be saved.',
+            manifest.id
+          )
+        }
+        reportCount += 1
+        const at = new Date(Date.UTC(2026, 0, 1, 0, 0, 0, reportCount))
+        const id = `${at.toISOString().replace(/[-:.]/g, '').replace('Z', '')}Z-${reportCount
+          .toString(16)
+          .padStart(6, '0')}`
+        const saved: SavedReport = {
+          id,
+          createdAt: at.toISOString(),
+          docPath,
+          title: report.title.trim(),
+          ...(report.summary === undefined ? {} : { summary: report.summary }),
+          ...(report.docHash === undefined ? {} : { docHash: report.docHash }),
+          bytes: text.length,
+          data: JSON.parse(text)
+        }
+        reports.set(id, saved)
+        reportsChanged(docPath)
+        return reportEntry(saved)
+      },
+      async list(docPath) {
+        reportsReady()
+        const mine = [...reports.values()].filter((r) => r.docPath === docPath)
+        mine.sort((a, b) => (a.id < b.id ? 1 : -1))
+        let totalBytes = 0
+        for (const r of reports.values()) totalBytes += r.bytes
+        return { entries: mine.map(reportEntry), totalBytes }
+      },
+      async read(id) {
+        reportsReady()
+        const found = reports.get(id)
+        if (found === undefined) {
+          throw veneerError(REPORTS_ERROR.notFound, 'No saved report has that id.', manifest.id)
+        }
+        return structuredClone(found)
+      },
+      async remove(id) {
+        reportsReady()
+        const found = reports.get(id)
+        if (found === undefined) return
+        reports.delete(id)
+        reportsChanged(found.docPath)
+      },
+      async removeOlder(docPath, keep) {
+        reportsReady()
+        if (!Number.isInteger(keep) || keep < 0) {
+          throw veneerError(REPORTS_ERROR.invalid, 'Keep a whole number, 0 or more.', manifest.id)
+        }
+        const ids = [...reports.values()]
+          .filter((r) => r.docPath === docPath)
+          .map((r) => r.id)
+          .sort()
+          .reverse()
+          .slice(keep)
+        for (const id of ids) reports.delete(id)
+        if (ids.length > 0) reportsChanged(docPath)
+        return ids.length
+      },
+      async listOrphans() {
+        reportsReady()
+        return []
+      },
+      onChanged(listener) {
+        reportsReady()
+        reportListeners.add(listener)
+        return track(() => reportListeners.delete(listener))
+      }
+    },
     history: {
       async isRepository() {
         historyRoot()
@@ -3903,6 +4022,7 @@ export function createFakeHost(
     netRequests,
     secrets,
     projectData,
+    reports,
     notices,
     promptContext: async (request) => {
       if (promptContextHandler === null) return null

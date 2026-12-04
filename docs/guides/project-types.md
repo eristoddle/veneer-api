@@ -127,7 +127,7 @@ const advice = adviseFrontmatter(frontmatterText, type.frontmatter)
 
 ## What shows where
 
-Five rules say where a plugin's parts show up, so a Diary project carries no Fiction panels and a novel carries no stray Verse tabs:
+Five rules say where a plugin's parts show up, so a Journal project carries no Fiction panels and a novel carries no stray Verse tabs:
 
 1. **Installed app-wide, on or off per project.** A plugin is installed once. Settings > Plugins turns it on or off for you, and the Project level of that page turns it on or off for one project ("On in this project", "Off in this project", or "Use my setting").
 2. **Made for one type, names that type.** A surface made for one project type names it (`"projectType": "verse/poetry"`) and shows only in projects of that type or a type that extends it. A plugin made only for one type uses `requiredProjectType` instead, and all of it stays off elsewhere.
@@ -153,7 +153,7 @@ A plugin can bundle short sounds and fonts and use them on the page. Declare the
 
 `api.workspace.setPageLook({ font, tint, transitionMs })` sets the page's body font (a family you declared) and a tint blended over the page at a fixed 12%, moving there over `transitionMs` (0 to 20000; none under Reduce Motion). One look per plugin; the last plugin to set one wins; `null`, disabling, or unloading clears it. `api.editor.onTyping((kind, detail) => ...)` hears `char`, `enter`, or `delete` for the writer's own keystrokes in the page (never the text, never paste or undo); `detail.nearLineEnd` is true when a typed character leaves the caret within `NEAR_LINE_END_CHARS` (8) character widths of the right edge of its line on screen, where a typewriter rings its bell, and `api.commands.run(id)` runs any registered command by ID.
 
-`createFromTemplate` also takes `pattern` and `body` (API 0.55.0) to replace the template's name pattern and body for one call, so a plugin can follow a layout the writer already has (the Diary plugin does this with Obsidian's daily notes). `api.workspace.obsidianDailyNotes()` reads that one settings file, `.obsidian/daily-notes.json`, and resolves `{ folder, format, template }` or `null`; nothing else under `.obsidian` is reachable. A project type's `detect.exists` may name `.obsidian/daily-notes.json`. `api.settings.get` can read `editor:typewriter-mode` and `editor:focus-mode` (the page's view modes) from any plugin; `api.commands.run('veneer:typewriter-mode')` toggles one.
+`createFromTemplate` also takes `pattern` and `body` (API 0.55.0) to replace the template's name pattern and body for one call, so a plugin can follow a layout the writer already has (the Journal plugin does this with Obsidian's daily notes). `api.workspace.obsidianDailyNotes()` reads that one settings file, `.obsidian/daily-notes.json`, and resolves `{ folder, format, template }` or `null`; nothing else under `.obsidian` is reachable. A project type's `detect.exists` may name `.obsidian/daily-notes.json`. `api.settings.get` can read `editor:typewriter-mode` and `editor:focus-mode` (the page's view modes) from any plugin; `api.commands.run('veneer:typewriter-mode')` toggles one.
 
 ## Card fields (API 0.56.0)
 
@@ -165,5 +165,5 @@ A surface can name `"projectType": "<pluginId>/<type>"` in its manifest entry. I
 
 ## Saving a chat as one of the type's documents (API 0.59.0)
 
-A type can say where a saved chat goes by naming one of its own templates: `"chatTranscripts": { "template": "today" }`. When the writer ends a chat with Done, Save then offers "Save as today's entry" before the plain file. The template's pattern names the file (today's date), its body is written first, and the conversation follows it as level-3 headings. If the file already exists, the conversation is added at its end under a "Chat" heading. A child type inherits the setting. The diary type uses it with a template whose body ends in a "Chat" heading.
+A type can say where a saved chat goes by naming one of its own templates: `"chatTranscripts": { "template": "today" }`. When the writer ends a chat with Done, Save then offers "Save as today's entry" before the plain file. The template's pattern names the file (today's date), its body is written first, and the conversation follows it as level-3 headings. If the file already exists, the conversation is added at its end under a "Chat" heading. A child type inherits the setting. The journal type uses it with a template whose body ends in a "Chat" heading.
 

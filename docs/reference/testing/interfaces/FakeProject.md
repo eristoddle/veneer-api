@@ -1,6 +1,6 @@
 # Interface: FakeProject
 
-Defined in: [testing.ts:228](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/testing.ts#L228)
+Defined in: [testing.ts:233](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/testing.ts#L233)
 
 One project in the fake's list (`FakeHostOptions.projects`): a folder name, its type, the
 files a summary may read (text by relative path), and the writer's own group and color.
@@ -11,7 +11,7 @@ files a summary may read (text by relative path), and the writer's own group and
 
 > **name**: `string`
 
-Defined in: [testing.ts:229](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/testing.ts#L229)
+Defined in: [testing.ts:234](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/testing.ts#L234)
 
 ***
 
@@ -19,7 +19,7 @@ Defined in: [testing.ts:229](https://github.com/eristoddle/veneer/blob/baa8a2e4b
 
 > `optional` **type?**: `string` \| `null`
 
-Defined in: [testing.ts:230](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/testing.ts#L230)
+Defined in: [testing.ts:235](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/testing.ts#L235)
 
 ***
 
@@ -27,7 +27,7 @@ Defined in: [testing.ts:230](https://github.com/eristoddle/veneer/blob/baa8a2e4b
 
 > `optional` **files?**: `Record`\<`string`, `string`\>
 
-Defined in: [testing.ts:231](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/testing.ts#L231)
+Defined in: [testing.ts:236](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/testing.ts#L236)
 
 ***
 
@@ -35,7 +35,7 @@ Defined in: [testing.ts:231](https://github.com/eristoddle/veneer/blob/baa8a2e4b
 
 > `optional` **group?**: `string`
 
-Defined in: [testing.ts:232](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/testing.ts#L232)
+Defined in: [testing.ts:237](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/testing.ts#L237)
 
 ***
 
@@ -43,7 +43,7 @@ Defined in: [testing.ts:232](https://github.com/eristoddle/veneer/blob/baa8a2e4b
 
 > `optional` **color?**: `number`
 
-Defined in: [testing.ts:233](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/testing.ts#L233)
+Defined in: [testing.ts:238](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/testing.ts#L238)
 
 ***
 
@@ -51,7 +51,7 @@ Defined in: [testing.ts:233](https://github.com/eristoddle/veneer/blob/baa8a2e4b
 
 > `optional` **current?**: `boolean`
 
-Defined in: [testing.ts:235](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/testing.ts#L235)
+Defined in: [testing.ts:240](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/testing.ts#L240)
 
 True for the project open in the fake's window.
 
@@ -61,6 +61,6 @@ True for the project open in the fake's window.
 
 > `optional` **missing?**: `boolean`
 
-Defined in: [testing.ts:237](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/testing.ts#L237)
+Defined in: [testing.ts:242](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/testing.ts#L242)
 
 True for a folder that is gone.

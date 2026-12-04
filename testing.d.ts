@@ -50,7 +50,7 @@
  * document), and `setSelection`, or `workspace.open` with `select` (origin `find`), fires
  * `editor.onSelectionChanged` listeners while a document is open.
  */
-import { type ProjectListEntry, type ProjectSummary, type PromptContext, type PromptContextRequest, type RewriteMark, type ContextBlock, type ContextChoice, type ContextFile, type ContextRequest, type ChatOpenOptions, type ProgramResult, type ProgramRunOptions, type SpeechStatus, type SpeechReadStatus, type ChatSessionEndedEvent, type ObsidianDailyNotes, type PageLook, type TypingDetail, type TypingKind, type NetRequest, type NetAccess, type NetResponse, type PluginCompletion, type ModelToolArgs, type PluginImageRequest, type DiffAction, type FormValue, type Mark, type TextStyle, type LineNote, type EditorKey, type CompletionList, type ReorderEvent, type ViewItem, type EditorHost, type BlockRenderer, type SyntaxClickHandler, type SyntaxRenderer, type EditingModeExtension, type ExportFile, type PdfExport, type AskOptions, type PickedImage, type HistoryCommit, type HistorySyncOptions, type HistorySyncResult, type PluginApi, type PluginEntry, type PaletteItem, type PluginManifest, type ProjectSwitchedEvent, type SelectionOrigin, type SettingValue, type SurfaceView, type SurfaceHeader, type TextChange, type ToolReport, type ToolInput, type ToolResult, type VeneerEvent, type ResolvedProjectType, type ImageDestination, type ImageDestinationRequest, type TextReplacement, type WorkspaceProject } from './index.js';
+import { type ProjectListEntry, type ProjectSummary, type PromptContext, type PromptContextRequest, type RewriteMark, type ContextBlock, type ContextChoice, type ContextFile, type ContextRequest, type ChatOpenOptions, type ProgramResult, type ProgramRunOptions, type SpeechStatus, type SpeechReadStatus, type ChatSessionEndedEvent, type ObsidianDailyNotes, type PageLook, type TypingDetail, type TypingKind, type NetRequest, type NetAccess, type NetResponse, type PluginCompletion, type ModelToolArgs, type PluginImageRequest, type DiffAction, type FormValue, type Mark, type TextStyle, type LineNote, type EditorKey, type CompletionList, type ReorderEvent, type ViewItem, type EditorHost, type BlockRenderer, type SyntaxClickHandler, type SyntaxRenderer, type EditingModeExtension, type ExportFile, type PdfExport, type AskOptions, type PickedImage, type HistoryCommit, type HistorySyncOptions, type HistorySyncResult, type SavedReport, type PluginApi, type PluginEntry, type PaletteItem, type PluginManifest, type ProjectSwitchedEvent, type SelectionOrigin, type SettingValue, type SurfaceView, type SurfaceHeader, type TextChange, type ToolReport, type ToolInput, type ToolResult, type VeneerEvent, type ResolvedProjectType, type ImageDestination, type ImageDestinationRequest, type TextReplacement, type WorkspaceProject } from './index.js';
 /**
  * One project in the fake's list (`FakeHostOptions.projects`): a folder name, its type, the
  * files a summary may read (text by relative path), and the writer's own group and color.
@@ -262,6 +262,8 @@ export interface FakeHost {
     }[];
     /** The JSON text `api.projectData` holds for this plugin, by key (Story 9.26). */
     readonly projectData: Map<string, string>;
+    /** The reports `api.reports` holds for this plugin, by id (Epic 104). */
+    readonly reports: Map<string, SavedReport>;
     /** Simulates a pull or checkout changing `key` on disk: emits `project-data:changed` to the plugin. */
     projectDataChanged(key: string): Promise<void>;
     /**

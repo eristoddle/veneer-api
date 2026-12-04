@@ -1,6 +1,6 @@
 # Interface: ResourcesApi
 
-Defined in: [index.ts:4963](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4963)
+Defined in: [index.ts:4963](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L4963)
 
 How documents' HTML and images reach the page (FR-46, AD-16). The kernel decides; plugins
 never load a remote resource themselves.
@@ -11,7 +11,7 @@ never load a remote resource themselves.
 
 > **sanitizeHtml**(`html`): `DocumentFragment`
 
-Defined in: [index.ts:4975](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4975)
+Defined in: [index.ts:4975](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L4975)
 
 Sanitizes untrusted HTML into an inert fragment: no scripts, styles, frames, forms, event
 handlers, `style` attributes, or link targets. Images in it follow `imageSource`; a
@@ -40,7 +40,7 @@ mount.append(fragment)
 
 > **sanitizeSvg**(`svg`): `DocumentFragment`
 
-Defined in: [index.ts:4989](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L4989)
+Defined in: [index.ts:4989](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L4989)
 
 An SVG drawing (a diagram's output) as an inert fragment (Story 9.6, AD-16): like
 `sanitizeHtml`, but it keeps what a drawing needs to look right, its `<style>` and `style`
@@ -71,7 +71,7 @@ mount.append(fragment)
 
 > **imageSource**(`src`): `string` \| `null`
 
-Defined in: [index.ts:5003](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L5003)
+Defined in: [index.ts:5003](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L5003)
 
 The `src` to give an `<img>` for a document's image source: a kernel-owned URL for an
 allowed remote one or a relative one (`isRelativeSource`, read from the open document's
@@ -102,7 +102,7 @@ if (src !== null) img.src = src
 
 > **onChanged**(`listener`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:5013](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L5013)
+Defined in: [index.ts:5013](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L5013)
 
 Fires when the remote allowance changes; re-render images and HTML.
 Returns a Disposable. The kernel disposes it when the plugin unloads or is turned off; dispose it earlier to stop.
@@ -129,7 +129,7 @@ api.resources.onChanged(() => rerenderImages())
 
 > **reload**(): `void`
 
-Defined in: [index.ts:5024](https://github.com/eristoddle/veneer/blob/baa8a2e4b5a097932bfe6786687715d0a43fb596/packages/api/src/index.ts#L5024)
+Defined in: [index.ts:5024](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L5024)
 
 Re-reads the project's images from disk (Story 13.5): `imageSource` gives fresh URLs from
 now on and every `onChanged` listener fires, so a plugin that drew images redraws them. Text

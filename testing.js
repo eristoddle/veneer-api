@@ -50,7 +50,7 @@
  * document), and `setSelection`, or `workspace.open` with `select` (origin `find`), fires
  * `editor.onSelectionChanged` listeners while a document is open.
  */
-import { API_VERSION, PROJECTS_ERROR, PROJECT_READER_MAX_BYTES, PROJECT_READER_MAX_FILES, cleanProjectSummary, PROMPT_CONTEXT_TIMEOUT_MS, MAX_REWRITE_MARK_NOTE, CONTEXT_PROVIDER_TIMEOUT_MS, CHAT_ERROR, formatDatePattern, EDITOR_ERROR, HISTORY_ERROR, MAX_PROJECT_DATA_KEY_BYTES, MAX_PROJECT_DATA_PLUGIN_BYTES, PROJECT_DATA_ERROR, MAX_ATTACHMENT_BYTES, MAX_HISTORY_LOG, MAX_NET_ACCESS_URLS, MAX_NET_BYTES, MAX_PDF_BYTES, MAX_TABLE_CHARS, RENDER_ERROR, WEB_ERROR, MAX_NOTICE_ACTION_LABEL, MAX_NOTICE_MESSAGE, NOTICE_LIMIT_PER_MINUTE, PLUGIN_ERROR, STORAGE_ERROR, VAULT_ERROR, WORKSPACE_ERROR, checkKeyEdit, checkCompletionList, checkMarks, checkTextStyles, checkLineNotes, cleanStatus, MAX_QUERY_KEYS, MAX_QUERY_RESULTS, MAX_QUERY_TEXT, MAX_SEARCH_MATCHES, MAX_SEARCH_QUERY, splitFrontmatter, joinDocuments, markdownToDocx, changedSpan, findInText, MAX_MODEL_TOOL_RESULT, MAX_SOURCE_HITS, SOURCES_ERROR, cleanPaletteItems, checkTextChanges, cleanSurfaceView, cleanSurfaceHeader, cleanWidgetRows, WIDGET_ERROR, isRelativeSource, isRemoteSource, isToolResult, isVeneerError, veneerError, cleanFieldSuggestions, parseYaml, stringifyYaml, renderMarkdownHtml, CLIPBOARD_ERROR, MAX_CLIPBOARD_BYTES } from './index.js';
+import { API_VERSION, PROJECTS_ERROR, PROJECT_READER_MAX_BYTES, PROJECT_READER_MAX_FILES, cleanProjectSummary, PROMPT_CONTEXT_TIMEOUT_MS, MAX_REWRITE_MARK_NOTE, CONTEXT_PROVIDER_TIMEOUT_MS, CHAT_ERROR, formatDatePattern, EDITOR_ERROR, HISTORY_ERROR, MAX_PROJECT_DATA_KEY_BYTES, MAX_PROJECT_DATA_PLUGIN_BYTES, PROJECT_DATA_ERROR, MAX_ATTACHMENT_BYTES, MAX_HISTORY_LOG, MAX_NET_ACCESS_URLS, MAX_NET_BYTES, MAX_PDF_BYTES, MAX_TABLE_CHARS, RENDER_ERROR, WEB_ERROR, MAX_NOTICE_ACTION_LABEL, MAX_NOTICE_MESSAGE, NOTICE_LIMIT_PER_MINUTE, PLUGIN_ERROR, STORAGE_ERROR, VAULT_ERROR, WORKSPACE_ERROR, checkKeyEdit, checkCompletionList, checkMarks, checkTextStyles, checkLineNotes, cleanStatus, MAX_QUERY_KEYS, MAX_QUERY_RESULTS, MAX_QUERY_TEXT, MAX_SEARCH_MATCHES, MAX_SEARCH_QUERY, splitFrontmatter, joinDocuments, markdownToDocx, changedSpan, findInText, MAX_MODEL_TOOL_RESULT, MAX_SOURCE_HITS, SOURCES_ERROR, cleanPaletteItems, checkTextChanges, cleanSurfaceView, cleanSurfaceHeader, cleanWidgetRows, WIDGET_ERROR, isRelativeSource, isRemoteSource, isToolResult, isVeneerError, veneerError, cleanFieldSuggestions, parseYaml, stringifyYaml, renderMarkdownHtml, CLIPBOARD_ERROR, MAX_CLIPBOARD_BYTES, MAX_REPORT_BYTES, REPORTS_ERROR } from './index.js';
 /** A project-data key as the real `api.projectData` checks it. */
 function projectDataKey(key) {
     if (typeof key !== 'string' || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(key) || key.includes('..')) {
@@ -521,6 +521,27 @@ export function createFakeHost(manifest, entry, options = {}) {
         }
     };
     const projectData = new Map();
+    const reports = new Map();
+    const reportListeners = new Set();
+    let reportCount = 0;
+    /** Saved reports need a declared need and a project, as the real ones do. */
+    const reportsReady = () => {
+        if (manifest.needs?.includes('reports') !== true) {
+            throw veneerError(REPORTS_ERROR.undeclared, 'api.reports needs the manifest to say needs: ["reports"]', manifest.id);
+        }
+        if (project?.kind === 'loose') {
+            throw veneerError(REPORTS_ERROR.noProject, 'Saved reports need a project folder; a single file has none.', manifest.id);
+        }
+    };
+    const reportsChanged = (docPath) => {
+        for (const listener of [...reportListeners])
+            listener({ docPath });
+    };
+    const reportEntry = (report) => {
+        const { data: _data, ...entry } = report;
+        void _data;
+        return entry;
+    };
     const notices = [];
     let noticeTimes = [];
     const exported = [];
@@ -2299,6 +2320,90 @@ export function createFakeHost(manifest, entry, options = {}) {
                 return [...projectData.keys()].sort();
             }
         },
+        reports: {
+            async save(docPath, report) {
+                reportsReady();
+                if (typeof docPath !== 'string' || docPath === '' || docPath.split('/').includes('..')) {
+                    throw veneerError(REPORTS_ERROR.invalid, 'That document path is not valid.', manifest.id);
+                }
+                if (typeof report?.title !== 'string' || report.title.trim() === '') {
+                    throw veneerError(REPORTS_ERROR.invalid, 'A report needs a title.', manifest.id);
+                }
+                const text = JSON.stringify(report.data === undefined ? null : report.data);
+                if (text === undefined || text.length > MAX_REPORT_BYTES) {
+                    throw veneerError(text === undefined ? REPORTS_ERROR.invalid : REPORTS_ERROR.tooBig, 'That report cannot be saved.', manifest.id);
+                }
+                reportCount += 1;
+                const at = new Date(Date.UTC(2026, 0, 1, 0, 0, 0, reportCount));
+                const id = `${at.toISOString().replace(/[-:.]/g, '').replace('Z', '')}Z-${reportCount
+                    .toString(16)
+                    .padStart(6, '0')}`;
+                const saved = {
+                    id,
+                    createdAt: at.toISOString(),
+                    docPath,
+                    title: report.title.trim(),
+                    ...(report.summary === undefined ? {} : { summary: report.summary }),
+                    ...(report.docHash === undefined ? {} : { docHash: report.docHash }),
+                    bytes: text.length,
+                    data: JSON.parse(text)
+                };
+                reports.set(id, saved);
+                reportsChanged(docPath);
+                return reportEntry(saved);
+            },
+            async list(docPath) {
+                reportsReady();
+                const mine = [...reports.values()].filter((r) => r.docPath === docPath);
+                mine.sort((a, b) => (a.id < b.id ? 1 : -1));
+                let totalBytes = 0;
+                for (const r of reports.values())
+                    totalBytes += r.bytes;
+                return { entries: mine.map(reportEntry), totalBytes };
+            },
+            async read(id) {
+                reportsReady();
+                const found = reports.get(id);
+                if (found === undefined) {
+                    throw veneerError(REPORTS_ERROR.notFound, 'No saved report has that id.', manifest.id);
+                }
+                return structuredClone(found);
+            },
+            async remove(id) {
+                reportsReady();
+                const found = reports.get(id);
+                if (found === undefined)
+                    return;
+                reports.delete(id);
+                reportsChanged(found.docPath);
+            },
+            async removeOlder(docPath, keep) {
+                reportsReady();
+                if (!Number.isInteger(keep) || keep < 0) {
+                    throw veneerError(REPORTS_ERROR.invalid, 'Keep a whole number, 0 or more.', manifest.id);
+                }
+                const ids = [...reports.values()]
+                    .filter((r) => r.docPath === docPath)
+                    .map((r) => r.id)
+                    .sort()
+                    .reverse()
+                    .slice(keep);
+                for (const id of ids)
+                    reports.delete(id);
+                if (ids.length > 0)
+                    reportsChanged(docPath);
+                return ids.length;
+            },
+            async listOrphans() {
+                reportsReady();
+                return [];
+            },
+            onChanged(listener) {
+                reportsReady();
+                reportListeners.add(listener);
+                return track(() => reportListeners.delete(listener));
+            }
+        },
         history: {
             async isRepository() {
                 historyRoot();
@@ -2907,6 +3012,7 @@ export function createFakeHost(manifest, entry, options = {}) {
         netRequests,
         secrets,
         projectData,
+        reports,
         notices,
         promptContext: async (request) => {
             if (promptContextHandler === null)
