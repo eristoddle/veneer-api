@@ -316,6 +316,7 @@ export function createFakeHost(manifest, entry, options = {}) {
     const projectEntry = (item) => ({
         id: item.id,
         name: item.project.name,
+        folderName: item.project.folderName ?? item.project.name,
         type: item.project.type ?? null,
         typeTitle: item.project.type ?? null,
         group: item.project.group ?? null,

@@ -1,6 +1,6 @@
 # Interface: HistorySwitchedEvent
 
-Defined in: [index.ts:8163](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L8163)
+Defined in: [index.ts:8199](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8199)
 
 Emitted after `api.history.switchTo` changes the project's files to another branch.
 
@@ -14,7 +14,7 @@ Emitted after `api.history.switchTo` changes the project's files to another bran
 
 > `readonly` **type**: `"history:switched"`
 
-Defined in: [index.ts:8164](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L8164)
+Defined in: [index.ts:8200](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8200)
 
 #### Overrides
 
@@ -26,4 +26,4 @@ Defined in: [index.ts:8164](https://github.com/eristoddle/veneer/blob/fae6063365
 
 > `readonly` **branch**: `string`
 
-Defined in: [index.ts:8165](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L8165)
+Defined in: [index.ts:8201](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8201)

@@ -1,6 +1,6 @@
 # Interface: TableImage
 
-Defined in: [index.ts:7828](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7828)
+Defined in: [index.ts:7864](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L7864)
 
 What `api.render.tableToPng` draws.
 
@@ -10,7 +10,7 @@ What `api.render.tableToPng` draws.
 
 > **png**: `Uint8Array`
 
-Defined in: [index.ts:7830](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7830)
+Defined in: [index.ts:7866](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L7866)
 
 The picture, as PNG bytes.
 
@@ -20,7 +20,7 @@ The picture, as PNG bytes.
 
 > **width**: `number`
 
-Defined in: [index.ts:7832](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7832)
+Defined in: [index.ts:7868](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L7868)
 
 The picture's size in pixels.
 
@@ -30,7 +30,7 @@ The picture's size in pixels.
 
 > **height**: `number`
 
-Defined in: [index.ts:7833](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7833)
+Defined in: [index.ts:7869](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L7869)
 
 ***
 
@@ -38,6 +38,6 @@ Defined in: [index.ts:7833](https://github.com/eristoddle/veneer/blob/fae6063365
 
 > **alt**: `string`
 
-Defined in: [index.ts:7835](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7835)
+Defined in: [index.ts:7871](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L7871)
 
 The table as plain text (cells joined with " | ", rows with ". "), for the picture's alt text.

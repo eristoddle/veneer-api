@@ -1,6 +1,6 @@
 # Interface: ProjectReport
 
-Defined in: [index.ts:9331](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L9331)
+Defined in: [index.ts:9403](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L9403)
 
 One listed project with its generic counts and every summary that ran for it (Epic 94).
 
@@ -16,7 +16,7 @@ const report: ProjectReport = { project: { id: 'p1', name: 'Pepper', type: null,
 
 > **project**: [`ProjectListEntry`](ProjectListEntry.md)
 
-Defined in: [index.ts:9332](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L9332)
+Defined in: [index.ts:9404](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L9404)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [index.ts:9332](https://github.com/eristoddle/veneer/blob/fae6063365
 
 > **counts**: [`ProjectCounts`](ProjectCounts.md) \| `null`
 
-Defined in: [index.ts:9334](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L9334)
+Defined in: [index.ts:9406](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L9406)
 
 Null when the folder is gone or could not be counted.
 
@@ -34,4 +34,4 @@ Null when the folder is gone or could not be counted.
 
 > **items**: [`ProjectReportItem`](ProjectReportItem.md)[]
 
-Defined in: [index.ts:9335](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L9335)
+Defined in: [index.ts:9407](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L9407)

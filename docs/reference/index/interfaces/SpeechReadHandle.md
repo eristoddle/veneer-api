@@ -1,6 +1,6 @@
 # Interface: SpeechReadHandle
 
-Defined in: [index.ts:6268](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6268)
+Defined in: [index.ts:6304](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6304)
 
 Controls the read `api.speech.read` started. Once that read has ended, or another read has taken
 its place, every method does nothing. Added in 0.79.0.
@@ -18,7 +18,7 @@ read?.setSpeed(1.25)
 
 > `readonly` **ended**: `Promise`\<`void`\>
 
-Defined in: [index.ts:6282](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6282)
+Defined in: [index.ts:6318](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6318)
 
 Resolves when this read ends, by finishing, `stop`, or being replaced. Never rejects.
 
@@ -28,7 +28,7 @@ Resolves when this read ends, by finishing, `stop`, or being replaced. Never rej
 
 > **stop**(): `void`
 
-Defined in: [index.ts:6270](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6270)
+Defined in: [index.ts:6306](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6306)
 
 Ends the read.
 
@@ -42,7 +42,7 @@ Ends the read.
 
 > **pause**(): `void`
 
-Defined in: [index.ts:6272](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6272)
+Defined in: [index.ts:6308](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6308)
 
 Pauses where it is.
 
@@ -56,7 +56,7 @@ Pauses where it is.
 
 > **resume**(): `void`
 
-Defined in: [index.ts:6274](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6274)
+Defined in: [index.ts:6310](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6310)
 
 Carries on after a pause.
 
@@ -70,7 +70,7 @@ Carries on after a pause.
 
 > **back**(): `void`
 
-Defined in: [index.ts:6276](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6276)
+Defined in: [index.ts:6312](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6312)
 
 Goes back one sentence.
 
@@ -84,7 +84,7 @@ Goes back one sentence.
 
 > **forward**(): `void`
 
-Defined in: [index.ts:6278](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6278)
+Defined in: [index.ts:6314](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6314)
 
 Skips to the next sentence.
 
@@ -98,7 +98,7 @@ Skips to the next sentence.
 
 > **setSpeed**(`speed`): `void`
 
-Defined in: [index.ts:6280](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6280)
+Defined in: [index.ts:6316](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6316)
 
 Sets the playback speed (0.5 to 2; the kernel keeps it in range).
 

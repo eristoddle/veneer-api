@@ -2,7 +2,7 @@
 
 > `const` **STORAGE\_ERROR**: `object`
 
-Defined in: [index.ts:7554](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7554)
+Defined in: [index.ts:7590](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L7590)
 
 Error codes for `api.secrets` and `api.export` (Story 9.8).
 

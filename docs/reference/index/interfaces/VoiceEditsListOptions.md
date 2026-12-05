@@ -1,6 +1,6 @@
 # Interface: VoiceEditsListOptions
 
-Defined in: [index.ts:6773](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6773)
+Defined in: [index.ts:6809](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6809)
 
 What `api.voiceEdits.list` takes.
 
@@ -10,7 +10,7 @@ What `api.voiceEdits.list` takes.
 
 > `optional` **limit?**: `number`
 
-Defined in: [index.ts:6775](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6775)
+Defined in: [index.ts:6811](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6811)
 
 The most edits to return, newest first (default and ceiling `MAX_VOICE_EDITS_LIST`).
 
@@ -20,6 +20,6 @@ The most edits to return, newest first (default and ceiling `MAX_VOICE_EDITS_LIS
 
 > `optional` **since?**: `number`
 
-Defined in: [index.ts:6777](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6777)
+Defined in: [index.ts:6813](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6813)
 
 Only edits kept after this time (milliseconds); for "how many are new since I last looked".

@@ -2,7 +2,7 @@
 
 > **RewriteMarksHandler** = (`request`) => [`RewriteMark`](../interfaces/RewriteMark.md)[] \| `Promise`\<[`RewriteMark`](../interfaces/RewriteMark.md)[]\>
 
-Defined in: [index.ts:6634](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6634)
+Defined in: [index.ts:6670](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6670)
 
 Answers the kernel's ask for marks on one rewrite option.
 

@@ -57,6 +57,8 @@ import { type ProjectListEntry, type ProjectSummary, type PromptContext, type Pr
  */
 export interface FakeProject {
     name: string;
+    /** The folder name the fake reports as `folderName`; the name when left out. */
+    folderName?: string;
     type?: string | null;
     files?: Record<string, string>;
     group?: string;

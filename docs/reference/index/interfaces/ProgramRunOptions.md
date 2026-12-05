@@ -1,6 +1,6 @@
 # Interface: ProgramRunOptions
 
-Defined in: [index.ts:6353](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6353)
+Defined in: [index.ts:6389](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6389)
 
 Options for `api.programs.run`. Added in 0.68.0.
 
@@ -10,7 +10,7 @@ Options for `api.programs.run`. Added in 0.68.0.
 
 > `optional` **cwd?**: `string`
 
-Defined in: [index.ts:6355](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6355)
+Defined in: [index.ts:6391](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6391)
 
 A folder inside the project, relative to the project root. Default: the project root.
 
@@ -20,7 +20,7 @@ A folder inside the project, relative to the project root. Default: the project 
 
 > `optional` **input?**: `string`
 
-Defined in: [index.ts:6357](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6357)
+Defined in: [index.ts:6393](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6393)
 
 Text written to the program's standard input.
 
@@ -30,7 +30,7 @@ Text written to the program's standard input.
 
 > `optional` **timeoutMs?**: `number`
 
-Defined in: [index.ts:6359](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6359)
+Defined in: [index.ts:6395](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6395)
 
 How long it may run, in milliseconds. Default 30,000; at most 120,000.
 
@@ -40,6 +40,6 @@ How long it may run, in milliseconds. Default 30,000; at most 120,000.
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [index.ts:6361](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6361)
+Defined in: [index.ts:6397](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6397)
 
 Aborting stops the program and rejects `program/failed`.

@@ -1,6 +1,6 @@
 # Interface: ProjectReaderQuery
 
-Defined in: [index.ts:9201](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L9201)
+Defined in: [index.ts:9273](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L9273)
 
 What `ProjectReader.query` accepts: the frontmatter and tag part of `VaultQuery`.
 
@@ -10,7 +10,7 @@ What `ProjectReader.query` accepts: the frontmatter and tag part of `VaultQuery`
 
 > `optional` **frontmatter?**: `Record`\<`string`, [`VaultQueryValue`](../type-aliases/VaultQueryValue.md)\>
 
-Defined in: [index.ts:9202](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L9202)
+Defined in: [index.ts:9274](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L9274)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:9202](https://github.com/eristoddle/veneer/blob/fae6063365
 
 > `optional` **tag?**: `string`
 
-Defined in: [index.ts:9203](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L9203)
+Defined in: [index.ts:9275](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L9275)
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [index.ts:9203](https://github.com/eristoddle/veneer/blob/fae6063365
 
 > `optional` **limit?**: `number`
 
-Defined in: [index.ts:9204](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L9204)
+Defined in: [index.ts:9276](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L9276)

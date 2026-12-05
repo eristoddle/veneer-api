@@ -2,7 +2,7 @@
 
 > `const` **CHAT\_ERROR**: `object`
 
-Defined in: [index.ts:6470](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6470)
+Defined in: [index.ts:6506](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6506)
 
 Chat error codes a plugin can see from `api.chat` (Epic 33). Added in 0.59.0.
 

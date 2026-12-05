@@ -2,7 +2,7 @@
 
 > **cleanStatus**(`text`): `string`
 
-Defined in: [index.ts:4628](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L4628)
+Defined in: [index.ts:4664](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L4664)
 
 Cleans the text handed to `api.editor.setStatus`: one line, at most `MAX_STATUS_LENGTH` characters.
 

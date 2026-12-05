@@ -1,6 +1,6 @@
 # Interface: PromptContextItem
 
-Defined in: [index.ts:6590](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6590)
+Defined in: [index.ts:6626](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6626)
 
 One line of what a plugin's prompt context holds, for the context line to count and list.
 
@@ -10,7 +10,7 @@ One line of what a plugin's prompt context holds, for the context line to count 
 
 > **label**: `string`
 
-Defined in: [index.ts:6591](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6591)
+Defined in: [index.ts:6627](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6627)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:6591](https://github.com/eristoddle/veneer/blob/fae6063365
 
 > **words**: `number`
 
-Defined in: [index.ts:6592](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6592)
+Defined in: [index.ts:6628](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6628)
 
 ***
 
@@ -26,6 +26,6 @@ Defined in: [index.ts:6592](https://github.com/eristoddle/veneer/blob/fae6063365
 
 > `optional` **note?**: `string`
 
-Defined in: [index.ts:6594](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6594)
+Defined in: [index.ts:6630](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6630)
 
 A short note, such as "earliest synopses left out".

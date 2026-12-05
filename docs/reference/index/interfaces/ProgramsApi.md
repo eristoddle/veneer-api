@@ -1,6 +1,6 @@
 # Interface: ProgramsApi
 
-Defined in: [index.ts:6375](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6375)
+Defined in: [index.ts:6411](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6411)
 
 Programs the writer has installed (Epic 51). Added in 0.68.0.
 
@@ -10,7 +10,7 @@ Programs the writer has installed (Epic 51). Added in 0.68.0.
 
 > **available**(`name`): `Promise`\<[`ProgramAvailability`](ProgramAvailability.md)\>
 
-Defined in: [index.ts:6386](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6386)
+Defined in: [index.ts:6422](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6422)
 
 Whether a declared program is installed, where, and its version. Rejects
 `plugin/undeclared-contribution` when the manifest does not declare it. Added in 0.68.0.
@@ -38,7 +38,7 @@ if (!git.found) api.notify({ message: 'Git is not installed.' })
 
 > **run**(`name`, `args`, `options?`): `Promise`\<[`ProgramResult`](ProgramResult.md)\>
 
-Defined in: [index.ts:6398](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L6398)
+Defined in: [index.ts:6434](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6434)
 
 Runs a declared program with `args` (no shell) in the project folder and resolves with its
 exit code and output. Rejects with a code from `PROGRAM_ERROR`, or

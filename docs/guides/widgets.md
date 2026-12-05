@@ -11,7 +11,7 @@ A widget package declares exactly one entry in `contributes.widgets` and nothing
   "id": "slots",
   "name": "Publishing slots",
   "version": "1.0.0",
-  "apiVersion": "^0.97.0",
+  "apiVersion": "^0.98.0",
   "main": "index.js",
   "description": "Posts by publish date over the next 14 days, with the empty days open.",
   "contributes": {

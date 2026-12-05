@@ -1,6 +1,6 @@
 # Interface: WidgetContribution
 
-Defined in: [index.ts:8460](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L8460)
+Defined in: [index.ts:8496](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8496)
 
 One widget: a card of rows in the Widgets panel, drawn by the kernel (AD-4). The package that
 declares it declares only this entry. Added in 0.88.0.
@@ -18,7 +18,7 @@ const widget: WidgetContribution = { id: 'slots:board', title: 'Slots', scope: '
 
 > **id**: `string`
 
-Defined in: [index.ts:8462](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L8462)
+Defined in: [index.ts:8498](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8498)
 
 `<pluginId>:<name>`.
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:8462](https://github.com/eristoddle/veneer/blob/fae6063365
 
 > **title**: `string`
 
-Defined in: [index.ts:8464](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L8464)
+Defined in: [index.ts:8500](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8500)
 
 The card's title.
 
@@ -38,7 +38,7 @@ The card's title.
 
 > **scope**: `"project"` \| `"file"`
 
-Defined in: [index.ts:8466](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L8466)
+Defined in: [index.ts:8502](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8502)
 
 `project` widgets stack in the left Widgets panel, `file` widgets in the right one.
 
@@ -48,7 +48,7 @@ Defined in: [index.ts:8466](https://github.com/eristoddle/veneer/blob/fae6063365
 
 > `optional` **refresh?**: [`WidgetRefresh`](../type-aliases/WidgetRefresh.md)
 
-Defined in: [index.ts:8468](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L8468)
+Defined in: [index.ts:8504](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8504)
 
 `open` (the default) refreshes when the panel opens; `{ minutes }` (5 to 1440) also on a timer while the window is open.
 
@@ -58,7 +58,7 @@ Defined in: [index.ts:8468](https://github.com/eristoddle/veneer/blob/fae6063365
 
 > `optional` **projectType?**: `string`[]
 
-Defined in: [index.ts:8470](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L8470)
+Defined in: [index.ts:8506](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8506)
 
 Project types the widget shows in (any one of them); every project when left out.
 
@@ -68,6 +68,6 @@ Project types the widget shows in (any one of them); every project when left out
 
 > `optional` **writes?**: `boolean`
 
-Defined in: [index.ts:8472](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L8472)
+Defined in: [index.ts:8508](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8508)
 
 True when the widget writes to the project; otherwise its writes reject `widget/read-only`. Shown on the trust ask.

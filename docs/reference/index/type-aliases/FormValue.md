@@ -2,7 +2,7 @@
 
 > **FormValue** = `string` \| `number` \| `boolean` \| `string`[] \| `null`
 
-Defined in: [index.ts:2822](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L2822)
+Defined in: [index.ts:2858](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2858)
 
 A form field's value: a string for `text`, `longtext`, `date`, and `choice` (a date is
 `YYYY-MM-DD`); a number or null for `number`; a string array for `tags`; a boolean for `toggle`;

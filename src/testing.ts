@@ -238,6 +238,8 @@ import {
  */
 export interface FakeProject {
   name: string
+  /** The folder name the fake reports as `folderName`; the name when left out. */
+  folderName?: string
   type?: string | null
   files?: Record<string, string>
   group?: string
@@ -1062,6 +1064,7 @@ export function createFakeHost(
   const projectEntry = (item: { id: string; project: FakeProject }): ProjectListEntry => ({
     id: item.id,
     name: item.project.name,
+    folderName: item.project.folderName ?? item.project.name,
     type: item.project.type ?? null,
     typeTitle: item.project.type ?? null,
     group: item.project.group ?? null,

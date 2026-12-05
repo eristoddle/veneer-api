@@ -2,7 +2,7 @@
 
 > **RenameParticipant** = (`rename`) => `unknown`
 
-Defined in: [index.ts:243](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L243)
+Defined in: [index.ts:243](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L243)
 
 A rename participant (FR-10, AD-17): called once per rename or move, after the kernel
 rewrote relative markdown links and image embeds, with the old and new API paths. A plugin

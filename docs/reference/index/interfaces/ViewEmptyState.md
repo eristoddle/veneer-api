@@ -1,6 +1,6 @@
 # Interface: ViewEmptyState
 
-Defined in: [index.ts:2708](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L2708)
+Defined in: [index.ts:2744](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2744)
 
 What a list or tree view shows besides rows (UX-DR10): `text` when it has no rows (say
 "No documents yet."), and `action` as a button under the rows, shown whether or not there are
@@ -12,7 +12,7 @@ rows. Pressing it calls the surface's `onAction` handlers with its ID.
 
 > **text**: `string`
 
-Defined in: [index.ts:2709](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L2709)
+Defined in: [index.ts:2745](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2745)
 
 ***
 
@@ -20,4 +20,4 @@ Defined in: [index.ts:2709](https://github.com/eristoddle/veneer/blob/fae6063365
 
 > `optional` **action?**: [`SurfaceAction`](SurfaceAction.md)
 
-Defined in: [index.ts:2710](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L2710)
+Defined in: [index.ts:2746](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2746)
