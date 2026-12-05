@@ -1,6 +1,6 @@
 # Interface: CommandContribution
 
-Defined in: [index.ts:2032](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L2032)
+Defined in: [index.ts:2032](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L2032)
 
 A command contribution. `id` is the full contribution ID, `<pluginId>:<name>`.
 
@@ -10,7 +10,7 @@ A command contribution. `id` is the full contribution ID, `<pluginId>:<name>`.
 
 > **id**: `string`
 
-Defined in: [index.ts:2033](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L2033)
+Defined in: [index.ts:2033](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L2033)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:2033](https://github.com/eristoddle/veneer/blob/5c42338ee7
 
 > **title**: `string`
 
-Defined in: [index.ts:2034](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L2034)
+Defined in: [index.ts:2034](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L2034)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [index.ts:2034](https://github.com/eristoddle/veneer/blob/5c42338ee7
 
 > `optional` **keywords?**: `string`[]
 
-Defined in: [index.ts:2039](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L2039)
+Defined in: [index.ts:2039](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L2039)
 
 Extra words the command palette matches as if they were in the title (Story 18.4): at most
 `MAX_KEYWORDS` (10), each 1 to `MAX_KEYWORD_LENGTH` (40) characters. Added in 0.47.0.
@@ -37,7 +37,7 @@ Extra words the command palette matches as if they were in the title (Story 18.4
 
 > `optional` **extensions?**: `string`[]
 
-Defined in: [index.ts:2049](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L2049)
+Defined in: [index.ts:2049](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L2049)
 
 List this command (in the palette and the menus) only while the open document's extension is
 one of these: 1 to 4 lowercase extensions, never `md` or `markdown`. With no document open
@@ -56,7 +56,7 @@ const command: CommandContribution = { id: 'script:export-pdf', title: 'Export P
 
 > `optional` **usesAI?**: `boolean`
 
-Defined in: [index.ts:2051](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L2051)
+Defined in: [index.ts:2051](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L2051)
 
 True when this feature needs an AI model; hidden while AI features are off.
 
@@ -66,7 +66,7 @@ True when this feature needs an AI model; hidden while AI features are off.
 
 > `optional` **menu?**: `"export"`
 
-Defined in: [index.ts:2061](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L2061)
+Defined in: [index.ts:2061](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L2061)
 
 `"export"` lists this command in the File > Export submenu as well as the palette, so a
 writer looking for ways to get a document out finds every plugin's export in one place. The
@@ -85,7 +85,7 @@ const command: CommandContribution = { id: 'script:export-pdf', title: 'Export P
 
 > `optional` **projectType?**: `string` \| `string`[]
 
-Defined in: [index.ts:2072](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L2072)
+Defined in: [index.ts:2072](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L2072)
 
 List this command (in the palette and the menus) only while the open project's type, or a type
 it extends, is one of these: a project type ID such as `jekyll/blog`, or a list of 1 to 8.

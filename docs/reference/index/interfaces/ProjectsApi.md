@@ -1,6 +1,6 @@
 # Interface: ProjectsApi
 
-Defined in: [index.ts:9247](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L9247)
+Defined in: [index.ts:9285](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9285)
 
 The writer's list of projects (Epic 94), kept in the app, never in a project. A plugin sees
 names and ids, never paths; main shows every folder picker and opens every folder. The list
@@ -15,7 +15,7 @@ read-only reader on one project.
 
 > **list**(): `Promise`\<[`ProjectListEntry`](ProjectListEntry.md)[]\>
 
-Defined in: [index.ts:9255](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L9255)
+Defined in: [index.ts:9293](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9293)
 
 The listed projects, in the writer's order.
 
@@ -35,7 +35,7 @@ const all = await api.projects.list()
 
 > **add**(): `Promise`\<[`ProjectListEntry`](ProjectListEntry.md) \| `null`\>
 
-Defined in: [index.ts:9263](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L9263)
+Defined in: [index.ts:9301](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9301)
 
 Shows the folder picker and lists the folder chosen; null when canceled.
 
@@ -55,7 +55,7 @@ const added = await api.projects.add()
 
 > **addCurrent**(): `Promise`\<[`ProjectListEntry`](ProjectListEntry.md) \| `null`\>
 
-Defined in: [index.ts:9271](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L9271)
+Defined in: [index.ts:9309](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9309)
 
 Lists the project open in this window; null when the window has none.
 
@@ -75,7 +75,7 @@ await api.projects.addCurrent()
 
 > **addFromRecent**(): `Promise`\<[`RecentCandidate`](RecentCandidate.md)[]\>
 
-Defined in: [index.ts:9279](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L9279)
+Defined in: [index.ts:9317](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9317)
 
 The recent folders that are not listed yet.
 
@@ -95,7 +95,7 @@ const candidates = await api.projects.addFromRecent()
 
 > **addRecent**(`candidateId`): `Promise`\<[`ProjectListEntry`](ProjectListEntry.md) \| `null`\>
 
-Defined in: [index.ts:9288](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L9288)
+Defined in: [index.ts:9326](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9326)
 
 Lists one of the folders `addFromRecent` offered; null when it is gone or already listed.
 
@@ -122,7 +122,7 @@ if (first !== undefined) await api.projects.addRecent(first.id)
 
 > **remove**(`id`): `Promise`\<`void`\>
 
-Defined in: [index.ts:9296](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L9296)
+Defined in: [index.ts:9334](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9334)
 
 Takes a project off the list. The folder itself is never touched.
 
@@ -148,7 +148,7 @@ await api.projects.remove('p1')
 
 > **update**(`id`, `patch`): `Promise`\<[`ProjectListEntry`](ProjectListEntry.md)\>
 
-Defined in: [index.ts:9304](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L9304)
+Defined in: [index.ts:9342](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9342)
 
 Sets or clears a project's group or color. An unknown id rejects `projects/unknown`.
 
@@ -178,9 +178,10 @@ await api.projects.update('p1', { group: 'Clients', color: 2 })
 
 > **open**(`id`, `options?`): `Promise`\<`void`\>
 
-Defined in: [index.ts:9312](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L9312)
+Defined in: [index.ts:9351](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9351)
 
-Opens a listed project in this window, or in a new one.
+Opens a listed project in this window, or in a new one. With `file`, that document of the
+project opens too (a path that leaves the project rejects `projects/outside`).
 
 #### Parameters
 
@@ -190,9 +191,7 @@ Opens a listed project in this window, or in a new one.
 
 ##### options?
 
-###### newWindow?
-
-`boolean`
+[`ProjectOpenOptions`](ProjectOpenOptions.md)
 
 #### Returns
 
@@ -206,11 +205,53 @@ await api.projects.open('p1', { newWindow: true })
 
 ***
 
+### search()
+
+> **search**(`ids`, `query`, `options?`): `Promise`\<[`ProjectSearchHit`](ProjectSearchHit.md)[]\>
+
+Defined in: [index.ts:9367](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9367)
+
+Searches the saved files of listed projects for `query` (0.95.0). Only ids from `list()`
+count; any other id rejects `projects/unknown`, and more than `MAX_PROJECT_SEARCH_IDS` ids
+reject `projects/bad-value`. The files are those `api.vault.search` reads: the project's
+documents (markdown, and a plugin's own document types), never hidden files or folders (so never `.veneer/`), read from disk, so a
+document's unsaved edits are not found. Hits come grouped by project in the order of `ids`,
+at most `MAX_PROJECT_SEARCH_MATCHES` in all (or `options.limit`). A project whose folder is
+gone adds nothing. Aborting `options.signal` rejects `projects/canceled`. An empty query
+resolves to none; a query over `MAX_SEARCH_QUERY` characters rejects `vault/out-of-scope`.
+
+#### Parameters
+
+##### ids
+
+`string`[]
+
+##### query
+
+`string`
+
+##### options?
+
+[`ProjectSearchOptions`](ProjectSearchOptions.md)
+
+#### Returns
+
+`Promise`\<[`ProjectSearchHit`](ProjectSearchHit.md)[]\>
+
+#### Example
+
+```ts
+const hits = await api.projects.search(['p1', 'p2'], 'lighthouse', { limit: 20 })
+for (const hit of hits) console.log(hit.projectName, hit.path, hit.line)
+```
+
+***
+
 ### reveal()
 
 > **reveal**(`id`): `Promise`\<`void`\>
 
-Defined in: [index.ts:9320](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L9320)
+Defined in: [index.ts:9375](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9375)
 
 Shows a listed project's folder in the system file manager.
 
@@ -236,7 +277,7 @@ await api.projects.reveal('p1')
 
 > **onChanged**(`handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:9329](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L9329)
+Defined in: [index.ts:9384](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9384)
 
 Called when the list changes in any window (an add, a remove, an update, or a folder that went
 missing). Returns a Disposable; it ends when the plugin unloads.
@@ -263,7 +304,7 @@ api.projects.onChanged(() => void api.projects.list())
 
 > **reports**(`options?`): `Promise`\<[`ProjectReport`](ProjectReport.md)[]\>
 
-Defined in: [index.ts:9339](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L9339)
+Defined in: [index.ts:9394](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9394)
 
 Every listed project with its generic counts and the summaries the kernel ran for it, for a
 dashboard across projects. Results are cached until a project changes; `refresh` runs them
@@ -293,7 +334,7 @@ const reports = await api.projects.reports({ refresh: true })
 
 > **registerSummary**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:9353](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L9353)
+Defined in: [index.ts:9408](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9408)
 
 Attaches the handler for a summary the manifest declares in `contributes.projectSummaries`.
 The kernel calls it with a read-only reader on one listed project of a matching type, and gives

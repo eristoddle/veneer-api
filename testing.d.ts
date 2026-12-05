@@ -631,6 +631,12 @@ export interface FakeHost {
     runSummary(id: string, projectName: string, today?: string): Promise<ProjectSummary>;
     /** The projects as the fake lists them now, in order (0.91.0). */
     readonly projectList: readonly ProjectListEntry[];
+    /** Every `api.projects.open(id, { file })` the plugin made, in order (0.95.0). */
+    readonly projectFileOpens: readonly {
+        id: string;
+        file: string;
+        newWindow: boolean;
+    }[];
     /** The last rows `api.widgets.setView` gave each declared widget, by widget id (0.88.0). */
     readonly widgetViews: ReadonlyMap<string, ViewItem[]>;
     /** Every `api.widgets.notify` call, in order (0.88.0). */

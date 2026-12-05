@@ -1,6 +1,6 @@
 # Interface: TypingDetail
 
-Defined in: [index.ts:7964](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L7964)
+Defined in: [index.ts:7964](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7964)
 
 What the host knows about a keystroke beyond its kind, the second argument of an
 `api.editor.onTyping` listener (Story 48.4, 0.65.0). Never carries text.
@@ -23,7 +23,7 @@ api.editor.onTyping((kind, detail) => {
 
 > **nearLineEnd**: `boolean`
 
-Defined in: [index.ts:7971](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L7971)
+Defined in: [index.ts:7971](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7971)
 
 True for a `char` keystroke after which the caret sits within `NEAR_LINE_END_CHARS` character
 widths of the right edge of the text column on its visual line (a soft-wrapped line counts as

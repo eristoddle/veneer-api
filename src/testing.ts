@@ -54,10 +54,13 @@ import {
   API_VERSION,
   PROJECTS_ERROR,
   PROJECT_READER_MAX_BYTES,
+  MAX_PROJECT_SEARCH_IDS,
+  MAX_PROJECT_SEARCH_MATCHES,
   PROJECT_READER_MAX_FILES,
   cleanProjectSummary,
   type ProjectListEntry,
   type ProjectReader,
+  type ProjectSearchHit,
   type ProjectReport,
   type ProjectReportItem,
   type ProjectSummary,
@@ -769,6 +772,8 @@ export interface FakeHost {
   runSummary(id: string, projectName: string, today?: string): Promise<ProjectSummary>
   /** The projects as the fake lists them now, in order (0.91.0). */
   readonly projectList: readonly ProjectListEntry[]
+  /** Every `api.projects.open(id, { file })` the plugin made, in order (0.95.0). */
+  readonly projectFileOpens: readonly { id: string; file: string; newWindow: boolean }[]
   /** The last rows `api.widgets.setView` gave each declared widget, by widget id (0.88.0). */
   readonly widgetViews: ReadonlyMap<string, ViewItem[]>
   /** Every `api.widgets.notify` call, in order (0.88.0). */
@@ -1038,6 +1043,7 @@ export function createFakeHost(
     project
   }))
   const projectListeners = new Set<() => void>()
+  const openedProjectFiles: { id: string; file: string; newWindow: boolean }[] = []
   /** The list names the writer's projects, so the manifest says `needs: ["projects"]`, as the kernel checks. */
   const needsProjects = (): void => {
     if (manifest.needs?.includes('projects') !== true) {
@@ -3844,11 +3850,87 @@ export function createFakeHost(
         projectsChanged()
         return projectEntry(item)
       },
-      async open(id) {
+      async open(id, openOptions) {
         needsProjects()
         if (!projectSources.some((p) => p.id === id)) {
           throw veneerError(PROJECTS_ERROR.unknown, 'That project is not in the list.', manifest.id)
         }
+        const file = openOptions?.file
+        if (file !== undefined) {
+          const parts = String(file)
+            .replace(/\\/g, '/')
+            .split('/')
+            .filter((p) => p !== '' && p !== '.')
+          if (
+            parts.length === 0 ||
+            String(file).startsWith('/') ||
+            parts.some((p) => p === '..' || p.startsWith('.'))
+          ) {
+            throw veneerError(
+              PROJECTS_ERROR.outside,
+              'That path is not inside the project.',
+              manifest.id
+            )
+          }
+          openedProjectFiles.push({
+            id,
+            file: parts.join('/'),
+            newWindow: openOptions?.newWindow === true
+          })
+        }
+      },
+      async search(ids, query, searchOptions) {
+        needsProjects()
+        if (!Array.isArray(ids) || ids.length > MAX_PROJECT_SEARCH_IDS) {
+          throw veneerError(PROJECTS_ERROR.badValue, 'Too many projects.', manifest.id)
+        }
+        const chosen = ids.map((id) => {
+          const item = projectSources.find((p) => p.id === id)
+          if (item === undefined) {
+            throw veneerError(
+              PROJECTS_ERROR.unknown,
+              'That project is not in the list.',
+              manifest.id
+            )
+          }
+          return item
+        })
+        if (String(query).length > MAX_SEARCH_QUERY) {
+          throw veneerError(VAULT_ERROR.outOfScope, 'That search is too long.', manifest.id)
+        }
+        const asked = searchOptions?.limit
+        const cap = Math.min(
+          typeof asked === 'number' && Number.isFinite(asked) ? Math.floor(asked) : Infinity,
+          MAX_PROJECT_SEARCH_MATCHES
+        )
+        const out: ProjectSearchHit[] = []
+        if (query === '' || cap <= 0) return out
+        for (const item of chosen) {
+          if (searchOptions?.signal?.aborted === true) {
+            throw veneerError(PROJECTS_ERROR.canceled, 'The search was stopped.', manifest.id)
+          }
+          if (item.project.missing === true) continue
+          const paths = Object.keys(item.project.files ?? {})
+            .filter(
+              (path) =>
+                /\.(md|markdown)$/i.test(path) && !path.split('/').some((p) => p.startsWith('.'))
+            )
+            .sort()
+          for (const path of paths) {
+            for (const match of findInText(item.project.files?.[path] ?? '', query, cap)) {
+              if (out.length >= cap) return out
+              out.push({
+                projectId: item.id,
+                projectName: item.project.name,
+                path,
+                line: match.line,
+                excerpt: match.snippet,
+                marks: match.marks
+              })
+            }
+          }
+        }
+        return out
       },
       async reveal(id) {
         needsProjects()
@@ -4258,6 +4340,9 @@ export function createFakeHost(
     },
     get projectList() {
       return projectSources.map(projectEntry)
+    },
+    get projectFileOpens() {
+      return openedProjectFiles
     },
     async widgetAction(id, actionId) {
       checkWidget(id)

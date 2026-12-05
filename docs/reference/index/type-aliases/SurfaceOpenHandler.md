@@ -2,7 +2,7 @@
 
 > **SurfaceOpenHandler** = (`itemId`) => `unknown`
 
-Defined in: [index.ts:3000](https://github.com/eristoddle/veneer/blob/5c42338ee75b8d7cedccc6e8a2ed9f138e18252a/packages/api/src/index.ts#L3000)
+Defined in: [index.ts:3000](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L3000)
 
 A row open: the ID of the row the writer opened (Enter or click).
 

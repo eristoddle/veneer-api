@@ -243,6 +243,9 @@
 - [ProjectCounts](interfaces/ProjectCounts.md)
 - [ProjectReportItem](interfaces/ProjectReportItem.md)
 - [ProjectReport](interfaces/ProjectReport.md)
+- [ProjectSearchOptions](interfaces/ProjectSearchOptions.md)
+- [ProjectSearchHit](interfaces/ProjectSearchHit.md)
+- [ProjectOpenOptions](interfaces/ProjectOpenOptions.md)
 - [ProjectsApi](interfaces/ProjectsApi.md)
 
 ## Type Aliases
@@ -398,6 +401,8 @@
 - [WORKSPACE\_ERROR](variables/WORKSPACE_ERROR.md)
 - [VAULT\_ERROR](variables/VAULT_ERROR.md)
 - [PROJECTS\_ERROR](variables/PROJECTS_ERROR.md)
+- [MAX\_PROJECT\_SEARCH\_MATCHES](variables/MAX_PROJECT_SEARCH_MATCHES.md)
+- [MAX\_PROJECT\_SEARCH\_IDS](variables/MAX_PROJECT_SEARCH_IDS.md)
 - [PROJECT\_READER\_MAX\_BYTES](variables/PROJECT_READER_MAX_BYTES.md)
 - [PROJECT\_READER\_MAX\_FILES](variables/PROJECT_READER_MAX_FILES.md)
 - [PROJECT\_SUMMARY\_TIMEOUT\_MS](variables/PROJECT_SUMMARY_TIMEOUT_MS.md)
