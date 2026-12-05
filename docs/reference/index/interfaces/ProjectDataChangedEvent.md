@@ -1,6 +1,6 @@
 # Interface: ProjectDataChangedEvent
 
-Defined in: [index.ts:7267](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7267)
+Defined in: [index.ts:7336](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7336)
 
 Emitted to the owning plugin only, when a pull, checkout, or merge (or any tool outside Veneer)
 changes or removes one of its `api.projectData` files. Veneer's own writes do not emit it.
@@ -15,7 +15,7 @@ changes or removes one of its `api.projectData` files. Veneer's own writes do no
 
 > `readonly` **type**: `"project-data:changed"`
 
-Defined in: [index.ts:7268](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7268)
+Defined in: [index.ts:7337](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7337)
 
 #### Overrides
 
@@ -27,4 +27,4 @@ Defined in: [index.ts:7268](https://github.com/eristoddle/veneer/blob/11b302e9d3
 
 > `readonly` **key**: `string`
 
-Defined in: [index.ts:7269](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7269)
+Defined in: [index.ts:7338](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7338)

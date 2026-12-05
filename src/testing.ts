@@ -196,6 +196,9 @@ import {
   type SavedReport,
   MAX_REPORT_BYTES,
   REPORTS_ERROR,
+  VOICE_EDITS_ERROR,
+  MAX_VOICE_EDITS_LIST,
+  type VoiceEdit,
   type EditorSelection,
   type EventListener,
   type EventName,
@@ -454,6 +457,8 @@ export interface FakeHost {
   readonly projectData: Map<string, string>
   /** The reports `api.reports` holds for this plugin, by id (Epic 104). */
   readonly reports: Map<string, SavedReport>
+  /** The kept edits `api.voiceEdits` reads, by voice id; put some in to test a voice (Epic 112). */
+  readonly voiceEdits: Map<string, VoiceEdit[]>
   /** Simulates a pull or checkout changing `key` on disk: emits `project-data:changed` to the plugin. */
   projectDataChanged(key: string): Promise<void>
   /**
@@ -1310,6 +1315,28 @@ export function createFakeHost(
   }
   const projectData = new Map<string, string>()
   const reports = new Map<string, SavedReport>()
+  const voiceEdits = new Map<string, VoiceEdit[]>()
+  /** Kept edits need a declared need and a project, as the real ones do. */
+  const voiceEditsReady = (voiceId: unknown, since?: unknown): string => {
+    if (manifest.needs?.includes('voiceEdits') !== true) {
+      throw veneerError(
+        VOICE_EDITS_ERROR.undeclared,
+        'api.voiceEdits needs the manifest to say needs: ["voiceEdits"]',
+        manifest.id
+      )
+    }
+    if (typeof voiceId !== 'string' || voiceId === '' || voiceId.length > 1024) {
+      throw veneerError(VOICE_EDITS_ERROR.invalid, 'That voice id is not valid.', manifest.id)
+    }
+    if (since !== undefined && (typeof since !== 'number' || !Number.isFinite(since))) {
+      throw veneerError(
+        VOICE_EDITS_ERROR.invalid,
+        'since must be a time in milliseconds.',
+        manifest.id
+      )
+    }
+    return voiceId
+  }
   const reportListeners = new Set<(event: ReportsChangedEvent) => void>()
   let reportCount = 0
   /** Saved reports need a declared need and a project, as the real ones do. */
@@ -3255,6 +3282,29 @@ export function createFakeHost(
         return [...projectData.keys()].sort()
       }
     },
+    voiceEdits: {
+      async count(voiceId, since) {
+        const id = voiceEditsReady(voiceId, since)
+        return (voiceEdits.get(id) ?? []).filter((e) => since === undefined || e.at > since).length
+      },
+      async list(voiceId, options) {
+        const id = voiceEditsReady(voiceId, options?.since)
+        const limit = options?.limit
+        if (limit !== undefined && (!Number.isInteger(limit) || limit < 1)) {
+          throw veneerError(
+            VOICE_EDITS_ERROR.invalid,
+            'limit must be a whole number above 0.',
+            manifest.id
+          )
+        }
+        const since = options?.since
+        return (voiceEdits.get(id) ?? [])
+          .filter((e) => since === undefined || e.at > since)
+          .sort((a, b) => b.at - a.at)
+          .slice(0, Math.min(limit ?? MAX_VOICE_EDITS_LIST, MAX_VOICE_EDITS_LIST))
+          .map((e) => ({ ...e }))
+      }
+    },
     reports: {
       async save(docPath, report) {
         reportsReady()
@@ -4105,6 +4155,7 @@ export function createFakeHost(
     secrets,
     projectData,
     reports,
+    voiceEdits,
     notices,
     promptContext: async (request) => {
       if (promptContextHandler === null) return null

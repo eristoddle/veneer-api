@@ -1,6 +1,6 @@
 # Interface: BlockTokenSpan
 
-Defined in: [index.ts:2147](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L2147)
+Defined in: [index.ts:2147](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L2147)
 
 A token over `from`..`to`, offsets into `BlockInfo.text`.
 
@@ -10,7 +10,7 @@ A token over `from`..`to`, offsets into `BlockInfo.text`.
 
 > **from**: `number`
 
-Defined in: [index.ts:2148](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L2148)
+Defined in: [index.ts:2148](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L2148)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:2148](https://github.com/eristoddle/veneer/blob/11b302e9d3
 
 > **to**: `number`
 
-Defined in: [index.ts:2149](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L2149)
+Defined in: [index.ts:2149](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L2149)
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [index.ts:2149](https://github.com/eristoddle/veneer/blob/11b302e9d3
 
 > **token**: `"string"` \| `"number"` \| `"function"` \| `"keyword"` \| `"comment"` \| `"type"` \| `"variable"` \| `"operator"` \| `"punctuation"` \| `"tag"` \| `"attribute"`
 
-Defined in: [index.ts:2150](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L2150)
+Defined in: [index.ts:2150](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L2150)

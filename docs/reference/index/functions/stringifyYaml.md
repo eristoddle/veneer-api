@@ -2,7 +2,7 @@
 
 > **stringifyYaml**(`value`): `string`
 
-Defined in: [index.ts:570](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L570)
+Defined in: [index.ts:570](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L570)
 
 Writes a plain value (objects, arrays, strings, numbers, booleans, null) as YAML text, ending in
 a newline. Pure. A value YAML cannot hold throws `yaml/invalid`. Added in 0.68.0. Plugins that

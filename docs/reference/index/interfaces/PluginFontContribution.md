@@ -1,6 +1,6 @@
 # Interface: PluginFontContribution
 
-Defined in: [index.ts:7897](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7897)
+Defined in: [index.ts:7966](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7966)
 
 A font file a plugin bundles (`contributes.fonts`, Story 28.3).
 
@@ -10,7 +10,7 @@ A font file a plugin bundles (`contributes.fonts`, Story 28.3).
 
 > **family**: `string`
 
-Defined in: [index.ts:7899](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7899)
+Defined in: [index.ts:7968](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7968)
 
 The family name `PageLook.font` takes.
 
@@ -20,7 +20,7 @@ The family name `PageLook.font` takes.
 
 > **file**: `string`
 
-Defined in: [index.ts:7901](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7901)
+Defined in: [index.ts:7970](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7970)
 
 A `.woff2`, `.woff`, `.ttf`, or `.otf` file inside the plugin's folder.
 
@@ -30,7 +30,7 @@ A `.woff2`, `.woff`, `.ttf`, or `.otf` file inside the plugin's folder.
 
 > `optional` **weight?**: `number`
 
-Defined in: [index.ts:7902](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7902)
+Defined in: [index.ts:7971](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7971)
 
 ***
 
@@ -38,4 +38,4 @@ Defined in: [index.ts:7902](https://github.com/eristoddle/veneer/blob/11b302e9d3
 
 > `optional` **style?**: `"normal"` \| `"italic"`
 
-Defined in: [index.ts:7903](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7903)
+Defined in: [index.ts:7972](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7972)

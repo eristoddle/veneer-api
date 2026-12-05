@@ -1,6 +1,6 @@
 # Interface: ProjectDue
 
-Defined in: [index.ts:9193](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L9193)
+Defined in: [index.ts:9262](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L9262)
 
 One dated item in a summary: an assignment that is due.
 
@@ -10,7 +10,7 @@ One dated item in a summary: an assignment that is due.
 
 > **title**: `string`
 
-Defined in: [index.ts:9194](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L9194)
+Defined in: [index.ts:9263](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L9263)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:9194](https://github.com/eristoddle/veneer/blob/11b302e9d3
 
 > **due**: `string`
 
-Defined in: [index.ts:9196](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L9196)
+Defined in: [index.ts:9265](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L9265)
 
 `YYYY-MM-DD`.
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:9196](https://github.com/eristoddle/veneer/blob/11b302e9d3
 
 > `optional` **group?**: `string`
 
-Defined in: [index.ts:9198](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L9198)
+Defined in: [index.ts:9267](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L9267)
 
 A sub-group such as an end client.
 
@@ -38,6 +38,6 @@ A sub-group such as an end client.
 
 > **open**: `string`
 
-Defined in: [index.ts:9200](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L9200)
+Defined in: [index.ts:9269](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L9269)
 
 A path in that project to open.

@@ -2,6 +2,6 @@
 
 > `const` **PROJECT\_SUMMARY\_TIMEOUT\_MS**: `10000` = `10_000`
 
-Defined in: [index.ts:9057](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L9057)
+Defined in: [index.ts:9126](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L9126)
 
 How long one project's summary may run before the kernel gives up on it, in milliseconds.

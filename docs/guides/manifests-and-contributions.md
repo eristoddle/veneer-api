@@ -7,7 +7,7 @@
   "id": "word-goals",
   "name": "Word Goals",
   "version": "1.0.0",
-  "apiVersion": "^0.96.0",
+  "apiVersion": "^0.97.0",
   "main": "index.js",
   "contributes": {
     "commands": [{ "id": "word-goals:show", "title": "Show Word Goals" }],
@@ -40,7 +40,7 @@
 | `main` | The bundled ES module, relative to the folder. |
 | `contributes` | Everything you offer; see below. |
 | `activationEvents` | Events that wake you before first use, e.g. `["vault:saved"]`. |
-| `needs` | Capabilities you say you use (shown to the writer as your word, not verified). |
+| `needs` | Capabilities you say you use (shown to the writer as your word, not verified). `"reports"` is required for `api.reports` and `"voiceEdits"` (API 0.97.0) for `api.voiceEdits`, which reads the edits the writer kept to AI text in one voice. |
 | `ai` | `"none"`, `"optional"`, or `"required"`: how much you depend on an AI model; see [AI features](#ai-features-the-writers-switch). |
 | `requiredProjectType` | A project type ID the open project must have, or a list of up to 8 IDs of which any one will do (a list is new in 0.70.0); see [project types](project-types.md). |
 | `featuresMarked` | `true` on a plugin with `requiredProjectType`: its commands and tools that name no `projectType` show in every project, and marked ones only in theirs (new in 0.96.0); see [project types](project-types.md). |

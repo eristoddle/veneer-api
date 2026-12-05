@@ -50,7 +50,7 @@
  * document), and `setSelection`, or `workspace.open` with `select` (origin `find`), fires
  * `editor.onSelectionChanged` listeners while a document is open.
  */
-import { API_VERSION, PROJECTS_ERROR, PROJECT_READER_MAX_BYTES, MAX_PROJECT_SEARCH_IDS, MAX_PROJECT_SEARCH_MATCHES, PROJECT_READER_MAX_FILES, cleanProjectSummary, PROMPT_CONTEXT_TIMEOUT_MS, MAX_REWRITE_MARK_NOTE, CONTEXT_PROVIDER_TIMEOUT_MS, CHAT_ERROR, formatDatePattern, EDITOR_ERROR, HISTORY_ERROR, MAX_PROJECT_DATA_KEY_BYTES, MAX_PROJECT_DATA_PLUGIN_BYTES, PROJECT_DATA_ERROR, MAX_ATTACHMENT_BYTES, MAX_HISTORY_LOG, MAX_NET_ACCESS_URLS, MAX_NET_BYTES, MAX_PDF_BYTES, MAX_TABLE_CHARS, RENDER_ERROR, WEB_ERROR, MAX_NOTICE_ACTION_LABEL, MAX_NOTICE_MESSAGE, NOTICE_LIMIT_PER_MINUTE, PLUGIN_ERROR, STORAGE_ERROR, VAULT_ERROR, WORKSPACE_ERROR, checkKeyEdit, checkCompletionList, checkMarks, checkTextStyles, checkLineNotes, cleanStatus, MAX_QUERY_KEYS, MAX_QUERY_RESULTS, MAX_QUERY_TEXT, MAX_SEARCH_MATCHES, MAX_SEARCH_QUERY, splitFrontmatter, joinDocuments, markdownToDocx, changedSpan, findInText, MAX_MODEL_TOOL_RESULT, MAX_SOURCE_HITS, SOURCES_ERROR, cleanPaletteItems, checkTextChanges, cleanSurfaceView, cleanSurfaceHeader, cleanWidgetRows, WIDGET_ERROR, isRelativeSource, isRemoteSource, isToolResult, isVeneerError, veneerError, cleanFieldSuggestions, parseYaml, stringifyYaml, renderMarkdownHtml, CLIPBOARD_ERROR, MAX_CLIPBOARD_BYTES, MAX_REPORT_BYTES, REPORTS_ERROR } from './index.js';
+import { API_VERSION, PROJECTS_ERROR, PROJECT_READER_MAX_BYTES, MAX_PROJECT_SEARCH_IDS, MAX_PROJECT_SEARCH_MATCHES, PROJECT_READER_MAX_FILES, cleanProjectSummary, PROMPT_CONTEXT_TIMEOUT_MS, MAX_REWRITE_MARK_NOTE, CONTEXT_PROVIDER_TIMEOUT_MS, CHAT_ERROR, formatDatePattern, EDITOR_ERROR, HISTORY_ERROR, MAX_PROJECT_DATA_KEY_BYTES, MAX_PROJECT_DATA_PLUGIN_BYTES, PROJECT_DATA_ERROR, MAX_ATTACHMENT_BYTES, MAX_HISTORY_LOG, MAX_NET_ACCESS_URLS, MAX_NET_BYTES, MAX_PDF_BYTES, MAX_TABLE_CHARS, RENDER_ERROR, WEB_ERROR, MAX_NOTICE_ACTION_LABEL, MAX_NOTICE_MESSAGE, NOTICE_LIMIT_PER_MINUTE, PLUGIN_ERROR, STORAGE_ERROR, VAULT_ERROR, WORKSPACE_ERROR, checkKeyEdit, checkCompletionList, checkMarks, checkTextStyles, checkLineNotes, cleanStatus, MAX_QUERY_KEYS, MAX_QUERY_RESULTS, MAX_QUERY_TEXT, MAX_SEARCH_MATCHES, MAX_SEARCH_QUERY, splitFrontmatter, joinDocuments, markdownToDocx, changedSpan, findInText, MAX_MODEL_TOOL_RESULT, MAX_SOURCE_HITS, SOURCES_ERROR, cleanPaletteItems, checkTextChanges, cleanSurfaceView, cleanSurfaceHeader, cleanWidgetRows, WIDGET_ERROR, isRelativeSource, isRemoteSource, isToolResult, isVeneerError, veneerError, cleanFieldSuggestions, parseYaml, stringifyYaml, renderMarkdownHtml, CLIPBOARD_ERROR, MAX_CLIPBOARD_BYTES, MAX_REPORT_BYTES, REPORTS_ERROR, VOICE_EDITS_ERROR, MAX_VOICE_EDITS_LIST } from './index.js';
 /** A project-data key as the real `api.projectData` checks it. */
 function projectDataKey(key) {
     if (typeof key !== 'string' || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(key) || key.includes('..')) {
@@ -523,6 +523,20 @@ export function createFakeHost(manifest, entry, options = {}) {
     };
     const projectData = new Map();
     const reports = new Map();
+    const voiceEdits = new Map();
+    /** Kept edits need a declared need and a project, as the real ones do. */
+    const voiceEditsReady = (voiceId, since) => {
+        if (manifest.needs?.includes('voiceEdits') !== true) {
+            throw veneerError(VOICE_EDITS_ERROR.undeclared, 'api.voiceEdits needs the manifest to say needs: ["voiceEdits"]', manifest.id);
+        }
+        if (typeof voiceId !== 'string' || voiceId === '' || voiceId.length > 1024) {
+            throw veneerError(VOICE_EDITS_ERROR.invalid, 'That voice id is not valid.', manifest.id);
+        }
+        if (since !== undefined && (typeof since !== 'number' || !Number.isFinite(since))) {
+            throw veneerError(VOICE_EDITS_ERROR.invalid, 'since must be a time in milliseconds.', manifest.id);
+        }
+        return voiceId;
+    };
     const reportListeners = new Set();
     let reportCount = 0;
     /** Saved reports need a declared need and a project, as the real ones do. */
@@ -2321,6 +2335,25 @@ export function createFakeHost(manifest, entry, options = {}) {
                 return [...projectData.keys()].sort();
             }
         },
+        voiceEdits: {
+            async count(voiceId, since) {
+                const id = voiceEditsReady(voiceId, since);
+                return (voiceEdits.get(id) ?? []).filter((e) => since === undefined || e.at > since).length;
+            },
+            async list(voiceId, options) {
+                const id = voiceEditsReady(voiceId, options?.since);
+                const limit = options?.limit;
+                if (limit !== undefined && (!Number.isInteger(limit) || limit < 1)) {
+                    throw veneerError(VOICE_EDITS_ERROR.invalid, 'limit must be a whole number above 0.', manifest.id);
+                }
+                const since = options?.since;
+                return (voiceEdits.get(id) ?? [])
+                    .filter((e) => since === undefined || e.at > since)
+                    .sort((a, b) => b.at - a.at)
+                    .slice(0, Math.min(limit ?? MAX_VOICE_EDITS_LIST, MAX_VOICE_EDITS_LIST))
+                    .map((e) => ({ ...e }));
+            }
+        },
         reports: {
             async save(docPath, report) {
                 reportsReady();
@@ -3077,6 +3110,7 @@ export function createFakeHost(manifest, entry, options = {}) {
         secrets,
         projectData,
         reports,
+        voiceEdits,
         notices,
         promptContext: async (request) => {
             if (promptContextHandler === null)

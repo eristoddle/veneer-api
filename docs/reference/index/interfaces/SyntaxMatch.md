@@ -1,6 +1,6 @@
 # Interface: SyntaxMatch
 
-Defined in: [index.ts:2255](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L2255)
+Defined in: [index.ts:2255](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L2255)
 
 What a syntax handler is given: the matched text and its capture groups (`''` for an unmatched group).
 
@@ -10,7 +10,7 @@ What a syntax handler is given: the matched text and its capture groups (`''` fo
 
 > **text**: `string`
 
-Defined in: [index.ts:2257](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L2257)
+Defined in: [index.ts:2257](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L2257)
 
 The whole match, as written.
 
@@ -20,7 +20,7 @@ The whole match, as written.
 
 > **groups**: `string`[]
 
-Defined in: [index.ts:2259](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L2259)
+Defined in: [index.ts:2259](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L2259)
 
 The capture groups, in order.
 
@@ -30,6 +30,6 @@ The capture groups, in order.
 
 > **theme**: `"light"` \| `"dark"`
 
-Defined in: [index.ts:2261](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L2261)
+Defined in: [index.ts:2261](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L2261)
 
 Which Veneer theme is showing.

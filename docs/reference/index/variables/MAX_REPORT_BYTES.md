@@ -2,6 +2,6 @@
 
 > `const` **MAX\_REPORT\_BYTES**: `2000000` = `2_000_000`
 
-Defined in: [index.ts:7341](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7341)
+Defined in: [index.ts:7410](https://github.com/eristoddle/veneer/blob/fae606336595ace8ba206799b110d6d6a08e89d7/packages/api/src/index.ts#L7410)
 
 The most serialized bytes one saved report holds.
