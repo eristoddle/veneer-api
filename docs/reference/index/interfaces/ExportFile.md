@@ -1,6 +1,6 @@
 # Interface: ExportFile
 
-Defined in: [index.ts:7894](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L7894)
+Defined in: [index.ts:7917](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L7917)
 
 A file for the writer to save with `api.export.saveAs` (Story 9.8).
 
@@ -10,7 +10,7 @@ A file for the writer to save with `api.export.saveAs` (Story 9.8).
 
 > **suggestedName**: `string`
 
-Defined in: [index.ts:7896](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L7896)
+Defined in: [index.ts:7919](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L7919)
 
 The name offered in the dialog, e.g. `My Book.epub`.
 
@@ -20,7 +20,7 @@ The name offered in the dialog, e.g. `My Book.epub`.
 
 > **data**: `Uint8Array`
 
-Defined in: [index.ts:7898](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L7898)
+Defined in: [index.ts:7921](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L7921)
 
 The file's bytes, up to `MAX_NET_BYTES`.
 
@@ -30,7 +30,7 @@ The file's bytes, up to `MAX_NET_BYTES`.
 
 > `optional` **filters?**: `object`[]
 
-Defined in: [index.ts:7900](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L7900)
+Defined in: [index.ts:7923](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L7923)
 
 File types the dialog offers, e.g. `[{ name: 'EPUB', extensions: ['epub'] }]`.
 

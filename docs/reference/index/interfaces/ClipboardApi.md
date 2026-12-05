@@ -1,6 +1,6 @@
 # Interface: ClipboardApi
 
-Defined in: [index.ts:8106](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8106)
+Defined in: [index.ts:8129](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8129)
 
 The system clipboard (Story 11.2, AD-6). Main reads and writes it; a plugin never touches the
 clipboard itself.
@@ -11,7 +11,7 @@ clipboard itself.
 
 > **readText**(): `Promise`\<`string`\>
 
-Defined in: [index.ts:8116](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8116)
+Defined in: [index.ts:8139](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8139)
 
 The clipboard's plain text, or an empty string when it holds none.
 
@@ -32,7 +32,7 @@ if (/^https?:///.test(text.trim())) console.log('The clipboard holds a link')
 
 > **write**(`content`): `Promise`\<`void`\>
 
-Defined in: [index.ts:8126](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8126)
+Defined in: [index.ts:8149](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8149)
 
 Replaces the clipboard with plain text, or with HTML that has the plain text as its fallback.
 Rejects `clipboard/invalid` for a non-string or an oversized value.
@@ -59,7 +59,7 @@ await api.clipboard.write({ text: 'Chapter one', html: '<h1>Chapter one</h1>' })
 
 > **writeImage**(`path`): `Promise`\<`void`\>
 
-Defined in: [index.ts:8136](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8136)
+Defined in: [index.ts:8159](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8159)
 
 Replaces the clipboard with an image from the open project, by API path (`images/cover.png`).
 Rejects `clipboard/bad-image` for anything that is not an image inside the project.
@@ -86,7 +86,7 @@ await api.clipboard.writeImage('images/cover.png')
 
 > **writePath**(`path`, `form`): `Promise`\<`void`\>
 
-Defined in: [index.ts:8149](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8149)
+Defined in: [index.ts:8172](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8172)
 
 Replaces the clipboard with the path of a file or folder in the open project, by API path
 (`chapters/one.md`). `'full'` is the whole path on disk; `'project'` is the API path itself,

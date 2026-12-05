@@ -1,6 +1,6 @@
 # Interface: ProjectSummaryContribution
 
-Defined in: [index.ts:9210](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L9210)
+Defined in: [index.ts:9233](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L9233)
 
 One summary a plugin offers: which project types it summarizes. The handler is attached with
 `api.projects.registerSummary`. Added in 0.91.0.
@@ -18,7 +18,7 @@ const summary: ProjectSummaryContribution = { id: 'my-plugin:summary', projectTy
 
 > **id**: `string`
 
-Defined in: [index.ts:9212](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L9212)
+Defined in: [index.ts:9235](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L9235)
 
 `<pluginId>:<name>`.
 
@@ -28,6 +28,6 @@ Defined in: [index.ts:9212](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > **projectType**: `string` \| `string`[]
 
-Defined in: [index.ts:9214](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L9214)
+Defined in: [index.ts:9237](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L9237)
 
 The project type id (or several) this summary is for; a project whose type extends it is included.

@@ -2,7 +2,7 @@
 
 > **NetAccess** = [`NetPermission`](NetPermission.md) \| `"unresolved"` \| `"offline"`
 
-Defined in: [index.ts:7168](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L7168)
+Defined in: [index.ts:7191](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L7191)
 
 What `api.net.requestAccess` answers for one address: a `NetPermission`, or `unresolved` (the
 address's name leads nowhere) or `offline` (this computer has no connection, so nothing could

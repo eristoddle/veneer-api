@@ -1,6 +1,6 @@
 # Interface: VaultQueryEntry
 
-Defined in: [index.ts:340](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L340)
+Defined in: [index.ts:340](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L340)
 
 One document the index answered with.
 
@@ -10,7 +10,7 @@ One document the index answered with.
 
 > **path**: `string`
 
-Defined in: [index.ts:342](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L342)
+Defined in: [index.ts:342](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L342)
 
 The document's API path.
 
@@ -20,7 +20,7 @@ The document's API path.
 
 > **frontmatter**: `Record`\<`string`, `unknown`\>
 
-Defined in: [index.ts:344](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L344)
+Defined in: [index.ts:344](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L344)
 
 Its YAML frontmatter as an object; empty without one.
 
@@ -30,7 +30,7 @@ Its YAML frontmatter as an object; empty without one.
 
 > **tags**: `string`[]
 
-Defined in: [index.ts:346](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L346)
+Defined in: [index.ts:346](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L346)
 
 Its tags, without the `#`.
 
@@ -40,7 +40,7 @@ Its tags, without the `#`.
 
 > **links**: `string`[]
 
-Defined in: [index.ts:348](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L348)
+Defined in: [index.ts:348](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L348)
 
 The API paths its relative links and images point to, each once.
 
@@ -50,6 +50,6 @@ The API paths its relative links and images point to, each once.
 
 > `optional` **modified?**: `number`
 
-Defined in: [index.ts:350](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L350)
+Defined in: [index.ts:350](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L350)
 
 When the file was last modified, in milliseconds since the epoch; absent when unknown.

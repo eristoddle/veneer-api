@@ -1,6 +1,6 @@
 # Interface: ViewItem
 
-Defined in: [index.ts:2575](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2575)
+Defined in: [index.ts:2575](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2575)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [index.ts:2575](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > **id**: `string`
 
-Defined in: [index.ts:2576](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2576)
+Defined in: [index.ts:2576](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2576)
 
 ***
 
@@ -16,7 +16,7 @@ Defined in: [index.ts:2576](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > **label**: `string`
 
-Defined in: [index.ts:2577](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2577)
+Defined in: [index.ts:2577](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2577)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [index.ts:2577](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > `optional` **children?**: `ViewItem`[]
 
-Defined in: [index.ts:2579](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2579)
+Defined in: [index.ts:2579](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2579)
 
 A tree row's children; the kernel indents them and collapses them with Left/Right.
 
@@ -34,7 +34,7 @@ A tree row's children; the kernel indents them and collapses them with Left/Righ
 
 > `optional` **hideActions?**: `string`[]
 
-Defined in: [index.ts:2586](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2586)
+Defined in: [index.ts:2586](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2586)
 
 The IDs of the surface's row actions (its own or contributed ones) not offered on this row
 right now, e.g. "Sort by Name" on a folder with no manual order. The manifest still declares
@@ -47,7 +47,7 @@ hidden action can't be started from its key either.
 
 > `optional` **group?**: `boolean`
 
-Defined in: [index.ts:2591](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2591)
+Defined in: [index.ts:2591](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2591)
 
 A group row, like a folder: Enter or a click expands or collapses it instead of opening it,
 and the panel stays open. `onOpen` never receives a group row's ID.
@@ -58,7 +58,7 @@ and the panel stays open. `onOpen` never receives a group row's ID.
 
 > `optional` **expanded?**: `boolean`
 
-Defined in: [index.ts:2596](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2596)
+Defined in: [index.ts:2596](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2596)
 
 Whether a tree row with children starts expanded (default true). Read only the first time
 the kernel sees the row's ID; after that, the writer's own toggles win.
@@ -69,7 +69,7 @@ the kernel sees the row's ID; after that, the writer's own toggles win.
 
 > `optional` **kind?**: [`RowKind`](../type-aliases/RowKind.md)
 
-Defined in: [index.ts:2598](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2598)
+Defined in: [index.ts:2598](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2598)
 
 What the row stands for; the surface's row actions for that kind apply to it.
 
@@ -79,7 +79,7 @@ What the row stands for; the surface's row actions for that kind apply to it.
 
 > `optional` **opens?**: `boolean`
 
-Defined in: [index.ts:2603](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2603)
+Defined in: [index.ts:2603](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2603)
 
 False when Enter or a click only selects the row: the panel stays and `onOpen` never gets
 it (an image in Files). Default true.
@@ -90,7 +90,7 @@ it (an image in Files). Default true.
 
 > `optional` **keepsPanel?**: `boolean`
 
-Defined in: [index.ts:2609](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2609)
+Defined in: [index.ts:2609](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2609)
 
 True keeps the panel open when the row is opened (Story 29.3): `onOpen` still gets it, and
 the plugin shows what it likes, e.g. a folder that turns the panel into its own cards.
@@ -102,7 +102,7 @@ Default false: a floating panel closes after the row opens.
 
 > `optional` **detail?**: `string`
 
-Defined in: [index.ts:2614](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2614)
+Defined in: [index.ts:2614](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2614)
 
 A second line in quieter, smaller text under the label (a search hit's snippet, Story
 2.10). A row with an empty `label` shows only its detail.
@@ -113,7 +113,7 @@ A second line in quieter, smaller text under the label (a search hit's snippet, 
 
 > `optional` **button?**: `boolean`
 
-Defined in: [index.ts:2621](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2621)
+Defined in: [index.ts:2621](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2621)
 
 True draws the row as a small button with its label, on its own line, with `detail` as a
 caption under it, for an action that sits in a list ("Check for AI writing"). Pressing it
@@ -126,7 +126,7 @@ Down reach it and Enter presses it. Cards ignore it. Added in 0.70.0.
 
 > `optional` **role?**: [`ViewItemRole`](../type-aliases/ViewItemRole.md)
 
-Defined in: [index.ts:2629](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2629)
+Defined in: [index.ts:2629](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2629)
 
 What kind of thing the row is, so a panel doesn't read as one wall of text. `'heading'`: a
 section title (semibold, a step larger, space above), not clickable unless `opens` is set.
@@ -140,7 +140,7 @@ aside). Without `role` the row draws as before. Unknown values are ignored. Adde
 
 > `optional` **section?**: `string`
 
-Defined in: [index.ts:2635](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2635)
+Defined in: [index.ts:2635](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2635)
 
 Consecutive rows sharing the same `section` value draw on one soft tinted block, so a group
 reads as one thing; a `heading` row in it titles it. Rows with no `section` draw as before.
@@ -152,7 +152,7 @@ Added in 0.81.0.
 
 > `optional` **inline?**: `boolean`
 
-Defined in: [index.ts:2641](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2641)
+Defined in: [index.ts:2641](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2641)
 
 With `button`: consecutive inline buttons share one wrapping line (a button row) instead of
 one line each, and `detail` becomes the button's tooltip rather than a caption. Left and
@@ -164,7 +164,7 @@ Right move between them. Added in 0.81.0.
 
 > `optional` **primary?**: `boolean`
 
-Defined in: [index.ts:2643](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2643)
+Defined in: [index.ts:2643](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2643)
 
 With `button` and `inline`: draws the button with the accent fill; the others stay quiet. Added in 0.81.0.
 
@@ -174,7 +174,7 @@ With `button` and `inline`: draws the button with the accent fill; the others st
 
 > `optional` **meter?**: `number`
 
-Defined in: [index.ts:2649](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2649)
+Defined in: [index.ts:2649](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2649)
 
 A number from 0 to 1 (others are clamped): the kernel draws a thin fill bar under the row's text,
 so a plugin shows a score or a share without drawing bars from block characters. It never
@@ -186,7 +186,7 @@ animates. Cards ignore it. Added in 0.70.0.
 
 > `optional` **marks?**: \[`number`, `number`\][]
 
-Defined in: [index.ts:2651](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2651)
+Defined in: [index.ts:2651](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2651)
 
 Spans of `detail` (`[from, to]` offsets) drawn on the accent tint, e.g. matched words.
 
@@ -196,7 +196,7 @@ Spans of `detail` (`[from, to]` offsets) drawn on the accent tint, e.g. matched 
 
 > `optional` **depth?**: `number`
 
-Defined in: [index.ts:2657](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2657)
+Defined in: [index.ts:2657](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2657)
 
 A list row's indent level (Story 2.11): an integer 0 to `MAX_LIST_DEPTH`, each level
 indenting the row 10px, like an Outline heading under H1. Others are clamped; a tree
@@ -208,7 +208,7 @@ ignores it (its rows indent by nesting). Default 0.
 
 > `optional` **image?**: `string`
 
-Defined in: [index.ts:2663](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2663)
+Defined in: [index.ts:2663](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2663)
 
 A picture for a card (Story 9.23, `ItemsView.layout: 'cards'`): a path to an image inside
 the project, such as `images/mara.png`. Remote URLs, `data:` URLs, files outside the
@@ -220,7 +220,7 @@ project, and missing files draw no picture. Rows ignore it.
 
 > `optional` **synopsis?**: `string`
 
-Defined in: [index.ts:2668](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2668)
+Defined in: [index.ts:2668](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2668)
 
 A card's synopsis (Story 29.1): a few sentences drawn under the title, clamped to four
 lines. Rows ignore it.
@@ -231,7 +231,7 @@ lines. Rows ignore it.
 
 > `optional` **cardLabel?**: [`CardLabel`](CardLabel.md)
 
-Defined in: [index.ts:2674](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2674)
+Defined in: [index.ts:2674](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2674)
 
 A card's label, such as a status: a color bar on the card's leading edge and the text first
 in the tag row. `color` is a number 1 to 6 (the `--vn-label-*` tokens); without one the
@@ -243,7 +243,7 @@ host picks a color from the text, the same each time. Rows ignore it.
 
 > `optional` **tags?**: `string`[]
 
-Defined in: [index.ts:2676](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2676)
+Defined in: [index.ts:2676](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2676)
 
 A card's tags, small chips under the synopsis. The first three show. Rows ignore them.
 
@@ -253,7 +253,7 @@ A card's tags, small chips under the synopsis. The first three show. Rows ignore
 
 > `optional` **secondOpinion?**: [`SecondOpinionOffer`](SecondOpinionOffer.md)
 
-Defined in: [index.ts:2684](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2684)
+Defined in: [index.ts:2684](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2684)
 
 Offers a Second opinion on this row's work (a saved report, say). The kernel draws the row as
 its own "Second opinion" button, keeps the panel open, and never passes the press to
@@ -267,7 +267,7 @@ work is ignored. Lists only; cards ignore it. Added in 0.98.0.
 
 > `optional` **editable?**: `object`
 
-Defined in: [index.ts:2690](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2690)
+Defined in: [index.ts:2690](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2690)
 
 What the writer may edit on the card. `synopsis: true` lets a double-click on the synopsis
 (or Enter on a focused card) open a text field; the new text reaches

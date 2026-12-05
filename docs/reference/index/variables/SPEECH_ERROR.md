@@ -2,7 +2,7 @@
 
 > `const` **SPEECH\_ERROR**: `object`
 
-Defined in: [index.ts:6322](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6322)
+Defined in: [index.ts:6324](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6324)
 
 Error codes `api.speech` rejects with (Epic 50). Added in 0.67.0.
 

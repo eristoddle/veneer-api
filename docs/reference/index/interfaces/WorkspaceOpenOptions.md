@@ -1,6 +1,6 @@
 # Interface: WorkspaceOpenOptions
 
-Defined in: [index.ts:266](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L266)
+Defined in: [index.ts:266](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L266)
 
 How `api.workspace.open` opens a document (Story 2.10).
 
@@ -10,7 +10,7 @@ How `api.workspace.open` opens a document (Story 2.10).
 
 > `optional` **select?**: [`TextRange`](TextRange.md)
 
-Defined in: [index.ts:268](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L268)
+Defined in: [index.ts:268](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L268)
 
 Select this range once the document shows (origin `find`), scrolled into view.
 
@@ -20,7 +20,7 @@ Select this range once the document shows (origin `find`), scrolled into view.
 
 > `optional` **newWindow?**: `boolean`
 
-Defined in: [index.ts:274](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L274)
+Defined in: [index.ts:274](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L274)
 
 Open the document in a window of its own (the same as opening it from Finder into a new
 window); when a window already shows it, that window comes forward instead. `select` is

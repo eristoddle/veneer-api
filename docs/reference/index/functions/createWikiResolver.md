@@ -2,7 +2,7 @@
 
 > **createWikiResolver**(`paths`): [`WikiResolver`](../type-aliases/WikiResolver.md)
 
-Defined in: [index.ts:474](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L474)
+Defined in: [index.ts:474](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L474)
 
 A wikilink resolver over `paths` (the project's file paths, as `api.vault.list` gives them),
 with Obsidian's rule simplified: a target with a `/` is a project-relative path (`.md` added

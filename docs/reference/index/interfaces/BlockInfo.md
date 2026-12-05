@@ -1,6 +1,6 @@
 # Interface: BlockInfo
 
-Defined in: [index.ts:2120](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2120)
+Defined in: [index.ts:2120](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2120)
 
 The fenced block a renderer is asked to draw. The text is never changed by a renderer.
 
@@ -10,7 +10,7 @@ The fenced block a renderer is asked to draw. The text is never changed by a ren
 
 > **language**: `string`
 
-Defined in: [index.ts:2122](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2122)
+Defined in: [index.ts:2122](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2122)
 
 The info string's first word, lowercased; empty for a bare fence.
 
@@ -20,7 +20,7 @@ The info string's first word, lowercased; empty for a bare fence.
 
 > **text**: `string`
 
-Defined in: [index.ts:2124](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2124)
+Defined in: [index.ts:2124](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2124)
 
 The code between the fences, `\n` line endings, no trailing newline.
 
@@ -30,6 +30,6 @@ The code between the fences, `\n` line endings, no trailing newline.
 
 > **theme**: `"light"` \| `"dark"`
 
-Defined in: [index.ts:2126](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2126)
+Defined in: [index.ts:2126](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2126)
 
 Which Veneer theme is showing, so a diagram can pick its colors.

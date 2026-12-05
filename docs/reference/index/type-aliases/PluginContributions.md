@@ -2,7 +2,7 @@
 
 > **PluginContributions** = `object` & `Record`\<`string`, `unknown`\>
 
-Defined in: [index.ts:3839](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L3839)
+Defined in: [index.ts:3839](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L3839)
 
 ## Type Declaration
 
@@ -158,6 +158,12 @@ Marks the plugin puts on the selection box's rewrite options, such as typical AI
 > `optional` **contextProviders?**: [`ContextProviderContribution`](../interfaces/ContextProviderContribution.md)[]
 
 A block of text the plugin adds to selection-box and chat calls, and the files it may read (0.84.0).
+
+### tips?
+
+> `optional` **tips?**: [`TipContribution`](../interfaces/TipContribution.md)[]
+
+One-line tips about small things a new writer would miss, for Show Me, Help, and the palette (0.99.0).
 
 ### secrets?
 

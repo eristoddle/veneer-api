@@ -1,6 +1,6 @@
 # Interface: SourceFolder
 
-Defined in: [index.ts:6918](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6918)
+Defined in: [index.ts:6941](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6941)
 
 A folder the writer granted a plugin. The plugin never sees its real path.
 
@@ -10,7 +10,7 @@ A folder the writer granted a plugin. The plugin never sees its real path.
 
 > **id**: `string`
 
-Defined in: [index.ts:6920](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6920)
+Defined in: [index.ts:6943](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6943)
 
 Opaque; pass it to the other `api.sources` calls.
 
@@ -20,7 +20,7 @@ Opaque; pass it to the other `api.sources` calls.
 
 > **name**: `string`
 
-Defined in: [index.ts:6922](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6922)
+Defined in: [index.ts:6945](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6945)
 
 The folder's own name, e.g. `Notes vault`.
 
@@ -30,7 +30,7 @@ The folder's own name, e.g. `Notes vault`.
 
 > **markers**: `string`[]
 
-Defined in: [index.ts:6927](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6927)
+Defined in: [index.ts:6950](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6950)
 
 The hidden folders directly inside it, such as `.obsidian` or `.git` (at most 10, sorted).
 A plugin can tell an Obsidian vault by `.obsidian` without being able to list hidden folders.

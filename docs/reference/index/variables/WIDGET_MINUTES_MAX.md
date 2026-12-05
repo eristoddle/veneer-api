@@ -2,6 +2,6 @@
 
 > `const` **WIDGET\_MINUTES\_MAX**: `1440` = `1440`
 
-Defined in: [index.ts:8486](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8486)
+Defined in: [index.ts:8509](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8509)
 
 The most minutes between a widget's timed refreshes (one day).

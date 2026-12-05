@@ -1,6 +1,6 @@
 # Interface: ContributedRowAction
 
-Defined in: [index.ts:2538](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2538)
+Defined in: [index.ts:2538](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2538)
 
 A row action a plugin adds to a surface another plugin owns (Story 17.1, AD-5), declared in
 `contributes.rowActions` with the `surface` it targets (for the Files panel, `files:tree`). It
@@ -20,7 +20,7 @@ removes it.
 
 > **id**: `string`
 
-Defined in: [index.ts:2508](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2508)
+Defined in: [index.ts:2508](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2508)
 
 #### Inherited from
 
@@ -32,7 +32,7 @@ Defined in: [index.ts:2508](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > **title**: `string`
 
-Defined in: [index.ts:2509](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2509)
+Defined in: [index.ts:2509](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2509)
 
 #### Inherited from
 
@@ -44,7 +44,7 @@ Defined in: [index.ts:2509](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > **input**: [`RowActionInput`](../type-aliases/RowActionInput.md)
 
-Defined in: [index.ts:2510](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2510)
+Defined in: [index.ts:2510](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2510)
 
 #### Inherited from
 
@@ -56,7 +56,7 @@ Defined in: [index.ts:2510](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > **appliesTo**: [`RowActionTarget`](../type-aliases/RowActionTarget.md)[]
 
-Defined in: [index.ts:2511](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2511)
+Defined in: [index.ts:2511](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2511)
 
 #### Inherited from
 
@@ -68,7 +68,7 @@ Defined in: [index.ts:2511](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > `optional` **key?**: `string`
 
-Defined in: [index.ts:2512](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2512)
+Defined in: [index.ts:2512](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2512)
 
 #### Inherited from
 
@@ -80,7 +80,7 @@ Defined in: [index.ts:2512](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > `optional` **prompt?**: `string`
 
-Defined in: [index.ts:2513](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2513)
+Defined in: [index.ts:2513](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2513)
 
 #### Inherited from
 
@@ -92,7 +92,7 @@ Defined in: [index.ts:2513](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > `optional` **verb?**: `string`
 
-Defined in: [index.ts:2514](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2514)
+Defined in: [index.ts:2514](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2514)
 
 #### Inherited from
 
@@ -104,7 +104,7 @@ Defined in: [index.ts:2514](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > `optional` **button?**: `object`
 
-Defined in: [index.ts:2521](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2521)
+Defined in: [index.ts:2521](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2521)
 
 Also draw this action as a small icon button at the right end of each row it applies to
 (Story 87.1). It shows while the pointer is over the row or the row is highlighted, never
@@ -125,7 +125,7 @@ row (a second declared one stays in the menu). `icon` is a Lucide name in kebab 
 
 > `optional` **contributedBy?**: `string`
 
-Defined in: [index.ts:2526](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2526)
+Defined in: [index.ts:2526](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2526)
 
 Set by the kernel, never in a manifest: the ID of the plugin that contributed this action to
 a surface it does not own (`contributes.rowActions`). Absent on the owner's own actions.
@@ -140,4 +140,4 @@ a surface it does not own (`contributes.rowActions`). Absent on the owner's own 
 
 > **surface**: `string`
 
-Defined in: [index.ts:2539](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L2539)
+Defined in: [index.ts:2539](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2539)

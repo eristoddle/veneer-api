@@ -1,6 +1,6 @@
 # Interface: ContextProviderContribution
 
-Defined in: [index.ts:6684](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6684)
+Defined in: [index.ts:6686](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6686)
 
 `contributes.contextProviders` (Story 77.1, AD-5): the plugin adds a block of text to the
 selection box's and the chat's model calls, such as a writing voice. `title` (1 to 24
@@ -17,7 +17,7 @@ per plugin.
 
 > **id**: `string`
 
-Defined in: [index.ts:6685](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6685)
+Defined in: [index.ts:6687](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6687)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [index.ts:6685](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > **title**: `string`
 
-Defined in: [index.ts:6686](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6686)
+Defined in: [index.ts:6688](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6688)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: [index.ts:6686](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > **description**: `string`
 
-Defined in: [index.ts:6687](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6687)
+Defined in: [index.ts:6689](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6689)
 
 ***
 
@@ -41,4 +41,4 @@ Defined in: [index.ts:6687](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > `optional` **files?**: `string`[]
 
-Defined in: [index.ts:6688](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L6688)
+Defined in: [index.ts:6690](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6690)

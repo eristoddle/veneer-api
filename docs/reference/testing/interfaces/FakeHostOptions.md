@@ -1,6 +1,6 @@
 # Interface: FakeHostOptions
 
-Defined in: [testing.ts:253](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L253)
+Defined in: [testing.ts:253](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L253)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [testing.ts:253](https://github.com/eristoddle/veneer/blob/75479d1b3
 
 > `optional` **projects?**: [`FakeProject`](FakeProject.md)[]
 
-Defined in: [testing.ts:258](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L258)
+Defined in: [testing.ts:258](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L258)
 
 The writer's list of projects for `api.projects` (Epic 94). Each is listed with an id
 `p1`, `p2`, ... in order. `runSummary` runs a registered summary against one of them.
@@ -19,7 +19,7 @@ The writer's list of projects for `api.projects` (Epic 94). Each is listed with 
 
 > `optional` **projectPicks?**: [`FakeProject`](FakeProject.md)[]
 
-Defined in: [testing.ts:260](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L260)
+Defined in: [testing.ts:260](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L260)
 
 Folders `api.projects.add` would pick, in order; once used up the pick is canceled.
 
@@ -29,7 +29,7 @@ Folders `api.projects.add` would pick, in order; once used up the pick is cancel
 
 > `optional` **recentProjects?**: [`FakeProject`](FakeProject.md)[]
 
-Defined in: [testing.ts:262](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L262)
+Defined in: [testing.ts:262](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L262)
 
 Recent folders `api.projects.addFromRecent` offers, with the ids `r1`, `r2`, ...
 
@@ -39,7 +39,7 @@ Recent folders `api.projects.addFromRecent` offers, with the ids `r1`, `r2`, ...
 
 > `optional` **secretPrompts?**: `Record`\<`string`, `string` \| `null`\>
 
-Defined in: [testing.ts:267](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L267)
+Defined in: [testing.ts:267](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L267)
 
 What `api.secrets.prompt` does per sealed secret name (Story 44.1): a string is the value the
 writer typed (stored, resolves true); null (or a name left out) is Cancel (resolves false).
@@ -50,7 +50,7 @@ writer typed (stored, resolves true); null (or a name left out) is Cancel (resol
 
 > `optional` **secretSites?**: `Record`\<`string`, `string`\>
 
-Defined in: [testing.ts:273](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L273)
+Defined in: [testing.ts:273](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L273)
 
 The site address the writer types with a `writerHost` secret (0.77.0), per secret name, such as
 `https://example.com`. A secret with `writerHost` whose address is left out (or not an https
@@ -62,7 +62,7 @@ address) is Cancel.
 
 > `optional` **oauthSignIn?**: `Record`\<`string`, `boolean`\>
 
-Defined in: [testing.ts:278](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L278)
+Defined in: [testing.ts:278](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L278)
 
 What `api.oauth.signIn` does per service name (0.78.0): `true` (the default) signs in, `false`
 is the writer cancelling. The fake never opens a browser or holds a token.
@@ -73,7 +73,7 @@ is the writer cancelling. The fake never opens a browser or holds a token.
 
 > `optional` **oauthSignedIn?**: `string`[]
 
-Defined in: [testing.ts:280](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L280)
+Defined in: [testing.ts:280](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L280)
 
 Services already signed in (a client stored), by name (0.78.0).
 
@@ -83,7 +83,7 @@ Services already signed in (a client stored), by name (0.78.0).
 
 > `optional` **installedPlugins?**: [`PluginManifest`](../../index/interfaces/PluginManifest.md)[]
 
-Defined in: [testing.ts:282](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L282)
+Defined in: [testing.ts:282](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L282)
 
 Other plugins `api.plugins` reports besides this one (Epic 35), as installed and on.
 
@@ -93,7 +93,7 @@ Other plugins `api.plugins` reports besides this one (Epic 35), as installed and
 
 > `optional` **speech?**: `object`
 
-Defined in: [testing.ts:292](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L292)
+Defined in: [testing.ts:292](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L292)
 
 What `api.speech.status` answers (default `ready`), and what `api.speech.listen` says next, in
 order (0.67.0): a string is the words heard, `null` is the writer cancelling. When the list
@@ -135,7 +135,7 @@ Words already on the project's pronunciation list (0.89.0).
 
 > `optional` **programs?**: `object`
 
-Defined in: [testing.ts:307](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L307)
+Defined in: [testing.ts:307](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L307)
 
 How `api.programs` answers (0.68.0). Every declared program counts as installed unless it is
 in `missing` (then `available` says not found and `run` rejects `program/not-found`).
@@ -182,7 +182,7 @@ no output); `run` computes a result instead. `failure` makes every run reject wi
 
 > `optional` **obsidianDailyNotes?**: [`ObsidianDailyNotes`](../../index/interfaces/ObsidianDailyNotes.md) \| `null`
 
-Defined in: [testing.ts:318](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L318)
+Defined in: [testing.ts:318](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L318)
 
 What `api.workspace.obsidianDailyNotes` resolves; null (the default) means the project has none.
 
@@ -192,7 +192,7 @@ What `api.workspace.obsidianDailyNotes` resolves; null (the default) means the p
 
 > `optional` **text?**: `string` \| `null`
 
-Defined in: [testing.ts:320](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L320)
+Defined in: [testing.ts:320](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L320)
 
 The open document's text; null (the default) means no document.
 
@@ -202,7 +202,7 @@ The open document's text; null (the default) means no document.
 
 > `optional` **openPath?**: `string`
 
-Defined in: [testing.ts:322](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L322)
+Defined in: [testing.ts:322](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L322)
 
 The API path of the open document, for `vault.process`.
 
@@ -212,7 +212,7 @@ The API path of the open document, for `vault.process`.
 
 > `optional` **files?**: `Record`\<`string`, `string`\>
 
-Defined in: [testing.ts:324](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L324)
+Defined in: [testing.ts:324](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L324)
 
 Closed files by API path, for `vault.process`.
 
@@ -222,7 +222,7 @@ Closed files by API path, for `vault.process`.
 
 > `optional` **binaryFiles?**: `Record`\<`string`, `Uint8Array`\<`ArrayBufferLike`\>\>
 
-Defined in: [testing.ts:326](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L326)
+Defined in: [testing.ts:326](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L326)
 
 Image files' bytes by API path, for `vault.readFile` (Story 9.19).
 
@@ -232,7 +232,7 @@ Image files' bytes by API path, for `vault.readFile` (Story 9.19).
 
 > `optional` **remoteAllowed?**: `boolean`
 
-Defined in: [testing.ts:328](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L328)
+Defined in: [testing.ts:328](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L328)
 
 Whether `resources.imageSource` lets remote images through (default false).
 
@@ -242,7 +242,7 @@ Whether `resources.imageSource` lets remote images through (default false).
 
 > `optional` **imageFailure?**: `string` \| `null`
 
-Defined in: [testing.ts:333](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L333)
+Defined in: [testing.ts:333](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L333)
 
 Makes `vault.saveImage` reject with this code (e.g. `vault/not-image`) instead of saving.
 `setImageFailure` changes it later.
@@ -253,7 +253,7 @@ Makes `vault.saveImage` reject with this code (e.g. `vault/not-image`) instead o
 
 > `optional` **settings?**: `Record`\<`string`, [`SettingValue`](../../index/type-aliases/SettingValue.md)\>
 
-Defined in: [testing.ts:335](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L335)
+Defined in: [testing.ts:335](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L335)
 
 Setting values by ID, standing in for what the writer set (FR-44).
 
@@ -263,7 +263,7 @@ Setting values by ID, standing in for what the writer set (FR-44).
 
 > `optional` **project?**: [`WorkspaceProject`](../../index/interfaces/WorkspaceProject.md) \| `null`
 
-Defined in: [testing.ts:337](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L337)
+Defined in: [testing.ts:337](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L337)
 
 The open project for `workspace.current()`; null (the default) means nothing is open.
 
@@ -273,7 +273,7 @@ The open project for `workspace.current()`; null (the default) means nothing is 
 
 > `optional` **projectType?**: [`ResolvedProjectType`](../../index/interfaces/ResolvedProjectType.md) \| `null`
 
-Defined in: [testing.ts:339](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L339)
+Defined in: [testing.ts:339](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L339)
 
 What `workspace.projectType()` answers (Story 7.4); null (the default) means no type.
 
@@ -283,7 +283,7 @@ What `workspace.projectType()` answers (Story 7.4); null (the default) means no 
 
 > `optional` **replies?**: (`string` \| `string`[])[]
 
-Defined in: [testing.ts:345](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L345)
+Defined in: [testing.ts:345](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L345)
 
 What `api.providers` answers, one entry per call in order (the last repeats). A string is the
 whole reply, an array its pieces. An empty list (the default) has no provider: each call
@@ -295,7 +295,7 @@ rejects `provider/none`.
 
 > `optional` **slowModel?**: `boolean`
 
-Defined in: [testing.ts:351](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L351)
+Defined in: [testing.ts:351](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L351)
 
 When true, each `api.providers` call is slow: it waits until its `signal` aborts (it then
 rejects `canceled`) or the test calls `releaseModel()`, which lets every waiting call answer
@@ -307,7 +307,7 @@ from `replies`. For testing a plugin that cancels a pending call (Story 67.5).
 
 > `optional` **imageReplies?**: (`"ok"` \| \{ `code`: `string`; `message`: `string`; \})[]
 
-Defined in: [testing.ts:357](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L357)
+Defined in: [testing.ts:357](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L357)
 
 What `api.providers.image` answers, one entry per call in order (the last repeats): the
 number of pictures is the request's `count`, each a tiny PNG whose first byte after the
@@ -319,7 +319,7 @@ signature is the entry's index. An empty list (the default) has no image provide
 
 > `optional` **sourceFolders?**: `object`[]
 
-Defined in: [testing.ts:363](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L363)
+Defined in: [testing.ts:363](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L363)
 
 The folders the writer would pick for `api.sources.pickFolder`, in order: a name and its
 files (text by relative path). Once they are used up the pick is canceled. `api.sources`
@@ -349,7 +349,7 @@ Modified times (ms since the epoch) by relative path; 0 when a path is not liste
 
 > `optional` **aiFeatures?**: `boolean`
 
-Defined in: [testing.ts:371](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L371)
+Defined in: [testing.ts:371](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L371)
 
 Whether AI features are on (default true). Off, `api.providers` rejects `ai/off` and `api.ai.enabled()` is false.
 
@@ -359,7 +359,7 @@ Whether AI features are on (default true). Off, `api.providers` rejects `ai/off`
 
 > `optional` **providerFailure?**: \{ `code`: `string`; `message`: `string`; \} \| `null`
 
-Defined in: [testing.ts:373](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L373)
+Defined in: [testing.ts:373](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L373)
 
 Makes `api.providers` calls reject with this code and sentence instead of answering.
 
@@ -369,7 +369,7 @@ Makes `api.providers` calls reject with this code and sentence instead of answer
 
 > `optional` **netReplies?**: (`string` \| `Partial`\<[`NetResponse`](../../index/interfaces/NetResponse.md)\>)[]
 
-Defined in: [testing.ts:379](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L379)
+Defined in: [testing.ts:379](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L379)
 
 What `api.net.fetch` answers, one entry per call in order (the last repeats). A string is the
 body of a 200 answer. An empty list (the default) has no network: each call rejects `offline`.
@@ -381,7 +381,7 @@ The fake does not gate by tool: the real host refuses read-only tools and asks t
 
 > `optional` **netPermission?**: [`NetAccess`](../../index/type-aliases/NetAccess.md) \| `Record`\<`string`, [`NetAccess`](../../index/type-aliases/NetAccess.md)\>
 
-Defined in: [testing.ts:386](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L386)
+Defined in: [testing.ts:386](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L386)
 
 What `api.net.permission` answers (default `'allowed'`): one answer for every address, or a
 map from host (`example.com` or `localhost:8080`) to an answer; an address not in the map is

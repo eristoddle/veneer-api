@@ -1,6 +1,6 @@
 # Interface: KeyEdit
 
-Defined in: [index.ts:4873](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L4873)
+Defined in: [index.ts:4875](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L4875)
 
 What a key handler returns to take a key (Story 53.4, API 0.69.0, AD-8): the edit as data. The
 kernel applies `changes` (offsets into `getText`, sorted, not overlapping) as one editor
@@ -13,7 +13,7 @@ transaction and puts the caret at `caret` (an offset in the text after the chang
 
 > **changes**: [`TextChange`](TextChange.md)[]
 
-Defined in: [index.ts:4874](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L4874)
+Defined in: [index.ts:4876](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L4876)
 
 ***
 
@@ -21,4 +21,4 @@ Defined in: [index.ts:4874](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > `optional` **caret?**: `number`
 
-Defined in: [index.ts:4875](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L4875)
+Defined in: [index.ts:4877](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L4877)

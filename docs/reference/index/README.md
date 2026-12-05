@@ -171,6 +171,7 @@
 - [VoiceEditsListOptions](interfaces/VoiceEditsListOptions.md)
 - [VoiceEditsApi](interfaces/VoiceEditsApi.md)
 - [HelpContribution](interfaces/HelpContribution.md)
+- [TipContribution](interfaces/TipContribution.md)
 - [ModelToolContribution](interfaces/ModelToolContribution.md)
 - [SourceFolder](interfaces/SourceFolder.md)
 - [SourceEntry](interfaces/SourceEntry.md)

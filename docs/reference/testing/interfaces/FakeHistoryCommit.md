@@ -1,6 +1,6 @@
 # Interface: FakeHistoryCommit
 
-Defined in: [testing.ts:429](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L429)
+Defined in: [testing.ts:429](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L429)
 
 One fake save point: the commit plus every file's text at that point, by API path.
 
@@ -14,7 +14,7 @@ One fake save point: the commit plus every file's text at that point, by API pat
 
 > **id**: `string`
 
-Defined in: [index.ts:8158](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8158)
+Defined in: [index.ts:8181](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8181)
 
 The full commit ID (40 hex characters).
 
@@ -28,7 +28,7 @@ The full commit ID (40 hex characters).
 
 > **message**: `string`
 
-Defined in: [index.ts:8160](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8160)
+Defined in: [index.ts:8183](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8183)
 
 The message's first line.
 
@@ -42,7 +42,7 @@ The message's first line.
 
 > **body**: `string`
 
-Defined in: [index.ts:8162](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8162)
+Defined in: [index.ts:8185](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8185)
 
 The rest of the message after the first line and the blank line after it, or `''`.
 
@@ -56,7 +56,7 @@ The rest of the message after the first line and the blank line after it, or `''
 
 > **author**: `object`
 
-Defined in: [index.ts:8163](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8163)
+Defined in: [index.ts:8186](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8186)
 
 #### name
 
@@ -76,7 +76,7 @@ Defined in: [index.ts:8163](https://github.com/eristoddle/veneer/blob/75479d1b36
 
 > **date**: `string`
 
-Defined in: [index.ts:8165](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8165)
+Defined in: [index.ts:8188](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8188)
 
 When it was made, as an ISO 8601 string.
 
@@ -90,7 +90,7 @@ When it was made, as an ISO 8601 string.
 
 > **parents**: `string`[]
 
-Defined in: [index.ts:8167](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/index.ts#L8167)
+Defined in: [index.ts:8190](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8190)
 
 The commits it follows: none for the first, two for a merge.
 
@@ -104,4 +104,4 @@ The commits it follows: none for the first, two for a merge.
 
 > **files**: `Record`\<`string`, `string`\>
 
-Defined in: [testing.ts:430](https://github.com/eristoddle/veneer/blob/75479d1b36bff80cdd1dd68c1315b01a0fbc3e2b/packages/api/src/testing.ts#L430)
+Defined in: [testing.ts:430](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/testing.ts#L430)
