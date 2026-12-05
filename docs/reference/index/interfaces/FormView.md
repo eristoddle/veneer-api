@@ -1,6 +1,6 @@
 # Interface: FormView
 
-Defined in: [index.ts:2857](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L2857)
+Defined in: [index.ts:2857](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L2857)
 
 A form (Story 9.25): typed fields the kernel draws, so a plugin never draws its own inputs
 (AD-4). Each change reaches `api.surfaces.onFormChange`; Cmd+Enter or the submit button
@@ -14,7 +14,7 @@ until a view brings a different `value` for it. Works in a panel, the modal, and
 
 > **kind**: `"form"`
 
-Defined in: [index.ts:2858](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L2858)
+Defined in: [index.ts:2858](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L2858)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [index.ts:2858](https://github.com/eristoddle/veneer/blob/c9b6f52c56
 
 > **fields**: [`FormField`](FormField.md)[]
 
-Defined in: [index.ts:2859](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L2859)
+Defined in: [index.ts:2859](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L2859)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: [index.ts:2859](https://github.com/eristoddle/veneer/blob/c9b6f52c56
 
 > `optional` **submitLabel?**: `string`
 
-Defined in: [index.ts:2860](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L2860)
+Defined in: [index.ts:2860](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L2860)
 
 ***
 
@@ -38,7 +38,7 @@ Defined in: [index.ts:2860](https://github.com/eristoddle/veneer/blob/c9b6f52c56
 
 > `optional` **note?**: `string`
 
-Defined in: [index.ts:2862](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L2862)
+Defined in: [index.ts:2862](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L2862)
 
 A line above the fields.
 
@@ -48,7 +48,7 @@ A line above the fields.
 
 > `optional` **noteAction?**: `object`
 
-Defined in: [index.ts:2868](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L2868)
+Defined in: [index.ts:2868](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L2868)
 
 A small button the kernel draws above the fields (Story 58.10), for something the whole form is
 about, such as "Edit in page" on a form of front matter. Pressing it reaches

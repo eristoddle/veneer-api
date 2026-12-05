@@ -7,7 +7,7 @@
   "id": "word-goals",
   "name": "Word Goals",
   "version": "1.0.0",
-  "apiVersion": "^0.95.0",
+  "apiVersion": "^0.96.0",
   "main": "index.js",
   "contributes": {
     "commands": [{ "id": "word-goals:show", "title": "Show Word Goals" }],
@@ -43,6 +43,7 @@
 | `needs` | Capabilities you say you use (shown to the writer as your word, not verified). |
 | `ai` | `"none"`, `"optional"`, or `"required"`: how much you depend on an AI model; see [AI features](#ai-features-the-writers-switch). |
 | `requiredProjectType` | A project type ID the open project must have, or a list of up to 8 IDs of which any one will do (a list is new in 0.70.0); see [project types](project-types.md). |
+| `featuresMarked` | `true` on a plugin with `requiredProjectType`: its commands and tools that name no `projectType` show in every project, and marked ones only in theirs (new in 0.96.0); see [project types](project-types.md). |
 | `description` | One line (at most 160 characters) shown under your name in Settings > Plugins and Browse (API 0.58.0). |
 | `speech` | `{ "reason": "...", "reads": true }`: one sentence (at most 120 characters) saying why you listen or read aloud. Needed to use `api.speech`; the details page shows it as "Uses the microphone" (API 0.67.0). Add `"reads": true` for a plugin that reads the document aloud with `api.speech.read` (API 0.79.0); such a plugin does not listen unless it also says `"listens": true`, and the Speech page in Settings shows while either kind is on. `api.speech.read({ from, skip })` takes `skip`, up to 5,000 `{ from, to }` ranges of the document the reader leaves out (a script's cues; a bad list rejects with `speech/bad-skip`; API 0.86.0). |
 | `programs` | `[{ "name": "git", "reason": "..." }]`: up to 8 programs the plugin runs with `api.programs`. `name` is a bare program name (no path), `reason` one sentence (at most 120 characters); the details page shows each as "Runs git on this Mac: ..." (API 0.68.0). |

@@ -1,6 +1,6 @@
 # Interface: NetApi
 
-Defined in: [index.ts:7153](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7153)
+Defined in: [index.ts:7176](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7176)
 
 The network (FR-51, AD-6). Plugins never reach the network themselves: the renderer is
 sandboxed, and this is main's proxied fetch. A tool marked `readOnly` is refused
@@ -21,7 +21,7 @@ form, and an answer may be read as bytes (see `NetRequest`). Failures reject wit
 
 > **permission**(`url`): `Promise`\<[`NetPermission`](../type-aliases/NetPermission.md)\>
 
-Defined in: [index.ts:7166](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7166)
+Defined in: [index.ts:7189](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7189)
 
 Whether a fetch of `url` would go ahead, without sending anything and without asking:
 `allowed` (the writer has said yes for this plugin and address), `ask` (a fetch would raise
@@ -52,7 +52,7 @@ if (state === 'ask') console.log('Waiting for you to allow example.com')
 
 > **requestAccess**(`urls`, `reason`): `Promise`\<[`NetAccess`](../type-aliases/NetAccess.md)[]\>
 
-Defined in: [index.ts:7189](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7189)
+Defined in: [index.ts:7212](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7212)
 
 Asks the writer once for every address in `urls` that is not decided yet, so a link checker
 with 30 links on 30 sites asks one question, not 30. From a command or an event the question
@@ -96,7 +96,7 @@ const offline = answers.includes('offline')
 
 > **fetch**(`request`, `signal?`): `Promise`\<[`NetResponse`](NetResponse.md)\>
 
-Defined in: [index.ts:7198](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7198)
+Defined in: [index.ts:7221](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7221)
 
 One request, answered in full.
 

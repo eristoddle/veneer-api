@@ -1,6 +1,6 @@
 # Interface: ContextProvider
 
-Defined in: [index.ts:6664](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L6664)
+Defined in: [index.ts:6687](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L6687)
 
 ## Methods
 
@@ -8,7 +8,7 @@ Defined in: [index.ts:6664](https://github.com/eristoddle/veneer/blob/c9b6f52c56
 
 > **resolve**(`request`, `signal`): [`ContextBlock`](ContextBlock.md) \| `Promise`\<[`ContextBlock`](ContextBlock.md) \| `null`\> \| `null`
 
-Defined in: [index.ts:6666](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L6666)
+Defined in: [index.ts:6689](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L6689)
 
 Returns the block for this request, or null to add nothing. Gets 3 seconds.
 
@@ -32,7 +32,7 @@ Returns the block for this request, or null to add nothing. Gets 3 seconds.
 
 > `optional` **choices**(`request`): [`ContextChoice`](ContextChoice.md)[] \| `Promise`\<[`ContextChoice`](ContextChoice.md)[]\>
 
-Defined in: [index.ts:6671](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L6671)
+Defined in: [index.ts:6694](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L6694)
 
 The entries of the chip's menu.
 

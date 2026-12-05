@@ -1,6 +1,6 @@
 # Interface: SourceStat
 
-Defined in: [index.ts:6821](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L6821)
+Defined in: [index.ts:6844](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L6844)
 
 What `api.sources.stat` tells about one file or folder (0.88.0).
 
@@ -10,7 +10,7 @@ What `api.sources.stat` tells about one file or folder (0.88.0).
 
 > **kind**: `"file"` \| `"folder"`
 
-Defined in: [index.ts:6822](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L6822)
+Defined in: [index.ts:6845](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L6845)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:6822](https://github.com/eristoddle/veneer/blob/c9b6f52c56
 
 > **size**: `number`
 
-Defined in: [index.ts:6824](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L6824)
+Defined in: [index.ts:6847](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L6847)
 
 Size in bytes; 0 for a folder.
 
@@ -28,6 +28,6 @@ Size in bytes; 0 for a folder.
 
 > **modified**: `number`
 
-Defined in: [index.ts:6826](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L6826)
+Defined in: [index.ts:6849](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L6849)
 
 When it last changed, in milliseconds since the epoch.

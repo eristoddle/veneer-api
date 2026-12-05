@@ -2,6 +2,6 @@
 
 > `const` **MAX\_LINE\_NOTE\_LENGTH**: `16` = `16`
 
-Defined in: [index.ts:4748](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L4748)
+Defined in: [index.ts:4771](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L4771)
 
 The longest line note, in characters (API 0.87.0).

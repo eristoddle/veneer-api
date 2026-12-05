@@ -135,7 +135,7 @@ Five rules say where a plugin's parts show up, so a Journal project carries no F
 4. **Settings pages follow the same line.** In Settings, the **User** level lists every plugin's page, since that is where defaults are set. The **Project** level lists a type-bound plugin's page only in a project of its type or a type that extends it, or when the plugin is explicitly "On in this project". A plugin is type-bound for this rule when it has `requiredProjectType`, or when it offers project types and every one of its settings has `"scope": "project"`.
 5. **Both-level settings stay.** A setting with scope `both` (or a user-level setting such as a default) is right where a project may differ from the default; leave it where it is.
 
-Every panel tab on one side of the window has its own icon: two panels that can show together never share one (the unit test checks every shelf plugin). Commands are not gated by project type; keep a command that only makes sense in one type guarded in its code.
+Every panel tab on one side of the window has its own icon: two panels that can show together never share one (the unit test checks every shelf plugin). Commands are not gated by project type unless they name one (`CommandContribution.projectType`, `ToolContribution.projectType`); keep a command that only makes sense in one type guarded in its code.
 
 ## Plugins that need a type
 
@@ -146,6 +146,10 @@ Every panel tab on one side of the window has its own icon: two panels that can 
 Such a plugin is active only in a project of that type or one that extends it. Elsewhere (and in a loose file) it stays inactive: its commands and panels aren't listed and it doesn't wake. Settings shows "Inactive: needs type Novel", and turning it on without the type tells the writer why it stays inactive. It waits until the project's type is known, and is judged again when the project or its type changes. A plugin with no `requiredProjectType` works everywhere. A plugin that wakes on `project:switched` hears the switch as soon as its type is met, even if the type was learned a moment after the switch.
 
 `requiredProjectType` may also be a list of 1 to 8 different type IDs (API 0.70.0): `"requiredProjectType": ["world/world", "novel/novel"]` means the plugin is active when the open project is, or extends, any one of them. Settings names them joined by "or" ("Inactive: needs type World or Novel").
+
+### Marking features instead of the plugin (API 0.96.0)
+
+A plugin that works on prose in any project but also has parts tied to one structure can say so, instead of being switched off outside its type. Add `"featuresMarked": true` next to `requiredProjectType`. Then, once the plugin is on, every command and tool that names no `projectType` shows in every project, and each that names one (`"projectType": "verse/poetry"`, or a list; tools gained this field in 0.96.0, commands had it since 0.93.0) shows only there. The plugin's panels and settings page still follow `requiredProjectType`; its project types are always offered, and its other registrations (editing modes, syntax, widgets) are live in every project, so register those only where they make sense. A manifest with `featuresMarked` and no `requiredProjectType` is refused. A host older than 0.96.0 ignores the flag and a tool's mark. Mark a feature when it reads the structure's own files, frontmatter, or format (a cast page, a Knots panel); leave it unmarked when it works on any text (rhymes, tells, a dialogue check). When in doubt, mark it. Without the flag nothing changes: every part of the plugin waits for the type.
 
 ## Sounds, page looks, typing pulses (API 0.55.0)
 

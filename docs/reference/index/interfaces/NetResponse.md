@@ -1,6 +1,6 @@
 # Interface: NetResponse
 
-Defined in: [index.ts:7101](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7101)
+Defined in: [index.ts:7124](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7124)
 
 What `api.net.fetch` resolves with: any status, since a 404 is an answer, not a failure.
 
@@ -10,7 +10,7 @@ What `api.net.fetch` resolves with: any status, since a 404 is an answer, not a 
 
 > **status**: `number`
 
-Defined in: [index.ts:7102](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7102)
+Defined in: [index.ts:7125](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7125)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:7102](https://github.com/eristoddle/veneer/blob/c9b6f52c56
 
 > **ok**: `boolean`
 
-Defined in: [index.ts:7103](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7103)
+Defined in: [index.ts:7126](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7126)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [index.ts:7103](https://github.com/eristoddle/veneer/blob/c9b6f52c56
 
 > **headers**: `Record`\<`string`, `string`\>
 
-Defined in: [index.ts:7105](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7105)
+Defined in: [index.ts:7128](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7128)
 
 Response headers, names in lowercase.
 
@@ -36,7 +36,7 @@ Response headers, names in lowercase.
 
 > **text**: `string`
 
-Defined in: [index.ts:7107](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7107)
+Defined in: [index.ts:7130](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7130)
 
 The body as text, cut off at 5 MB. Empty when the request asked for `bytes`.
 
@@ -46,7 +46,7 @@ The body as text, cut off at 5 MB. Empty when the request asked for `bytes`.
 
 > `optional` **data?**: `Uint8Array`\<`ArrayBufferLike`\>
 
-Defined in: [index.ts:7109](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7109)
+Defined in: [index.ts:7132](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7132)
 
 The body's bytes, when the request asked for `as: 'bytes'`.
 
@@ -56,7 +56,7 @@ The body's bytes, when the request asked for `as: 'bytes'`.
 
 > **truncated**: `boolean`
 
-Defined in: [index.ts:7111](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7111)
+Defined in: [index.ts:7134](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7134)
 
 True when the body was cut off at the limit.
 
@@ -66,7 +66,7 @@ True when the body was cut off at the limit.
 
 > **url**: `string`
 
-Defined in: [index.ts:7122](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7122)
+Defined in: [index.ts:7145](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7145)
 
 The address the answer came from: the request's own address, or the last one after redirects
 were followed. Added in 0.73.0.
@@ -84,7 +84,7 @@ if (response.redirected) console.log('now lives at', response.url)
 
 > **redirected**: `boolean`
 
-Defined in: [index.ts:7133](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7133)
+Defined in: [index.ts:7156](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7156)
 
 True when one or more redirects were followed to reach `url`. Always false with
 `redirect: 'manual'`. Added in 0.73.0.

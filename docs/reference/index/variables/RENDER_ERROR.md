@@ -2,7 +2,7 @@
 
 > `const` **RENDER\_ERROR**: `object`
 
-Defined in: [index.ts:7697](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7697)
+Defined in: [index.ts:7720](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7720)
 
 Why `api.render.tableToPng` refused.
 

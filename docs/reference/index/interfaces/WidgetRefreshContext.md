@@ -1,6 +1,6 @@
 # Interface: WidgetRefreshContext
 
-Defined in: [index.ts:8389](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L8389)
+Defined in: [index.ts:8412](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L8412)
 
 What a widget's refresh handler is told.
 
@@ -16,6 +16,6 @@ const context: WidgetRefreshContext = { document: 'notes/today.md' }
 
 > **document**: `string` \| `null`
 
-Defined in: [index.ts:8391](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L8391)
+Defined in: [index.ts:8414](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L8414)
 
 The open document's path for a `file` widget; null when none is open or the widget is a `project` one.

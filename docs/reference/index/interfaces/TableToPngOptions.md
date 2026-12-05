@@ -1,6 +1,6 @@
 # Interface: TableToPngOptions
 
-Defined in: [index.ts:7730](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7730)
+Defined in: [index.ts:7753](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7753)
 
 Options for `api.render.tableToPng`.
 
@@ -10,6 +10,6 @@ Options for `api.render.tableToPng`.
 
 > `optional` **scale?**: `2` \| `1`
 
-Defined in: [index.ts:7732](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7732)
+Defined in: [index.ts:7755](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7755)
 
 Pixels per CSS pixel; 2 (the default) is sharp on a retina screen.

@@ -1,6 +1,6 @@
 # Interface: ProjectSearchOptions
 
-Defined in: [index.ts:9247](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9247)
+Defined in: [index.ts:9270](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L9270)
 
 Options for `api.projects.search` (0.95.0).
 
@@ -10,7 +10,7 @@ Options for `api.projects.search` (0.95.0).
 
 > `optional` **limit?**: `number`
 
-Defined in: [index.ts:9249](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9249)
+Defined in: [index.ts:9272](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L9272)
 
 Fewer matches than `MAX_PROJECT_SEARCH_MATCHES`; never more.
 
@@ -20,6 +20,6 @@ Fewer matches than `MAX_PROJECT_SEARCH_MATCHES`; never more.
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [index.ts:9251](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L9251)
+Defined in: [index.ts:9274](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L9274)
 
 Aborting it ends the search; the call rejects `projects/canceled`.

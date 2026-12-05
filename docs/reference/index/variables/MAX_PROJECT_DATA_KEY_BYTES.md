@@ -2,6 +2,6 @@
 
 > `const` **MAX\_PROJECT\_DATA\_KEY\_BYTES**: `1000000` = `1_000_000`
 
-Defined in: [index.ts:7236](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L7236)
+Defined in: [index.ts:7259](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L7259)
 
 The most serialized bytes one `api.projectData` key holds.

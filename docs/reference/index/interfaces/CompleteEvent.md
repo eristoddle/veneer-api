@@ -1,6 +1,6 @@
 # Interface: CompleteEvent
 
-Defined in: [index.ts:4833](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L4833)
+Defined in: [index.ts:4856](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L4856)
 
 What `api.editor.onComplete` handlers are given: where the caret is (an offset into `getText`).
 
@@ -10,4 +10,4 @@ What `api.editor.onComplete` handlers are given: where the caret is (an offset i
 
 > **head**: `number`
 
-Defined in: [index.ts:4834](https://github.com/eristoddle/veneer/blob/c9b6f52c56f343fbe23e3a48e49f0e5939db8365/packages/api/src/index.ts#L4834)
+Defined in: [index.ts:4857](https://github.com/eristoddle/veneer/blob/11b302e9d3ac311bbd07d9f227be9b601c8028ef/packages/api/src/index.ts#L4857)
