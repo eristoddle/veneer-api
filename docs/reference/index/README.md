@@ -253,6 +253,8 @@
 - [ProjectSearchHit](interfaces/ProjectSearchHit.md)
 - [ProjectOpenOptions](interfaces/ProjectOpenOptions.md)
 - [ProjectsApi](interfaces/ProjectsApi.md)
+- [LongestSentence](interfaces/LongestSentence.md)
+- [TextStats](interfaces/TextStats.md)
 
 ## Type Aliases
 
@@ -441,3 +443,8 @@
 - [parseDatePattern](functions/parseDatePattern.md)
 - [adviseFrontmatter](functions/adviseFrontmatter.md)
 - [cleanStatus](functions/cleanStatus.md)
+- [countWords](functions/countWords.md)
+- [textStats](functions/textStats.md)
+- [readingSeconds](functions/readingSeconds.md)
+- [speakingSeconds](functions/speakingSeconds.md)
+- [formatDuration](functions/formatDuration.md)

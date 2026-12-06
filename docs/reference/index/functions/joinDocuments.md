@@ -2,7 +2,7 @@
 
 > **joinDocuments**(`source`, `options`): `Promise`\<[`CompileJoinResult`](../interfaces/CompileJoinResult.md)\>
 
-Defined in: [index.ts:858](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L858)
+Defined in: [index.ts:858](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L858)
 
 Join documents into one markdown text the way `api.compile.join` does, over any `source`. The
 kernel and `createFakeHost` call it; a plugin has no need to, but it lets a test join a made-up

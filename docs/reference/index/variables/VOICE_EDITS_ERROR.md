@@ -2,7 +2,7 @@
 
 > `const` **VOICE\_EDITS\_ERROR**: `object`
 
-Defined in: [index.ts:6843](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6843)
+Defined in: [index.ts:6843](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L6843)
 
 Error codes for `api.voiceEdits` (Epic 112, 0.97.0).
 

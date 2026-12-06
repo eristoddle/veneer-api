@@ -7,7 +7,7 @@
   "id": "word-goals",
   "name": "Word Goals",
   "version": "1.0.0",
-  "apiVersion": "^0.101.0",
+  "apiVersion": "^0.102.0",
   "main": "index.js",
   "contributes": {
     "commands": [{ "id": "word-goals:show", "title": "Show Word Goals" }],
@@ -194,7 +194,7 @@ Say which of your contributions use a model, in the manifest, so the kernel can 
 - `"menu": "export"` on a command (API 0.90.0): the command is also listed in File > Export, so a writer finds every export in one place. It shows there only while its plugin is on, and dimmed when its `extensions` do not match the open file.
 - `"projectType": "jekyll/blog"` on a command (API 0.93.0; a list of up to 8 IDs also works): the command is listed (palette and File > Export) only while the open project's type, or a type it extends, is one of them. Use it when one plugin works in two kinds of project and each kind wants its own wording. A command without it shows wherever the plugin is on.
 - `"agent": false`, `"effect"`, and `"args"` on a command (API 0.100.0): what the command says about itself, so the chat can run it. `agent: false` keeps it from the chat entirely. `effect` is `show` (only opens or shows something; the chat runs it at once), `write` (writes files), `settings` (changes a setting), `online` (sends text to a service), or `spend` (costs money), one name or a list; anything but `show` makes the chat show the writer a card first, and a command with no `effect` counts as `write`. `args` names the input it takes, up to 8 values as `{ "type": "string" | "number" | "boolean", "description"?, "required"?, "enum"? }`; a command that needs input and has no `args` is open to the chat only if it asks the writer itself.
-- `"projectType"` on a setting (API 0.101.0): a project type ID like `my-plugin/board`, or a list of 1 to 8. At the Project level of Settings the setting shows only while the open project is of one of those types or a type that extends it, and a page left with no setting is hidden (search follows). The User level still lists it, so a default can be set before such a project is opened. Without it the setting shows in every project. The same field as on a command or a tool.
+- `"projectType"` on a setting (API 0.102.0): a project type ID like `my-plugin/board`, or a list of 1 to 8. At the Project level of Settings the setting shows only while the open project is of one of those types or a type that extends it, and a page left with no setting is hidden (search follows). The User level still lists it, so a default can be set before such a project is opened. Without it the setting shows in every project. The same field as on a command or a tool.
 - `"ai"` on the plugin: `"none"` (nothing uses AI), `"optional"` (some contributions do; they are hidden while AI is off), or `"required"` (the plugin is useless without AI; it does not load while AI is off and none of it shows). When you leave `ai` out it is derived: `optional` if anything uses AI or a tool needs a provider, otherwise `none`. `"ai": "none"` beside an AI contribution is rejected.
 
 ### Checklist: making a command safe for the chat

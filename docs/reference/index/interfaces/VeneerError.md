@@ -1,6 +1,6 @@
 # Interface: VeneerError
 
-Defined in: [index.ts:54](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L54)
+Defined in: [index.ts:54](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L54)
 
 Typed rejection shape for every API and IPC failure (spine: Errors convention).
 
@@ -10,7 +10,7 @@ Typed rejection shape for every API and IPC failure (spine: Errors convention).
 
 > **code**: `string`
 
-Defined in: [index.ts:55](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L55)
+Defined in: [index.ts:55](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L55)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:55](https://github.com/eristoddle/veneer/blob/99919109a52a
 
 > **message**: `string`
 
-Defined in: [index.ts:56](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L56)
+Defined in: [index.ts:56](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L56)
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [index.ts:56](https://github.com/eristoddle/veneer/blob/99919109a52a
 
 > `optional` **pluginId?**: `string`
 
-Defined in: [index.ts:57](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L57)
+Defined in: [index.ts:57](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L57)

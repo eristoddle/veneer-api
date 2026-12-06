@@ -2,7 +2,7 @@
 
 The `--vn-*` variables are the stable contract for Veneer's appearance (see [unstable](guides/unstable.md) for what is not). The catalog has its own semantic version, kept apart from the API's. It is the version in the first comment of `catalog.css`, the last entry of `tests/support/catalog-releases.json`, and the one named below; a test fails if any of them disagree with the variables the catalog really defines.
 
-**Current catalog version: 0.5.0**
+**Current catalog version: 0.6.0**
 
 ## What the catalog holds
 
@@ -18,6 +18,13 @@ Adding, renaming, or removing a `--vn-*` token changes the catalog's version, an
 - A token's *value* changing (a color adjusted) is a patch change and is not listed here.
 
 ## Versions
+
+### 0.6.0
+
+Adds the chat answer tokens (Story 117.3): `--vn-chat-font-size` (set by the Chat text size setting), `--vn-chat-line-height`, and `--vn-chat-block-gap` (space between an answer's paragraphs, lists, and headings, relative to the text size).
+
+- Added: the three `--vn-chat-*` tokens.
+- Breaking changes: none.
 
 ### 0.5.0
 
@@ -56,6 +63,9 @@ Earlier work added tokens one story at a time without a recorded version; 0.2.0 
 - `--vn-accent-tint`
 - `--vn-card-pad-x`
 - `--vn-card-pad-y`
+- `--vn-chat-block-gap`
+- `--vn-chat-font-size`
+- `--vn-chat-line-height`
 - `--vn-control-gap`
 - `--vn-divider`
 - `--vn-elevation-2`

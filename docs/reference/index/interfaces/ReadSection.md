@@ -1,6 +1,6 @@
 # Interface: ReadSection
 
-Defined in: [index.ts:2995](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L2995)
+Defined in: [index.ts:2995](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2995)
 
 One section of a `ReadView`.
 
@@ -10,7 +10,7 @@ One section of a `ReadView`.
 
 > **id**: `string`
 
-Defined in: [index.ts:2997](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L2997)
+Defined in: [index.ts:2997](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2997)
 
 Unique within the view; it reaches `surfaces.onOpen` when the writer opens the section.
 
@@ -20,7 +20,7 @@ Unique within the view; it reaches `surfaces.onOpen` when the writer opens the s
 
 > `optional` **title?**: `string`
 
-Defined in: [index.ts:2999](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L2999)
+Defined in: [index.ts:2999](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2999)
 
 A quiet heading above the section; clicking it opens the section.
 
@@ -30,6 +30,6 @@ A quiet heading above the section; clicking it opens the section.
 
 > **markdown**: `string`
 
-Defined in: [index.ts:3001](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L3001)
+Defined in: [index.ts:3001](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L3001)
 
 The section's text as markdown, drawn with the page's reading type.

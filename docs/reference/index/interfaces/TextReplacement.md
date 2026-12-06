@@ -1,6 +1,6 @@
 # Interface: TextReplacement
 
-Defined in: [index.ts:1992](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L1992)
+Defined in: [index.ts:1992](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L1992)
 
 One macOS text replacement: typing `shortcut` and a space becomes `phrase`.
 
@@ -10,7 +10,7 @@ One macOS text replacement: typing `shortcut` and a space becomes `phrase`.
 
 > **shortcut**: `string`
 
-Defined in: [index.ts:1993](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L1993)
+Defined in: [index.ts:1993](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L1993)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:1993](https://github.com/eristoddle/veneer/blob/99919109a5
 
 > **phrase**: `string`
 
-Defined in: [index.ts:1994](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L1994)
+Defined in: [index.ts:1994](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L1994)

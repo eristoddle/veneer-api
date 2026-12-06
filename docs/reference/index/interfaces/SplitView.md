@@ -1,6 +1,6 @@
 # Interface: SplitView
 
-Defined in: [index.ts:2902](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L2902)
+Defined in: [index.ts:2902](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2902)
 
 Two panes (Story 9.22): a list or tree on the left and any detail on the right, for a tool
 that is a list plus a detail (characters and a character's form). Row opens in the list
@@ -13,7 +13,7 @@ filtering belong to the list. Drawn in a modal surface; a side panel draws the l
 
 > **kind**: `"split"`
 
-Defined in: [index.ts:2903](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L2903)
+Defined in: [index.ts:2903](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2903)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [index.ts:2903](https://github.com/eristoddle/veneer/blob/99919109a5
 
 > **list**: [`ItemsView`](ItemsView.md)
 
-Defined in: [index.ts:2904](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L2904)
+Defined in: [index.ts:2904](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2904)
 
 ***
 
@@ -29,4 +29,4 @@ Defined in: [index.ts:2904](https://github.com/eristoddle/veneer/blob/99919109a5
 
 > **detail**: [`ItemsView`](ItemsView.md) \| [`DomView`](DomView.md) \| [`FormView`](FormView.md) \| [`DiffView`](DiffView.md) \| [`ReadView`](ReadView.md)
 
-Defined in: [index.ts:2905](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L2905)
+Defined in: [index.ts:2905](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2905)

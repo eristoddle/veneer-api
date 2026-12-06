@@ -1,6 +1,6 @@
 # Interface: ViewInput
 
-Defined in: [index.ts:2876](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L2876)
+Defined in: [index.ts:2876](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2876)
 
 `ItemsView.input`: the field's placeholder and value.
 
@@ -10,7 +10,7 @@ Defined in: [index.ts:2876](https://github.com/eristoddle/veneer/blob/99919109a5
 
 > **placeholder**: `string`
 
-Defined in: [index.ts:2877](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L2877)
+Defined in: [index.ts:2877](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2877)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:2877](https://github.com/eristoddle/veneer/blob/99919109a5
 
 > **value**: `string`
 
-Defined in: [index.ts:2878](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L2878)
+Defined in: [index.ts:2878](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2878)
