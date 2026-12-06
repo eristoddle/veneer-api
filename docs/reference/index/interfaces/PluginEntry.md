@@ -1,6 +1,6 @@
 # Interface: PluginEntry
 
-Defined in: [index.ts:8464](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8464)
+Defined in: [index.ts:8510](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L8510)
 
 The entry module's exports.
 
@@ -10,7 +10,7 @@ The entry module's exports.
 
 > **onload**(`api`): `void` \| `Promise`\<`void`\>
 
-Defined in: [index.ts:8465](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8465)
+Defined in: [index.ts:8511](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L8511)
 
 #### Parameters
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:8465](https://github.com/eristoddle/veneer/blob/72125ecdcd
 
 > `optional` **onunload**(): `void` \| `Promise`\<`void`\>
 
-Defined in: [index.ts:8466](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8466)
+Defined in: [index.ts:8512](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L8512)
 
 #### Returns
 

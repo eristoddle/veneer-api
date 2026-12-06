@@ -2,7 +2,7 @@
 
 > `const` **COMPILE\_ERROR**: `object`
 
-Defined in: [index.ts:767](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L767)
+Defined in: [index.ts:767](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L767)
 
 Error codes `api.compile` rejects with. Added in 0.71.0.
 

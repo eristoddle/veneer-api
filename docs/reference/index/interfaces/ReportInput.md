@@ -1,6 +1,6 @@
 # Interface: ReportInput
 
-Defined in: [index.ts:7472](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L7472)
+Defined in: [index.ts:7518](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L7518)
 
 What a plugin hands `api.reports.save`: its own JSON in `data`, and a title and summary for lists.
 
@@ -10,7 +10,7 @@ What a plugin hands `api.reports.save`: its own JSON in `data`, and a title and 
 
 > `readonly` **title**: `string`
 
-Defined in: [index.ts:7474](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L7474)
+Defined in: [index.ts:7520](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L7520)
 
 One line naming the run, for a history row ("Sapling, 82% likely AI"). At most 200 characters.
 
@@ -20,7 +20,7 @@ One line naming the run, for a history row ("Sapling, 82% likely AI"). At most 2
 
 > `readonly` `optional` **summary?**: `string`
 
-Defined in: [index.ts:7476](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L7476)
+Defined in: [index.ts:7522](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L7522)
 
 An optional second line (a score, a count). At most 500 characters.
 
@@ -30,7 +30,7 @@ An optional second line (a score, a count). At most 500 characters.
 
 > `readonly` **data**: `unknown`
 
-Defined in: [index.ts:7478](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L7478)
+Defined in: [index.ts:7524](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L7524)
 
 The plugin's own data: anything `JSON.stringify` accepts. Kept as it is.
 
@@ -40,6 +40,6 @@ The plugin's own data: anything `JSON.stringify` accepts. Kept as it is.
 
 > `readonly` `optional` **docHash?**: `string`
 
-Defined in: [index.ts:7480](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L7480)
+Defined in: [index.ts:7526](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L7526)
 
 A hash of the document's text when the report was made, so a plugin can tell a report is stale. At most 128 characters.

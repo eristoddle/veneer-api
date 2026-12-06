@@ -1,6 +1,6 @@
 # Interface: SpeechResult
 
-Defined in: [index.ts:6152](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6152)
+Defined in: [index.ts:6198](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6198)
 
 What the writer said. Added in 0.67.0.
 
@@ -10,6 +10,6 @@ What the writer said. Added in 0.67.0.
 
 > **text**: `string`
 
-Defined in: [index.ts:6154](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6154)
+Defined in: [index.ts:6200](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6200)
 
 The words, trimmed. Empty when the kernel heard nothing it could make into words.

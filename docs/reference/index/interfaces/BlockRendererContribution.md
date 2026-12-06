@@ -1,6 +1,6 @@
 # Interface: BlockRendererContribution
 
-Defined in: [index.ts:2114](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2114)
+Defined in: [index.ts:2160](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L2160)
 
 A fenced-block renderer contribution (Story 9.4, AD-19): a plugin that draws fenced code
 blocks of some languages. `id` is the full contribution ID, `<pluginId>:<name>`. `languages`
@@ -16,7 +16,7 @@ attaches the handler with `api.editor.registerBlockRenderer`; declare an activat
 
 > **id**: `string`
 
-Defined in: [index.ts:2115](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2115)
+Defined in: [index.ts:2161](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L2161)
 
 ***
 
@@ -24,4 +24,4 @@ Defined in: [index.ts:2115](https://github.com/eristoddle/veneer/blob/72125ecdcd
 
 > **languages**: `string`[]
 
-Defined in: [index.ts:2116](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2116)
+Defined in: [index.ts:2162](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L2162)

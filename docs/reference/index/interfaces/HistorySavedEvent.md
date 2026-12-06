@@ -1,6 +1,6 @@
 # Interface: HistorySavedEvent
 
-Defined in: [index.ts:8266](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8266)
+Defined in: [index.ts:8312](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L8312)
 
 Emitted after Veneer makes a commit for any plugin (`save`, `merge`, `commitOn`), to every
 plugin, so a history panel can refresh whoever made it.
@@ -15,7 +15,7 @@ plugin, so a history panel can refresh whoever made it.
 
 > `readonly` **type**: `"history:saved"`
 
-Defined in: [index.ts:8267](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8267)
+Defined in: [index.ts:8313](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L8313)
 
 #### Overrides
 
@@ -27,4 +27,4 @@ Defined in: [index.ts:8267](https://github.com/eristoddle/veneer/blob/72125ecdcd
 
 > `readonly` **commit**: [`HistoryCommit`](HistoryCommit.md)
 
-Defined in: [index.ts:8268](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L8268)
+Defined in: [index.ts:8314](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L8314)

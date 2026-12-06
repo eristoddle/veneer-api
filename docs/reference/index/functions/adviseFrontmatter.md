@@ -2,7 +2,7 @@
 
 > **adviseFrontmatter**(`frontmatter`, `fields`): [`FrontmatterAdvice`](../interfaces/FrontmatterAdvice.md)[]
 
-Defined in: [index.ts:3696](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L3696)
+Defined in: [index.ts:3742](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L3742)
 
 Compares a document's frontmatter text (what sits between the `---` lines, or null for none)
 to a project type's fields (FR-37, AD-13). It only advises: it returns sentences and never

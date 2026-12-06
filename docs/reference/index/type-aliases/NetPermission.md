@@ -2,6 +2,6 @@
 
 > **NetPermission** = `"allowed"` \| `"ask"` \| `"declined"` \| `"blocked"`
 
-Defined in: [index.ts:7184](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L7184)
+Defined in: [index.ts:7230](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L7230)
 
 What `api.net.permission` answers for one address (Epic 41).

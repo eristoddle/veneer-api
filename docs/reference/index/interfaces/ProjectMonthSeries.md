@@ -1,6 +1,6 @@
 # Interface: ProjectMonthSeries
 
-Defined in: [index.ts:9348](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L9348)
+Defined in: [index.ts:9394](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L9394)
 
 One series of numbers by month, for the dashboard's month table and chart.
 
@@ -10,7 +10,7 @@ One series of numbers by month, for the dashboard's month table and chart.
 
 > **series**: `string`
 
-Defined in: [index.ts:9350](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L9350)
+Defined in: [index.ts:9396](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L9396)
 
 What the series is: a payer or a measure.
 
@@ -20,7 +20,7 @@ What the series is: a payer or a measure.
 
 > **values**: `Record`\<`string`, `number`\>
 
-Defined in: [index.ts:9352](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L9352)
+Defined in: [index.ts:9398](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L9398)
 
 Numbers by `YYYY-MM`.
 
@@ -30,4 +30,4 @@ Numbers by `YYYY-MM`.
 
 > **unit**: [`ProjectFigureUnit`](../type-aliases/ProjectFigureUnit.md)
 
-Defined in: [index.ts:9353](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L9353)
+Defined in: [index.ts:9399](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L9399)

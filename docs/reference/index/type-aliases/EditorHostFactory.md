@@ -2,7 +2,7 @@
 
 > **EditorHostFactory** = (`mount`) => [`EditorHost`](../interfaces/EditorHost.md)
 
-Defined in: [index.ts:4990](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L4990)
+Defined in: [index.ts:5036](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L5036)
 
 ## Parameters
 

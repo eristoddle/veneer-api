@@ -1,6 +1,6 @@
 # Interface: PromptContextRequest
 
-Defined in: [index.ts:6622](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6622)
+Defined in: [index.ts:6668](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6668)
 
 What the kernel asks `onPromptContext`: the open file and the selection (null: a caret).
 
@@ -10,7 +10,7 @@ What the kernel asks `onPromptContext`: the open file and the selection (null: a
 
 > **path**: `string`
 
-Defined in: [index.ts:6623](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6623)
+Defined in: [index.ts:6669](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6669)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:6623](https://github.com/eristoddle/veneer/blob/72125ecdcd
 
 > **selection**: \{ `from`: `number`; `to`: `number`; `text`: `string`; \} \| `null`
 
-Defined in: [index.ts:6624](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6624)
+Defined in: [index.ts:6670](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6670)

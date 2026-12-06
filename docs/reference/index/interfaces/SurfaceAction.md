@@ -1,6 +1,6 @@
 # Interface: SurfaceAction
 
-Defined in: [index.ts:2734](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2734)
+Defined in: [index.ts:2780](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L2780)
 
 A button a view offers beside its rows, e.g. "Open its folder as a project".
 
@@ -10,7 +10,7 @@ A button a view offers beside its rows, e.g. "Open its folder as a project".
 
 > **id**: `string`
 
-Defined in: [index.ts:2735](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2735)
+Defined in: [index.ts:2781](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L2781)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:2735](https://github.com/eristoddle/veneer/blob/72125ecdcd
 
 > **label**: `string`
 
-Defined in: [index.ts:2736](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L2736)
+Defined in: [index.ts:2782](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L2782)

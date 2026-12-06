@@ -1,6 +1,6 @@
 # Interface: TipContribution
 
-Defined in: [index.ts:6886](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6886)
+Defined in: [index.ts:6932](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6932)
 
 One `contributes.tips` entry (Story 114.1, AD-5): a one-sentence tip about a small thing a
 writer would not find alone. `id` is `<pluginId>:<name>`; `text` is one plain sentence (up to
@@ -23,7 +23,7 @@ const tip: TipContribution = { id: 'my-plugin:edge', text: 'Move the pointer to 
 
 > **id**: `string`
 
-Defined in: [index.ts:6887](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6887)
+Defined in: [index.ts:6933](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6933)
 
 ***
 
@@ -31,7 +31,7 @@ Defined in: [index.ts:6887](https://github.com/eristoddle/veneer/blob/72125ecdcd
 
 > **text**: `string`
 
-Defined in: [index.ts:6888](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6888)
+Defined in: [index.ts:6934](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6934)
 
 ***
 
@@ -39,7 +39,7 @@ Defined in: [index.ts:6888](https://github.com/eristoddle/veneer/blob/72125ecdcd
 
 > `optional` **command?**: `string`
 
-Defined in: [index.ts:6889](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6889)
+Defined in: [index.ts:6935](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6935)
 
 ***
 
@@ -47,7 +47,7 @@ Defined in: [index.ts:6889](https://github.com/eristoddle/veneer/blob/72125ecdcd
 
 > `optional` **setting?**: `string`
 
-Defined in: [index.ts:6890](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6890)
+Defined in: [index.ts:6936](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6936)
 
 ***
 
@@ -55,4 +55,4 @@ Defined in: [index.ts:6890](https://github.com/eristoddle/veneer/blob/72125ecdcd
 
 > `optional` **projectType?**: `string` \| `string`[]
 
-Defined in: [index.ts:6891](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6891)
+Defined in: [index.ts:6937](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6937)

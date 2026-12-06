@@ -1,6 +1,6 @@
 # Interface: SpeechListenOptions
 
-Defined in: [index.ts:6146](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6146)
+Defined in: [index.ts:6192](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6192)
 
 Options for `api.speech.listen`. Added in 0.67.0.
 
@@ -10,6 +10,6 @@ Options for `api.speech.listen`. Added in 0.67.0.
 
 > `optional` **signal?**: `AbortSignal`
 
-Defined in: [index.ts:6148](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L6148)
+Defined in: [index.ts:6194](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6194)
 
 Aborting stops listening and resolves `listen` with `null`.

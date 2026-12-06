@@ -2,7 +2,7 @@
 
 > `const` **EDITOR\_ERROR**: `object`
 
-Defined in: [index.ts:9139](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L9139)
+Defined in: [index.ts:9185](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L9185)
 
 Error codes for the editor slot.
 

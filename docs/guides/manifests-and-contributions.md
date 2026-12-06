@@ -7,7 +7,7 @@
   "id": "word-goals",
   "name": "Word Goals",
   "version": "1.0.0",
-  "apiVersion": "^0.99.0",
+  "apiVersion": "^0.100.0",
   "main": "index.js",
   "contributes": {
     "commands": [{ "id": "word-goals:show", "title": "Show Word Goals" }],
@@ -71,6 +71,25 @@ Contribution IDs are `<pluginId>:<name>`: `word-goals:show`. Each ID is declared
 - **`colors`**: your own color tokens, `--vnp-<pluginId>-<id>`, each with a light and dark default; see [colors and tokens](color-tokens.md).
 - **`themes`**: a light and dark pair of color values; see [colors and tokens](color-tokens.md).
 - **`keybindings`**: `[{ "command": "word-goals:show", "key": "CmdOrCtrl+Shift+G" }]`. A suggestion binds nothing. It appears in Settings > Keybindings, and only when the writer accepts it does it go into their `keybindings.json`. Reserved keys (cut, copy, paste, undo, redo, print) show as unavailable.
+
+## Tips for your plugin
+
+A tip is one plain sentence about a small thing a writer would miss: a held key, an edge that reveals something, a setting that changes behavior. Write one to five per plugin, only for things the UI does not show. Veneer reads them from your manifest and shows them in three places: the Little things chapter in Help (grouped by plugin, with your project-type tips under their type), the command palette (rows starting with "Tip:"), and Show Me in the chat.
+
+```json
+"contributes": {
+  "tips": [
+    {
+      "id": "my-plugin:hold-key",
+      "text": "Hold Option while dragging a card to copy it instead of moving it.",
+      "command": "my-plugin:open-board",
+      "projectType": "my-plugin/board"
+    }
+  ]
+}
+```
+
+Keep a tip to one line, no story or version numbers, and name a `command` or `setting` only when it exists in your manifest. A tip for a plugin that is off is not listed.
 
 ## Help for your plugin
 
@@ -174,6 +193,7 @@ Say which of your contributions use a model, in the manifest, so the kernel can 
 - `"usesAI": true` on a command, setting, surface, top-bar button, or palette provider. A tool that sets `needsProvider` is already marked; a key suggestion follows its command.
 - `"menu": "export"` on a command (API 0.90.0): the command is also listed in File > Export, so a writer finds every export in one place. It shows there only while its plugin is on, and dimmed when its `extensions` do not match the open file.
 - `"projectType": "jekyll/blog"` on a command (API 0.93.0; a list of up to 8 IDs also works): the command is listed (palette and File > Export) only while the open project's type, or a type it extends, is one of them. Use it when one plugin works in two kinds of project and each kind wants its own wording. A command without it shows wherever the plugin is on.
+- `"agent": false`, `"effect"`, and `"args"` on a command (API 0.100.0): what the command says about itself, so the chat can run it. `agent: false` keeps it from the chat entirely. `effect` is `show` (only opens or shows something; the chat runs it at once), `write` (writes files), `settings` (changes a setting), `online` (sends text to a service), or `spend` (costs money), one name or a list; anything but `show` makes the chat show the writer a card first, and a command with no `effect` counts as `write`. `args` names the input it takes, up to 8 values as `{ "type": "string" | "number" | "boolean", "description"?, "required"?, "enum"? }`; a command that needs input and has no `args` is open to the chat only if it asks the writer itself.
 - `"ai"` on the plugin: `"none"` (nothing uses AI), `"optional"` (some contributions do; they are hidden while AI is off), or `"required"` (the plugin is useless without AI; it does not load while AI is off and none of it shows). When you leave `ai` out it is derived: `optional` if anything uses AI or a tool needs a provider, otherwise `none`. `"ai": "none"` beside an AI contribution is rejected.
 
 A hidden command rejects with `ai/off` if code runs it anyway, and `api.providers` rejects with `ai/off` too. Use `api.ai.enabled()` and `api.ai.onChanged(fn)` to leave AI rows out of data you hand the kernel, such as a surface's items.

@@ -1,6 +1,6 @@
 # Interface: ProjectSummaryContext
 
-Defined in: [index.ts:9382](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L9382)
+Defined in: [index.ts:9428](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L9428)
 
 What a summary handler is told besides the reader.
 
@@ -10,6 +10,6 @@ What a summary handler is told besides the reader.
 
 > **today**: `string`
 
-Defined in: [index.ts:9384](https://github.com/eristoddle/veneer/blob/72125ecdcd9ac66e3bcfdd774a2a08feacd436f4/packages/api/src/index.ts#L9384)
+Defined in: [index.ts:9430](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L9430)
 
 Today, `YYYY-MM-DD`, in the writer's time zone.
