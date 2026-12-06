@@ -1,6 +1,6 @@
 # Interface: ReadableSentence
 
-Defined in: [index.ts:4442](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4442)
+Defined in: [index.ts:4464](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4464)
 
 One sentence of the open document as a listener would hear it (Epic 66, Story 66.2): `from` and
 `to` are character offsets into the text `getText` returns, covering the sentence as written
@@ -14,7 +14,7 @@ markers, comments, and code left out. `pause` says what follows it: `'sentence'`
 
 > **from**: `number`
 
-Defined in: [index.ts:4443](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4443)
+Defined in: [index.ts:4465](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4465)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [index.ts:4443](https://github.com/eristoddle/veneer/blob/6576ef8b56
 
 > **to**: `number`
 
-Defined in: [index.ts:4444](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4444)
+Defined in: [index.ts:4466](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4466)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: [index.ts:4444](https://github.com/eristoddle/veneer/blob/6576ef8b56
 
 > **text**: `string`
 
-Defined in: [index.ts:4445](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4445)
+Defined in: [index.ts:4467](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4467)
 
 ***
 
@@ -38,4 +38,4 @@ Defined in: [index.ts:4445](https://github.com/eristoddle/veneer/blob/6576ef8b56
 
 > **pause**: `"sentence"` \| `"paragraph"` \| `"heading"`
 
-Defined in: [index.ts:4446](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4446)
+Defined in: [index.ts:4468](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4468)

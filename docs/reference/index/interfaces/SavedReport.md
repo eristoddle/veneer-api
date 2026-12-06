@@ -1,6 +1,6 @@
 # Interface: SavedReport
 
-Defined in: [index.ts:7652](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7652)
+Defined in: [index.ts:7674](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7674)
 
 A saved report with the plugin's own `data`.
 
@@ -14,7 +14,7 @@ A saved report with the plugin's own `data`.
 
 > `readonly` **id**: `string`
 
-Defined in: [index.ts:7639](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7639)
+Defined in: [index.ts:7661](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7661)
 
 Sortable and unique: a UTC timestamp and a short random suffix.
 
@@ -28,7 +28,7 @@ Sortable and unique: a UTC timestamp and a short random suffix.
 
 > `readonly` **createdAt**: `string`
 
-Defined in: [index.ts:7641](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7641)
+Defined in: [index.ts:7663](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7663)
 
 When it was saved, ISO 8601 UTC.
 
@@ -42,7 +42,7 @@ When it was saved, ISO 8601 UTC.
 
 > `readonly` **docPath**: `string`
 
-Defined in: [index.ts:7643](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7643)
+Defined in: [index.ts:7665](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7665)
 
 The project-relative path of the document it is about (it follows a rename).
 
@@ -56,7 +56,7 @@ The project-relative path of the document it is about (it follows a rename).
 
 > `readonly` **title**: `string`
 
-Defined in: [index.ts:7644](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7644)
+Defined in: [index.ts:7666](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7666)
 
 #### Inherited from
 
@@ -68,7 +68,7 @@ Defined in: [index.ts:7644](https://github.com/eristoddle/veneer/blob/6576ef8b56
 
 > `readonly` `optional` **summary?**: `string`
 
-Defined in: [index.ts:7645](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7645)
+Defined in: [index.ts:7667](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7667)
 
 #### Inherited from
 
@@ -80,7 +80,7 @@ Defined in: [index.ts:7645](https://github.com/eristoddle/veneer/blob/6576ef8b56
 
 > `readonly` `optional` **docHash?**: `string`
 
-Defined in: [index.ts:7646](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7646)
+Defined in: [index.ts:7668](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7668)
 
 #### Inherited from
 
@@ -92,7 +92,7 @@ Defined in: [index.ts:7646](https://github.com/eristoddle/veneer/blob/6576ef8b56
 
 > `readonly` **bytes**: `number`
 
-Defined in: [index.ts:7648](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7648)
+Defined in: [index.ts:7670](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7670)
 
 The size of the saved file in bytes.
 
@@ -106,4 +106,4 @@ The size of the saved file in bytes.
 
 > `readonly` **data**: `unknown`
 
-Defined in: [index.ts:7653](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7653)
+Defined in: [index.ts:7675](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7675)

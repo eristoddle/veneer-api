@@ -290,6 +290,7 @@
 - [SurfaceOpenHandler](type-aliases/SurfaceOpenHandler.md)
 - [FrontmatterFieldType](type-aliases/FrontmatterFieldType.md)
 - [FrontmatterValue](type-aliases/FrontmatterValue.md)
+- [ProjectTypeChatScope](type-aliases/ProjectTypeChatScope.md)
 - [ColorToken](type-aliases/ColorToken.md)
 - [ThemeColors](type-aliases/ThemeColors.md)
 - [PluginContributions](type-aliases/PluginContributions.md)

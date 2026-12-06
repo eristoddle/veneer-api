@@ -1,6 +1,6 @@
 # Interface: ReadView
 
-Defined in: [index.ts:3023](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L3023)
+Defined in: [index.ts:3023](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3023)
 
 A read-only view of markdown (Epic 46.2): sections drawn one after another in the page's
 reading type, the way Help is drawn, sanitized. A section's title is a quiet heading; clicking
@@ -27,7 +27,7 @@ api.surfaces.setView('my-plugin:read', {
 
 > **kind**: `"read"`
 
-Defined in: [index.ts:3025](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L3025)
+Defined in: [index.ts:3025](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3025)
 
 Best on the page (`side: "page"`) or in a wide modal.
 
@@ -37,4 +37,4 @@ Best on the page (`side: "page"`) or in a wide modal.
 
 > **sections**: [`ReadSection`](ReadSection.md)[]
 
-Defined in: [index.ts:3026](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L3026)
+Defined in: [index.ts:3026](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3026)

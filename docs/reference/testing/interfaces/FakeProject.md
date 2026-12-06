@@ -1,6 +1,6 @@
 # Interface: FakeProject
 
-Defined in: [testing.ts:242](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/testing.ts#L242)
+Defined in: [testing.ts:242](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/testing.ts#L242)
 
 One project in the fake's list (`FakeHostOptions.projects`): a folder name, its type, the
 files a summary may read (text by relative path), and the writer's own group and color.
@@ -11,7 +11,7 @@ files a summary may read (text by relative path), and the writer's own group and
 
 > **name**: `string`
 
-Defined in: [testing.ts:243](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/testing.ts#L243)
+Defined in: [testing.ts:243](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/testing.ts#L243)
 
 ***
 
@@ -19,7 +19,7 @@ Defined in: [testing.ts:243](https://github.com/eristoddle/veneer/blob/6576ef8b5
 
 > `optional` **folderName?**: `string`
 
-Defined in: [testing.ts:245](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/testing.ts#L245)
+Defined in: [testing.ts:245](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/testing.ts#L245)
 
 The folder name the fake reports as `folderName`; the name when left out.
 
@@ -29,7 +29,7 @@ The folder name the fake reports as `folderName`; the name when left out.
 
 > `optional` **type?**: `string` \| `null`
 
-Defined in: [testing.ts:246](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/testing.ts#L246)
+Defined in: [testing.ts:246](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/testing.ts#L246)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [testing.ts:246](https://github.com/eristoddle/veneer/blob/6576ef8b5
 
 > `optional` **files?**: `Record`\<`string`, `string`\>
 
-Defined in: [testing.ts:247](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/testing.ts#L247)
+Defined in: [testing.ts:247](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/testing.ts#L247)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: [testing.ts:247](https://github.com/eristoddle/veneer/blob/6576ef8b5
 
 > `optional` **group?**: `string`
 
-Defined in: [testing.ts:248](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/testing.ts#L248)
+Defined in: [testing.ts:248](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/testing.ts#L248)
 
 ***
 
@@ -53,7 +53,7 @@ Defined in: [testing.ts:248](https://github.com/eristoddle/veneer/blob/6576ef8b5
 
 > `optional` **color?**: `number`
 
-Defined in: [testing.ts:249](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/testing.ts#L249)
+Defined in: [testing.ts:249](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/testing.ts#L249)
 
 ***
 
@@ -61,7 +61,7 @@ Defined in: [testing.ts:249](https://github.com/eristoddle/veneer/blob/6576ef8b5
 
 > `optional` **current?**: `boolean`
 
-Defined in: [testing.ts:251](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/testing.ts#L251)
+Defined in: [testing.ts:251](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/testing.ts#L251)
 
 True for the project open in the fake's window.
 
@@ -71,6 +71,6 @@ True for the project open in the fake's window.
 
 > `optional` **missing?**: `boolean`
 
-Defined in: [testing.ts:253](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/testing.ts#L253)
+Defined in: [testing.ts:253](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/testing.ts#L253)
 
 True for a folder that is gone.

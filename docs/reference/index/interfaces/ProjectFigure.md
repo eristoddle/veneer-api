@@ -1,6 +1,6 @@
 # Interface: ProjectFigure
 
-Defined in: [index.ts:9494](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L9494)
+Defined in: [index.ts:9516](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L9516)
 
 One number on a project's card.
 
@@ -10,7 +10,7 @@ One number on a project's card.
 
 > **label**: `string`
 
-Defined in: [index.ts:9495](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L9495)
+Defined in: [index.ts:9517](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L9517)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:9495](https://github.com/eristoddle/veneer/blob/6576ef8b56
 
 > **value**: `number`
 
-Defined in: [index.ts:9496](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L9496)
+Defined in: [index.ts:9518](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L9518)
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [index.ts:9496](https://github.com/eristoddle/veneer/blob/6576ef8b56
 
 > **unit**: [`ProjectFigureUnit`](../type-aliases/ProjectFigureUnit.md)
 
-Defined in: [index.ts:9497](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L9497)
+Defined in: [index.ts:9519](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L9519)

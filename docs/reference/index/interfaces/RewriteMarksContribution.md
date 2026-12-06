@@ -1,6 +1,6 @@
 # Interface: RewriteMarksContribution
 
-Defined in: [index.ts:6726](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L6726)
+Defined in: [index.ts:6748](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L6748)
 
 `contributes.rewriteMarks` (Story 60.3, AD-5): the plugin marks words in the selection box's
 rewrite options. `label` names the mark in plain words (1 to 40 characters), for example
@@ -12,4 +12,4 @@ rewrite options. `label` names the mark in plain words (1 to 40 characters), for
 
 > **label**: `string`
 
-Defined in: [index.ts:6727](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L6727)
+Defined in: [index.ts:6749](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L6749)

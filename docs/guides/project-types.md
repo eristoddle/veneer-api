@@ -171,3 +171,5 @@ A surface can name `"projectType": "<pluginId>/<type>"` in its manifest entry. I
 
 A type can say where a saved chat goes by naming one of its own templates: `"chatTranscripts": { "template": "today" }`. When the writer ends a chat with Done, Save then offers "Save as today's entry" before the plain file. The template's pattern names the file (today's date), its body is written first, and the conversation follows it as level-3 headings. If the file already exists, the conversation is added at its end under a "Chat" heading. A child type inherits the setting. The journal type uses it with a template whose body ends in a "Chat" heading.
 
+A type can also say whether the project chat is one chat for the whole project or one for each document: `"chatScope": "document"`. A blog or newsletter type does, so each post has its own chat and it comes back when the post opens; a book type leaves it out and keeps one chat. The writer can override it with the project setting Chat, and the Chats list shows every chat either way. A child type inherits the setting. Added in 0.104.0.
+

@@ -2,7 +2,7 @@
 
 > **countWords**(`text`): `number`
 
-Defined in: [index.ts:9853](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L9853)
+Defined in: [index.ts:9875](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L9875)
 
 The words in `text`: a run of non-whitespace that holds a letter or a digit, so a bare `-`,
 `#`, `>`, or `---` is not one, and markup around a word (`**bold**`, `[link](u)`) does not

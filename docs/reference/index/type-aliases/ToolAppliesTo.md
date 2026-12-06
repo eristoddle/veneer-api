@@ -2,4 +2,4 @@
 
 > **ToolAppliesTo** = *typeof* [`TOOL_APPLIES_TO`](../variables/TOOL_APPLIES_TO.md)\[`number`\]
 
-Defined in: [index.ts:4147](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4147)
+Defined in: [index.ts:4169](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4169)

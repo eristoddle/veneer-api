@@ -1,6 +1,6 @@
 # Interface: TextRange
 
-Defined in: [index.ts:260](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L260)
+Defined in: [index.ts:260](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L260)
 
 A span of document text by offsets (`\n` line endings, no BOM).
 
@@ -10,7 +10,7 @@ A span of document text by offsets (`\n` line endings, no BOM).
 
 > **from**: `number`
 
-Defined in: [index.ts:261](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L261)
+Defined in: [index.ts:261](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L261)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:261](https://github.com/eristoddle/veneer/blob/6576ef8b565
 
 > **to**: `number`
 
-Defined in: [index.ts:262](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L262)
+Defined in: [index.ts:262](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L262)

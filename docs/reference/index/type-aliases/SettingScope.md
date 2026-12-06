@@ -2,7 +2,7 @@
 
 > **SettingScope** = `"user"` \| `"project"` \| `"both"`
 
-Defined in: [index.ts:2358](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L2358)
+Defined in: [index.ts:2358](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L2358)
 
 Where a setting can be set (FR-26): `user` in `userData/settings.json`, `project` in the open
 project's `.veneer/config.json`, `both` in either, the project value winning.

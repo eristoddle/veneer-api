@@ -1,6 +1,6 @@
 # Interface: Disposable
 
-Defined in: [index.ts:49](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L49)
+Defined in: [index.ts:49](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L49)
 
 Returned by every registration and subscription; the kernel disposes them all on disable.
 
@@ -10,7 +10,7 @@ Returned by every registration and subscription; the kernel disposes them all on
 
 > **dispose**(): `void`
 
-Defined in: [index.ts:50](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L50)
+Defined in: [index.ts:50](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L50)
 
 #### Returns
 

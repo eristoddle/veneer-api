@@ -1,6 +1,6 @@
 # Interface: PickedImage
 
-Defined in: [index.ts:1998](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L1998)
+Defined in: [index.ts:1998](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L1998)
 
 One file chosen in `api.workspace.pickImages`.
 
@@ -10,7 +10,7 @@ One file chosen in `api.workspace.pickImages`.
 
 > **name**: `string`
 
-Defined in: [index.ts:2000](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L2000)
+Defined in: [index.ts:2000](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L2000)
 
 The file's own name, without its folder.
 
@@ -20,4 +20,4 @@ The file's own name, without its folder.
 
 > **bytes**: `Uint8Array`
 
-Defined in: [index.ts:2001](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L2001)
+Defined in: [index.ts:2001](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L2001)

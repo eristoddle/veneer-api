@@ -1,6 +1,6 @@
 # Interface: CompletionList
 
-Defined in: [index.ts:4973](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4973)
+Defined in: [index.ts:4995](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4995)
 
 The completion list a handler returns (Story 53.4, AD-4): `from` to the caret is the text the
 writer has typed, and choosing a row replaces it. The kernel draws the list as a popup under
@@ -12,7 +12,7 @@ the caret, never as gray text in the line. Return `null` for no popup.
 
 > **from**: `number`
 
-Defined in: [index.ts:4974](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4974)
+Defined in: [index.ts:4996](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4996)
 
 ***
 
@@ -20,4 +20,4 @@ Defined in: [index.ts:4974](https://github.com/eristoddle/veneer/blob/6576ef8b56
 
 > **options**: [`CompletionOption`](CompletionOption.md)[]
 
-Defined in: [index.ts:4975](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4975)
+Defined in: [index.ts:4997](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4997)

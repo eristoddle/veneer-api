@@ -1,6 +1,6 @@
 # Interface: VaultEntry
 
-Defined in: [index.ts:187](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L187)
+Defined in: [index.ts:187](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L187)
 
 One entry of `api.vault.list` (FR-10, AD-14). `path` is the API path (project-relative with `/`,
 or absolute for a loose file); `name` is the base name with its extension (`b.md`, `notes`).
@@ -12,7 +12,7 @@ or absolute for a loose file); `name` is the base name with its extension (`b.md
 
 > **path**: `string`
 
-Defined in: [index.ts:188](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L188)
+Defined in: [index.ts:188](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L188)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [index.ts:188](https://github.com/eristoddle/veneer/blob/6576ef8b565
 
 > **name**: `string`
 
-Defined in: [index.ts:189](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L189)
+Defined in: [index.ts:189](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L189)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:189](https://github.com/eristoddle/veneer/blob/6576ef8b565
 
 > **kind**: `"file"` \| `"folder"` \| `"image"`
 
-Defined in: [index.ts:194](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L194)
+Defined in: [index.ts:194](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L194)
 
 `image` also covers `.docx` files (since 0.58.0) and, with `VaultListOptions` (0.76.0), any
 other listed kind that is not a document: listed so it can be renamed and moved.

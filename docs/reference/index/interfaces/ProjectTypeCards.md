@@ -1,6 +1,6 @@
 # Interface: ProjectTypeCards
 
-Defined in: [index.ts:3650](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L3650)
+Defined in: [index.ts:3664](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3664)
 
 How a project type wants Files cards filled (Story 29.4).
 
@@ -10,7 +10,7 @@ How a project type wants Files cards filled (Story 29.4).
 
 > `optional` **slots?**: [`CardSlots`](CardSlots.md)
 
-Defined in: [index.ts:3652](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L3652)
+Defined in: [index.ts:3666](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3666)
 
 Which field fills each slot; a slot left out keeps the default (`title`, `description`, `image`, `status`, `tags`).
 
@@ -20,7 +20,7 @@ Which field fills each slot; a slot left out keeps the default (`title`, `descri
 
 > `optional` **folders?**: `string`[]
 
-Defined in: [index.ts:3654](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L3654)
+Defined in: [index.ts:3668](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3668)
 
 Project-relative folders that start in Cards mode, until the writer switches them.
 
@@ -30,6 +30,6 @@ Project-relative folders that start in Cards mode, until the writer switches the
 
 > `optional` **labelColors?**: `Record`\<`string`, `1` \| `2` \| `3` \| `4` \| `5` \| `6`\>
 
-Defined in: [index.ts:3656](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L3656)
+Defined in: [index.ts:3670](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3670)
 
 Label text (as written in the front matter) to label color number, 1 to 6.
