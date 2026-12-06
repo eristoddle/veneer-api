@@ -1,6 +1,6 @@
 # Interface: ReportsApi
 
-Defined in: [index.ts:7590](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7590)
+Defined in: [index.ts:7684](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7684)
 
 A plugin's saved reports (Epic 104, 0.94.0): one JSON file per run, per document, in the open
 project at `.veneer/reports/<pluginId>/<document>/<id>.json`, written atomically, so history
@@ -15,7 +15,7 @@ Use it for a result that took time or money to make; use `projectData` for small
 
 > **save**(`docPath`, `report`): `Promise`\<[`ReportEntry`](ReportEntry.md)\>
 
-Defined in: [index.ts:7605](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7605)
+Defined in: [index.ts:7699](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7699)
 
 Saves one run's report for `docPath` and returns its entry. Rejects `reports/too-big` over
 2 MB and `reports/invalid` for a report that is not plain JSON.
@@ -51,7 +51,7 @@ console.log(entry.id, entry.bytes)
 
 > **list**(`docPath`): `Promise`\<[`ReportList`](ReportList.md)\>
 
-Defined in: [index.ts:7616](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7616)
+Defined in: [index.ts:7710](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7710)
 
 The reports for `docPath`, newest first, without their `data`, and the folder's total size.
 
@@ -79,7 +79,7 @@ console.log(`${totalBytes} bytes in all`)
 
 > **read**(`id`): `Promise`\<[`SavedReport`](SavedReport.md)\>
 
-Defined in: [index.ts:7627](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7627)
+Defined in: [index.ts:7721](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7721)
 
 The full report with this id. Rejects `reports/not-found`.
 
@@ -107,7 +107,7 @@ console.log(report.title, report.data)
 
 > **remove**(`id`): `Promise`\<`void`\>
 
-Defined in: [index.ts:7637](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7637)
+Defined in: [index.ts:7731](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7731)
 
 Removes the report with this id; one that is not saved is ignored.
 
@@ -134,7 +134,7 @@ await api.reports.remove(entries[0].id)
 
 > **removeOlder**(`docPath`, `keep`): `Promise`\<`number`\>
 
-Defined in: [index.ts:7648](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7648)
+Defined in: [index.ts:7742](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7742)
 
 Keeps the newest `keep` reports for `docPath` and removes the rest; `keep` of 0 removes them
 all. Resolves to how many were removed.
@@ -166,7 +166,7 @@ console.log(`${gone} older reports deleted`)
 
 > **listOrphans**(): `Promise`\<[`ReportOrphan`](ReportOrphan.md)[]\>
 
-Defined in: [index.ts:7658](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7658)
+Defined in: [index.ts:7752](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7752)
 
 The documents that have reports but are no longer in the project, so a plugin can offer to
 delete them. A deleted document keeps its reports until the writer says otherwise.
@@ -187,7 +187,7 @@ for (const orphan of await api.reports.listOrphans()) console.log(orphan.docPath
 
 > **onChanged**(`listener`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:7668](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7668)
+Defined in: [index.ts:7762](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7762)
 
 Calls `listener` when this window saves or removes one of this plugin's reports.
 

@@ -1,6 +1,6 @@
 # Interface: PluginImageRequest
 
-Defined in: [index.ts:7151](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7151)
+Defined in: [index.ts:7164](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7164)
 
 What a plugin asks the writer's image provider for (Epic 26).
 
@@ -10,7 +10,7 @@ What a plugin asks the writer's image provider for (Epic 26).
 
 > **prompt**: `string`
 
-Defined in: [index.ts:7153](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7153)
+Defined in: [index.ts:7166](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7166)
 
 What the image shows.
 
@@ -20,7 +20,7 @@ What the image shows.
 
 > `optional` **count?**: `2` \| `1` \| `3` \| `4`
 
-Defined in: [index.ts:7155](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7155)
+Defined in: [index.ts:7168](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7168)
 
 How many to make, 1 to 4; 1 when left out.
 
@@ -30,6 +30,6 @@ How many to make, 1 to 4; 1 when left out.
 
 > `optional` **shape?**: `"landscape"` \| `"square"` \| `"portrait"`
 
-Defined in: [index.ts:7157](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7157)
+Defined in: [index.ts:7170](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7170)
 
 The picture's shape; `landscape` when left out.

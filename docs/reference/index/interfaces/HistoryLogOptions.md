@@ -1,6 +1,6 @@
 # Interface: HistoryLogOptions
 
-Defined in: [index.ts:8253](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L8253)
+Defined in: [index.ts:8347](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L8347)
 
 What `api.history.log` lists (Story 9.13).
 
@@ -10,7 +10,7 @@ What `api.history.log` lists (Story 9.13).
 
 > `optional` **path?**: `string`
 
-Defined in: [index.ts:8255](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L8255)
+Defined in: [index.ts:8349](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L8349)
 
 Only commits that changed this file (an API path).
 
@@ -20,7 +20,7 @@ Only commits that changed this file (an API path).
 
 > `optional` **branch?**: `string`
 
-Defined in: [index.ts:8257](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L8257)
+Defined in: [index.ts:8351](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L8351)
 
 Read this branch instead of the current one.
 
@@ -30,6 +30,6 @@ Read this branch instead of the current one.
 
 > `optional` **limit?**: `number`
 
-Defined in: [index.ts:8259](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L8259)
+Defined in: [index.ts:8353](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L8353)
 
 At most this many, newest first; default 100, at most `MAX_HISTORY_LOG`.

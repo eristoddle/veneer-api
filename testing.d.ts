@@ -264,6 +264,8 @@ export interface FakeHost {
     }[];
     /** The JSON text `api.projectData` holds for this plugin, by key (Story 9.26). */
     readonly projectData: Map<string, string>;
+    /** The JSON text `api.projectFolder` holds for this plugin, by relative path (Epic 122). */
+    readonly projectFolder: Map<string, string>;
     /** The reports `api.reports` holds for this plugin, by id (Epic 104). */
     readonly reports: Map<string, SavedReport>;
     /** The kept edits `api.voiceEdits` reads, by voice id; put some in to test a voice (Epic 112). */

@@ -1,6 +1,6 @@
 # Interface: RenderApi
 
-Defined in: [index.ts:7960](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7960)
+Defined in: [index.ts:8054](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L8054)
 
 Pictures drawn in main (0.82.0, AD-6). The plugin gets bytes and saves them itself with
 `api.vault`, so the one-writer rule holds.
@@ -11,7 +11,7 @@ Pictures drawn in main (0.82.0, AD-6). The plugin gets bytes and saves them itse
 
 > **tableToPng**(`markdownTable`, `options?`): `Promise`\<[`TableImage`](TableImage.md)\>
 
-Defined in: [index.ts:7972](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7972)
+Defined in: [index.ts:8066](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L8066)
 
 Draws one markdown table as a PNG in a plain light style, offscreen. Cell markdown is shown as
 plain text. Rejects `render/bad-table` for text that is not one table.

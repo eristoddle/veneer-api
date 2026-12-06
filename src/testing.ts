@@ -191,6 +191,9 @@ import {
   type HistorySyncOptions,
   type HistorySyncResult,
   type ProjectDataChangedEvent,
+  PROJECT_FOLDER_ERROR,
+  MAX_PROJECT_FOLDER_FILE_BYTES,
+  MAX_PROJECT_FOLDER_TOTAL_BYTES,
   type ReportEntry,
   type ReportsChangedEvent,
   type SavedReport,
@@ -457,6 +460,8 @@ export interface FakeHost {
   readonly notices: { message: string; action?: { label: string; surface: string } }[]
   /** The JSON text `api.projectData` holds for this plugin, by key (Story 9.26). */
   readonly projectData: Map<string, string>
+  /** The JSON text `api.projectFolder` holds for this plugin, by relative path (Epic 122). */
+  readonly projectFolder: Map<string, string>
   /** The reports `api.reports` holds for this plugin, by id (Epic 104). */
   readonly reports: Map<string, SavedReport>
   /** The kept edits `api.voiceEdits` reads, by voice id; put some in to test a voice (Epic 112). */
@@ -1317,6 +1322,7 @@ export function createFakeHost(
     }
   }
   const projectData = new Map<string, string>()
+  const projectFolder = new Map<string, string>()
   const reports = new Map<string, SavedReport>()
   const voiceEdits = new Map<string, VoiceEdit[]>()
   /** Kept edits need a declared need and a project, as the real ones do. */
@@ -1578,6 +1584,39 @@ export function createFakeHost(
         'Project data needs a project folder; a single file has none.',
         manifest.id
       )
+    }
+  }
+  /** The project folder needs a declared name and a project, and a path as the real one checks it. */
+  const folderReady = (...paths: string[]): void => {
+    if (manifest.projectFolder === undefined) {
+      throw veneerError(
+        PROJECT_FOLDER_ERROR.undeclared,
+        'api.projectFolder needs the manifest to name a projectFolder',
+        manifest.id
+      )
+    }
+    if (project?.kind === 'loose') {
+      throw veneerError(
+        PROJECT_FOLDER_ERROR.noProject,
+        'A plugin project folder needs a project folder; a single file has none.',
+        manifest.id
+      )
+    }
+    for (const path of paths) {
+      const parts = typeof path === 'string' ? path.split('/') : ['']
+      if (
+        typeof path !== 'string' ||
+        path.length === 0 ||
+        path.includes('\\') ||
+        parts.some((part) => part === '' || part === '.' || part === '..')
+      ) {
+        throw veneerError(PROJECT_FOLDER_ERROR.badPath, 'That project folder path is not valid.')
+      }
+    }
+  }
+  const folderFile = (path: string): void => {
+    if (!path.endsWith('.json')) {
+      throw veneerError(PROJECT_FOLDER_ERROR.badPath, 'That project folder path is not valid.')
     }
   }
   const historyRepo = (): void => {
@@ -3285,6 +3324,61 @@ export function createFakeHost(
         return [...projectData.keys()].sort()
       }
     },
+    projectFolder: {
+      async read(path) {
+        folderReady(path)
+        folderFile(path)
+        const text = projectFolder.get(path)
+        return text === undefined ? null : JSON.parse(text)
+      },
+      async write(path, value) {
+        folderReady(path)
+        folderFile(path)
+        const text = `${JSON.stringify(value, null, 2)}\n`
+        let total = text.length
+        for (const [other, held] of projectFolder) if (other !== path) total += held.length
+        if (text.length > MAX_PROJECT_FOLDER_FILE_BYTES || total > MAX_PROJECT_FOLDER_TOTAL_BYTES) {
+          throw veneerError(PROJECT_FOLDER_ERROR.tooLarge, 'That is too much data to keep.')
+        }
+        projectFolder.set(path, text)
+      },
+      async delete(path) {
+        folderReady(path)
+        folderFile(path)
+        projectFolder.delete(path)
+      },
+      async move(from, to) {
+        folderReady(from, to)
+        if (from.endsWith('.json') !== to.endsWith('.json')) {
+          throw veneerError(PROJECT_FOLDER_ERROR.badPath, 'That project folder path is not valid.')
+        }
+        if (from.endsWith('.json')) {
+          const text = projectFolder.get(from)
+          if (text === undefined) return false
+          if (projectFolder.has(to)) {
+            throw veneerError(PROJECT_FOLDER_ERROR.failed, 'Something is already at the new path.')
+          }
+          projectFolder.delete(from)
+          projectFolder.set(to, text)
+          return true
+        }
+        const moving = [...projectFolder.keys()].filter((key) => key.startsWith(`${from}/`))
+        if (moving.length === 0) return false
+        if ([...projectFolder.keys()].some((key) => key.startsWith(`${to}/`))) {
+          throw veneerError(PROJECT_FOLDER_ERROR.failed, 'Something is already at the new path.')
+        }
+        for (const key of moving) {
+          const text = projectFolder.get(key) as string
+          projectFolder.delete(key)
+          projectFolder.set(`${to}/${key.slice(from.length + 1)}`, text)
+        }
+        return true
+      },
+      async list(prefix = '') {
+        folderReady()
+        return [...projectFolder.keys()].filter((key) => key.startsWith(prefix)).sort()
+      }
+    },
     voiceEdits: {
       async count(voiceId, since) {
         const id = voiceEditsReady(voiceId, since)
@@ -4157,6 +4251,7 @@ export function createFakeHost(
     netRequests,
     secrets,
     projectData,
+    projectFolder,
     reports,
     voiceEdits,
     notices,

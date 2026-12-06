@@ -1,6 +1,6 @@
 # Interface: ToolContribution
 
-Defined in: [index.ts:4155](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L4155)
+Defined in: [index.ts:4166](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4166)
 
 A selection-box tool (FR-23, AD-5, AD-10). `id` is `<pluginId>:<name>`. Everything here comes
 from the manifest; a handler attaches by ID with `api.tools.handle`.
@@ -11,7 +11,7 @@ from the manifest; a handler attaches by ID with `api.tools.handle`.
 
 > **id**: `string`
 
-Defined in: [index.ts:4156](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L4156)
+Defined in: [index.ts:4167](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4167)
 
 ***
 
@@ -19,7 +19,7 @@ Defined in: [index.ts:4156](https://github.com/eristoddle/veneer/blob/e29c31944e
 
 > **name**: `string`
 
-Defined in: [index.ts:4157](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L4157)
+Defined in: [index.ts:4168](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4168)
 
 ***
 
@@ -27,7 +27,7 @@ Defined in: [index.ts:4157](https://github.com/eristoddle/veneer/blob/e29c31944e
 
 > **description**: `string`
 
-Defined in: [index.ts:4158](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L4158)
+Defined in: [index.ts:4169](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4169)
 
 ***
 
@@ -35,7 +35,7 @@ Defined in: [index.ts:4158](https://github.com/eristoddle/veneer/blob/e29c31944e
 
 > `optional` **keywords?**: `string`[]
 
-Defined in: [index.ts:4160](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L4160)
+Defined in: [index.ts:4171](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4171)
 
 Extra words the palette and the `/` list match as if they were in the name (Story 18.4).
 
@@ -45,7 +45,7 @@ Extra words the palette and the `/` list match as if they were in the name (Stor
 
 > **appliesTo**: (`"word"` \| `"phrase"` \| `"sentence"` \| `"paragraph"` \| `"any"`)[]
 
-Defined in: [index.ts:4162](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L4162)
+Defined in: [index.ts:4173](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4173)
 
 The selection kinds it works on; never empty.
 
@@ -55,7 +55,7 @@ The selection kinds it works on; never empty.
 
 > **worksWithoutSelection**: `boolean`
 
-Defined in: [index.ts:4164](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L4164)
+Defined in: [index.ts:4175](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4175)
 
 Offered when nothing is selected (Cmd+J at the caret). Default false.
 
@@ -65,7 +65,7 @@ Offered when nothing is selected (Cmd+J at the caret). Default false.
 
 > **needsProvider**: `boolean`
 
-Defined in: [index.ts:4166](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L4166)
+Defined in: [index.ts:4177](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4177)
 
 Needs a configured model provider. Default false.
 
@@ -75,7 +75,7 @@ Needs a configured model provider. Default false.
 
 > **context**: (`"paragraph"` \| `"document"` \| `"selection"` \| `"section"` \| `"title"` \| `"frontmatter"`)[]
 
-Defined in: [index.ts:4168](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L4168)
+Defined in: [index.ts:4179](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4179)
 
 The context the kernel assembles for the handler; never empty. Default `['selection']`.
 
@@ -85,7 +85,7 @@ The context the kernel assembles for the handler; never empty. Default `['select
 
 > **readOnly**: `boolean`
 
-Defined in: [index.ts:4170](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L4170)
+Defined in: [index.ts:4181](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4181)
 
 Never changes the text by itself; results are for reading. Default false.
 
@@ -95,7 +95,7 @@ Never changes the text by itself; results are for reading. Default false.
 
 > `optional` **canAskModel?**: `boolean`
 
-Defined in: [index.ts:4177](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L4177)
+Defined in: [index.ts:4188](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4188)
 
 The tool works without a model, but its handler may ask `api.providers` for more when the
 writer picks the Result's `more` row. Unlike `needsProvider`, the tool stays available while
@@ -108,7 +108,7 @@ the `more` row when they are on). Default false.
 
 > `optional` **projectRules?**: `boolean`
 
-Defined in: [index.ts:4185](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L4185)
+Defined in: [index.ts:4196](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4196)
 
 Whether the kernel adds the project's rules files (AGENTS.md and CLAUDE.md, nearest folder
 first, for the writer's folders they said yes to) as a system message to every model call this
@@ -122,7 +122,7 @@ text; the kernel adds it on the way out. Added in 0.80.0.
 
 > `optional` **pluginContext?**: `boolean`
 
-Defined in: [index.ts:4191](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L4191)
+Defined in: [index.ts:4202](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4202)
 
 Whether the kernel adds the blocks plugins provide through `contributes.contextProviders` (a
 voice, say) to every model call this tool's handler makes. Default true; set `false` for a
@@ -134,7 +134,7 @@ tool whose model call returns no prose for the document (a check, a report). Add
 
 > `optional` **projectType?**: `string` \| `string`[]
 
-Defined in: [index.ts:4202](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L4202)
+Defined in: [index.ts:4213](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L4213)
 
 List this tool (in the `/` list, the palette, and the selection box) only while the open
 project's type, or a type it extends, is one of these: a project type ID such as

@@ -12,7 +12,7 @@ A plugin says it uses saved reports in its manifest, the way it declares `projec
   "name": "AI Detector",
   "version": "1.0.0",
   "main": "index.js",
-  "apiVersion": "^0.102.0",
+  "apiVersion": "^0.103.0",
   "needs": ["reports"],
   "contributes": {}
 }

@@ -2,4 +2,4 @@
 
 > `const` **MAX\_KEYWORD\_LENGTH**: `40` = `40`
 
-Defined in: [index.ts:315](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L315)
+Defined in: [index.ts:315](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L315)

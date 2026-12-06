@@ -50,7 +50,7 @@
  * document), and `setSelection`, or `workspace.open` with `select` (origin `find`), fires
  * `editor.onSelectionChanged` listeners while a document is open.
  */
-import { API_VERSION, PROJECTS_ERROR, PROJECT_READER_MAX_BYTES, MAX_PROJECT_SEARCH_IDS, MAX_PROJECT_SEARCH_MATCHES, PROJECT_READER_MAX_FILES, cleanProjectSummary, PROMPT_CONTEXT_TIMEOUT_MS, MAX_REWRITE_MARK_NOTE, CONTEXT_PROVIDER_TIMEOUT_MS, CHAT_ERROR, formatDatePattern, EDITOR_ERROR, HISTORY_ERROR, MAX_PROJECT_DATA_KEY_BYTES, MAX_PROJECT_DATA_PLUGIN_BYTES, PROJECT_DATA_ERROR, MAX_ATTACHMENT_BYTES, MAX_HISTORY_LOG, MAX_NET_ACCESS_URLS, MAX_NET_BYTES, MAX_PDF_BYTES, MAX_TABLE_CHARS, RENDER_ERROR, WEB_ERROR, MAX_NOTICE_ACTION_LABEL, MAX_NOTICE_MESSAGE, NOTICE_LIMIT_PER_MINUTE, PLUGIN_ERROR, STORAGE_ERROR, VAULT_ERROR, WORKSPACE_ERROR, checkKeyEdit, checkCompletionList, checkMarks, checkTextStyles, checkLineNotes, cleanStatus, MAX_QUERY_KEYS, MAX_QUERY_RESULTS, MAX_QUERY_TEXT, MAX_SEARCH_MATCHES, MAX_SEARCH_QUERY, splitFrontmatter, joinDocuments, markdownToDocx, changedSpan, findInText, MAX_MODEL_TOOL_RESULT, MAX_SOURCE_HITS, SOURCES_ERROR, cleanPaletteItems, checkTextChanges, cleanSurfaceView, cleanSurfaceHeader, cleanWidgetRows, WIDGET_ERROR, isRelativeSource, isRemoteSource, isToolResult, isVeneerError, veneerError, cleanFieldSuggestions, parseYaml, stringifyYaml, renderMarkdownHtml, CLIPBOARD_ERROR, MAX_CLIPBOARD_BYTES, MAX_REPORT_BYTES, REPORTS_ERROR, VOICE_EDITS_ERROR, MAX_VOICE_EDITS_LIST } from './index.js';
+import { API_VERSION, PROJECTS_ERROR, PROJECT_READER_MAX_BYTES, MAX_PROJECT_SEARCH_IDS, MAX_PROJECT_SEARCH_MATCHES, PROJECT_READER_MAX_FILES, cleanProjectSummary, PROMPT_CONTEXT_TIMEOUT_MS, MAX_REWRITE_MARK_NOTE, CONTEXT_PROVIDER_TIMEOUT_MS, CHAT_ERROR, formatDatePattern, EDITOR_ERROR, HISTORY_ERROR, MAX_PROJECT_DATA_KEY_BYTES, MAX_PROJECT_DATA_PLUGIN_BYTES, PROJECT_DATA_ERROR, MAX_ATTACHMENT_BYTES, MAX_HISTORY_LOG, MAX_NET_ACCESS_URLS, MAX_NET_BYTES, MAX_PDF_BYTES, MAX_TABLE_CHARS, RENDER_ERROR, WEB_ERROR, MAX_NOTICE_ACTION_LABEL, MAX_NOTICE_MESSAGE, NOTICE_LIMIT_PER_MINUTE, PLUGIN_ERROR, STORAGE_ERROR, VAULT_ERROR, WORKSPACE_ERROR, checkKeyEdit, checkCompletionList, checkMarks, checkTextStyles, checkLineNotes, cleanStatus, MAX_QUERY_KEYS, MAX_QUERY_RESULTS, MAX_QUERY_TEXT, MAX_SEARCH_MATCHES, MAX_SEARCH_QUERY, splitFrontmatter, joinDocuments, markdownToDocx, changedSpan, findInText, MAX_MODEL_TOOL_RESULT, MAX_SOURCE_HITS, SOURCES_ERROR, cleanPaletteItems, checkTextChanges, cleanSurfaceView, cleanSurfaceHeader, cleanWidgetRows, WIDGET_ERROR, isRelativeSource, isRemoteSource, isToolResult, isVeneerError, veneerError, cleanFieldSuggestions, parseYaml, stringifyYaml, renderMarkdownHtml, CLIPBOARD_ERROR, MAX_CLIPBOARD_BYTES, PROJECT_FOLDER_ERROR, MAX_PROJECT_FOLDER_FILE_BYTES, MAX_PROJECT_FOLDER_TOTAL_BYTES, MAX_REPORT_BYTES, REPORTS_ERROR, VOICE_EDITS_ERROR, MAX_VOICE_EDITS_LIST } from './index.js';
 /** A project-data key as the real `api.projectData` checks it. */
 function projectDataKey(key) {
     if (typeof key !== 'string' || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(key) || key.includes('..')) {
@@ -523,6 +523,7 @@ export function createFakeHost(manifest, entry, options = {}) {
         }
     };
     const projectData = new Map();
+    const projectFolder = new Map();
     const reports = new Map();
     const voiceEdits = new Map();
     /** Kept edits need a declared need and a project, as the real ones do. */
@@ -763,6 +764,29 @@ export function createFakeHost(manifest, entry, options = {}) {
     const projectDataProject = () => {
         if (project?.kind === 'loose') {
             throw veneerError(PROJECT_DATA_ERROR.noProject, 'Project data needs a project folder; a single file has none.', manifest.id);
+        }
+    };
+    /** The project folder needs a declared name and a project, and a path as the real one checks it. */
+    const folderReady = (...paths) => {
+        if (manifest.projectFolder === undefined) {
+            throw veneerError(PROJECT_FOLDER_ERROR.undeclared, 'api.projectFolder needs the manifest to name a projectFolder', manifest.id);
+        }
+        if (project?.kind === 'loose') {
+            throw veneerError(PROJECT_FOLDER_ERROR.noProject, 'A plugin project folder needs a project folder; a single file has none.', manifest.id);
+        }
+        for (const path of paths) {
+            const parts = typeof path === 'string' ? path.split('/') : [''];
+            if (typeof path !== 'string' ||
+                path.length === 0 ||
+                path.includes('\\') ||
+                parts.some((part) => part === '' || part === '.' || part === '..')) {
+                throw veneerError(PROJECT_FOLDER_ERROR.badPath, 'That project folder path is not valid.');
+            }
+        }
+    };
+    const folderFile = (path) => {
+        if (!path.endsWith('.json')) {
+            throw veneerError(PROJECT_FOLDER_ERROR.badPath, 'That project folder path is not valid.');
         }
     };
     const historyRepo = () => {
@@ -2336,6 +2360,65 @@ export function createFakeHost(manifest, entry, options = {}) {
                 return [...projectData.keys()].sort();
             }
         },
+        projectFolder: {
+            async read(path) {
+                folderReady(path);
+                folderFile(path);
+                const text = projectFolder.get(path);
+                return text === undefined ? null : JSON.parse(text);
+            },
+            async write(path, value) {
+                folderReady(path);
+                folderFile(path);
+                const text = `${JSON.stringify(value, null, 2)}\n`;
+                let total = text.length;
+                for (const [other, held] of projectFolder)
+                    if (other !== path)
+                        total += held.length;
+                if (text.length > MAX_PROJECT_FOLDER_FILE_BYTES || total > MAX_PROJECT_FOLDER_TOTAL_BYTES) {
+                    throw veneerError(PROJECT_FOLDER_ERROR.tooLarge, 'That is too much data to keep.');
+                }
+                projectFolder.set(path, text);
+            },
+            async delete(path) {
+                folderReady(path);
+                folderFile(path);
+                projectFolder.delete(path);
+            },
+            async move(from, to) {
+                folderReady(from, to);
+                if (from.endsWith('.json') !== to.endsWith('.json')) {
+                    throw veneerError(PROJECT_FOLDER_ERROR.badPath, 'That project folder path is not valid.');
+                }
+                if (from.endsWith('.json')) {
+                    const text = projectFolder.get(from);
+                    if (text === undefined)
+                        return false;
+                    if (projectFolder.has(to)) {
+                        throw veneerError(PROJECT_FOLDER_ERROR.failed, 'Something is already at the new path.');
+                    }
+                    projectFolder.delete(from);
+                    projectFolder.set(to, text);
+                    return true;
+                }
+                const moving = [...projectFolder.keys()].filter((key) => key.startsWith(`${from}/`));
+                if (moving.length === 0)
+                    return false;
+                if ([...projectFolder.keys()].some((key) => key.startsWith(`${to}/`))) {
+                    throw veneerError(PROJECT_FOLDER_ERROR.failed, 'Something is already at the new path.');
+                }
+                for (const key of moving) {
+                    const text = projectFolder.get(key);
+                    projectFolder.delete(key);
+                    projectFolder.set(`${to}/${key.slice(from.length + 1)}`, text);
+                }
+                return true;
+            },
+            async list(prefix = '') {
+                folderReady();
+                return [...projectFolder.keys()].filter((key) => key.startsWith(prefix)).sort();
+            }
+        },
         voiceEdits: {
             async count(voiceId, since) {
                 const id = voiceEditsReady(voiceId, since);
@@ -3110,6 +3193,7 @@ export function createFakeHost(manifest, entry, options = {}) {
         netRequests,
         secrets,
         projectData,
+        projectFolder,
         reports,
         voiceEdits,
         notices,

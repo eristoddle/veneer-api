@@ -2,7 +2,7 @@
 
 > **formatDuration**(`seconds`): `string`
 
-Defined in: [index.ts:10011](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L10011)
+Defined in: [index.ts:10105](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L10105)
 
 A time for a writer to read: "Under a minute", "4 min", "1 h 12 min", "2 h". Minutes are
 rounded; anything under 30 seconds is "Under a minute".

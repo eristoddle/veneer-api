@@ -1,6 +1,6 @@
 # Interface: SourcesApi
 
-Defined in: [index.ts:7065](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7065)
+Defined in: [index.ts:7078](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7078)
 
 Read-only folders the writer grants a plugin (Story 27.1, AD-6): a notes vault, a research
 folder. The manifest must say `needs: ["sourceFolders"]` (the install warning shows it as
@@ -15,7 +15,7 @@ Removing the plugin removes its grants.
 
 > **pickFolder**(`label?`): `Promise`\<[`SourceFolder`](SourceFolder.md) \| `null`\>
 
-Defined in: [index.ts:7075](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7075)
+Defined in: [index.ts:7088](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7088)
 
 Opens the folder dialog; resolves with the granted folder, or null when the writer cancels.
 Choosing a folder the plugin already has returns the existing grant.
@@ -43,7 +43,7 @@ if (vault) console.log(`Granted ${vault.name}`)
 
 > **folders**(): `Promise`\<[`SourceFolder`](SourceFolder.md)[]\>
 
-Defined in: [index.ts:7083](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7083)
+Defined in: [index.ts:7096](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7096)
 
 The folders this plugin was granted.
 
@@ -63,7 +63,7 @@ for (const folder of await api.sources.folders()) console.log(folder.name)
 
 > **remove**(`id`): `Promise`\<`void`\>
 
-Defined in: [index.ts:7092](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7092)
+Defined in: [index.ts:7105](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7105)
 
 Forgets a grant; the folder itself is untouched. An unknown ID is ignored.
 
@@ -90,7 +90,7 @@ await api.sources.remove(folderId)
 
 > **list**(`id`, `dir?`, `options?`): `Promise`\<[`SourceEntry`](SourceEntry.md)[]\>
 
-Defined in: [index.ts:7106](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7106)
+Defined in: [index.ts:7119](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7119)
 
 The folders and markdown or text files directly inside `dir` (the granted folder's top when
 left out), folders first, skipping `.obsidian`, `.git`, `.trash`, `node_modules`, and hidden
@@ -130,7 +130,7 @@ console.log(entries.map((e) => e.name))
 
 > **stat**(`id`, `path`): `Promise`\<[`SourceStat`](SourceStat.md)\>
 
-Defined in: [index.ts:7117](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7117)
+Defined in: [index.ts:7130](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7130)
 
 The kind, size, and modified time of one file or folder, such as a token file whose age a
 widget shows. Rejects `sources/out-of-scope` or `sources/not-found`. Added in 0.88.0.
@@ -163,7 +163,7 @@ console.log(info.modified)
 
 > **read**(`id`, `path`): `Promise`\<`string`\>
 
-Defined in: [index.ts:7128](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7128)
+Defined in: [index.ts:7141](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7141)
 
 One markdown or plain-text file's text, up to `MAX_SOURCE_READ_BYTES`. Rejects
 `sources/out-of-scope`, `sources/not-found`, or `sources/unreadable`.
@@ -196,7 +196,7 @@ console.log(text.length)
 
 > **search**(`id`, `query`, `options?`, `signal?`): `Promise`\<[`SourceHit`](SourceHit.md)[]\>
 
-Defined in: [index.ts:7142](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L7142)
+Defined in: [index.ts:7155](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L7155)
 
 Searches the folder's `.md` files for `query` (case-insensitive, literal) in their text and
 titles, skipping the folders `list` skips. It gives up after about two seconds per folder

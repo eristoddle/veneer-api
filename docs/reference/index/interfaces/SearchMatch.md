@@ -1,6 +1,6 @@
 # Interface: SearchMatch
 
-Defined in: [index.ts:295](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L295)
+Defined in: [index.ts:295](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L295)
 
 One project-search hit (FR-59, Story 2.10). `from`/`to` are offsets into the document's text
 as the editor holds it (`\n` line endings, no BOM), ready for `workspace.open`'s `select`.
@@ -13,7 +13,7 @@ cut) and stripped of leading whitespace; `marks` are the hit's offsets within `s
 
 > **from**: `number`
 
-Defined in: [index.ts:296](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L296)
+Defined in: [index.ts:296](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L296)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [index.ts:296](https://github.com/eristoddle/veneer/blob/e29c31944ed
 
 > **to**: `number`
 
-Defined in: [index.ts:297](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L297)
+Defined in: [index.ts:297](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L297)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [index.ts:297](https://github.com/eristoddle/veneer/blob/e29c31944ed
 
 > **line**: `number`
 
-Defined in: [index.ts:298](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L298)
+Defined in: [index.ts:298](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L298)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [index.ts:298](https://github.com/eristoddle/veneer/blob/e29c31944ed
 
 > **snippet**: `string`
 
-Defined in: [index.ts:299](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L299)
+Defined in: [index.ts:299](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L299)
 
 ***
 
@@ -45,4 +45,4 @@ Defined in: [index.ts:299](https://github.com/eristoddle/veneer/blob/e29c31944ed
 
 > **marks**: \[`number`, `number`\][]
 
-Defined in: [index.ts:300](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L300)
+Defined in: [index.ts:300](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L300)

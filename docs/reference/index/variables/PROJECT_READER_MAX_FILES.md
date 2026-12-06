@@ -2,6 +2,6 @@
 
 > `const` **PROJECT\_READER\_MAX\_FILES**: `2000` = `2000`
 
-Defined in: [index.ts:9276](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L9276)
+Defined in: [index.ts:9370](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L9370)
 
 The most files one summary run may read; past it the summary is marked `partial`.

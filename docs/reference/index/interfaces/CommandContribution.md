@@ -1,6 +1,6 @@
 # Interface: CommandContribution
 
-Defined in: [index.ts:2032](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2032)
+Defined in: [index.ts:2032](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L2032)
 
 A command contribution. `id` is the full contribution ID, `<pluginId>:<name>`.
 
@@ -10,7 +10,7 @@ A command contribution. `id` is the full contribution ID, `<pluginId>:<name>`.
 
 > **id**: `string`
 
-Defined in: [index.ts:2033](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2033)
+Defined in: [index.ts:2033](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L2033)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:2033](https://github.com/eristoddle/veneer/blob/e29c31944e
 
 > **title**: `string`
 
-Defined in: [index.ts:2034](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2034)
+Defined in: [index.ts:2034](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L2034)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [index.ts:2034](https://github.com/eristoddle/veneer/blob/e29c31944e
 
 > `optional` **keywords?**: `string`[]
 
-Defined in: [index.ts:2039](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2039)
+Defined in: [index.ts:2039](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L2039)
 
 Extra words the command palette matches as if they were in the title (Story 18.4): at most
 `MAX_KEYWORDS` (10), each 1 to `MAX_KEYWORD_LENGTH` (40) characters. Added in 0.47.0.
@@ -37,7 +37,7 @@ Extra words the command palette matches as if they were in the title (Story 18.4
 
 > `optional` **extensions?**: `string`[]
 
-Defined in: [index.ts:2049](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2049)
+Defined in: [index.ts:2049](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L2049)
 
 List this command (in the palette and the menus) only while the open document's extension is
 one of these: 1 to 4 lowercase extensions, never `md` or `markdown`. With no document open
@@ -56,7 +56,7 @@ const command: CommandContribution = { id: 'script:export-pdf', title: 'Export P
 
 > `optional` **usesAI?**: `boolean`
 
-Defined in: [index.ts:2051](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2051)
+Defined in: [index.ts:2051](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L2051)
 
 True when this feature needs an AI model; hidden while AI features are off.
 
@@ -66,7 +66,7 @@ True when this feature needs an AI model; hidden while AI features are off.
 
 > `optional` **menu?**: `"export"`
 
-Defined in: [index.ts:2061](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2061)
+Defined in: [index.ts:2061](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L2061)
 
 `"export"` lists this command in the File > Export submenu as well as the palette, so a
 writer looking for ways to get a document out finds every plugin's export in one place. The
@@ -85,7 +85,7 @@ const command: CommandContribution = { id: 'script:export-pdf', title: 'Export P
 
 > `optional` **projectType?**: `string` \| `string`[]
 
-Defined in: [index.ts:2072](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2072)
+Defined in: [index.ts:2072](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L2072)
 
 List this command (in the palette and the menus) only while the open project's type, or a type
 it extends, is one of these: a project type ID such as `jekyll/blog`, or a list of 1 to 8.
@@ -105,7 +105,7 @@ const command: CommandContribution = { id: 'notes:ideas', title: 'Article Ideas'
 
 > `optional` **agent?**: `false`
 
-Defined in: [index.ts:2082](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2082)
+Defined in: [index.ts:2082](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L2082)
 
 `false` keeps this command from the chat: the chat's command list never shows it and cannot
 run it. Without it the chat may run the command (a command that changes anything shows the
@@ -124,7 +124,7 @@ const command: CommandContribution = { id: 'notes:wipe', title: 'Wipe Notes', ag
 
 > `optional` **effect?**: [`CommandEffect`](../type-aliases/CommandEffect.md) \| [`CommandEffect`](../type-aliases/CommandEffect.md)[]
 
-Defined in: [index.ts:2094](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2094)
+Defined in: [index.ts:2094](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L2094)
 
 What running the command does, so the chat knows whether to ask first: `show` only opens or
 shows something (the chat runs it at once); `write` writes files; `settings` changes a
@@ -145,7 +145,7 @@ const command: CommandContribution = { id: 'notes:open-panel', title: 'Open Note
 
 > `optional` **args?**: `Record`\<`string`, [`CommandArg`](CommandArg.md)\>
 
-Defined in: [index.ts:2104](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L2104)
+Defined in: [index.ts:2104](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L2104)
 
 The input the command takes, as up to 8 named values the chat can fill in. A command that
 needs input and has no `args` is open to the chat only if it asks the writer itself. Added

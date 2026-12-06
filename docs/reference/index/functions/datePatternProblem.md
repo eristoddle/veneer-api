@@ -2,7 +2,7 @@
 
 > **datePatternProblem**(`pattern`): `string` \| `null`
 
-Defined in: [index.ts:1562](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L1562)
+Defined in: [index.ts:1562](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L1562)
 
 Why `pattern` (a path pattern holding `{{date:FORMAT}}` parts) can't be used, in a sentence
 naming the token, or null when it can: a letter that is not a `formatDatePattern` token, or

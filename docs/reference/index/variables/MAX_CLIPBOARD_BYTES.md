@@ -2,6 +2,6 @@
 
 > `const` **MAX\_CLIPBOARD\_BYTES**: `number`
 
-Defined in: [index.ts:8065](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L8065)
+Defined in: [index.ts:8159](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L8159)
 
 The most text or HTML `api.clipboard.write` takes, in characters.

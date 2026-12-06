@@ -1,6 +1,6 @@
 # Interface: VaultSavedEvent
 
-Defined in: [index.ts:106](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L106)
+Defined in: [index.ts:106](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L106)
 
 Emitted after a document save resolves (AD-8). `path` is the API path: project-relative with
 `/` for a project file, absolute for a loose one. `content` is the saved text (`\n` endings).
@@ -15,7 +15,7 @@ Emitted after a document save resolves (AD-8). `path` is the API path: project-r
 
 > `readonly` **type**: `"vault:saved"`
 
-Defined in: [index.ts:107](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L107)
+Defined in: [index.ts:107](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L107)
 
 #### Overrides
 
@@ -27,7 +27,7 @@ Defined in: [index.ts:107](https://github.com/eristoddle/veneer/blob/e29c31944ed
 
 > `readonly` **path**: `string`
 
-Defined in: [index.ts:108](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L108)
+Defined in: [index.ts:108](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L108)
 
 ***
 
@@ -35,4 +35,4 @@ Defined in: [index.ts:108](https://github.com/eristoddle/veneer/blob/e29c31944ed
 
 > `readonly` **content**: `string`
 
-Defined in: [index.ts:109](https://github.com/eristoddle/veneer/blob/e29c31944ed9f705da9460eddb60055c7e58b988/packages/api/src/index.ts#L109)
+Defined in: [index.ts:109](https://github.com/eristoddle/veneer/blob/6576ef8b565d40c811a235fb6fc7e787caa01f35/packages/api/src/index.ts#L109)
