@@ -1,6 +1,6 @@
 # Interface: PromptContext
 
-Defined in: [index.ts:6682](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6682)
+Defined in: [index.ts:6695](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6695)
 
 A plugin's prompt context: text for the model, and the list of what it holds.
 
@@ -10,7 +10,7 @@ A plugin's prompt context: text for the model, and the list of what it holds.
 
 > **text**: `string`
 
-Defined in: [index.ts:6683](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6683)
+Defined in: [index.ts:6696](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6696)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:6683](https://github.com/eristoddle/veneer/blob/594cb22351
 
 > **items**: [`PromptContextItem`](PromptContextItem.md)[]
 
-Defined in: [index.ts:6684](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6684)
+Defined in: [index.ts:6697](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6697)

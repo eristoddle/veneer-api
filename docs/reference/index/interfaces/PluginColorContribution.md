@@ -1,6 +1,6 @@
 # Interface: PluginColorContribution
 
-Defined in: [index.ts:3833](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L3833)
+Defined in: [index.ts:3846](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L3846)
 
 A color token a plugin adds (FR-57). `id` is lowercase-hyphen; the variable is
 `--vnp-<pluginId>-<id>`. `light` and `dark` are its defaults: in dark mode, a theme that doesn't
@@ -13,7 +13,7 @@ mention the token gets `dark`, and a theme that sets it overrides these. Use it 
 
 > **id**: `string`
 
-Defined in: [index.ts:3834](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L3834)
+Defined in: [index.ts:3847](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L3847)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [index.ts:3834](https://github.com/eristoddle/veneer/blob/594cb22351
 
 > **light**: `string`
 
-Defined in: [index.ts:3835](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L3835)
+Defined in: [index.ts:3848](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L3848)
 
 ***
 
@@ -29,4 +29,4 @@ Defined in: [index.ts:3835](https://github.com/eristoddle/veneer/blob/594cb22351
 
 > **dark**: `string`
 
-Defined in: [index.ts:3836](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L3836)
+Defined in: [index.ts:3849](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L3849)

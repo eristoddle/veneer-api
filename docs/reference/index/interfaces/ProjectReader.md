@@ -1,6 +1,6 @@
 # Interface: ProjectReader
 
-Defined in: [index.ts:9354](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L9354)
+Defined in: [index.ts:9367](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L9367)
 
 A read-only view of one listed project's folder, handed to a summary handler. It cannot write,
 watch, or leave the folder: `..` and absolute paths reject `projects/outside`. Hidden
@@ -13,7 +13,7 @@ folders, links, and `node_modules` are never listed or read. Each file read is c
 
 > **list**(): `Promise`\<[`ProjectReaderEntry`](ProjectReaderEntry.md)[]\>
 
-Defined in: [index.ts:9363](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L9363)
+Defined in: [index.ts:9376](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L9376)
 
 Every readable file in the project, sorted by path. Listing does not
 count against the read cap.
@@ -34,7 +34,7 @@ const logs = (await reader.list()).filter((f) => f.path.endsWith('log.csv'))
 
 > **read**(`path`): `Promise`\<`string`\>
 
-Defined in: [index.ts:9372](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L9372)
+Defined in: [index.ts:9385](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L9385)
 
 A markdown, text, CSV, JSON, or YAML file's text, with `\n` line endings. A path outside the
 project rejects `projects/outside`; one that is too large or gone rejects `projects/unreadable`.
@@ -61,7 +61,7 @@ const csv = await reader.read('invoices/ledger.csv')
 
 > **query**(`query`): `Promise`\<[`VaultQueryResult`](VaultQueryResult.md)\>
 
-Defined in: [index.ts:9380](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L9380)
+Defined in: [index.ts:9393](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L9393)
 
 Markdown files whose frontmatter or tags match, as `api.vault.query` answers for the open project.
 

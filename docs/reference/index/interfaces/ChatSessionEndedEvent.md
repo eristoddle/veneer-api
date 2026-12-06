@@ -1,6 +1,6 @@
 # Interface: ChatSessionEndedEvent
 
-Defined in: [index.ts:6120](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6120)
+Defined in: [index.ts:6133](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6133)
 
 What `api.chat.onSessionEnded` hears (Epic 33). Added in 0.59.0.
 
@@ -10,7 +10,7 @@ What `api.chat.onSessionEnded` hears (Epic 33). Added in 0.59.0.
 
 > **saved**: `boolean`
 
-Defined in: [index.ts:6127](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6127)
+Defined in: [index.ts:6140](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6140)
 
 Whether the chat was saved as markdown (true) or deleted (false). Added in 0.59.0.
 
@@ -26,7 +26,7 @@ api.chat.onSessionEnded((event) => console.log(event.saved ? 'Saved' : 'Not save
 
 > `optional` **path?**: `string`
 
-Defined in: [index.ts:6136](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6136)
+Defined in: [index.ts:6149](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6149)
 
 The saved document's API path, when `saved` is true. Added in 0.59.0.
 

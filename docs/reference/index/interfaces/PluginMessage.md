@@ -1,6 +1,6 @@
 # Interface: PluginMessage
 
-Defined in: [index.ts:6076](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6076)
+Defined in: [index.ts:6089](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6089)
 
 One message of a model request.
 
@@ -10,7 +10,7 @@ One message of a model request.
 
 > **role**: `"user"` \| `"system"` \| `"assistant"`
 
-Defined in: [index.ts:6077](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6077)
+Defined in: [index.ts:6090](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6090)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:6077](https://github.com/eristoddle/veneer/blob/594cb22351
 
 > **content**: `string`
 
-Defined in: [index.ts:6078](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6078)
+Defined in: [index.ts:6091](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6091)

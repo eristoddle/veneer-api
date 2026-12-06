@@ -1,6 +1,6 @@
 # Interface: TextChange
 
-Defined in: [index.ts:4334](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L4334)
+Defined in: [index.ts:4347](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L4347)
 
 One replacement in the editor text: the span `from`..`to` (offsets into the current text,
 `\n` line endings) becomes `text`. An insert has `from === to`; a delete has `text === ''`.
@@ -11,7 +11,7 @@ One replacement in the editor text: the span `from`..`to` (offsets into the curr
 
 > **from**: `number`
 
-Defined in: [index.ts:4335](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L4335)
+Defined in: [index.ts:4348](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L4348)
 
 ***
 
@@ -19,7 +19,7 @@ Defined in: [index.ts:4335](https://github.com/eristoddle/veneer/blob/594cb22351
 
 > **to**: `number`
 
-Defined in: [index.ts:4336](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L4336)
+Defined in: [index.ts:4349](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L4349)
 
 ***
 
@@ -27,4 +27,4 @@ Defined in: [index.ts:4336](https://github.com/eristoddle/veneer/blob/594cb22351
 
 > **text**: `string`
 
-Defined in: [index.ts:4337](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L4337)
+Defined in: [index.ts:4350](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L4350)

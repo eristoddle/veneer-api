@@ -1,6 +1,6 @@
 # Interface: ContextBlock
 
-Defined in: [index.ts:6750](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6750)
+Defined in: [index.ts:6763](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6763)
 
 The text a provider adds to a call.
 
@@ -10,7 +10,7 @@ The text a provider adds to a call.
 
 > **label**: `string`
 
-Defined in: [index.ts:6752](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6752)
+Defined in: [index.ts:6765](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6765)
 
 One line, up to 40 characters: what the chip shows.
 
@@ -20,7 +20,7 @@ One line, up to 40 characters: what the chip shows.
 
 > **text**: `string`
 
-Defined in: [index.ts:6754](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6754)
+Defined in: [index.ts:6767](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6767)
 
 The text added as a system message; cut at 12,000 characters.
 
@@ -30,7 +30,7 @@ The text added as a system message; cut at 12,000 characters.
 
 > `optional` **detail?**: `string`
 
-Defined in: [index.ts:6756](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6756)
+Defined in: [index.ts:6769](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6769)
 
 A tooltip line, such as where the text came from.
 
@@ -40,7 +40,7 @@ A tooltip line, such as where the text came from.
 
 > `optional` **key?**: `string`
 
-Defined in: [index.ts:6761](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L6761)
+Defined in: [index.ts:6774](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L6774)
 
 An ID for what the block carries, such as a voice's ID. The kernel keeps it with edits the
 writer makes to text written under this block (the Voice plugin's Improve this voice).

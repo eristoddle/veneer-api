@@ -2,7 +2,7 @@
   "id": "novel-checklist",
   "name": "Novel Checklist",
   "version": "1.0.0",
-  "apiVersion": "^0.100.0",
+  "apiVersion": "^0.101.0",
   "main": "index.js",
   "requiredProjectType": "novel-checklist/novel",
   "contributes": {

@@ -2,6 +2,6 @@
 
 > `const` **MAX\_HISTORY\_LOG**: `5000` = `5000`
 
-Defined in: [index.ts:8306](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L8306)
+Defined in: [index.ts:8319](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L8319)
 
 The most commits one `api.history.log` call returns.

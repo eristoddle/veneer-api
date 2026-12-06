@@ -2,7 +2,7 @@
   "id": "title-case",
   "name": "Title Case",
   "version": "1.0.0",
-  "apiVersion": "^0.100.0",
+  "apiVersion": "^0.101.0",
   "main": "index.js",
   "contributes": {
     "tools": [

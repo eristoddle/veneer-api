@@ -2,7 +2,7 @@
 
 > `const` **WORKSPACE\_ERROR**: `object`
 
-Defined in: [index.ts:9192](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L9192)
+Defined in: [index.ts:9205](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L9205)
 
 Error codes from `api.workspace.createFromTemplate` (Epic 20).
 

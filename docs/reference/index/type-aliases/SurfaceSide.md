@@ -2,7 +2,7 @@
 
 > **SurfaceSide** = `"left"` \| `"right"` \| `"modal"` \| `"page"`
 
-Defined in: [index.ts:2436](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L2436)
+Defined in: [index.ts:2449](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L2449)
 
 Where a surface lives: a side panel, or `modal`, a large surface centered over the dimmed
 page, summoned and dismissed like Settings (Story 9.22), or `page`, a full-size surface over

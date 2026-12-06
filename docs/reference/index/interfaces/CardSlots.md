@@ -1,6 +1,6 @@
 # Interface: CardSlots
 
-Defined in: [index.ts:3628](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L3628)
+Defined in: [index.ts:3641](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L3641)
 
 What fills each slot of a card in the Files panel (Story 29.4): the name of a front matter
 field, or `@words` (the document's word count) or `@modified` (its last-modified date, a short
@@ -12,7 +12,7 @@ date in the writer's locale) in `tags`. At most three tags show.
 
 > `optional` **title?**: `string`
 
-Defined in: [index.ts:3629](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L3629)
+Defined in: [index.ts:3642](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L3642)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [index.ts:3629](https://github.com/eristoddle/veneer/blob/594cb22351
 
 > `optional` **synopsis?**: `string`
 
-Defined in: [index.ts:3630](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L3630)
+Defined in: [index.ts:3643](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L3643)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:3630](https://github.com/eristoddle/veneer/blob/594cb22351
 
 > `optional` **image?**: `string`
 
-Defined in: [index.ts:3631](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L3631)
+Defined in: [index.ts:3644](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L3644)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [index.ts:3631](https://github.com/eristoddle/veneer/blob/594cb22351
 
 > `optional` **label?**: `string`
 
-Defined in: [index.ts:3632](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L3632)
+Defined in: [index.ts:3645](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L3645)
 
 ***
 
@@ -44,4 +44,4 @@ Defined in: [index.ts:3632](https://github.com/eristoddle/veneer/blob/594cb22351
 
 > `optional` **tags?**: `string`[]
 
-Defined in: [index.ts:3633](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L3633)
+Defined in: [index.ts:3646](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L3646)

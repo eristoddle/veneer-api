@@ -2,7 +2,7 @@
 
 > `const` **CLIPBOARD\_ERROR**: `object`
 
-Defined in: [index.ts:8042](https://github.com/eristoddle/veneer/blob/594cb223518b60aec271f10300e8de91c83fd8a2/packages/api/src/index.ts#L8042)
+Defined in: [index.ts:8055](https://github.com/eristoddle/veneer/blob/99919109a52a5082e950b10cb201421faaf8e64b/packages/api/src/index.ts#L8055)
 
 Why an `api.clipboard` call was refused.
 
