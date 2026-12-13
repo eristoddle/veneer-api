@@ -1,6 +1,6 @@
 # Interface: PdfFont
 
-Defined in: [index.ts:8183](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8183)
+Defined in: [index.ts:8247](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8247)
 
 A font file inside the calling plugin's own folder, loaded for a PDF under `family`.
 
@@ -10,7 +10,7 @@ A font file inside the calling plugin's own folder, loaded for a PDF under `fami
 
 > **family**: `string`
 
-Defined in: [index.ts:8185](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8185)
+Defined in: [index.ts:8249](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8249)
 
 The CSS family name the request's CSS uses.
 
@@ -20,7 +20,7 @@ The CSS family name the request's CSS uses.
 
 > **path**: `string`
 
-Defined in: [index.ts:8187](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8187)
+Defined in: [index.ts:8251](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8251)
 
 A `.woff2`, `.woff`, `.ttf`, or `.otf` path inside the plugin's package, e.g. `fonts/mono.woff2`.
 
@@ -30,7 +30,7 @@ A `.woff2`, `.woff`, `.ttf`, or `.otf` path inside the plugin's package, e.g. `f
 
 > `optional` **weight?**: `string` \| `number`
 
-Defined in: [index.ts:8188](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8188)
+Defined in: [index.ts:8252](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8252)
 
 ***
 
@@ -38,4 +38,4 @@ Defined in: [index.ts:8188](https://github.com/eristoddle/veneer/blob/997044c685
 
 > `optional` **style?**: `"normal"` \| `"italic"`
 
-Defined in: [index.ts:8189](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8189)
+Defined in: [index.ts:8253](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8253)

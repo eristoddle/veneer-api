@@ -1,6 +1,6 @@
 # Interface: OAuthApi
 
-Defined in: [index.ts:7998](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L7998)
+Defined in: [index.ts:8062](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8062)
 
 Sign in to a service declared in `contributes.oauth` (0.78.0, AD-6, AD-11). Veneer runs the
 whole flow in main: the system browser opens the consent page, main receives the code on a
@@ -14,7 +14,7 @@ entry in `NetRequest.secretHeaders`. Removing the plugin removes its sign-ins.
 
 > **signIn**(`name`, `options?`): `Promise`\<`boolean`\>
 
-Defined in: [index.ts:8011](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8011)
+Defined in: [index.ts:8075](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8075)
 
 Signs in to `name`. With no client stored (or `newClient`), Veneer first asks the writer for
 the client ID and secret in its own prompt. Resolves true when signed in, false when the
@@ -48,7 +48,7 @@ if (await api.oauth.signIn('google')) console.log('Signed in to Google')
 
 > **status**(`name`): `Promise`\<[`OAuthStatus`](../type-aliases/OAuthStatus.md)\>
 
-Defined in: [index.ts:8021](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8021)
+Defined in: [index.ts:8085](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8085)
 
 Whether the writer has stored a client for `name` and is signed in.
 
@@ -75,7 +75,7 @@ if (status !== 'signed-in') console.log('Sign in first')
 
 > **signOut**(`name`): `Promise`\<`void`\>
 
-Defined in: [index.ts:8031](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8031)
+Defined in: [index.ts:8095](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8095)
 
 Signs out: the tokens are deleted (and revoked at the service when the manifest gives a
 `revokeUrl`). The stored client stays.

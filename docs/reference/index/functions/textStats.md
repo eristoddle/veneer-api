@@ -2,7 +2,7 @@
 
 > **textStats**(`text`): [`TextStats`](../interfaces/TextStats.md)
 
-Defined in: [index.ts:10051](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L10051)
+Defined in: [index.ts:10154](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L10154)
 
 The numbers of a text: words, characters, sentences, paragraphs, the average sentence, and the
 longest sentence with its place, so a panel can jump to it. YAML front matter is skipped, and

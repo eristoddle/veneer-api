@@ -2,7 +2,7 @@
 
 > `const` **PROJECT\_FOLDER\_ERROR**: `object`
 
-Defined in: [index.ts:7576](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L7576)
+Defined in: [index.ts:7640](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7640)
 
 Error codes for `api.projectFolder` (Epic 122, 0.103.0).
 
@@ -30,7 +30,7 @@ A file that is not valid JSON on disk.
 
 > `readonly` **badPath**: `"projectFolder/bad-path"` = `'projectFolder/bad-path'`
 
-A path that is not a relative `.json` path inside the folder.
+A path that is not a relative `.json` or `.md` path inside the folder.
 
 ### tooLarge
 

@@ -2,7 +2,7 @@
 
 > **splitFrontmatter**(`text`): [`FrontmatterSplit`](../interfaces/FrontmatterSplit.md)
 
-Defined in: [index.ts:741](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L741)
+Defined in: [index.ts:741](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L741)
 
 Splits a document's frontmatter from its body exactly where the editor hides it: a first line
 of `---`, closed by a `---` or `...` line within `FRONTMATTER_MAX_LINES` lines. Anything else

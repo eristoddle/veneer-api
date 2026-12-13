@@ -1,6 +1,6 @@
 # Interface: SettingsApi
 
-Defined in: [index.ts:2411](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L2411)
+Defined in: [index.ts:2411](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2411)
 
 Reads this plugin's own declared settings (FR-44, FR-26). The value is layered: the
 declaration's default, then the open project type's default (Story 7.4), then the user value,
@@ -12,7 +12,7 @@ then the project value, the most specific winning. Plugins never write settings;
 
 > **get**(`id`): `Promise`\<[`SettingValue`](../type-aliases/SettingValue.md)\>
 
-Defined in: [index.ts:2425](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L2425)
+Defined in: [index.ts:2425](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2425)
 
 The setting's current value, read fresh. Rejects `plugin/undeclared-contribution` for an
 ID this plugin's manifest doesn't declare, including another plugin's. The one exception
@@ -43,7 +43,7 @@ if (typeof goal === 'number') console.log(`Goal: ${goal} words`)
 
 > **onChanged**(`listener`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:2439](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L2439)
+Defined in: [index.ts:2439](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2439)
 
 Fires with the ID of one of this plugin's settings whose value changed: the writer changed
 it, or a project switch changed which value applies.

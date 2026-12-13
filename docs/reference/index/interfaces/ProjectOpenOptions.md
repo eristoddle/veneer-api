@@ -1,6 +1,6 @@
 # Interface: ProjectOpenOptions
 
-Defined in: [index.ts:9670](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L9670)
+Defined in: [index.ts:9773](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9773)
 
 Options for `api.projects.open` (0.95.0 adds `file`).
 
@@ -10,7 +10,7 @@ Options for `api.projects.open` (0.95.0 adds `file`).
 
 > `optional` **newWindow?**: `boolean`
 
-Defined in: [index.ts:9672](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L9672)
+Defined in: [index.ts:9775](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9775)
 
 Open in a new window; a window that already has the project comes forward instead.
 
@@ -20,6 +20,6 @@ Open in a new window; a window that already has the project comes forward instea
 
 > `optional` **file?**: `string`
 
-Defined in: [index.ts:9674](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L9674)
+Defined in: [index.ts:9777](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9777)
 
 Also open this document of the project (a path as `ProjectSearchHit.path` gives it).

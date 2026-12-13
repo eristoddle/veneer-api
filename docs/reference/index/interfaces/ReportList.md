@@ -1,6 +1,6 @@
 # Interface: ReportList
 
-Defined in: [index.ts:7708](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L7708)
+Defined in: [index.ts:7772](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7772)
 
 What `api.reports.list` returns for one document.
 
@@ -10,7 +10,7 @@ What `api.reports.list` returns for one document.
 
 > `readonly` **entries**: [`ReportEntry`](ReportEntry.md)[]
 
-Defined in: [index.ts:7710](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L7710)
+Defined in: [index.ts:7774](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7774)
 
 This document's reports, newest first.
 
@@ -20,6 +20,6 @@ This document's reports, newest first.
 
 > `readonly` **totalBytes**: `number`
 
-Defined in: [index.ts:7712](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L7712)
+Defined in: [index.ts:7776](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7776)
 
 The bytes all of this plugin's reports take in the project, for a "Reports take 3 MB" line.

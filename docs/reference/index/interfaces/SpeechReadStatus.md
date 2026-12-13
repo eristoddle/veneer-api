@@ -1,6 +1,6 @@
 # Interface: SpeechReadStatus
 
-Defined in: [index.ts:6412](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L6412)
+Defined in: [index.ts:6476](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L6476)
 
 Where a read is (`api.speech.readStatus`). Added in 0.79.0.
 
@@ -10,7 +10,7 @@ Where a read is (`api.speech.readStatus`). Added in 0.79.0.
 
 > **state**: `"idle"` \| `"reading"` \| `"paused"`
 
-Defined in: [index.ts:6414](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L6414)
+Defined in: [index.ts:6478](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L6478)
 
 `idle` (no read), `reading`, or `paused`.
 
@@ -20,6 +20,6 @@ Defined in: [index.ts:6414](https://github.com/eristoddle/veneer/blob/997044c685
 
 > **speed**: `number`
 
-Defined in: [index.ts:6416](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L6416)
+Defined in: [index.ts:6480](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L6480)
 
 The playback speed, 1 being normal.

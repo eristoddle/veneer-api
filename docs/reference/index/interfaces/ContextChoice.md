@@ -1,6 +1,6 @@
 # Interface: ContextChoice
 
-Defined in: [index.ts:6842](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L6842)
+Defined in: [index.ts:6906](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L6906)
 
 One entry of the chip's menu.
 
@@ -10,7 +10,7 @@ One entry of the chip's menu.
 
 > **id**: `string`
 
-Defined in: [index.ts:6843](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L6843)
+Defined in: [index.ts:6907](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L6907)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:6843](https://github.com/eristoddle/veneer/blob/997044c685
 
 > **label**: `string`
 
-Defined in: [index.ts:6844](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L6844)
+Defined in: [index.ts:6908](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L6908)
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [index.ts:6844](https://github.com/eristoddle/veneer/blob/997044c685
 
 > `optional` **detail?**: `string`
 
-Defined in: [index.ts:6845](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L6845)
+Defined in: [index.ts:6909](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L6909)

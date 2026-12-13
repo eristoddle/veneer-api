@@ -2,7 +2,7 @@
 
 > **findInText**(`text`, `query`, `max?`): [`SearchMatch`](../interfaces/SearchMatch.md)[]
 
-Defined in: [index.ts:375](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L375)
+Defined in: [index.ts:375](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L375)
 
 Project search's matching (FR-59), the same as the editor's find: case-insensitive, literal,
 non-overlapping substrings over the whole text, frontmatter included. Returns at most `max`

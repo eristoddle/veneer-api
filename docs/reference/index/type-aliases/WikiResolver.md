@@ -2,7 +2,7 @@
 
 > **WikiResolver** = (`docPath`, `target`) => `string` \| `null`
 
-Defined in: [index.ts:453](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L453)
+Defined in: [index.ts:453](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L453)
 
 Resolves a wikilink's target, written in the document at `docPath`, to a project path, or null.
 

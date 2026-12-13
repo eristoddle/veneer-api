@@ -146,6 +146,30 @@ api.surfaces.setView('my-plugin:prompter', {
 await api.surfaces.show('my-plugin:prompter')
 ```
 
+## Forms: a checklist and a button under a field (API 0.107.0)
+
+A `{ kind: 'form' }` view takes typed fields. The `checklist` field draws tick boxes for a long list, such as a project's files. Its `value` is the array of ticked `value`s, and each tick reaches `api.surfaces.onFormChange(surfaceId, fieldId, string[])`. Give it `items: [{ value, label, group?, detail? }]` (at most 5,000; more are cut, with a line saying so). Items with no `group` come first with no heading; each group has a heading showing "n of m", opens and closes, and has its own tick box that ticks or unticks every item in it. `open: ['posts']` names the groups drawn open at first (a group with a ticked item is always open). With more than 12 items a filter line appears; ticked items it hides stay ticked, and the field says how many. A value no item has is dropped.
+
+`FormField.action: { id, label }` draws a small button under any field, after its hint. Pressing it reaches `api.surfaces.onAction(surfaceId, id)`, so a field can carry "Add a folder" next to the list it fills. `hintAction` draws a link and is for navigation only.
+
+```ts
+api.surfaces.setView('my-plugin:build', {
+  kind: 'form',
+  submitLabel: 'Build',
+  fields: [
+    {
+      id: 'samples',
+      type: 'checklist',
+      label: 'From this project',
+      value: [],
+      items: files.map((f) => ({ value: f.path, label: f.name, group: f.folder })),
+      open: [currentFolder],
+      action: { id: 'my-plugin:add-folder', label: 'Add a folder' }
+    }
+  ]
+})
+```
+
 ## Panels for one project type (API 0.58.0)
 
 `SurfaceContribution.projectType` (a full type id) hides a panel's tab unless the open project has that type or a type that extends it. See the project-types guide.

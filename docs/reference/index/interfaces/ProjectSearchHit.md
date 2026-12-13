@@ -1,6 +1,6 @@
 # Interface: ProjectSearchHit
 
-Defined in: [index.ts:9659](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L9659)
+Defined in: [index.ts:9762](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9762)
 
 One hit of `api.projects.search` (0.95.0): a line of a saved file in one listed project. `path`
 is relative to that project's folder, with `/` separators. `excerpt` is the hit's line, cut
@@ -12,7 +12,7 @@ around the hit and stripped of leading whitespace; `marks` are the hit's offsets
 
 > **projectId**: `string`
 
-Defined in: [index.ts:9660](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L9660)
+Defined in: [index.ts:9763](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9763)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [index.ts:9660](https://github.com/eristoddle/veneer/blob/997044c685
 
 > **projectName**: `string`
 
-Defined in: [index.ts:9661](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L9661)
+Defined in: [index.ts:9764](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9764)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:9661](https://github.com/eristoddle/veneer/blob/997044c685
 
 > **path**: `string`
 
-Defined in: [index.ts:9662](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L9662)
+Defined in: [index.ts:9765](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9765)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [index.ts:9662](https://github.com/eristoddle/veneer/blob/997044c685
 
 > **line**: `number`
 
-Defined in: [index.ts:9664](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L9664)
+Defined in: [index.ts:9767](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9767)
 
 One-based.
 
@@ -46,7 +46,7 @@ One-based.
 
 > **excerpt**: `string`
 
-Defined in: [index.ts:9665](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L9665)
+Defined in: [index.ts:9768](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9768)
 
 ***
 
@@ -54,4 +54,4 @@ Defined in: [index.ts:9665](https://github.com/eristoddle/veneer/blob/997044c685
 
 > **marks**: \[`number`, `number`\][]
 
-Defined in: [index.ts:9666](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L9666)
+Defined in: [index.ts:9769](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9769)

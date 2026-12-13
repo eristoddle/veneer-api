@@ -2,7 +2,7 @@
 
 > `const` **PROMPTER\_WPM**: `object`
 
-Defined in: [index.ts:3053](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L3053)
+Defined in: [index.ts:3117](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L3117)
 
 The speeds, in words a minute, a `prompter` view takes. Added in 0.86.0.
 

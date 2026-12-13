@@ -1,6 +1,6 @@
 # Interface: ProjectTypeKeepRule
 
-Defined in: [index.ts:3647](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L3647)
+Defined in: [index.ts:3711](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L3711)
 
 One front matter pair that keeps a file from models (Story 49.1). Added in 0.66.0.
 
@@ -10,7 +10,7 @@ One front matter pair that keeps a file from models (Story 49.1). Added in 0.66.
 
 > **key**: `string`
 
-Defined in: [index.ts:3654](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L3654)
+Defined in: [index.ts:3718](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L3718)
 
 The front matter key, such as `context`.
 
@@ -26,7 +26,7 @@ const key: string = 'context'
 
 > **values**: `string`[]
 
-Defined in: [index.ts:3661](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L3661)
+Defined in: [index.ts:3725](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L3725)
 
 The values that keep the file out, matched ignoring case.
 

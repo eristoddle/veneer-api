@@ -2,7 +2,7 @@
 
 > **ImageDestinationHandler** = (`request`) => [`ImageDestination`](../interfaces/ImageDestination.md) \| `undefined` \| `Promise`\<[`ImageDestination`](../interfaces/ImageDestination.md) \| `undefined`\>
 
-Defined in: [index.ts:5233](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L5233)
+Defined in: [index.ts:5297](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L5297)
 
 An image-destination handler: a destination, or `undefined` for the default.
 

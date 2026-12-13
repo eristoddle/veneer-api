@@ -786,7 +786,7 @@ export function createFakeHost(manifest, entry, options = {}) {
         }
     };
     const folderFile = (path) => {
-        if (!path.endsWith('.json')) {
+        if (!path.endsWith('.json') && !path.endsWith('.md')) {
             throw veneerError(PROJECT_FOLDER_ERROR.badPath, 'That project folder path is not valid.');
         }
     };
@@ -2366,12 +2366,19 @@ export function createFakeHost(manifest, entry, options = {}) {
                 folderReady(path);
                 folderFile(path);
                 const text = projectFolder.get(path);
-                return text === undefined ? null : JSON.parse(text);
+                if (text === undefined)
+                    return null;
+                return path.endsWith('.md') ? text : JSON.parse(text);
             },
             async write(path, value) {
                 folderReady(path);
                 folderFile(path);
-                const text = `${JSON.stringify(value, null, 2)}\n`;
+                if (path.endsWith('.md') && typeof value !== 'string') {
+                    throw veneerError(PROJECT_FOLDER_ERROR.badPath, 'That project folder path is not valid.');
+                }
+                const text = path.endsWith('.md')
+                    ? value
+                    : `${JSON.stringify(value, null, 2)}\n`;
                 let total = text.length;
                 for (const [other, held] of projectFolder)
                     if (other !== path)
@@ -2388,10 +2395,12 @@ export function createFakeHost(manifest, entry, options = {}) {
             },
             async move(from, to) {
                 folderReady(from, to);
-                if (from.endsWith('.json') !== to.endsWith('.json')) {
+                const fileLike = (p) => p.endsWith('.json') || p.endsWith('.md');
+                if (fileLike(from) !== fileLike(to) ||
+                    (fileLike(from) && !from.endsWith(to.slice(to.lastIndexOf('.'))))) {
                     throw veneerError(PROJECT_FOLDER_ERROR.badPath, 'That project folder path is not valid.');
                 }
-                if (from.endsWith('.json')) {
+                if (fileLike(from)) {
                     const text = projectFolder.get(from);
                     if (text === undefined)
                         return false;

@@ -1,6 +1,6 @@
 # Interface: VaultOrderChangedEvent
 
-Defined in: [index.ts:226](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L226)
+Defined in: [index.ts:226](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L226)
 
 Emitted after the project's document order changed (Epic 46): a `setOrder`, or a rename, move,
 or trash that the order followed. `folder` is the project-relative folder (`''` for the root).
@@ -15,7 +15,7 @@ or trash that the order followed. `folder` is the project-relative folder (`''` 
 
 > `readonly` **type**: `"vault:order-changed"`
 
-Defined in: [index.ts:227](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L227)
+Defined in: [index.ts:227](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L227)
 
 #### Overrides
 
@@ -27,4 +27,4 @@ Defined in: [index.ts:227](https://github.com/eristoddle/veneer/blob/997044c685b
 
 > `readonly` **folder**: `string`
 
-Defined in: [index.ts:228](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L228)
+Defined in: [index.ts:228](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L228)
