@@ -1,6 +1,6 @@
 # Interface: SoundOptions
 
-Defined in: [index.ts:8210](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L8210)
+Defined in: [index.ts:8237](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8237)
 
 Options for `api.sound.play` and `api.sound.loop` (Story 28.2).
 
@@ -10,6 +10,6 @@ Options for `api.sound.play` and `api.sound.loop` (Story 28.2).
 
 > `optional` **volume?**: `number`
 
-Defined in: [index.ts:8212](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L8212)
+Defined in: [index.ts:8239](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8239)
 
 0 to 1, default 1; multiplied by the writer's "Sound volume" setting.

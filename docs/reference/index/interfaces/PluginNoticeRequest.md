@@ -1,6 +1,6 @@
 # Interface: PluginNoticeRequest
 
-Defined in: [index.ts:6111](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L6111)
+Defined in: [index.ts:6138](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L6138)
 
 What a plugin asks the kernel to show with `api.notify` (Story 9.20).
 
@@ -10,7 +10,7 @@ What a plugin asks the kernel to show with `api.notify` (Story 9.20).
 
 > **message**: `string`
 
-Defined in: [index.ts:6113](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L6113)
+Defined in: [index.ts:6140](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L6140)
 
 One plain sentence: up to `MAX_NOTICE_MESSAGE` characters, on one line.
 
@@ -20,7 +20,7 @@ One plain sentence: up to `MAX_NOTICE_MESSAGE` characters, on one line.
 
 > `optional` **action?**: `object`
 
-Defined in: [index.ts:6115](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L6115)
+Defined in: [index.ts:6142](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L6142)
 
 A button that opens one of the plugin's declared surfaces.
 

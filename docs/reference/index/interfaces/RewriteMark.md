@@ -1,6 +1,6 @@
 # Interface: RewriteMark
 
-Defined in: [index.ts:6759](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L6759)
+Defined in: [index.ts:6786](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L6786)
 
 One marked stretch of an option: offsets into the option text, and why.
 
@@ -10,7 +10,7 @@ One marked stretch of an option: offsets into the option text, and why.
 
 > **from**: `number`
 
-Defined in: [index.ts:6760](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L6760)
+Defined in: [index.ts:6787](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L6787)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:6760](https://github.com/eristoddle/veneer/blob/748fbcf876
 
 > **to**: `number`
 
-Defined in: [index.ts:6761](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L6761)
+Defined in: [index.ts:6788](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L6788)
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [index.ts:6761](https://github.com/eristoddle/veneer/blob/748fbcf876
 
 > **note**: `string`
 
-Defined in: [index.ts:6762](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L6762)
+Defined in: [index.ts:6789](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L6789)

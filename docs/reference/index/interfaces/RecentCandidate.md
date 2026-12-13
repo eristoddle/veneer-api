@@ -1,6 +1,6 @@
 # Interface: RecentCandidate
 
-Defined in: [index.ts:9449](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L9449)
+Defined in: [index.ts:9478](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L9478)
 
 A recent folder that is not in the list yet, offered by `addFromRecent`. The id is only good
 for `addRecent`, which is how a plugin names a folder without ever holding its path.
@@ -17,7 +17,7 @@ const candidate: RecentCandidate = { id: 'rc-1', name: 'Notes' }
 
 > **id**: `string`
 
-Defined in: [index.ts:9450](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L9450)
+Defined in: [index.ts:9479](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L9479)
 
 ***
 
@@ -25,6 +25,6 @@ Defined in: [index.ts:9450](https://github.com/eristoddle/veneer/blob/748fbcf876
 
 > **name**: `string`
 
-Defined in: [index.ts:9452](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L9452)
+Defined in: [index.ts:9481](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L9481)
 
 The folder's name.

@@ -1,6 +1,6 @@
 # Interface: DocumentTemplate
 
-Defined in: [index.ts:3516](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3516)
+Defined in: [index.ts:3543](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L3543)
 
 A document a project type can make (Epic 20). `pattern` is the file name, ending in `.md`, with
 `{{date:FORMAT}}` (tokens `YYYY`, `MM`, `DD`, `HH`, `mm`; anything else is literal) and
@@ -14,7 +14,7 @@ variables work in `body` and in the frontmatter values.
 
 > **id**: `string`
 
-Defined in: [index.ts:3518](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3518)
+Defined in: [index.ts:3545](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L3545)
 
 Unique within the type; a child type's template of the same ID replaces its parent's.
 
@@ -24,7 +24,7 @@ Unique within the type; a child type's template of the same ID replaces its pare
 
 > **name**: `string`
 
-Defined in: [index.ts:3519](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3519)
+Defined in: [index.ts:3546](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L3546)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [index.ts:3519](https://github.com/eristoddle/veneer/blob/748fbcf876
 
 > **pattern**: `string`
 
-Defined in: [index.ts:3520](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3520)
+Defined in: [index.ts:3547](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L3547)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [index.ts:3520](https://github.com/eristoddle/veneer/blob/748fbcf876
 
 > `optional` **folder?**: `string`
 
-Defined in: [index.ts:3522](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3522)
+Defined in: [index.ts:3549](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L3549)
 
 A project-relative folder; created if missing. Default: the project root.
 
@@ -50,7 +50,7 @@ A project-relative folder; created if missing. Default: the project root.
 
 > `optional` **frontmatter?**: `Record`\<`string`, [`FrontmatterValue`](../type-aliases/FrontmatterValue.md)\>
 
-Defined in: [index.ts:3523](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3523)
+Defined in: [index.ts:3550](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L3550)
 
 ***
 
@@ -58,6 +58,6 @@ Defined in: [index.ts:3523](https://github.com/eristoddle/veneer/blob/748fbcf876
 
 > `optional` **body?**: `string`
 
-Defined in: [index.ts:3525](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3525)
+Defined in: [index.ts:3552](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L3552)
 
 The text after the frontmatter.

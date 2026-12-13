@@ -1,6 +1,6 @@
 # Interface: SecretsApi
 
-Defined in: [index.ts:7832](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7832)
+Defined in: [index.ts:7859](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L7859)
 
 Secret storage for a plugin (Story 9.8, AD-11): a service token, an API key. Values live in the
 system keychain under this plugin's own ID, so no other plugin can read them, and main never
@@ -13,7 +13,7 @@ value is up to 8,192 characters. Removing the plugin removes its secrets.
 
 > **get**(`name`): `Promise`\<`string` \| `null`\>
 
-Defined in: [index.ts:7842](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7842)
+Defined in: [index.ts:7869](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L7869)
 
 The secret stored under `name`, or null. Rejects `secrets/sealed` for a sealed secret.
 
@@ -40,7 +40,7 @@ if (token === null) console.log('Ask the writer for a token first')
 
 > **set**(`name`, `value`): `Promise`\<`void`\>
 
-Defined in: [index.ts:7853](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7853)
+Defined in: [index.ts:7880](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L7880)
 
 Stores or replaces a secret. Rejects `secrets/invalid` for a bad name or value, and
 `secrets/keychain-unavailable` when the keychain refuses.
@@ -72,7 +72,7 @@ await api.secrets.set('service-token', tokenTheWriterTyped)
 
 > **delete**(`name`): `Promise`\<`void`\>
 
-Defined in: [index.ts:7862](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7862)
+Defined in: [index.ts:7889](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L7889)
 
 Removes a secret; one that isn't stored is ignored.
 
@@ -98,7 +98,7 @@ await api.secrets.delete('service-token')
 
 > **has**(`name`): `Promise`\<`boolean`\>
 
-Defined in: [index.ts:7871](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7871)
+Defined in: [index.ts:7898](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L7898)
 
 Whether a value is stored under `name`, sealed or not, without reading it.
 
@@ -124,7 +124,7 @@ if (!(await api.secrets.has('service-key'))) console.log('No key yet')
 
 > **prompt**(`name`): `Promise`\<`boolean`\>
 
-Defined in: [index.ts:7884](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7884)
+Defined in: [index.ts:7911](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L7911)
 
 Asks the writer for a sealed secret in a small window the app draws (the secret's label and
 description, a masked field, Save and Cancel). The value goes straight to main and the plugin
@@ -154,7 +154,7 @@ if (saved) console.log('Key stored; use it with secretHeaders')
 
 > **host**(`name`): `Promise`\<`string` \| `null`\>
 
-Defined in: [index.ts:7897](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L7897)
+Defined in: [index.ts:7924](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L7924)
 
 The site address (a bare host name such as `example.com`) the writer typed with a
 `writerHost` secret (0.77.0), so the plugin knows where to send its requests; the key itself

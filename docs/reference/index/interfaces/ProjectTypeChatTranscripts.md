@@ -1,6 +1,6 @@
 # Interface: ProjectTypeChatTranscripts
 
-Defined in: [index.ts:3638](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3638)
+Defined in: [index.ts:3665](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L3665)
 
 How a project type takes a saved chat as one of its documents (Epic 33). Added in 0.59.0.
 
@@ -10,7 +10,7 @@ How a project type takes a saved chat as one of its documents (Epic 33). Added i
 
 > **template**: `string`
 
-Defined in: [index.ts:3647](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L3647)
+Defined in: [index.ts:3674](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L3674)
 
 The ID of one of the type's own `templates`. Its pattern names the file (the date is today's)
 and its body is written first; the conversation follows it. If the file exists, the

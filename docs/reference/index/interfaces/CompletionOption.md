@@ -1,6 +1,6 @@
 # Interface: CompletionOption
 
-Defined in: [index.ts:4976](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4976)
+Defined in: [index.ts:5003](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L5003)
 
 One row of the completion popup: what it shows and what it writes.
 
@@ -10,7 +10,7 @@ One row of the completion popup: what it shows and what it writes.
 
 > **label**: `string`
 
-Defined in: [index.ts:4978](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4978)
+Defined in: [index.ts:5005](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L5005)
 
 The row's text; written when `insert` is not given.
 
@@ -20,7 +20,7 @@ The row's text; written when `insert` is not given.
 
 > `optional` **detail?**: `string`
 
-Defined in: [index.ts:4980](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4980)
+Defined in: [index.ts:5007](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L5007)
 
 A short muted note after the label, such as where a name comes from.
 
@@ -30,6 +30,6 @@ A short muted note after the label, such as where a name comes from.
 
 > `optional` **insert?**: `string`
 
-Defined in: [index.ts:4982](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4982)
+Defined in: [index.ts:5009](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L5009)
 
 What replaces the typed text; the label when absent.

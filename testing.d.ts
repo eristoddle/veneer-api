@@ -614,6 +614,12 @@ export interface FakeHost {
      */
     itemEdit(surfaceId: string, itemId: string, value: string): Promise<void>;
     /**
+     * Ticks or unticks a row's checkbox the way the kernel does (0.105.0): calls every live
+     * `onCheck` handler for `surfaceId` with the item and the new value, in order, when the last
+     * view has `checked` on that row; otherwise does nothing.
+     */
+    check(surfaceId: string, itemId: string, checked: boolean): Promise<void>;
+    /**
      * Changes a form field the way the kernel does (Story 9.25): calls every live `onFormChange`
      * handler for `surfaceId` with the field ID and value, in order.
      */

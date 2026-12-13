@@ -1,6 +1,6 @@
 # Interface: HistorySyncOptions
 
-Defined in: [index.ts:8409](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L8409)
+Defined in: [index.ts:8436](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8436)
 
 What `api.history.sync` syncs (Story 9.18).
 
@@ -10,7 +10,7 @@ What `api.history.sync` syncs (Story 9.18).
 
 > `optional` **remote?**: `string`
 
-Defined in: [index.ts:8411](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L8411)
+Defined in: [index.ts:8438](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8438)
 
 The remote's name; default `origin`.
 
@@ -20,7 +20,7 @@ The remote's name; default `origin`.
 
 > `optional` **branch?**: `string`
 
-Defined in: [index.ts:8413](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L8413)
+Defined in: [index.ts:8440](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8440)
 
 The branch; default (and only) the current one.
 
@@ -30,7 +30,7 @@ The branch; default (and only) the current one.
 
 > `optional` **token?**: `string`
 
-Defined in: [index.ts:8415](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L8415)
+Defined in: [index.ts:8442](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8442)
 
 A token for the host, read from `api.secrets`; sent as the HTTP Basic password.
 
@@ -40,6 +40,6 @@ A token for the host, read from `api.secrets`; sent as the HTTP Basic password.
 
 > `optional` **username?**: `string`
 
-Defined in: [index.ts:8417](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L8417)
+Defined in: [index.ts:8444](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8444)
 
 The HTTP Basic user name with the token; default `x-access-token` (GitHub accepts it).

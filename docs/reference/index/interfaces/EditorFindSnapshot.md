@@ -1,6 +1,6 @@
 # Interface: EditorFindSnapshot
 
-Defined in: [index.ts:4449](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4449)
+Defined in: [index.ts:4476](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L4476)
 
 Session-only literal, case-insensitive find over the entire markdown source (FR-59).
 
@@ -10,7 +10,7 @@ Session-only literal, case-insensitive find over the entire markdown source (FR-
 
 > **query**: `string`
 
-Defined in: [index.ts:4450](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4450)
+Defined in: [index.ts:4477](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L4477)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:4450](https://github.com/eristoddle/veneer/blob/748fbcf876
 
 > **count**: `number`
 
-Defined in: [index.ts:4451](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4451)
+Defined in: [index.ts:4478](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L4478)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [index.ts:4451](https://github.com/eristoddle/veneer/blob/748fbcf876
 
 > **current**: `number`
 
-Defined in: [index.ts:4453](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4453)
+Defined in: [index.ts:4480](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L4480)
 
 One-based current match, or zero when there is no current match.
 
@@ -36,4 +36,4 @@ One-based current match, or zero when there is no current match.
 
 > **readOnly**: `boolean`
 
-Defined in: [index.ts:4454](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4454)
+Defined in: [index.ts:4481](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L4481)

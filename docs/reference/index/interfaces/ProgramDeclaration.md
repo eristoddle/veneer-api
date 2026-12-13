@@ -1,6 +1,6 @@
 # Interface: ProgramDeclaration
 
-Defined in: [index.ts:4155](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4155)
+Defined in: [index.ts:4182](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L4182)
 
 One program a plugin declares in its manifest (see `PluginManifest.programs`). Added in 0.68.0.
 
@@ -10,7 +10,7 @@ One program a plugin declares in its manifest (see `PluginManifest.programs`). A
 
 > **name**: `string`
 
-Defined in: [index.ts:4157](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4157)
+Defined in: [index.ts:4184](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L4184)
 
 A bare program name: lowercase letters, digits, `.`, `_`, `-`; no path.
 
@@ -20,6 +20,6 @@ A bare program name: lowercase letters, digits, `.`, `_`, `-`; no path.
 
 > **reason**: `string`
 
-Defined in: [index.ts:4159](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4159)
+Defined in: [index.ts:4186](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L4186)
 
 One sentence (1 to 120 characters) saying why the plugin runs it.

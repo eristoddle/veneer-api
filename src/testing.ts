@@ -761,6 +761,12 @@ export interface FakeHost {
    */
   itemEdit(surfaceId: string, itemId: string, value: string): Promise<void>
   /**
+   * Ticks or unticks a row's checkbox the way the kernel does (0.105.0): calls every live
+   * `onCheck` handler for `surfaceId` with the item and the new value, in order, when the last
+   * view has `checked` on that row; otherwise does nothing.
+   */
+  check(surfaceId: string, itemId: string, checked: boolean): Promise<void>
+  /**
    * Changes a form field the way the kernel does (Story 9.25): calls every live `onFormChange`
    * handler for `surfaceId` with the field ID and value, in order.
    */
@@ -1442,6 +1448,7 @@ export function createFakeHost(
     string,
     Set<(itemId: string, field: 'synopsis', value: string) => unknown>
   >()
+  const checkHandlers = new Map<string, Set<(itemId: string, checked: boolean) => unknown>>()
   const formChangeHandlers = new Map<string, Set<(fieldId: string, value: FormValue) => unknown>>()
   const diffActionHandlers = new Map<
     string,
@@ -4191,6 +4198,10 @@ export function createFakeHost(
         checkSurface(id)
         return addHandler(itemEditHandlers, id, handler)
       },
+      onCheck(id, handler) {
+        checkSurface(id)
+        return addHandler(checkHandlers, id, handler)
+      },
       onFormChange(id, handler) {
         checkSurface(id)
         return addHandler(formChangeHandlers, id, handler)
@@ -4539,6 +4550,18 @@ export function createFakeHost(
       for (const handler of [...(itemEditHandlers.get(surfaceId) ?? [])]) {
         await handler(itemId, 'synopsis', value)
       }
+    },
+    async check(surfaceId, itemId, checked) {
+      checkSurface(surfaceId)
+      const view = views.get(surfaceId)
+      if (view === undefined || (view.kind !== 'list' && view.kind !== 'tree')) return
+      const has = (items: ViewItem[]): boolean =>
+        items.some(
+          (i) => (i.id === itemId && typeof i.checked === 'boolean') || has(i.children ?? [])
+        )
+      if (!has(view.items)) return
+      for (const handler of [...(checkHandlers.get(surfaceId) ?? [])])
+        await handler(itemId, checked)
     },
     async reorder(surfaceId, event) {
       checkSurface(surfaceId)

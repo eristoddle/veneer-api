@@ -623,6 +623,7 @@ export function createFakeHost(manifest, entry, options = {}) {
     const inputHandlers = new Map();
     const reorderHandlers = new Map();
     const itemEditHandlers = new Map();
+    const checkHandlers = new Map();
     const formChangeHandlers = new Map();
     const diffActionHandlers = new Map();
     const formSubmitHandlers = new Map();
@@ -3133,6 +3134,10 @@ export function createFakeHost(manifest, entry, options = {}) {
                 checkSurface(id);
                 return addHandler(itemEditHandlers, id, handler);
             },
+            onCheck(id, handler) {
+                checkSurface(id);
+                return addHandler(checkHandlers, id, handler);
+            },
             onFormChange(id, handler) {
                 checkSurface(id);
                 return addHandler(formChangeHandlers, id, handler);
@@ -3506,6 +3511,17 @@ export function createFakeHost(manifest, entry, options = {}) {
             for (const handler of [...(itemEditHandlers.get(surfaceId) ?? [])]) {
                 await handler(itemId, 'synopsis', value);
             }
+        },
+        async check(surfaceId, itemId, checked) {
+            checkSurface(surfaceId);
+            const view = views.get(surfaceId);
+            if (view === undefined || (view.kind !== 'list' && view.kind !== 'tree'))
+                return;
+            const has = (items) => items.some((i) => (i.id === itemId && typeof i.checked === 'boolean') || has(i.children ?? []));
+            if (!has(view.items))
+                return;
+            for (const handler of [...(checkHandlers.get(surfaceId) ?? [])])
+                await handler(itemId, checked);
         },
         async reorder(surfaceId, event) {
             checkSurface(surfaceId);

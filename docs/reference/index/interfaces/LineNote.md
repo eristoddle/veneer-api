@@ -1,6 +1,6 @@
 # Interface: LineNote
 
-Defined in: [index.ts:4908](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4908)
+Defined in: [index.ts:4935](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L4935)
 
 A faint note at the right edge of the page, beside one line (API 0.87.0, AD-4): a syllable count,
 a rhyme letter. `at` is an offset anywhere in the line. It is drawn by the editor, never
@@ -12,7 +12,7 @@ clickable, never selected or copied.
 
 > **at**: `number`
 
-Defined in: [index.ts:4909](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4909)
+Defined in: [index.ts:4936](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L4936)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [index.ts:4909](https://github.com/eristoddle/veneer/blob/748fbcf876
 
 > **text**: `string`
 
-Defined in: [index.ts:4911](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4911)
+Defined in: [index.ts:4938](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L4938)
 
 At most 16 characters on one line (cut and cleaned like `cleanStatus`).
 
@@ -30,4 +30,4 @@ At most 16 characters on one line (cut and cleaned like `cleanStatus`).
 
 > `optional` **tone?**: `"accent"` \| `"flag"` \| `"muted"`
 
-Defined in: [index.ts:4912](https://github.com/eristoddle/veneer/blob/748fbcf87622f29057e0dcd6c1b1a2e6789428bb/packages/api/src/index.ts#L4912)
+Defined in: [index.ts:4939](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L4939)
