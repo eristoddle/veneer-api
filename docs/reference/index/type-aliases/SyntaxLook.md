@@ -2,6 +2,6 @@
 
 > **SyntaxLook** = `"plain"` \| `"chip"` \| `"faint"` \| `"superscript"` \| `"above"`
 
-Defined in: [index.ts:2236](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L2236)
+Defined in: [index.ts:2236](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L2236)
 
 How a syntax match or view is dressed: a quiet chip, faint text, a superscript, or (API 0.87.0) `above`: the match drawn small and muted above the text after it, taking no width on the line (a chord over a lyric; the raw text shows while the caret is on it).

@@ -1,6 +1,6 @@
 # Interface: SoundContribution
 
-Defined in: [index.ts:8219](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8219)
+Defined in: [index.ts:8228](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8228)
 
 A sound file a plugin bundles (`contributes.sounds`, Story 28.2).
 
@@ -10,7 +10,7 @@ A sound file a plugin bundles (`contributes.sounds`, Story 28.2).
 
 > **id**: `string`
 
-Defined in: [index.ts:8221](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8221)
+Defined in: [index.ts:8230](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8230)
 
 `<pluginId>:<name>`; what `api.sound.play` takes.
 
@@ -20,6 +20,6 @@ Defined in: [index.ts:8221](https://github.com/eristoddle/veneer/blob/e183e14d78
 
 > **file**: `string`
 
-Defined in: [index.ts:8223](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8223)
+Defined in: [index.ts:8232](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8232)
 
 A `.ogg`, `.mp3`, or `.wav` file inside the plugin's folder.

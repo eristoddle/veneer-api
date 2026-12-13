@@ -1,6 +1,6 @@
 # Interface: VaultCreatedEvent
 
-Defined in: [index.ts:208](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L208)
+Defined in: [index.ts:208](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L208)
 
 Emitted after `api.vault.create` or `createFolder` made something (FR-10). `kind` is `file`
 for a document, `folder` for a folder.
@@ -15,7 +15,7 @@ for a document, `folder` for a folder.
 
 > `readonly` **type**: `"vault:created"`
 
-Defined in: [index.ts:209](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L209)
+Defined in: [index.ts:209](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L209)
 
 #### Overrides
 
@@ -27,7 +27,7 @@ Defined in: [index.ts:209](https://github.com/eristoddle/veneer/blob/e183e14d786
 
 > `readonly` **path**: `string`
 
-Defined in: [index.ts:210](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L210)
+Defined in: [index.ts:210](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L210)
 
 ***
 
@@ -35,4 +35,4 @@ Defined in: [index.ts:210](https://github.com/eristoddle/veneer/blob/e183e14d786
 
 > `readonly` **kind**: `"file"` \| `"folder"`
 
-Defined in: [index.ts:211](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L211)
+Defined in: [index.ts:211](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L211)

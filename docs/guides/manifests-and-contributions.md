@@ -7,7 +7,7 @@
   "id": "word-goals",
   "name": "Word Goals",
   "version": "1.0.0",
-  "apiVersion": "^0.105.0",
+  "apiVersion": "^0.106.0",
   "main": "index.js",
   "contributes": {
     "commands": [{ "id": "word-goals:show", "title": "Show Word Goals" }],
@@ -126,7 +126,7 @@ A plugin that calls a paid service should not hold the writer's key. Declare it 
 ]
 ```
 
-- `contributes.secrets` entries are `{ name, label, hosts, description? }`. `hosts` are exact host names (no wildcard, port, or path; one to ten). A key for the writer's own site uses `writerHost` instead (below).
+- `contributes.secrets` entries are `{ name, label, hosts, description? }`. `hosts` are exact host names (no wildcard, port, or path; one to ten). A key for the writer's own site uses `writerHost` instead (below). `url` (0.106.0) is the page where the writer finds or makes the key (`https` only; for a `writerHost` key `{host}` stands for the host of the address the writer typed): the key prompt draws an Open the key page button that opens it in the writer's browser.
 - The writer stores the key in the plugin's section of Settings > Plugins, or you ask with `api.secrets.prompt('service-key')`, which opens a small window the app draws and resolves true when a key was saved. `api.secrets.has('service-key')` says whether one is stored, without reading it.
 - Use it with `api.net.fetch({ url, secretHeaders: { Authorization: { secret: 'service-key', prefix: 'Bearer ' } } })`. Main sets the header as it sends. The address must be `https:` and its host (and every redirect's) must be in `hosts`, or the call rejects `net/secret-host` and nothing is sent. A key with no stored value rejects `secrets/missing`. A header may not be in both `headers` and `secretHeaders`.
 - `api.secrets.get` and `set` on a sealed name reject `secrets/sealed`. Names the manifest does not list behave as before.

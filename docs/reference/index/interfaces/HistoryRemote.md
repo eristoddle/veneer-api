@@ -1,6 +1,6 @@
 # Interface: HistoryRemote
 
-Defined in: [index.ts:8430](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8430)
+Defined in: [index.ts:8439](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8439)
 
 A remote the project's history syncs with (Story 9.18). Credentials are never shown.
 
@@ -10,7 +10,7 @@ A remote the project's history syncs with (Story 9.18). Credentials are never sh
 
 > **name**: `string`
 
-Defined in: [index.ts:8431](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8431)
+Defined in: [index.ts:8440](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8440)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:8431](https://github.com/eristoddle/veneer/blob/e183e14d78
 
 > **url**: `string`
 
-Defined in: [index.ts:8432](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8432)
+Defined in: [index.ts:8441](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8441)

@@ -2,7 +2,7 @@
 
 > **formatDatePattern**(`format`, `date`): `string`
 
-Defined in: [index.ts:1511](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L1511)
+Defined in: [index.ts:1511](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L1511)
 
 Writes `date` in a moment-style `format` (what Obsidian's daily notes use), in English. The
 tokens are `YYYY`, `YY`, `MMMM` (November), `MMM` (Nov), `MM`, `M`, `DD`, `D`, `dddd`

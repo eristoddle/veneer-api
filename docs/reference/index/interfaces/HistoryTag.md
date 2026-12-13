@@ -1,6 +1,6 @@
 # Interface: HistoryTag
 
-Defined in: [index.ts:8415](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8415)
+Defined in: [index.ts:8424](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8424)
 
 A named milestone in the project's history (Story 9.14).
 
@@ -10,7 +10,7 @@ A named milestone in the project's history (Story 9.14).
 
 > **name**: `string`
 
-Defined in: [index.ts:8416](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8416)
+Defined in: [index.ts:8425](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8425)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:8416](https://github.com/eristoddle/veneer/blob/e183e14d78
 
 > **commit**: `string`
 
-Defined in: [index.ts:8418](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8418)
+Defined in: [index.ts:8427](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8427)
 
 The commit it names.
 
@@ -28,6 +28,6 @@ The commit it names.
 
 > **message**: `string`
 
-Defined in: [index.ts:8420](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8420)
+Defined in: [index.ts:8429](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8429)
 
 Its message, or `''` for a tag made without one.

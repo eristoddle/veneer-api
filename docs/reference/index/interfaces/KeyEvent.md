@@ -1,6 +1,6 @@
 # Interface: KeyEvent
 
-Defined in: [index.ts:4984](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L4984)
+Defined in: [index.ts:4984](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L4984)
 
 What `api.editor.onKey` handlers are given: the key the writer pressed in the page.
 
@@ -10,4 +10,4 @@ What `api.editor.onKey` handlers are given: the key the writer pressed in the pa
 
 > **key**: [`EditorKey`](../type-aliases/EditorKey.md)
 
-Defined in: [index.ts:4985](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L4985)
+Defined in: [index.ts:4985](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L4985)

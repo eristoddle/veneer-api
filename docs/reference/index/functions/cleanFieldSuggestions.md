@@ -2,7 +2,7 @@
 
 > **cleanFieldSuggestions**(`values`): `string`[]
 
-Defined in: [index.ts:703](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L703)
+Defined in: [index.ts:703](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L703)
 
 Checks and cleans a list for `api.workspace.setFieldSuggestions`: each value trimmed, empty and
 repeated ones dropped, in order. Throws `workspace/bad-suggestions` when `values` is not a list

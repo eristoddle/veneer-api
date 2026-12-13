@@ -2,7 +2,7 @@
 
 > **RowActionInput** = `"name"` \| `"new-name"` \| `"folder"` \| `"confirm"` \| `"none"`
 
-Defined in: [index.ts:2555](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L2555)
+Defined in: [index.ts:2555](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L2555)
 
 How the kernel asks for a row action's value (AD-4): plugins never draw an input or a
 confirmation.

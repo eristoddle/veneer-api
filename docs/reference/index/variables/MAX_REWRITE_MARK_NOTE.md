@@ -2,6 +2,6 @@
 
 > `const` **MAX\_REWRITE\_MARK\_NOTE**: `60` = `60`
 
-Defined in: [index.ts:6973](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L6973)
+Defined in: [index.ts:6975](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L6975)
 
 The longest `RewriteMark.note` kept (longer is cut).

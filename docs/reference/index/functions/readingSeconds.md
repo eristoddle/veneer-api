@@ -2,7 +2,7 @@
 
 > **readingSeconds**(`words`, `wpm?`): `number`
 
-Defined in: [index.ts:10127](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L10127)
+Defined in: [index.ts:10136](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L10136)
 
 Seconds to read `words` silently. The default, 238 words a minute, is the average adult
 silent reading rate of non-fiction in Brysbaert's 2019 meta-analysis of 190 studies. A speed

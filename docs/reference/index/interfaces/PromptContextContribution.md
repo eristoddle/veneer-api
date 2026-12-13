@@ -1,6 +1,6 @@
 # Interface: PromptContextContribution
 
-Defined in: [index.ts:6738](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L6738)
+Defined in: [index.ts:6740](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L6740)
 
 `contributes.promptContext` (Epic 46.3, AD-5): the project type whose open projects get this
 plugin's context in the selection box. `projectType` is a full type ID (`<pluginId>/<typeId>`),
@@ -13,4 +13,4 @@ which the open project's type must be or extend. Example:
 
 > **projectType**: `string`
 
-Defined in: [index.ts:6739](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L6739)
+Defined in: [index.ts:6741](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L6741)

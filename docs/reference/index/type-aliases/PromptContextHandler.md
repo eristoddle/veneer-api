@@ -2,7 +2,7 @@
 
 > **PromptContextHandler** = (`request`) => [`PromptContext`](../interfaces/PromptContext.md) \| `null` \| `Promise`\<[`PromptContext`](../interfaces/PromptContext.md) \| `null`\>
 
-Defined in: [index.ts:6763](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L6763)
+Defined in: [index.ts:6765](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L6765)
 
 Answers the kernel's ask for story context; `null` means none for this file.
 

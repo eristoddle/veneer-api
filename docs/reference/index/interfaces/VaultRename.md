@@ -1,6 +1,6 @@
 # Interface: VaultRename
 
-Defined in: [index.ts:198](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L198)
+Defined in: [index.ts:198](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L198)
 
 What a rename or move did (FR-10): API paths before and after. A move is a rename.
 
@@ -14,7 +14,7 @@ What a rename or move did (FR-10): API paths before and after. A move is a renam
 
 > **from**: `string`
 
-Defined in: [index.ts:199](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L199)
+Defined in: [index.ts:199](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L199)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [index.ts:199](https://github.com/eristoddle/veneer/blob/e183e14d786
 
 > **to**: `string`
 
-Defined in: [index.ts:200](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L200)
+Defined in: [index.ts:200](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L200)
 
 ***
 
@@ -30,4 +30,4 @@ Defined in: [index.ts:200](https://github.com/eristoddle/veneer/blob/e183e14d786
 
 > **kind**: `"file"` \| `"folder"`
 
-Defined in: [index.ts:201](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L201)
+Defined in: [index.ts:201](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L201)

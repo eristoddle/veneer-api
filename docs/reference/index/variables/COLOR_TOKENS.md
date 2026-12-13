@@ -2,7 +2,7 @@
 
 > `const` **COLOR\_TOKENS**: readonly \[`"page"`, `"text"`, `"text-muted"`, `"text-subtle"`, `"text-faint"`, `"text-placeholder"`, `"text-plugin-label"`, `"accent"`, `"accent-hover"`, `"accent-tint"`, `"surface-overlay"`, `"surface-panel"`, `"surface-control"`, `"surface-code"`, `"rule"`, `"divider"`, `"shadow-ink"`, `"shadow-ink-deep"`, `"syntax-keyword"`, `"syntax-string"`, `"syntax-comment"`, `"syntax-number"`, `"syntax-function"`, `"syntax-type"`, `"syntax-variable"`, `"syntax-operator"`, `"syntax-punctuation"`, `"syntax-tag"`, `"syntax-attribute"`\]
 
-Defined in: [index.ts:3848](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L3848)
+Defined in: [index.ts:3848](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L3848)
 
 The color tokens a theme may set: DESIGN.md's 18 color tokens and the 11 syntax colors (Story
 9.5), named as in the `--vn-*` catalog without the prefix (`page` is `--vn-page`). A theme never

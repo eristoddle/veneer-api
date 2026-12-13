@@ -1,6 +1,6 @@
 # Interface: PdfExport
 
-Defined in: [index.ts:8184](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8184)
+Defined in: [index.ts:8193](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8193)
 
 A PDF for the writer to save with `api.export.exportPdf` (Story 53.8).
 
@@ -10,7 +10,7 @@ A PDF for the writer to save with `api.export.exportPdf` (Story 53.8).
 
 > **html**: `string`
 
-Defined in: [index.ts:8186](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8186)
+Defined in: [index.ts:8195](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8195)
 
 The page's body markup. Scripts, frames, forms, and anything that reaches the network are dropped.
 
@@ -20,7 +20,7 @@ The page's body markup. Scripts, frames, forms, and anything that reaches the ne
 
 > `optional` **css?**: `string`
 
-Defined in: [index.ts:8188](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8188)
+Defined in: [index.ts:8197](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8197)
 
 Style rules for it; `@page` is set by `pageSize` (margins are 0, so lay the paper out yourself).
 
@@ -30,7 +30,7 @@ Style rules for it; `@page` is set by `pageSize` (margins are 0, so lay the pape
 
 > **pageSize**: `"letter"` \| `"a4"`
 
-Defined in: [index.ts:8190](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8190)
+Defined in: [index.ts:8199](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8199)
 
 The paper: US Letter or A4.
 
@@ -40,7 +40,7 @@ The paper: US Letter or A4.
 
 > **suggestedName**: `string`
 
-Defined in: [index.ts:8192](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8192)
+Defined in: [index.ts:8201](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8201)
 
 The name offered in the dialog, e.g. `My Script.pdf`.
 
@@ -50,6 +50,6 @@ The name offered in the dialog, e.g. `My Script.pdf`.
 
 > `optional` **fonts?**: [`PdfFont`](PdfFont.md)[]
 
-Defined in: [index.ts:8194](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8194)
+Defined in: [index.ts:8203](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8203)
 
 Fonts from the plugin's package; no other font file loads.

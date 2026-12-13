@@ -2,6 +2,6 @@
 
 > **ClipboardPathForm** = `"full"` \| `"project"`
 
-Defined in: [index.ts:8378](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8378)
+Defined in: [index.ts:8387](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8387)
 
 Which path `api.clipboard.writePath` copies: the full one on disk, or the project-relative one.

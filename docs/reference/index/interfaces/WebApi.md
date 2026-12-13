@@ -1,6 +1,6 @@
 # Interface: WebApi
 
-Defined in: [index.ts:8067](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8067)
+Defined in: [index.ts:8076](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8076)
 
 A website in a window of its own, on a login Veneer keeps (0.82.0, AD-6, AD-11). The site runs
 with no Node, no preload, and no way to reach Veneer; it has its own store per plugin and site,
@@ -14,7 +14,7 @@ link. The plugin never sees a cookie or the page.
 
 > **open**(`siteId`, `url?`): `Promise`\<`void`\>
 
-Defined in: [index.ts:8079](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L8079)
+Defined in: [index.ts:8088](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L8088)
 
 Opens the declared site's window, or brings it forward when it is open. With `url`, the window
 goes there (it must be https on one of the site's `domains`); without, it stays where it is, or

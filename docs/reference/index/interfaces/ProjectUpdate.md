@@ -1,6 +1,6 @@
 # Interface: ProjectUpdate
 
-Defined in: [index.ts:9485](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L9485)
+Defined in: [index.ts:9494](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L9494)
 
 What a writer may change on a listed project. `null` clears it.
 
@@ -10,7 +10,7 @@ What a writer may change on a listed project. `null` clears it.
 
 > `optional` **group?**: `string` \| `null`
 
-Defined in: [index.ts:9486](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L9486)
+Defined in: [index.ts:9495](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L9495)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:9486](https://github.com/eristoddle/veneer/blob/e183e14d78
 
 > `optional` **color?**: `number` \| `null`
 
-Defined in: [index.ts:9487](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L9487)
+Defined in: [index.ts:9496](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L9496)

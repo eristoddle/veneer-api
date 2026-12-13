@@ -1,6 +1,6 @@
 # Interface: SecondOpinionOffer
 
-Defined in: [index.ts:2780](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L2780)
+Defined in: [index.ts:2780](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L2780)
 
 What a row hands the kernel so the writer can ask for a Second opinion on it (0.98.0): the ask
 the work answered, the work itself (a saved report's text, say), and optionally the context the
@@ -27,7 +27,7 @@ api.surfaces.setView('my-plugin:panel', {
 
 > **request**: `string`
 
-Defined in: [index.ts:2782](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L2782)
+Defined in: [index.ts:2782](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L2782)
 
 What the writer (or the plugin) asked for, as the first model was given it.
 
@@ -37,7 +37,7 @@ What the writer (or the plugin) asked for, as the first model was given it.
 
 > **work**: `string`
 
-Defined in: [index.ts:2784](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L2784)
+Defined in: [index.ts:2784](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L2784)
 
 The work to review, plain text; up to 30,000 characters (more is cut).
 
@@ -47,6 +47,6 @@ The work to review, plain text; up to 30,000 characters (more is cut).
 
 > `optional` **context?**: `string`
 
-Defined in: [index.ts:2786](https://github.com/eristoddle/veneer/blob/e183e14d786171728b45a6a3b09def772c33593d/packages/api/src/index.ts#L2786)
+Defined in: [index.ts:2786](https://github.com/eristoddle/veneer/blob/997044c685bce8033e538c88a9c21d3a5c360643/packages/api/src/index.ts#L2786)
 
 The context the first model had, if any; up to 6,000 characters.
