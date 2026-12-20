@@ -1,6 +1,6 @@
 # Interface: DomView
 
-Defined in: [index.ts:2897](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2897)
+Defined in: [index.ts:2903](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2903)
 
 The raw-DOM escape hatch (AD-4). @unstable: may change or go away in any minor version.
 The kernel still owns the frame, tabs, Esc, open/close, and width; `mount` fills the element
@@ -14,7 +14,7 @@ whole query, Up/Down call `move(-1 | 1)`, Enter calls `activate`.
 
 > **kind**: `"dom"`
 
-Defined in: [index.ts:2898](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2898)
+Defined in: [index.ts:2904](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2904)
 
 ## Methods
 
@@ -22,7 +22,7 @@ Defined in: [index.ts:2898](https://github.com/eristoddle/veneer/blob/0389e4afce
 
 > **mount**(`element`): `void` \| [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:2899](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2899)
+Defined in: [index.ts:2905](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2905)
 
 #### Parameters
 
@@ -40,7 +40,7 @@ Defined in: [index.ts:2899](https://github.com/eristoddle/veneer/blob/0389e4afce
 
 > `optional` **filter**(`query`): `void`
 
-Defined in: [index.ts:2900](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2900)
+Defined in: [index.ts:2906](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2906)
 
 #### Parameters
 
@@ -58,7 +58,7 @@ Defined in: [index.ts:2900](https://github.com/eristoddle/veneer/blob/0389e4afce
 
 > `optional` **move**(`delta`): `void`
 
-Defined in: [index.ts:2901](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2901)
+Defined in: [index.ts:2907](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2907)
 
 #### Parameters
 
@@ -76,7 +76,7 @@ Defined in: [index.ts:2901](https://github.com/eristoddle/veneer/blob/0389e4afce
 
 > `optional` **activate**(): `void`
 
-Defined in: [index.ts:2902](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2902)
+Defined in: [index.ts:2908](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2908)
 
 #### Returns
 

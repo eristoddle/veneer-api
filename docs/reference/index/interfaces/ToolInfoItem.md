@@ -1,6 +1,6 @@
 # Interface: ToolInfoItem
 
-Defined in: [index.ts:4346](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L4346)
+Defined in: [index.ts:4352](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4352)
 
 One item of an `info` result; `insertable` marks it sensible to insert.
 
@@ -10,7 +10,7 @@ One item of an `info` result; `insertable` marks it sensible to insert.
 
 > **text**: `string`
 
-Defined in: [index.ts:4347](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L4347)
+Defined in: [index.ts:4353](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4353)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:4347](https://github.com/eristoddle/veneer/blob/0389e4afce
 
 > `optional` **insertable?**: `boolean`
 
-Defined in: [index.ts:4348](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L4348)
+Defined in: [index.ts:4354](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4354)

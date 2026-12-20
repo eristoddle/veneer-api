@@ -2,7 +2,7 @@
 
 > **ToolResult** = \{ `kind`: `"replace"`; `options`: `string`[]; `groups?`: [`ResultGroup`](../interfaces/ResultGroup.md)[]; `more?`: [`ResultMore`](../interfaces/ResultMore.md); \} \| \{ `kind`: `"insert"`; `text`: `string`; \} \| \{ `kind`: `"info"`; `items`: [`ToolInfoItem`](../interfaces/ToolInfoItem.md)[]; \} \| \{ `kind`: `"open"`; `url`: `string`; \}
 
-Defined in: [index.ts:4366](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L4366)
+Defined in: [index.ts:4372](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4372)
 
 A tool's answer (AD-10). Only the kernel applies it, and only when the writer picks.
 

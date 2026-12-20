@@ -2,7 +2,7 @@
 
 > **SyntaxRenderer** = (`match`, `signal`) => [`SyntaxView`](SyntaxView.md) \| `Promise`\<[`SyntaxView`](SyntaxView.md)\>
 
-Defined in: [index.ts:2324](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2324)
+Defined in: [index.ts:2330](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2330)
 
 A handler that draws a rendered syntax match. A throw or a timeout leaves the styled text.
 

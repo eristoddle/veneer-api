@@ -1,6 +1,6 @@
 # Interface: EditorSelection
 
-Defined in: [index.ts:4461](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L4461)
+Defined in: [index.ts:4467](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4467)
 
 The main selection range as document offsets into the editor text (`\n` line endings).
 
@@ -10,7 +10,7 @@ The main selection range as document offsets into the editor text (`\n` line end
 
 > **from**: `number`
 
-Defined in: [index.ts:4462](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L4462)
+Defined in: [index.ts:4468](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4468)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:4462](https://github.com/eristoddle/veneer/blob/0389e4afce
 
 > **to**: `number`
 
-Defined in: [index.ts:4463](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L4463)
+Defined in: [index.ts:4469](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4469)
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [index.ts:4463](https://github.com/eristoddle/veneer/blob/0389e4afce
 
 > **origin**: [`SelectionOrigin`](../type-aliases/SelectionOrigin.md)
 
-Defined in: [index.ts:4464](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L4464)
+Defined in: [index.ts:4470](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4470)

@@ -1,6 +1,6 @@
 # Interface: ImageDestinationRequest
 
-Defined in: [index.ts:5278](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L5278)
+Defined in: [index.ts:5284](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L5284)
 
 What the kernel tells a plugin that chooses where a pasted or dropped image is saved
 (Story 17.2): `document` is the open document's project path, `name` the file name core would
@@ -13,7 +13,7 @@ whether the project has a site root set (`veneer:site-root`).
 
 > **document**: `string`
 
-Defined in: [index.ts:5279](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L5279)
+Defined in: [index.ts:5285](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L5285)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [index.ts:5279](https://github.com/eristoddle/veneer/blob/0389e4afce
 
 > **name**: `string`
 
-Defined in: [index.ts:5280](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L5280)
+Defined in: [index.ts:5286](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L5286)
 
 ***
 
@@ -29,4 +29,4 @@ Defined in: [index.ts:5280](https://github.com/eristoddle/veneer/blob/0389e4afce
 
 > **siteRoot**: `boolean`
 
-Defined in: [index.ts:5281](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L5281)
+Defined in: [index.ts:5287](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L5287)

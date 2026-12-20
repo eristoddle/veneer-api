@@ -1,6 +1,6 @@
 # Interface: LongestSentence
 
-Defined in: [index.ts:10023](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L10023)
+Defined in: [index.ts:10075](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L10075)
 
 The longest sentence of a text: its length in words and where it sits in the text.
 
@@ -10,7 +10,7 @@ The longest sentence of a text: its length in words and where it sits in the tex
 
 > **words**: `number`
 
-Defined in: [index.ts:10025](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L10025)
+Defined in: [index.ts:10077](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L10077)
 
 Words in the sentence.
 
@@ -20,7 +20,7 @@ Words in the sentence.
 
 > **from**: `number`
 
-Defined in: [index.ts:10027](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L10027)
+Defined in: [index.ts:10079](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L10079)
 
 Offset in the text where the sentence starts.
 
@@ -30,6 +30,6 @@ Offset in the text where the sentence starts.
 
 > **to**: `number`
 
-Defined in: [index.ts:10029](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L10029)
+Defined in: [index.ts:10081](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L10081)
 
 Offset in the text after the sentence's last character.

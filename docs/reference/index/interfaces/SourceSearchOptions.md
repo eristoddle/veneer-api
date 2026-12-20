@@ -1,6 +1,6 @@
 # Interface: SourceSearchOptions
 
-Defined in: [index.ts:7180](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7180)
+Defined in: [index.ts:7213](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7213)
 
 Options for `api.sources.search`.
 
@@ -10,6 +10,6 @@ Options for `api.sources.search`.
 
 > `optional` **limit?**: `number`
 
-Defined in: [index.ts:7182](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7182)
+Defined in: [index.ts:7215](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7215)
 
 At most this many hits, up to `MAX_SOURCE_HITS`; the default is `MAX_SOURCE_HITS`.

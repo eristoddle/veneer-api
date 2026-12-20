@@ -1,6 +1,6 @@
 # Interface: FakeEdit
 
-Defined in: [testing.ts:426](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/testing.ts#L426)
+Defined in: [testing.ts:442](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/testing.ts#L442)
 
 One `api.editor.edit` (or `vault.process` on the open document), as the kernel would tag it.
 
@@ -10,7 +10,7 @@ One `api.editor.edit` (or `vault.process` on the open document), as the kernel w
 
 > **source**: `string`
 
-Defined in: [testing.ts:427](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/testing.ts#L427)
+Defined in: [testing.ts:443](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/testing.ts#L443)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [testing.ts:427](https://github.com/eristoddle/veneer/blob/0389e4afc
 
 > **changes**: [`TextChange`](../../index/interfaces/TextChange.md)[]
 
-Defined in: [testing.ts:428](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/testing.ts#L428)
+Defined in: [testing.ts:444](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/testing.ts#L444)

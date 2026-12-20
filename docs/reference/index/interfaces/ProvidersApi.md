@@ -1,6 +1,6 @@
 # Interface: ProvidersApi
 
-Defined in: [index.ts:7305](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7305)
+Defined in: [index.ts:7357](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7357)
 
 The writer's models (FR-34, AD-11). Requests go to the default provider through the kernel;
 a plugin gets text or a `VeneerError` and never a key, a URL, or the provider list. Only a
@@ -17,7 +17,7 @@ them (0.80.0).
 
 > **complete**(`request`, `signal?`): `Promise`\<`string`\>
 
-Defined in: [index.ts:7315](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7315)
+Defined in: [index.ts:7367](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7367)
 
 The whole reply.
 
@@ -49,7 +49,7 @@ const reply = await api.providers.complete({
 
 > **stream**(`request`, `onText`, `signal?`): `Promise`\<`void`\>
 
-Defined in: [index.ts:7327](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7327)
+Defined in: [index.ts:7379](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7379)
 
 Calls `onText` with each piece as it arrives, in order, then resolves.
 
@@ -87,7 +87,7 @@ await api.providers.stream(
 
 > **image**(`request`, `signal?`): `Promise`\<[`PluginImages`](PluginImages.md)\>
 
-Defined in: [index.ts:7347](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7347)
+Defined in: [index.ts:7399](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7399)
 
 Makes pictures with the writer's Images provider (Settings > Providers > Images; the key
 never leaves the app). Rejects `provider/none` when no image provider is set up, `ai/off`

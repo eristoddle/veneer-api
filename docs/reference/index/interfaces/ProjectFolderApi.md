@@ -1,6 +1,6 @@
 # Interface: ProjectFolderApi
 
-Defined in: [index.ts:7668](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7668)
+Defined in: [index.ts:7720](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7720)
 
 A folder the plugin owns under `.veneer/<name>/` in the open project (its manifest's
 `projectFolder`): JSON files at relative paths that may hold `/`, written atomically, so they
@@ -15,7 +15,7 @@ project: every call rejects `projectFolder/no-project`. Added in 0.103.0.
 
 > **read**(`path`): `Promise`\<`unknown`\>
 
-Defined in: [index.ts:7678](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7678)
+Defined in: [index.ts:7730](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7730)
 
 The value at `path`, or null when none is stored.
 
@@ -42,7 +42,7 @@ console.log(notes.length, 'notes')
 
 > **write**(`path`, `value`): `Promise`\<`void`\>
 
-Defined in: [index.ts:7688](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7688)
+Defined in: [index.ts:7740](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7740)
 
 Stores `value` at `path`, replacing the old one and making the folders it needs. A value is
 at most 1 MB serialized and the folder at most 20 MB, else `projectFolder/too-large`.
@@ -73,7 +73,7 @@ await api.projectFolder.write('chapters/one.md.json', [{ id: 'a1', text: 'check 
 
 > **delete**(`path`): `Promise`\<`void`\>
 
-Defined in: [index.ts:7697](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7697)
+Defined in: [index.ts:7749](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7749)
 
 Removes the file at `path` (and any folder left empty); one that isn't there is ignored.
 
@@ -99,7 +99,7 @@ await api.projectFolder.delete('chapters/one.md.json')
 
 > **move**(`from`, `to`): `Promise`\<`boolean`\>
 
-Defined in: [index.ts:7708](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7708)
+Defined in: [index.ts:7760](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7760)
 
 Moves one file, or a whole subfolder when both paths name a folder (no `.json` ending), to a
 new path. Resolves false when nothing was at `from`; rejects when something is at `to`.
@@ -131,7 +131,7 @@ console.log(moved ? 'moved' : 'nothing to move')
 
 > **list**(`prefix?`): `Promise`\<`string`[]\>
 
-Defined in: [index.ts:7717](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7717)
+Defined in: [index.ts:7769](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7769)
 
 Every file path in the folder, sorted, optionally only those starting with `prefix`.
 

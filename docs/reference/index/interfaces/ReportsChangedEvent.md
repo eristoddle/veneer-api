@@ -1,6 +1,6 @@
 # Interface: ReportsChangedEvent
 
-Defined in: [index.ts:7787](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7787)
+Defined in: [index.ts:7839](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7839)
 
 Tells a plugin which document's reports changed here (a save or a removal; not another window's).
 
@@ -10,4 +10,4 @@ Tells a plugin which document's reports changed here (a save or a removal; not a
 
 > `readonly` **docPath**: `string`
 
-Defined in: [index.ts:7788](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7788)
+Defined in: [index.ts:7840](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7840)

@@ -1,6 +1,6 @@
 # Interface: HistoryApi
 
-Defined in: [index.ts:8553](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8553)
+Defined in: [index.ts:8605](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8605)
 
 Save points and history for the open project (Story 9.13, AD-20), kept as plain git in the
 project folder on the writer's own computer, so other git tools (GitWrite, the command line)
@@ -14,7 +14,7 @@ has no history: every call rejects `history/no-project`.
 
 > **isRepository**(): `Promise`\<`boolean`\>
 
-Defined in: [index.ts:8562](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8562)
+Defined in: [index.ts:8614](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8614)
 
 Whether the open project folder is a git repository (its own `.git`, not a parent's).
 
@@ -34,7 +34,7 @@ if (!(await api.history.isRepository())) console.log('No history yet')
 
 > **init**(): `Promise`\<`boolean`\>
 
-Defined in: [index.ts:8574](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8574)
+Defined in: [index.ts:8626](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8626)
 
 Makes the open project a repository, with a `.gitignore` that keeps out only derived
 files (`.veneer/cache/`, `.DS_Store`). Resolves true when it made one, false when the
@@ -57,7 +57,7 @@ console.log(created ? 'History started' : 'History was already on')
 
 > **save**(`message`): `Promise`\<[`HistoryCommit`](HistoryCommit.md) \| `null`\>
 
-Defined in: [index.ts:8587](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8587)
+Defined in: [index.ts:8639](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8639)
 
 Saves the open document, then commits every change in the project (images and other files
 too, and deletions) as the writer, with `message`. Resolves with the new commit, or null
@@ -87,7 +87,7 @@ if (commit !== null) console.log(`Saved ${commit.id.slice(0, 7)}`)
 
 > **log**(`options?`): `Promise`\<[`HistoryCommit`](HistoryCommit.md)[]\>
 
-Defined in: [index.ts:8598](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8598)
+Defined in: [index.ts:8650](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8650)
 
 Commits newest first, for the whole project or one file, on the current branch or another.
 An empty repository lists none. An unknown branch rejects `history/not-found`.
@@ -115,7 +115,7 @@ for (const c of recent) console.log(c.date, c.message)
 
 > **show**(`commit`, `path`): `Promise`\<`string`\>
 
-Defined in: [index.ts:8611](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8611)
+Defined in: [index.ts:8663](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8663)
 
 A file's text as of a commit (a full ID, or a unique prefix of at least 4 characters),
 with `\n` line endings. An unknown commit, or a file that isn't in it, rejects
@@ -149,7 +149,7 @@ console.log(wordDiff(then, api.editor.getText() ?? '').length)
 
 > **branches**(): `Promise`\<[`HistoryBranch`](HistoryBranch.md)[]\>
 
-Defined in: [index.ts:8621](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8621)
+Defined in: [index.ts:8673](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8673)
 
 Every branch, sorted by name, with the current one marked.
 
@@ -170,7 +170,7 @@ console.log(`On ${current?.name ?? 'no branch'}`)
 
 > **createBranch**(`name`): `Promise`\<`void`\>
 
-Defined in: [index.ts:8632](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8632)
+Defined in: [index.ts:8684](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8684)
 
 Makes a branch at the current commit, without switching to it. Names are letters, digits,
 `.`, `_`, `-`, and `/` between parts. Rejects `history/exists` for a name in use, and
@@ -198,7 +198,7 @@ await api.history.createBranch('ending-b')
 
 > **switchTo**(`name`): `Promise`\<`void`\>
 
-Defined in: [index.ts:8644](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8644)
+Defined in: [index.ts:8696](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8696)
 
 Saves the open document, then changes the project's files to another branch: they change
 on disk, the page reloads, and `history:switched` follows. Every change must already be in
@@ -227,7 +227,7 @@ await api.history.switchTo('ending-b')
 
 > **merge**(`name`): `Promise`\<[`HistoryCommit`](HistoryCommit.md) \| `null`\>
 
-Defined in: [index.ts:8657](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8657)
+Defined in: [index.ts:8709](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8709)
 
 Saves the open document, then merges another branch into the current one: a fast-forward
 or a clean three-way merge, and the files on disk follow. Resolves with the new commit, or
@@ -257,7 +257,7 @@ console.log(merged === null ? 'Already there' : merged.message)
 
 > **tags**(): `Promise`\<[`HistoryTag`](HistoryTag.md)[]\>
 
-Defined in: [index.ts:8666](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8666)
+Defined in: [index.ts:8718](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8718)
 
 Every tag, sorted by name, with the commit it names.
 
@@ -277,7 +277,7 @@ for (const tag of await api.history.tags()) console.log(tag.name, tag.commit.sli
 
 > **createTag**(`name`, `commit?`, `message?`): `Promise`\<`void`\>
 
-Defined in: [index.ts:8676](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8676)
+Defined in: [index.ts:8728](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8728)
 
 Names a commit (the current one by default) as a milestone, with an optional message.
 Rejects `history/exists` for a name in use.
@@ -312,7 +312,7 @@ await api.history.createTag('first-draft', undefined, 'Sent to beta readers')
 
 > **commitOn**(`branch`, `message`, `options`): `Promise`\<[`HistoryCommit`](HistoryCommit.md)\>
 
-Defined in: [index.ts:8694](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8694)
+Defined in: [index.ts:8746](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8746)
 
 Writes a commit onto another branch without switching to it or touching the files: a
 message-only commit (git's `--allow-empty`), so `allowEmpty: true` is required. `log({
@@ -357,7 +357,7 @@ console.log(note.body)
 
 > **remotes**(): `Promise`\<[`HistoryRemote`](HistoryRemote.md)[]\>
 
-Defined in: [index.ts:8708](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8708)
+Defined in: [index.ts:8760](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8760)
 
 The project's remotes, with any credentials taken out of the address.
 
@@ -378,7 +378,7 @@ console.log(origin?.url ?? 'Not connected')
 
 > **setRemote**(`name`, `url`): `Promise`\<`void`\>
 
-Defined in: [index.ts:8719](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8719)
+Defined in: [index.ts:8771](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8771)
 
 Adds or replaces a remote. Only `https://` (or `http://`) addresses: an SSH remote rejects
 `history/ssh-unsupported`, and an address holding a user or token rejects
@@ -410,7 +410,7 @@ await api.history.setRemote('origin', 'https://github.com/writer/novel.git')
 
 > **sync**(`options?`): `Promise`\<[`HistorySyncResult`](HistorySyncResult.md)\>
 
-Defined in: [index.ts:8735](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L8735)
+Defined in: [index.ts:8787](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8787)
 
 Saves the open document, then fetches from the remote, fast-forwards or merges cleanly,
 and pushes, over HTTPS through Veneer's network rules. The first sync to a host asks the

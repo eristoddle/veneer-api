@@ -2,6 +2,6 @@
 
 > `const` **MAX\_PROJECT\_FOLDER\_FILE\_BYTES**: `1000000` = `1_000_000`
 
-Defined in: [index.ts:7656](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7656)
+Defined in: [index.ts:7708](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7708)
 
 The most serialized bytes one `api.projectFolder` file holds.

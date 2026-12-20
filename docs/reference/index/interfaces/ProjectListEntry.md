@@ -1,6 +1,6 @@
 # Interface: ProjectListEntry
 
-Defined in: [index.ts:9562](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9562)
+Defined in: [index.ts:9614](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L9614)
 
 One project in the writer's list. A plugin sees the folder's name, never its path.
 
@@ -16,7 +16,7 @@ const entry: ProjectListEntry = { id: 'p1', name: 'Pepper', folderName: 'pepper-
 
 > **id**: `string`
 
-Defined in: [index.ts:9564](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9564)
+Defined in: [index.ts:9616](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L9616)
 
 An opaque id, stable while the project stays in the list.
 
@@ -26,7 +26,7 @@ An opaque id, stable while the project stays in the list.
 
 > **name**: `string`
 
-Defined in: [index.ts:9566](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9566)
+Defined in: [index.ts:9618](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L9618)
 
 The project's own name when it has one in its project settings, else the folder's name.
 
@@ -36,7 +36,7 @@ The project's own name when it has one in its project settings, else the folder'
 
 > **folderName**: `string`
 
-Defined in: [index.ts:9568](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9568)
+Defined in: [index.ts:9620](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L9620)
 
 The folder's own name (its last path part, never a path), so a list can show it beside a project name (0.98.0).
 
@@ -46,7 +46,7 @@ The folder's own name (its last path part, never a path), so a list can show it 
 
 > **type**: `string` \| `null`
 
-Defined in: [index.ts:9570](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9570)
+Defined in: [index.ts:9622](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L9622)
 
 The project type id from the project's own `.veneer/project.json`; null for a folder with none.
 
@@ -56,7 +56,7 @@ The project type id from the project's own `.veneer/project.json`; null for a fo
 
 > **typeTitle**: `string` \| `null`
 
-Defined in: [index.ts:9572](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9572)
+Defined in: [index.ts:9624](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L9624)
 
 The type's name when a plugin that is on offers it, else the id; null with no type.
 
@@ -66,7 +66,7 @@ The type's name when a plugin that is on offers it, else the id; null with no ty
 
 > **group**: `string` \| `null`
 
-Defined in: [index.ts:9574](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9574)
+Defined in: [index.ts:9626](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L9626)
 
 The writer's own group for the project; null when none.
 
@@ -76,7 +76,7 @@ The writer's own group for the project; null when none.
 
 > **color**: `number` \| `null`
 
-Defined in: [index.ts:9576](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9576)
+Defined in: [index.ts:9628](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L9628)
 
 The writer's color, a card label color number 1 to 6; null when none.
 
@@ -86,7 +86,7 @@ The writer's color, a card label color number 1 to 6; null when none.
 
 > **missing**: `boolean`
 
-Defined in: [index.ts:9578](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9578)
+Defined in: [index.ts:9630](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L9630)
 
 True when the folder is gone.
 
@@ -96,6 +96,6 @@ True when the folder is gone.
 
 > **isCurrent**: `boolean`
 
-Defined in: [index.ts:9580](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9580)
+Defined in: [index.ts:9632](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L9632)
 
 True for the project open in this window.

@@ -1,6 +1,6 @@
 # Interface: PaletteApi
 
-Defined in: [index.ts:3505](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L3505)
+Defined in: [index.ts:3511](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L3511)
 
 A plugin's palette providers (FR-9, UX-DR15). Every ID must be declared in this plugin's
 `contributes.paletteProviders`; others throw `plugin/undeclared-contribution`. The kernel
@@ -13,7 +13,7 @@ is open. The palette entering files mode activates the provider's plugin first.
 
 > **setItems**(`id`, `items`): `void`
 
-Defined in: [index.ts:3516](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L3516)
+Defined in: [index.ts:3522](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L3522)
 
 Replaces the provider's items. Malformed items throw `plugin/bad-items`.
 
@@ -46,7 +46,7 @@ api.palette.setItems('my-plugin:notes', [
 
 > **onRun**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:3528](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L3528)
+Defined in: [index.ts:3534](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L3534)
 
 Called with the item's ID when the writer picks it; the palette has already closed.
 Returns a Disposable. The kernel disposes it when the plugin unloads or is turned off; dispose it earlier to stop.
@@ -79,7 +79,7 @@ api.palette.onRun('my-plugin:notes', (itemId) => {
 
 > **onRefresh**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:3543](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L3543)
+Defined in: [index.ts:3549](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L3549)
 
 Called when the kernel wants fresh items, e.g. before listing them again. Nothing about
 when or why: hand over new items with `setItems` if the data changed. The first activation

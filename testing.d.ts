@@ -184,6 +184,22 @@ export interface FakeHostOptions {
         /** Modified times (ms since the epoch) by relative path; 0 when a path is not listed (0.88.0). */
         modified?: Record<string, number>;
     }[];
+    /**
+     * Folders the open project already lists in its `.veneer/sources.json` (0.108.0), as ids
+     * `psrc-1`, `psrc-2`, and so on. `allowed: false` (the default is true) is a folder this Mac has
+     * not allowed: `folders()` lists it with `allowed: false`, and reads reject `sources/not-allowed`
+     * until `api.sources.allow(id)` answers true. `allowAnswers` is what that question gets, in
+     * order (the last repeats; the default is allow).
+     */
+    projectSourceFolders?: {
+        name: string;
+        files: Record<string, string>;
+        markers?: string[];
+        allowed?: boolean;
+    }[];
+    allowAnswers?: boolean[];
+    /** False when no project is open: `pickFolder(label, { scope: 'project' })` rejects `sources/no-project`. Default true. */
+    projectOpen?: boolean;
     /** Whether AI features are on (default true). Off, `api.providers` rejects `ai/off` and `api.ai.enabled()` is false. */
     aiFeatures?: boolean;
     /** Makes `api.providers` calls reject with this code and sentence instead of answering. */

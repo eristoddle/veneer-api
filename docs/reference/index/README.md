@@ -176,6 +176,7 @@
 - [TipContribution](interfaces/TipContribution.md)
 - [ModelToolContribution](interfaces/ModelToolContribution.md)
 - [SourceFolder](interfaces/SourceFolder.md)
+- [SourcePickOptions](interfaces/SourcePickOptions.md)
 - [SourceEntry](interfaces/SourceEntry.md)
 - [SourceListOptions](interfaces/SourceListOptions.md)
 - [SourceStat](interfaces/SourceStat.md)

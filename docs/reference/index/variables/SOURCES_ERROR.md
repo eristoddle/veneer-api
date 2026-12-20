@@ -2,7 +2,7 @@
 
 > `const` **SOURCES\_ERROR**: `object`
 
-Defined in: [index.ts:7099](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L7099)
+Defined in: [index.ts:7105](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7105)
 
 Error codes for `api.sources` (Story 27.1).
 
@@ -37,3 +37,15 @@ The file or folder is not there.
 > `readonly` **unreadable**: `"sources/unreadable"` = `'sources/unreadable'`
 
 The file is not markdown or plain text, or is over the size cap.
+
+### notAllowed
+
+> `readonly` **notAllowed**: `"sources/not-allowed"` = `'sources/not-allowed'`
+
+A project folder this Mac has not allowed yet, or `scope: 'project'` with no project open (0.108.0).
+
+### noProject
+
+> `readonly` **noProject**: `"sources/no-project"` = `'sources/no-project'`
+
+`scope: 'project'` asked while no project is open (0.108.0).

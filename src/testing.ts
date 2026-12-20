@@ -370,6 +370,22 @@ export interface FakeHostOptions {
     /** Modified times (ms since the epoch) by relative path; 0 when a path is not listed (0.88.0). */
     modified?: Record<string, number>
   }[]
+  /**
+   * Folders the open project already lists in its `.veneer/sources.json` (0.108.0), as ids
+   * `psrc-1`, `psrc-2`, and so on. `allowed: false` (the default is true) is a folder this Mac has
+   * not allowed: `folders()` lists it with `allowed: false`, and reads reject `sources/not-allowed`
+   * until `api.sources.allow(id)` answers true. `allowAnswers` is what that question gets, in
+   * order (the last repeats; the default is allow).
+   */
+  projectSourceFolders?: {
+    name: string
+    files: Record<string, string>
+    markers?: string[]
+    allowed?: boolean
+  }[]
+  allowAnswers?: boolean[]
+  /** False when no project is open: `pickFolder(label, { scope: 'project' })` rejects `sources/no-project`. Default true. */
+  projectOpen?: boolean
   /** Whether AI features are on (default true). Off, `api.providers` rejects `ai/off` and `api.ai.enabled()` is false. */
   aiFeatures?: boolean
   /** Makes `api.providers` calls reject with this code and sentence instead of answering. */
@@ -1195,6 +1211,17 @@ export function createFakeHost(
   const openedWeb: { siteId: string; url?: string }[] = []
   const renderedTables: string[] = []
   const grantedSources: SourceFolder[] = []
+  const projectFolders: (SourceFolder & { files: Record<string, string> })[] = (
+    options.projectSourceFolders ?? []
+  ).map((f, i) => ({
+    id: `psrc-${i + 1}`,
+    name: f.name,
+    markers: f.markers ?? [],
+    scope: 'project' as const,
+    allowed: f.allowed !== false,
+    files: f.files
+  }))
+  let allowAsks = 0
   const sourceGate = (): void => {
     if (manifest.needs?.includes('sourceFolders') !== true) {
       throw veneerError(
@@ -1220,6 +1247,17 @@ export function createFakeHost(
   }
   const sourceFiles = (id: string): Record<string, string> => {
     sourceGate()
+    const listed = projectFolders.find((f) => f.id === id)
+    if (listed !== undefined) {
+      if (!listed.allowed) {
+        throw veneerError(
+          SOURCES_ERROR.notAllowed,
+          `${listed.name} is not allowed on this Mac yet.`,
+          manifest.id
+        )
+      }
+      return listed.files
+    }
     const at = grantedSources.findIndex((f) => f.id === id)
     const folder = at === -1 ? undefined : (options.sourceFolders ?? [])[Number(id.slice(4)) - 1]
     if (folder === undefined) {
@@ -1229,6 +1267,7 @@ export function createFakeHost(
   }
   const sourceTimes = (id: string): Record<string, number> => {
     sourceFiles(id)
+    if (id.startsWith('psrc-')) return {}
     return (options.sourceFolders ?? [])[Number(id.slice(4)) - 1]?.modified ?? {}
   }
   let imageCalls = 0
@@ -3110,23 +3149,58 @@ export function createFakeHost(
       }
     },
     sources: {
-      async pickFolder() {
+      async pickFolder(_label, pickOptions) {
         sourceGate()
+        const project = pickOptions?.scope === 'project'
+        if (project && options.projectOpen === false) {
+          throw veneerError(
+            SOURCES_ERROR.noProject,
+            'Open a project first to add a folder to it.',
+            manifest.id
+          )
+        }
         const next = (options.sourceFolders ?? [])[sourcePicks]
         if (next === undefined) return null
         sourcePicks += 1
-        const folder = { id: `src-${sourcePicks}`, name: next.name, markers: next.markers ?? [] }
+        const folder: SourceFolder = {
+          id: `src-${sourcePicks}`,
+          name: next.name,
+          markers: next.markers ?? [],
+          scope: project ? 'project' : 'user',
+          allowed: true
+        }
         grantedSources.push(folder)
-        return folder
+        return { ...folder }
       },
       async folders() {
         sourceGate()
-        return grantedSources.map((f) => ({ ...f }))
+        return [
+          ...grantedSources.map((f) => ({ ...f })),
+          ...projectFolders.map((f) => ({
+            id: f.id,
+            name: f.name,
+            markers: f.markers,
+            scope: f.scope,
+            allowed: f.allowed
+          }))
+        ]
       },
       async remove(id) {
         sourceGate()
         const at = grantedSources.findIndex((f) => f.id === id)
         if (at !== -1) grantedSources.splice(at, 1)
+        const listed = projectFolders.findIndex((f) => f.id === id)
+        if (listed !== -1) projectFolders.splice(listed, 1)
+      },
+      async allow(id) {
+        sourceGate()
+        const listed = projectFolders.find((f) => f.id === id)
+        if (listed === undefined || listed.allowed) return false
+        const answers = options.allowAnswers ?? [true]
+        const answer = answers[Math.min(allowAsks, answers.length - 1)] ?? true
+        allowAsks += 1
+        if (answer) listed.allowed = true
+        return answer
       },
       async list(id, dir = '', listOptions) {
         const files = sourceFiles(id)

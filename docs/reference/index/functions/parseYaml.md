@@ -2,7 +2,7 @@
 
 > **parseYaml**(`text`): `unknown`
 
-Defined in: [index.ts:547](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L547)
+Defined in: [index.ts:547](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L547)
 
 Parses YAML text (a site's `_config.yml`, a data file) to plain values: maps become objects,
 lists arrays, and dates stay text. Pure. Bad YAML throws a `VeneerError` with code

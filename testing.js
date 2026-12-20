@@ -416,6 +416,15 @@ export function createFakeHost(manifest, entry, options = {}) {
     const openedWeb = [];
     const renderedTables = [];
     const grantedSources = [];
+    const projectFolders = (options.projectSourceFolders ?? []).map((f, i) => ({
+        id: `psrc-${i + 1}`,
+        name: f.name,
+        markers: f.markers ?? [],
+        scope: 'project',
+        allowed: f.allowed !== false,
+        files: f.files
+    }));
+    let allowAsks = 0;
     const sourceGate = () => {
         if (manifest.needs?.includes('sourceFolders') !== true) {
             throw veneerError(SOURCES_ERROR.undeclared, 'api.sources needs the manifest to say needs: ["sourceFolders"]', manifest.id);
@@ -433,6 +442,13 @@ export function createFakeHost(manifest, entry, options = {}) {
     };
     const sourceFiles = (id) => {
         sourceGate();
+        const listed = projectFolders.find((f) => f.id === id);
+        if (listed !== undefined) {
+            if (!listed.allowed) {
+                throw veneerError(SOURCES_ERROR.notAllowed, `${listed.name} is not allowed on this Mac yet.`, manifest.id);
+            }
+            return listed.files;
+        }
         const at = grantedSources.findIndex((f) => f.id === id);
         const folder = at === -1 ? undefined : (options.sourceFolders ?? [])[Number(id.slice(4)) - 1];
         if (folder === undefined) {
@@ -442,6 +458,8 @@ export function createFakeHost(manifest, entry, options = {}) {
     };
     const sourceTimes = (id) => {
         sourceFiles(id);
+        if (id.startsWith('psrc-'))
+            return {};
         return (options.sourceFolders ?? [])[Number(id.slice(4)) - 1]?.modified ?? {};
     };
     let imageCalls = 0;
@@ -2133,25 +2151,59 @@ export function createFakeHost(manifest, entry, options = {}) {
             }
         },
         sources: {
-            async pickFolder() {
+            async pickFolder(_label, pickOptions) {
                 sourceGate();
+                const project = pickOptions?.scope === 'project';
+                if (project && options.projectOpen === false) {
+                    throw veneerError(SOURCES_ERROR.noProject, 'Open a project first to add a folder to it.', manifest.id);
+                }
                 const next = (options.sourceFolders ?? [])[sourcePicks];
                 if (next === undefined)
                     return null;
                 sourcePicks += 1;
-                const folder = { id: `src-${sourcePicks}`, name: next.name, markers: next.markers ?? [] };
+                const folder = {
+                    id: `src-${sourcePicks}`,
+                    name: next.name,
+                    markers: next.markers ?? [],
+                    scope: project ? 'project' : 'user',
+                    allowed: true
+                };
                 grantedSources.push(folder);
-                return folder;
+                return { ...folder };
             },
             async folders() {
                 sourceGate();
-                return grantedSources.map((f) => ({ ...f }));
+                return [
+                    ...grantedSources.map((f) => ({ ...f })),
+                    ...projectFolders.map((f) => ({
+                        id: f.id,
+                        name: f.name,
+                        markers: f.markers,
+                        scope: f.scope,
+                        allowed: f.allowed
+                    }))
+                ];
             },
             async remove(id) {
                 sourceGate();
                 const at = grantedSources.findIndex((f) => f.id === id);
                 if (at !== -1)
                     grantedSources.splice(at, 1);
+                const listed = projectFolders.findIndex((f) => f.id === id);
+                if (listed !== -1)
+                    projectFolders.splice(listed, 1);
+            },
+            async allow(id) {
+                sourceGate();
+                const listed = projectFolders.find((f) => f.id === id);
+                if (listed === undefined || listed.allowed)
+                    return false;
+                const answers = options.allowAnswers ?? [true];
+                const answer = answers[Math.min(allowAsks, answers.length - 1)] ?? true;
+                allowAsks += 1;
+                if (answer)
+                    listed.allowed = true;
+                return answer;
             },
             async list(id, dir = '', listOptions) {
                 const files = sourceFiles(id);

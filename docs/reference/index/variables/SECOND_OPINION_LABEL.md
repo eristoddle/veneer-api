@@ -2,6 +2,6 @@
 
 > `const` **SECOND\_OPINION\_LABEL**: `"Second opinion"` = `'Second opinion'`
 
-Defined in: [index.ts:9025](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L9025)
+Defined in: [index.ts:9077](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L9077)
 
 The label the kernel draws on a row that carries a `secondOpinion` offer.

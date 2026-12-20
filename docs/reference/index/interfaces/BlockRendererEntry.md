@@ -1,6 +1,6 @@
 # Interface: BlockRendererEntry
 
-Defined in: [index.ts:2227](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2227)
+Defined in: [index.ts:2233](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2233)
 
 One available renderer as the kernel hands it to the editor (`EditorHost.setBlockRenderers`).
 
@@ -10,7 +10,7 @@ One available renderer as the kernel hands it to the editor (`EditorHost.setBloc
 
 > **id**: `string`
 
-Defined in: [index.ts:2228](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2228)
+Defined in: [index.ts:2234](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2234)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:2228](https://github.com/eristoddle/veneer/blob/0389e4afce
 
 > **languages**: `string`[]
 
-Defined in: [index.ts:2229](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2229)
+Defined in: [index.ts:2235](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2235)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [index.ts:2229](https://github.com/eristoddle/veneer/blob/0389e4afce
 
 > **render**: [`BlockRenderer`](../type-aliases/BlockRenderer.md)
 
-Defined in: [index.ts:2230](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2230)
+Defined in: [index.ts:2236](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2236)
 
 ## Methods
 
@@ -34,7 +34,7 @@ Defined in: [index.ts:2230](https://github.com/eristoddle/veneer/blob/0389e4afce
 
 > **report**(`err`): `void`
 
-Defined in: [index.ts:2232](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L2232)
+Defined in: [index.ts:2238](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2238)
 
 Called at most once per renderer per session with a failure; the kernel raises the notice.
 

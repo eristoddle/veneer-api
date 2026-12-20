@@ -1,6 +1,6 @@
 # Interface: WorkspaceProject
 
-Defined in: [index.ts:246](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L246)
+Defined in: [index.ts:246](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L246)
 
 The open project as `api.workspace.current()` reports it: base name only, never a path.
 
@@ -10,7 +10,7 @@ The open project as `api.workspace.current()` reports it: base name only, never 
 
 > **name**: `string`
 
-Defined in: [index.ts:247](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L247)
+Defined in: [index.ts:247](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L247)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:247](https://github.com/eristoddle/veneer/blob/0389e4afce2
 
 > **kind**: `"project"` \| `"loose"`
 
-Defined in: [index.ts:248](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L248)
+Defined in: [index.ts:248](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L248)

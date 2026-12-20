@@ -1,6 +1,6 @@
 # Interface: FrontmatterAdvice
 
-Defined in: [index.ts:3813](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L3813)
+Defined in: [index.ts:3819](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L3819)
 
 One way a document's frontmatter differs from a project type's schema. Advice, never a rule.
 
@@ -10,7 +10,7 @@ One way a document's frontmatter differs from a project type's schema. Advice, n
 
 > **key**: `string`
 
-Defined in: [index.ts:3814](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L3814)
+Defined in: [index.ts:3820](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L3820)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:3814](https://github.com/eristoddle/veneer/blob/0389e4afce
 
 > **problem**: `"missing"` \| `"wrong-type"`
 
-Defined in: [index.ts:3815](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L3815)
+Defined in: [index.ts:3821](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L3821)
 
 ***
 
@@ -26,6 +26,6 @@ Defined in: [index.ts:3815](https://github.com/eristoddle/veneer/blob/0389e4afce
 
 > **message**: `string`
 
-Defined in: [index.ts:3817](https://github.com/eristoddle/veneer/blob/0389e4afce2718c345f93c7ecf099f3608032e30/packages/api/src/index.ts#L3817)
+Defined in: [index.ts:3823](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L3823)
 
 A plain sentence, e.g. `Point of view is missing.`
