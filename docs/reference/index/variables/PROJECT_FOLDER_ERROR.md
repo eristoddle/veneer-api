@@ -2,7 +2,7 @@
 
 > `const` **PROJECT\_FOLDER\_ERROR**: `object`
 
-Defined in: [index.ts:7692](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7692)
+Defined in: [index.ts:7852](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7852)
 
 Error codes for `api.projectFolder` (Epic 122, 0.103.0).
 

@@ -2,6 +2,6 @@
 
 > `const` **MAX\_TEXT\_STYLES**: `20000` = `20000`
 
-Defined in: [index.ts:4842](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4842)
+Defined in: [index.ts:4964](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L4964)
 
 At most this many text styles per plugin, across all its sets (Story 53.3).

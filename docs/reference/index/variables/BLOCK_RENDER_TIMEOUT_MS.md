@@ -2,6 +2,6 @@
 
 > `const` **BLOCK\_RENDER\_TIMEOUT\_MS**: `2000` = `2000`
 
-Defined in: [index.ts:2230](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2230)
+Defined in: [index.ts:2332](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2332)
 
 How long a renderer may take before the plain block stays and the failure is reported.

@@ -2,7 +2,7 @@
 
 > `const` **REPORTS\_ERROR**: `object`
 
-Defined in: [index.ts:7773](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7773)
+Defined in: [index.ts:7933](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7933)
 
 Error codes for `api.reports` (Epic 104, 0.94.0).
 

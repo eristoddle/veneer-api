@@ -1,6 +1,6 @@
 # Interface: SourceHit
 
-Defined in: [index.ts:7201](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7201)
+Defined in: [index.ts:7361](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7361)
 
 One note found by `api.sources.search`.
 
@@ -10,7 +10,7 @@ One note found by `api.sources.search`.
 
 > **path**: `string`
 
-Defined in: [index.ts:7203](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7203)
+Defined in: [index.ts:7363](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7363)
 
 Relative to the granted folder, with `/` separators.
 
@@ -20,7 +20,7 @@ Relative to the granted folder, with `/` separators.
 
 > **title**: `string`
 
-Defined in: [index.ts:7205](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7205)
+Defined in: [index.ts:7365](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7365)
 
 The note's first heading, or its file name without the extension.
 
@@ -30,7 +30,7 @@ The note's first heading, or its file name without the extension.
 
 > **line**: `number`
 
-Defined in: [index.ts:7207](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7207)
+Defined in: [index.ts:7367](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7367)
 
 One-based line of the match; 1 when only the title matched.
 
@@ -40,6 +40,6 @@ One-based line of the match; 1 when only the title matched.
 
 > **snippet**: `string`
 
-Defined in: [index.ts:7209](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7209)
+Defined in: [index.ts:7369](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7369)
 
 The matching line shortened around the hit, as `api.vault.search` does.

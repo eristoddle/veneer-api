@@ -2,6 +2,6 @@
 
 > **OAuthStatus** = `"needs-client"` \| `"signed-out"` \| `"signed-in"`
 
-Defined in: [index.ts:8099](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8099)
+Defined in: [index.ts:8259](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8259)
 
 What `api.oauth.status` says about a service.

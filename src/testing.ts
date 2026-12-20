@@ -482,6 +482,8 @@ export interface FakeHost {
   readonly reports: Map<string, SavedReport>
   /** The kept edits `api.voiceEdits` reads, by voice id; put some in to test a voice (Epic 112). */
   readonly voiceEdits: Map<string, VoiceEdit[]>
+  /** The kept copies `api.snapshots` reads, by project path; put some in to test a plugin (Epic 128). */
+  readonly snapshots: Map<string, { id: string; at: number; text: string }[]>
   /** Simulates a pull or checkout changing `key` on disk: emits `project-data:changed` to the plugin. */
   projectDataChanged(key: string): Promise<void>
   /**
@@ -1370,6 +1372,18 @@ export function createFakeHost(
   const projectFolder = new Map<string, string>()
   const reports = new Map<string, SavedReport>()
   const voiceEdits = new Map<string, VoiceEdit[]>()
+  const snapshots = new Map<string, { id: string; at: number; text: string }[]>()
+  const snapshotPath = (path: unknown): string => {
+    if (
+      typeof path !== 'string' ||
+      path === '' ||
+      path.startsWith('/') ||
+      path.split('/').includes('..')
+    ) {
+      throw veneerError(VAULT_ERROR.outOfScope, 'That file is outside the project', manifest.id)
+    }
+    return path
+  }
   /** Kept edits need a declared need and a project, as the real ones do. */
   const voiceEditsReady = (voiceId: unknown, since?: unknown): string => {
     if (manifest.needs?.includes('voiceEdits') !== true) {
@@ -3470,6 +3484,20 @@ export function createFakeHost(
         return [...projectFolder.keys()].filter((key) => key.startsWith(prefix)).sort()
       }
     },
+    snapshots: {
+      async list(path) {
+        return [...(snapshots.get(snapshotPath(path)) ?? [])]
+          .sort((a, b) => b.at - a.at)
+          .map(({ id, at }) => ({ id, at }))
+      },
+      async read(path, id) {
+        const found = (snapshots.get(snapshotPath(path)) ?? []).find((c) => c.id === id)
+        if (found === undefined) {
+          throw veneerError(VAULT_ERROR.badSnapshot, 'That is not a copy of this file', manifest.id)
+        }
+        return found.text
+      }
+    },
     voiceEdits: {
       async count(voiceId, since) {
         const id = voiceEditsReady(voiceId, since)
@@ -4349,6 +4377,7 @@ export function createFakeHost(
     projectFolder,
     reports,
     voiceEdits,
+    snapshots,
     notices,
     promptContext: async (request) => {
       if (promptContextHandler === null) return null

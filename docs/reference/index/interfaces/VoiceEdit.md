@@ -1,6 +1,6 @@
 # Interface: VoiceEdit
 
-Defined in: [index.ts:6990](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L6990)
+Defined in: [index.ts:7114](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7114)
 
 One kept edit: what a model wrote in a voice, and what the writer left of it.
 
@@ -10,7 +10,7 @@ One kept edit: what a model wrote in a voice, and what the writer left of it.
 
 > **at**: `number`
 
-Defined in: [index.ts:6992](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L6992)
+Defined in: [index.ts:7116](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7116)
 
 When the edit was kept, milliseconds since the epoch.
 
@@ -20,7 +20,7 @@ When the edit was kept, milliseconds since the epoch.
 
 > **path**: `string`
 
-Defined in: [index.ts:6994](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L6994)
+Defined in: [index.ts:7118](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7118)
 
 The project-relative path of the page it was made on.
 
@@ -30,7 +30,7 @@ The project-relative path of the page it was made on.
 
 > **source**: `string`
 
-Defined in: [index.ts:6996](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L6996)
+Defined in: [index.ts:7120](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7120)
 
 The tool ID, or `chat`, that made the model's text.
 
@@ -40,7 +40,7 @@ The tool ID, or `chat`, that made the model's text.
 
 > **before**: `string`
 
-Defined in: [index.ts:6998](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L6998)
+Defined in: [index.ts:7122](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7122)
 
 What the model wrote.
 
@@ -50,6 +50,6 @@ What the model wrote.
 
 > **after**: `string`
 
-Defined in: [index.ts:7000](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L7000)
+Defined in: [index.ts:7124](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7124)
 
 What the writer left; empty when the writer took the text out.

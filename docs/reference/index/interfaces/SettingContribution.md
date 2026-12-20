@@ -1,6 +1,6 @@
 # Interface: SettingContribution
 
-Defined in: [index.ts:2378](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2378)
+Defined in: [index.ts:2480](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2480)
 
 A setting contribution (FR-44, AD-5). `id` is the full contribution ID, `<pluginId>:<name>`.
 The kernel draws the control from this declaration alone; plugins never draw settings UI.
@@ -13,7 +13,7 @@ path, or `''` for none).
 
 > **id**: `string`
 
-Defined in: [index.ts:2379](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2379)
+Defined in: [index.ts:2481](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2481)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [index.ts:2379](https://github.com/eristoddle/veneer/blob/d41cd84418
 
 > **type**: [`SettingType`](../type-aliases/SettingType.md)
 
-Defined in: [index.ts:2380](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2380)
+Defined in: [index.ts:2482](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2482)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [index.ts:2380](https://github.com/eristoddle/veneer/blob/d41cd84418
 
 > **default**: [`SettingValue`](../type-aliases/SettingValue.md)
 
-Defined in: [index.ts:2381](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2381)
+Defined in: [index.ts:2483](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2483)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [index.ts:2381](https://github.com/eristoddle/veneer/blob/d41cd84418
 
 > **label**: `string`
 
-Defined in: [index.ts:2382](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2382)
+Defined in: [index.ts:2484](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2484)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: [index.ts:2382](https://github.com/eristoddle/veneer/blob/d41cd84418
 
 > `optional` **description?**: `string`
 
-Defined in: [index.ts:2383](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2383)
+Defined in: [index.ts:2485](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2485)
 
 ***
 
@@ -53,7 +53,7 @@ Defined in: [index.ts:2383](https://github.com/eristoddle/veneer/blob/d41cd84418
 
 > `optional` **category?**: `string`
 
-Defined in: [index.ts:2389](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2389)
+Defined in: [index.ts:2491](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2491)
 
 A page of this plugin's settings in the Settings sidebar, such as `Appearance`. Settings with
 the same category (up to 40 characters) share a page, listed under the plugin's name; settings
@@ -65,7 +65,7 @@ with none stay on the plugin's own page. Optional, and a plugin with few setting
 
 > **scope**: [`SettingScope`](../type-aliases/SettingScope.md)
 
-Defined in: [index.ts:2390](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2390)
+Defined in: [index.ts:2492](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2492)
 
 ***
 
@@ -73,7 +73,7 @@ Defined in: [index.ts:2390](https://github.com/eristoddle/veneer/blob/d41cd84418
 
 > `optional` **options?**: [`SettingOption`](SettingOption.md)[]
 
-Defined in: [index.ts:2392](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2392)
+Defined in: [index.ts:2494](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2494)
 
 Required for `enum`, and only allowed there.
 
@@ -83,7 +83,7 @@ Required for `enum`, and only allowed there.
 
 > `optional` **usesAI?**: `boolean`
 
-Defined in: [index.ts:2394](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2394)
+Defined in: [index.ts:2496](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2496)
 
 True when this feature needs an AI model; hidden while AI features are off.
 
@@ -93,7 +93,7 @@ True when this feature needs an AI model; hidden while AI features are off.
 
 > `optional` **macOnly?**: `boolean`
 
-Defined in: [index.ts:2396](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2396)
+Defined in: [index.ts:2498](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2498)
 
 Shown only on macOS (Story 17.8): for a setting about a macOS feature.
 
@@ -103,7 +103,7 @@ Shown only on macOS (Story 17.8): for a setting about a macOS feature.
 
 > `optional` **projectType?**: `string` \| `string`[]
 
-Defined in: [index.ts:2409](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2409)
+Defined in: [index.ts:2511](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2511)
 
 Shown at the Project level of Settings only while the open project's type, or a type it
 extends, is one of these: a project type ID such as `screenplay/screenplay`, or a list of 1 to

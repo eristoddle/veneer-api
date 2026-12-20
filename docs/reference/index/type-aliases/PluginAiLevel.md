@@ -2,6 +2,6 @@
 
 > **PluginAiLevel** = `"none"` \| `"optional"` \| `"required"`
 
-Defined in: [index.ts:4260](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4260)
+Defined in: [index.ts:4362](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L4362)
 
 How much a plugin depends on an AI model (see `PluginManifest.ai`).

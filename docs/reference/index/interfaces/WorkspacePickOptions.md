@@ -1,6 +1,6 @@
 # Interface: WorkspacePickOptions
 
-Defined in: [index.ts:1743](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L1743)
+Defined in: [index.ts:1845](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L1845)
 
 Options for `api.workspace.pick`.
 
@@ -10,7 +10,7 @@ Options for `api.workspace.pick`.
 
 > **title**: `string`
 
-Defined in: [index.ts:1744](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L1744)
+Defined in: [index.ts:1846](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L1846)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:1744](https://github.com/eristoddle/veneer/blob/d41cd84418
 
 > **items**: `object`[]
 
-Defined in: [index.ts:1745](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L1745)
+Defined in: [index.ts:1847](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L1847)
 
 #### id
 

@@ -1,6 +1,6 @@
 # Interface: ChangedRange
 
-Defined in: [index.ts:4573](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4573)
+Defined in: [index.ts:4675](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L4675)
 
 One changed stretch of a document change: `from`..`to` is the replaced range in the text before
 the change, `inserted` the length of what took its place. A change lists its stretches sorted
@@ -12,7 +12,7 @@ and apart, so a position maps through them in order (Epic 66, Story 66.2).
 
 > **from**: `number`
 
-Defined in: [index.ts:4574](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4574)
+Defined in: [index.ts:4676](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L4676)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [index.ts:4574](https://github.com/eristoddle/veneer/blob/d41cd84418
 
 > **to**: `number`
 
-Defined in: [index.ts:4575](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4575)
+Defined in: [index.ts:4677](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L4677)
 
 ***
 
@@ -28,4 +28,4 @@ Defined in: [index.ts:4575](https://github.com/eristoddle/veneer/blob/d41cd84418
 
 > **inserted**: `number`
 
-Defined in: [index.ts:4576](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4576)
+Defined in: [index.ts:4678](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L4678)

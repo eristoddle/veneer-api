@@ -286,6 +286,12 @@ export interface FakeHost {
     readonly reports: Map<string, SavedReport>;
     /** The kept edits `api.voiceEdits` reads, by voice id; put some in to test a voice (Epic 112). */
     readonly voiceEdits: Map<string, VoiceEdit[]>;
+    /** The kept copies `api.snapshots` reads, by project path; put some in to test a plugin (Epic 128). */
+    readonly snapshots: Map<string, {
+        id: string;
+        at: number;
+        text: string;
+    }[]>;
     /** Simulates a pull or checkout changing `key` on disk: emits `project-data:changed` to the plugin. */
     projectDataChanged(key: string): Promise<void>;
     /**

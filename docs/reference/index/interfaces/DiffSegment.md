@@ -1,6 +1,6 @@
 # Interface: DiffSegment
 
-Defined in: [index.ts:3050](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L3050)
+Defined in: [index.ts:3152](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L3152)
 
 One piece of a `DiffView`: a `wordDiff` segment, with an optional `id` on the insert and
 delete segments that make up one change. Neighbouring segments with the same `id` are one
@@ -16,7 +16,7 @@ change, so a replaced word (a delete then an insert) is accepted or rejected as 
 
 > **kind**: `"equal"` \| `"insert"` \| `"delete"`
 
-Defined in: [index.ts:1199](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L1199)
+Defined in: [index.ts:1301](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L1301)
 
 #### Inherited from
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:1199](https://github.com/eristoddle/veneer/blob/d41cd84418
 
 > **text**: `string`
 
-Defined in: [index.ts:1200](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L1200)
+Defined in: [index.ts:1302](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L1302)
 
 #### Inherited from
 
@@ -40,6 +40,6 @@ Defined in: [index.ts:1200](https://github.com/eristoddle/veneer/blob/d41cd84418
 
 > `optional` **id?**: `string`
 
-Defined in: [index.ts:3052](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L3052)
+Defined in: [index.ts:3154](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L3154)
 
 Names the change this segment belongs to; ignored on `equal` segments.

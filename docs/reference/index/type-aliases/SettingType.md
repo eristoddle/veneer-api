@@ -2,7 +2,7 @@
 
 > **SettingType** = `"boolean"` \| `"string"` \| `"number"` \| `"enum"` \| `"folder"`
 
-Defined in: [index.ts:2358](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2358)
+Defined in: [index.ts:2460](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2460)
 
 The control the kernel draws for a setting (FR-44, AD-4): `boolean` a switch, `string` and
 `number` a text field (written on blur or Enter), `enum` a menu of `options`, `folder` the

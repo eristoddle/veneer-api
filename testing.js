@@ -544,6 +544,16 @@ export function createFakeHost(manifest, entry, options = {}) {
     const projectFolder = new Map();
     const reports = new Map();
     const voiceEdits = new Map();
+    const snapshots = new Map();
+    const snapshotPath = (path) => {
+        if (typeof path !== 'string' ||
+            path === '' ||
+            path.startsWith('/') ||
+            path.split('/').includes('..')) {
+            throw veneerError(VAULT_ERROR.outOfScope, 'That file is outside the project', manifest.id);
+        }
+        return path;
+    };
     /** Kept edits need a declared need and a project, as the real ones do. */
     const voiceEditsReady = (voiceId, since) => {
         if (manifest.needs?.includes('voiceEdits') !== true) {
@@ -2481,6 +2491,20 @@ export function createFakeHost(manifest, entry, options = {}) {
                 return [...projectFolder.keys()].filter((key) => key.startsWith(prefix)).sort();
             }
         },
+        snapshots: {
+            async list(path) {
+                return [...(snapshots.get(snapshotPath(path)) ?? [])]
+                    .sort((a, b) => b.at - a.at)
+                    .map(({ id, at }) => ({ id, at }));
+            },
+            async read(path, id) {
+                const found = (snapshots.get(snapshotPath(path)) ?? []).find((c) => c.id === id);
+                if (found === undefined) {
+                    throw veneerError(VAULT_ERROR.badSnapshot, 'That is not a copy of this file', manifest.id);
+                }
+                return found.text;
+            }
+        },
         voiceEdits: {
             async count(voiceId, since) {
                 const id = voiceEditsReady(voiceId, since);
@@ -3262,6 +3286,7 @@ export function createFakeHost(manifest, entry, options = {}) {
         projectFolder,
         reports,
         voiceEdits,
+        snapshots,
         notices,
         promptContext: async (request) => {
             if (promptContextHandler === null)

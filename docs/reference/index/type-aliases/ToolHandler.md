@@ -2,7 +2,7 @@
 
 > **ToolHandler** = (`input`, `signal`, `report`) => [`ToolResult`](ToolResult.md) \| `Promise`\<[`ToolResult`](ToolResult.md)\>
 
-Defined in: [index.ts:4400](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L4400)
+Defined in: [index.ts:4502](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L4502)
 
 ## Parameters
 

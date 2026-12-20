@@ -2,6 +2,6 @@
 
 > `const` **MAX\_MODEL\_TOOL\_CALLS**: `5` = `5`
 
-Defined in: [index.ts:6802](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L6802)
+Defined in: [index.ts:6926](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L6926)
 
 The most model-tool calls one ask may make.

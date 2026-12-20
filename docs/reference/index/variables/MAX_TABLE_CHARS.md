@@ -2,6 +2,6 @@
 
 > `const` **MAX\_TABLE\_CHARS**: `100000` = `100_000`
 
-Defined in: [index.ts:8183](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L8183)
+Defined in: [index.ts:8343](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8343)
 
 The most characters of markdown `api.render.tableToPng` takes.

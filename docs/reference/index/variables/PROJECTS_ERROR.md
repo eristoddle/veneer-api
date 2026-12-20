@@ -2,7 +2,7 @@
 
 > `const` **PROJECTS\_ERROR**: `object`
 
-Defined in: [index.ts:9558](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L9558)
+Defined in: [index.ts:9718](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L9718)
 
 Error codes for `api.projects` and a project summary (Epic 94, 0.91.0).
 

@@ -1,6 +1,6 @@
 # Interface: PaletteItem
 
-Defined in: [index.ts:3499](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L3499)
+Defined in: [index.ts:3601](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L3601)
 
 One item a palette provider lists. The kernel matches the query's words against `label` and
 `detail` together, lists recent picks first, and draws `detail` beside the label in quieter
@@ -12,7 +12,7 @@ text (a file's folder).
 
 > **id**: `string`
 
-Defined in: [index.ts:3500](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L3500)
+Defined in: [index.ts:3602](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L3602)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [index.ts:3500](https://github.com/eristoddle/veneer/blob/d41cd84418
 
 > **label**: `string`
 
-Defined in: [index.ts:3501](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L3501)
+Defined in: [index.ts:3603](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L3603)
 
 ***
 
@@ -28,4 +28,4 @@ Defined in: [index.ts:3501](https://github.com/eristoddle/veneer/blob/d41cd84418
 
 > `optional` **detail?**: `string`
 
-Defined in: [index.ts:3502](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L3502)
+Defined in: [index.ts:3604](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L3604)

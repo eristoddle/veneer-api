@@ -1,6 +1,6 @@
 # Interface: CreateFromTemplateOptions
 
-Defined in: [index.ts:1707](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L1707)
+Defined in: [index.ts:1809](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L1809)
 
 Options for `api.workspace.createFromTemplate`.
 
@@ -10,7 +10,7 @@ Options for `api.workspace.createFromTemplate`.
 
 > `optional` **title?**: `string`
 
-Defined in: [index.ts:1709](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L1709)
+Defined in: [index.ts:1811](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L1811)
 
 Fills `{{title}}`; without it the writer is asked when the template needs one.
 
@@ -20,7 +20,7 @@ Fills `{{title}}`; without it the writer is asked when the template needs one.
 
 > `optional` **date?**: `string`
 
-Defined in: [index.ts:1714](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L1714)
+Defined in: [index.ts:1816](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L1816)
 
 An ISO date (`2026-11-03`) for the pattern's and body's `{{date:FORMAT}}` parts; today when
 left out. Added in 0.55.0.
@@ -31,7 +31,7 @@ left out. Added in 0.55.0.
 
 > `optional` **lazy?**: `boolean`
 
-Defined in: [index.ts:1721](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L1721)
+Defined in: [index.ts:1823](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L1823)
 
 When no file is at the path, opens a page holding the rendered text and writes nothing: the
 file is made on the writer's first change (a typed key, a paste, a Properties edit, a result
@@ -44,7 +44,7 @@ and no `vault:created` event. Added in 0.55.0.
 
 > `optional` **pattern?**: `string`
 
-Defined in: [index.ts:1727](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L1727)
+Defined in: [index.ts:1829](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L1829)
 
 Replaces the template's name pattern for this one call, with the same `{{date:FORMAT}}`
 parts and `/` for folders (a plugin that follows the writer's own layout). Must end in
@@ -56,7 +56,7 @@ parts and `/` for folders (a plugin that follows the writer's own layout). Must 
 
 > `optional` **body?**: `string`
 
-Defined in: [index.ts:1732](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L1732)
+Defined in: [index.ts:1834](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L1834)
 
 Replaces the template's body for this one call (up to 100 KB). `{{date:FORMAT}}` and
 `{{title}}` in it are still filled. Added in 0.55.0.
@@ -67,7 +67,7 @@ Replaces the template's body for this one call (up to 100 KB). `{{date:FORMAT}}`
 
 > `optional` **folder?**: `string`
 
-Defined in: [index.ts:1739](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L1739)
+Defined in: [index.ts:1841](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L1841)
 
 Replaces the template's `folder` for this one call: a project-relative folder (`''` is the
 project root), made if missing, so a command can put a new scene in the chapter the writer is

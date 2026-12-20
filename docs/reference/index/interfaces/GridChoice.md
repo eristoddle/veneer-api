@@ -1,6 +1,6 @@
 # Interface: GridChoice
 
-Defined in: [index.ts:2026](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2026)
+Defined in: [index.ts:2128](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2128)
 
 The size the writer chose in `api.workspace.pickGrid`.
 
@@ -10,7 +10,7 @@ The size the writer chose in `api.workspace.pickGrid`.
 
 > **rows**: `number`
 
-Defined in: [index.ts:2027](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2027)
+Defined in: [index.ts:2129](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2129)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:2027](https://github.com/eristoddle/veneer/blob/d41cd84418
 
 > **cols**: `number`
 
-Defined in: [index.ts:2028](https://github.com/eristoddle/veneer/blob/d41cd84418a114993a9d6521de14edb8b13f6f66/packages/api/src/index.ts#L2028)
+Defined in: [index.ts:2130](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2130)
