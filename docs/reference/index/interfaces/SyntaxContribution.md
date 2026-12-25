@@ -1,6 +1,6 @@
 # Interface: SyntaxContribution
 
-Defined in: [index.ts:2370](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2370)
+Defined in: [index.ts:2370](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2370)
 
 A syntax contribution (Story 22.4, AD-5, AD-7): a pattern the editor draws in the page, so a
 plugin can add markup (`#tags`, `%%comments%%`, `$math$`) without touching the editor. Declared
@@ -32,7 +32,7 @@ core draws; it needs no `pattern`.
 
 > **id**: `string`
 
-Defined in: [index.ts:2372](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2372)
+Defined in: [index.ts:2372](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2372)
 
 The full contribution ID, `<pluginId>:<name>`.
 
@@ -42,7 +42,7 @@ The full contribution ID, `<pluginId>:<name>`.
 
 > **kind**: `"inline"` \| `"line"` \| `"block"`
 
-Defined in: [index.ts:2373](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2373)
+Defined in: [index.ts:2373](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2373)
 
 ***
 
@@ -50,7 +50,7 @@ Defined in: [index.ts:2373](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > `optional` **pattern?**: `string`
 
-Defined in: [index.ts:2375](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2375)
+Defined in: [index.ts:2375](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2375)
 
 A JavaScript regular expression source; the opening pattern for a `block`. Not needed with `callout`.
 
@@ -60,7 +60,7 @@ A JavaScript regular expression source; the opening pattern for a `block`. Not n
 
 > `optional` **end?**: `string`
 
-Defined in: [index.ts:2377](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2377)
+Defined in: [index.ts:2377](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2377)
 
 The closing pattern of a `block`.
 
@@ -70,7 +70,7 @@ The closing pattern of a `block`.
 
 > `optional` **hide?**: `number`[]
 
-Defined in: [index.ts:2379](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2379)
+Defined in: [index.ts:2379](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2379)
 
 Capture groups to hide off the caret line.
 
@@ -80,7 +80,7 @@ Capture groups to hide off the caret line.
 
 > `optional` **token?**: `string`
 
-Defined in: [index.ts:2381](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2381)
+Defined in: [index.ts:2381](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2381)
 
 A `--vn-*` or `--vnp-<pluginId>-*` color token for the match.
 
@@ -90,7 +90,7 @@ A `--vn-*` or `--vnp-<pluginId>-*` color token for the match.
 
 > `optional` **look?**: [`SyntaxLook`](../type-aliases/SyntaxLook.md)
 
-Defined in: [index.ts:2382](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2382)
+Defined in: [index.ts:2382](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2382)
 
 ***
 
@@ -98,7 +98,7 @@ Defined in: [index.ts:2382](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > `optional` **render?**: `boolean`
 
-Defined in: [index.ts:2384](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2384)
+Defined in: [index.ts:2384](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2384)
 
 True when the plugin draws the match through `api.editor.onRenderSyntax`.
 
@@ -108,7 +108,7 @@ True when the plugin draws the match through `api.editor.onRenderSyntax`.
 
 > `optional` **callout?**: `object`
 
-Defined in: [index.ts:2386](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2386)
+Defined in: [index.ts:2386](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2386)
 
 A callout kind the core draws: its lower-case name, its label, and a `--vn-kind-*` tint token.
 
@@ -130,7 +130,7 @@ A callout kind the core draws: its lower-case name, its label, and a `--vn-kind-
 
 > `optional` **inHtml?**: `boolean`
 
-Defined in: [index.ts:2396](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2396)
+Defined in: [index.ts:2396](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2396)
 
 True lets an `inline` or `line` entry also match inside HTML the core draws (an HTML block
 or an inline tag), such as the JSX tags of an MDX page. Code, front matter, HTML comments,
@@ -150,7 +150,7 @@ HTML as a widget or faint text, so the plugin's dress shows on the page's source
 
 > `optional` **tint?**: `string`
 
-Defined in: [index.ts:2405](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2405)
+Defined in: [index.ts:2405](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2405)
 
 A tinted region: on a `block` entry, a `--vn-kind-*` token that washes every line from the
 opening line to the closing line with that color and a thin rule at the left edge, on and off

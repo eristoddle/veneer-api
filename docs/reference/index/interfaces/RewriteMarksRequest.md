@@ -1,6 +1,6 @@
 # Interface: RewriteMarksRequest
 
-Defined in: [index.ts:6976](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L6976)
+Defined in: [index.ts:6993](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6993)
 
 What the kernel asks `onRewriteMarks`: one option's text and the selected text it rewrites.
 
@@ -10,7 +10,7 @@ What the kernel asks `onRewriteMarks`: one option's text and the selected text i
 
 > **text**: `string`
 
-Defined in: [index.ts:6977](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L6977)
+Defined in: [index.ts:6994](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6994)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:6977](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **original**: `string`
 
-Defined in: [index.ts:6978](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L6978)
+Defined in: [index.ts:6995](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6995)

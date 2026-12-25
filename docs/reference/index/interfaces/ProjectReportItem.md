@@ -1,6 +1,6 @@
 # Interface: ProjectReportItem
 
-Defined in: [index.ts:9938](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L9938)
+Defined in: [index.ts:9955](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9955)
 
 What one summary came to for one project: the plugin's data, or a note saying why there is none.
 
@@ -16,7 +16,7 @@ const item: ProjectReportItem = { summaryId: 'freelance:summary', pluginId: 'fre
 
 > **summaryId**: `string`
 
-Defined in: [index.ts:9939](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L9939)
+Defined in: [index.ts:9956](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9956)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [index.ts:9939](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **pluginId**: `string`
 
-Defined in: [index.ts:9940](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L9940)
+Defined in: [index.ts:9957](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9957)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [index.ts:9940](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **pluginName**: `string`
 
-Defined in: [index.ts:9941](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L9941)
+Defined in: [index.ts:9958](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9958)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [index.ts:9941](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **summary**: [`ProjectSummary`](ProjectSummary.md) \| `null`
 
-Defined in: [index.ts:9943](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L9943)
+Defined in: [index.ts:9960](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9960)
 
 The summary, cleaned by the kernel; null when it failed.
 
@@ -50,6 +50,6 @@ The summary, cleaned by the kernel; null when it failed.
 
 > **note**: `string` \| `null`
 
-Defined in: [index.ts:9945](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L9945)
+Defined in: [index.ts:9962](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9962)
 
 "Couldn't summarize" naming the plugin when there is no summary.

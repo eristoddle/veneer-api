@@ -1,6 +1,6 @@
 # Interface: PaletteProviderContribution
 
-Defined in: [index.ts:3589](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L3589)
+Defined in: [index.ts:3589](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L3589)
 
 A palette provider contribution (FR-9, UX-DR15, AD-5): items listed when the writer deletes
 the `>` (files mode). `id` is `<pluginId>:<name>`; `title` names it.
@@ -11,7 +11,7 @@ the `>` (files mode). `id` is `<pluginId>:<name>`; `title` names it.
 
 > **id**: `string`
 
-Defined in: [index.ts:3590](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L3590)
+Defined in: [index.ts:3590](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L3590)
 
 ***
 
@@ -19,7 +19,7 @@ Defined in: [index.ts:3590](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **title**: `string`
 
-Defined in: [index.ts:3591](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L3591)
+Defined in: [index.ts:3591](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L3591)
 
 ***
 
@@ -27,6 +27,6 @@ Defined in: [index.ts:3591](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > `optional` **usesAI?**: `boolean`
 
-Defined in: [index.ts:3593](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L3593)
+Defined in: [index.ts:3593](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L3593)
 
 True when this feature needs an AI model; hidden while AI features are off.

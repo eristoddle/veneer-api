@@ -1,6 +1,6 @@
 # Interface: CompileApi
 
-Defined in: [index.ts:6757](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L6757)
+Defined in: [index.ts:6774](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6774)
 
 `api.compile`: the shared join-in-order compile and the Word writer. Added in 0.71.0.
 
@@ -10,7 +10,7 @@ Defined in: [index.ts:6757](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **join**(`options`): `Promise`\<[`CompileJoinResult`](CompileJoinResult.md)\>
 
-Defined in: [index.ts:6769](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L6769)
+Defined in: [index.ts:6786](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6786)
 
 Reads the documents of `folders` (each in Files-panel order, so a manual order counts) and
 `files`, and joins them into one markdown text. Rejects `compile/bad-options` with nothing
@@ -39,7 +39,7 @@ console.log(book.parts.map((p) => p.title))
 
 > **toDocx**(`markdown`, `options?`): `Uint8Array`
 
-Defined in: [index.ts:6780](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L6780)
+Defined in: [index.ts:6797](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6797)
 
 The bytes of a simple Word document for `markdown` (see `markdownToDocx`), ready for
 `api.export.saveAs`.

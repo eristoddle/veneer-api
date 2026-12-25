@@ -1,6 +1,6 @@
 # Interface: ImageDestination
 
-Defined in: [index.ts:5419](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L5419)
+Defined in: [index.ts:5436](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L5436)
 
 A folder a plugin picks for an image (Story 17.2). `folder` is relative, with `/` separators,
 under `base`: `'project'` is the project root; `'site'` is the project's site root, and the
@@ -14,7 +14,7 @@ the usual way.
 
 > **folder**: `string`
 
-Defined in: [index.ts:5420](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L5420)
+Defined in: [index.ts:5437](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L5437)
 
 ***
 
@@ -22,4 +22,4 @@ Defined in: [index.ts:5420](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **base**: `"project"` \| `"site"`
 
-Defined in: [index.ts:5421](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L5421)
+Defined in: [index.ts:5438](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L5438)

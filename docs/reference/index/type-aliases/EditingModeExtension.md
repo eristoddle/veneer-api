@@ -2,7 +2,7 @@
 
 > **EditingModeExtension** = `unknown`
 
-Defined in: [index.ts:2257](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L2257)
+Defined in: [index.ts:2257](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2257)
 
 A mode's CodeMirror 6 extension set: a CM6 `Extension` handed to the editor as-is (the
 raw-CM6 escape hatch, unstable and unenforced). Typed `unknown` so `@veneer/api` takes no

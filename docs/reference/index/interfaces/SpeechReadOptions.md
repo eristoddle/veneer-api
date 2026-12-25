@@ -1,6 +1,6 @@
 # Interface: SpeechReadOptions
 
-Defined in: [index.ts:6582](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L6582)
+Defined in: [index.ts:6599](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6599)
 
 What `api.speech.read` reads. Added in 0.79.0.
 
@@ -10,7 +10,7 @@ What `api.speech.read` reads. Added in 0.79.0.
 
 > **from**: `"selection"` \| `"caret"`
 
-Defined in: [index.ts:6584](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L6584)
+Defined in: [index.ts:6601](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6601)
 
 `caret`: from the sentence at the caret to the end of the document. `selection`: only the selection.
 
@@ -20,7 +20,7 @@ Defined in: [index.ts:6584](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > `optional` **skip?**: `object`[]
 
-Defined in: [index.ts:6599](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L6599)
+Defined in: [index.ts:6616](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6616)
 
 Stretches of the document the reader leaves out, as `{ from, to }` offsets into
 `api.editor.getText()`: up to 5,000, sorted or not, overlapping ones allowed. A sentence wholly

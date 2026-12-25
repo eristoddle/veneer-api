@@ -1,6 +1,6 @@
 # Interface: ClipboardContent
 
-Defined in: [index.ts:8496](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8496)
+Defined in: [index.ts:8513](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8513)
 
 What `api.clipboard.write` puts on the clipboard.
 
@@ -10,7 +10,7 @@ What `api.clipboard.write` puts on the clipboard.
 
 > **text**: `string`
 
-Defined in: [index.ts:8498](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8498)
+Defined in: [index.ts:8515](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8515)
 
 Plain text; always written, and what a paste into a plain editor gets.
 
@@ -20,6 +20,6 @@ Plain text; always written, and what a paste into a plain editor gets.
 
 > `optional` **html?**: `string`
 
-Defined in: [index.ts:8500](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8500)
+Defined in: [index.ts:8517](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8517)
 
 Optional HTML for rich targets; `text` is the fallback for everything else.

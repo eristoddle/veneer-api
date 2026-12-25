@@ -2,6 +2,6 @@
 
 > **TextTone** = *typeof* [`TEXT_TONES`](../variables/TEXT_TONES.md)\[`number`\]
 
-Defined in: [index.ts:5028](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L5028)
+Defined in: [index.ts:5045](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L5045)
 
 One of `TEXT_TONES`.

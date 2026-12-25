@@ -1,6 +1,6 @@
 # Interface: SnapshotInfo
 
-Defined in: [index.ts:7163](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7163)
+Defined in: [index.ts:7180](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7180)
 
 One kept copy of a document (Epic 128, 0.109.0): `id` names it, `at` is when it was kept (ms since 1970).
 
@@ -10,7 +10,7 @@ One kept copy of a document (Epic 128, 0.109.0): `id` names it, `at` is when it 
 
 > **id**: `string`
 
-Defined in: [index.ts:7164](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7164)
+Defined in: [index.ts:7181](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7181)
 
 ***
 
@@ -18,4 +18,4 @@ Defined in: [index.ts:7164](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **at**: `number`
 
-Defined in: [index.ts:7165](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7165)
+Defined in: [index.ts:7182](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7182)

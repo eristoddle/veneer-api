@@ -2,6 +2,6 @@
 
 > **WidgetRefresh** = `"open"` \| \{ `minutes`: `number`; \}
 
-Defined in: [index.ts:8991](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8991)
+Defined in: [index.ts:9008](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9008)
 
 How often the kernel refreshes a widget (Epic 90, 0.88.0).

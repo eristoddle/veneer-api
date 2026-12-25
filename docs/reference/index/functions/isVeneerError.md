@@ -2,7 +2,7 @@
 
 > **isVeneerError**(`value`): `value is VeneerError`
 
-Defined in: [index.ts:84](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L84)
+Defined in: [index.ts:84](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L84)
 
 Tells whether a caught value is a `VeneerError`, so its `code` can be read safely.
 

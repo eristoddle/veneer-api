@@ -2,7 +2,7 @@
 
 > `const` **WEB\_ERROR**: `object`
 
-Defined in: [index.ts:8325](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8325)
+Defined in: [index.ts:8342](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8342)
 
 Why an `api.web` or `api.render` call was refused.
 

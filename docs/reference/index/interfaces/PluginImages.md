@@ -1,6 +1,6 @@
 # Interface: PluginImages
 
-Defined in: [index.ts:7501](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7501)
+Defined in: [index.ts:7518](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7518)
 
 What `api.providers.image` answers: the picture files' bytes, in the order made.
 
@@ -10,7 +10,7 @@ What `api.providers.image` answers: the picture files' bytes, in the order made.
 
 > **images**: `Uint8Array`\<`ArrayBufferLike`\>[]
 
-Defined in: [index.ts:7502](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7502)
+Defined in: [index.ts:7519](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7519)
 
 ***
 
@@ -18,6 +18,6 @@ Defined in: [index.ts:7502](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **mime**: `"image/png"` \| `"image/jpeg"`
 
-Defined in: [index.ts:7504](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7504)
+Defined in: [index.ts:7521](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7521)
 
 The kind of file every entry in `images` is.

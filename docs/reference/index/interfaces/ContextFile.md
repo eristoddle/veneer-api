@@ -1,6 +1,6 @@
 # Interface: ContextFile
 
-Defined in: [index.ts:7043](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7043)
+Defined in: [index.ts:7060](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7060)
 
 A file read for a provider; `path` and `folder` are project-relative.
 
@@ -10,7 +10,7 @@ A file read for a provider; `path` and `folder` are project-relative.
 
 > **path**: `string`
 
-Defined in: [index.ts:7044](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7044)
+Defined in: [index.ts:7061](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7061)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:7044](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **folder**: `string`
 
-Defined in: [index.ts:7045](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7045)
+Defined in: [index.ts:7062](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7062)
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [index.ts:7045](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **text**: `string`
 
-Defined in: [index.ts:7046](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7046)
+Defined in: [index.ts:7063](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7063)

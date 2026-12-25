@@ -1,6 +1,6 @@
 # Interface: NetForm
 
-Defined in: [index.ts:7578](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7578)
+Defined in: [index.ts:7595](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7595)
 
 A `multipart/form-data` body (Story 9.8). Main builds it and sets the content type itself.
 
@@ -10,4 +10,4 @@ A `multipart/form-data` body (Story 9.8). Main builds it and sets the content ty
 
 > **form**: [`NetFormField`](../type-aliases/NetFormField.md)[]
 
-Defined in: [index.ts:7579](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L7579)
+Defined in: [index.ts:7596](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7596)

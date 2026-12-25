@@ -1,6 +1,6 @@
 # Interface: OAuthContribution
 
-Defined in: [index.ts:8247](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8247)
+Defined in: [index.ts:8264](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8264)
 
 One `contributes.oauth` entry (0.78.0, AD-5, AD-11): a service the writer signs in to through
 their system browser with an OAuth 2 desktop flow (a loopback redirect and PKCE), using the
@@ -16,7 +16,7 @@ links to for the steps to make a client.
 
 > **name**: `string`
 
-Defined in: [index.ts:8248](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8248)
+Defined in: [index.ts:8265](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8265)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [index.ts:8248](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **label**: `string`
 
-Defined in: [index.ts:8249](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8249)
+Defined in: [index.ts:8266](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8266)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [index.ts:8249](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **authorizeUrl**: `string`
 
-Defined in: [index.ts:8250](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8250)
+Defined in: [index.ts:8267](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8267)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [index.ts:8250](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **tokenUrl**: `string`
 
-Defined in: [index.ts:8251](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8251)
+Defined in: [index.ts:8268](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8268)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [index.ts:8251](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > `optional` **revokeUrl?**: `string`
 
-Defined in: [index.ts:8252](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8252)
+Defined in: [index.ts:8269](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8269)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [index.ts:8252](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **scopes**: `string`[]
 
-Defined in: [index.ts:8253](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8253)
+Defined in: [index.ts:8270](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8270)
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: [index.ts:8253](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > **hosts**: `string`[]
 
-Defined in: [index.ts:8254](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8254)
+Defined in: [index.ts:8271](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8271)
 
 ***
 
@@ -72,4 +72,4 @@ Defined in: [index.ts:8254](https://github.com/eristoddle/veneer/blob/a072e0dd7c
 
 > `optional` **setupHelp?**: `string`
 
-Defined in: [index.ts:8255](https://github.com/eristoddle/veneer/blob/a072e0dd7c58654bc287917a1384b79bdaa07cce/packages/api/src/index.ts#L8255)
+Defined in: [index.ts:8272](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8272)
