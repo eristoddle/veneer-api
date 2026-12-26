@@ -1,6 +1,6 @@
 # Interface: Mark
 
-Defined in: [index.ts:4878](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L4878)
+Defined in: [index.ts:5015](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5015)
 
 A range of the open document a plugin marks (Story 9.17). `from` and `to` are character
 offsets into the text `api.editor.getText` returns (`\n` endings); `id` is unique within the set.
@@ -12,7 +12,7 @@ offsets into the text `api.editor.getText` returns (`\n` endings); `id` is uniqu
 
 > **id**: `string`
 
-Defined in: [index.ts:4879](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L4879)
+Defined in: [index.ts:5016](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5016)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [index.ts:4879](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > **from**: `number`
 
-Defined in: [index.ts:4880](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L4880)
+Defined in: [index.ts:5017](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5017)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:4880](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > **to**: `number`
 
-Defined in: [index.ts:4881](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L4881)
+Defined in: [index.ts:5018](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5018)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [index.ts:4881](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > **kind**: [`MarkKind`](../type-aliases/MarkKind.md)
 
-Defined in: [index.ts:4882](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L4882)
+Defined in: [index.ts:5019](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5019)
 
 ***
 
@@ -44,7 +44,7 @@ Defined in: [index.ts:4882](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > `optional` **label?**: `string`
 
-Defined in: [index.ts:4884](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L4884)
+Defined in: [index.ts:5021](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5021)
 
 Shown as a tooltip on the marked text.
 
@@ -54,7 +54,7 @@ Shown as a tooltip on the marked text.
 
 > `optional` **removed?**: `string`
 
-Defined in: [index.ts:4892](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L4892)
+Defined in: [index.ts:5029](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5029)
 
 Text that is no longer in the document, drawn at this spot as a struck-through inline widget in
 the theme's removed color (0.109.0). A mark with `removed` is a point: `to` equals `from`. The
@@ -68,7 +68,7 @@ rest shows as "...N more words", the whole text in the tooltip).
 
 > `optional` **strong?**: `boolean`
 
-Defined in: [index.ts:4905](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L4905)
+Defined in: [index.ts:5042](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5042)
 
 Draws this mark stronger than the others (0.110.0): the same kind's color, deeper, with a
 heavier underline, for the one passage that is chosen among several. Only its look changes, so

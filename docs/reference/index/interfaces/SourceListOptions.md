@@ -1,6 +1,6 @@
 # Interface: SourceListOptions
 
-Defined in: [index.ts:7363](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7363)
+Defined in: [index.ts:7500](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7500)
 
 Options for `api.sources.list` (0.88.0).
 
@@ -10,6 +10,6 @@ Options for `api.sources.list` (0.88.0).
 
 > `optional` **files?**: `"notes"` \| `"all"`
 
-Defined in: [index.ts:7365](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7365)
+Defined in: [index.ts:7502](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7502)
 
 `notes` (the default) lists folders and markdown or text files; `all` lists every file kind.

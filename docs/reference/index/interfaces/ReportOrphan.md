@@ -1,6 +1,6 @@
 # Interface: ReportOrphan
 
-Defined in: [index.ts:8009](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8009)
+Defined in: [index.ts:8146](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L8146)
 
 A document that has reports but is no longer in the project.
 
@@ -10,7 +10,7 @@ A document that has reports but is no longer in the project.
 
 > `readonly` **docPath**: `string`
 
-Defined in: [index.ts:8010](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8010)
+Defined in: [index.ts:8147](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L8147)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:8010](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > `readonly` **count**: `number`
 
-Defined in: [index.ts:8011](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8011)
+Defined in: [index.ts:8148](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L8148)
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [index.ts:8011](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > `readonly` **bytes**: `number`
 
-Defined in: [index.ts:8012](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L8012)
+Defined in: [index.ts:8149](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L8149)

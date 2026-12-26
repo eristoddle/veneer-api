@@ -1,6 +1,6 @@
 # Interface: ProjectSummary
 
-Defined in: [index.ts:9918](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9918)
+Defined in: [index.ts:10055](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10055)
 
 What a plugin says about one project: plain data the kernel draws (AD-4).
 
@@ -16,7 +16,7 @@ const summary: ProjectSummary = { figures: [{ label: 'Entries', value: 12, unit:
 
 > **figures**: [`ProjectFigure`](ProjectFigure.md)[]
 
-Defined in: [index.ts:9919](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9919)
+Defined in: [index.ts:10056](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10056)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [index.ts:9919](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > `optional` **months?**: [`ProjectMonthSeries`](ProjectMonthSeries.md)[]
 
-Defined in: [index.ts:9920](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9920)
+Defined in: [index.ts:10057](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10057)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [index.ts:9920](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > `optional` **due?**: [`ProjectDue`](ProjectDue.md)[]
 
-Defined in: [index.ts:9921](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9921)
+Defined in: [index.ts:10058](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10058)
 
 ***
 
@@ -40,6 +40,6 @@ Defined in: [index.ts:9921](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > `optional` **partial?**: `boolean`
 
-Defined in: [index.ts:9923](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9923)
+Defined in: [index.ts:10060](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10060)
 
 True when the plugin could not look at everything (a read cap, a row it could not read).

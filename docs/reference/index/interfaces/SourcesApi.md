@@ -1,6 +1,6 @@
 # Interface: SourcesApi
 
-Defined in: [index.ts:7403](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7403)
+Defined in: [index.ts:7540](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7540)
 
 Read-only folders the writer grants a plugin (Story 27.1, AD-6): a notes vault, a research
 folder. The manifest must say `needs: ["sourceFolders"]` (the install warning shows it as
@@ -15,7 +15,7 @@ Removing the plugin removes its grants.
 
 > **pickFolder**(`label?`, `options?`): `Promise`\<[`SourceFolder`](SourceFolder.md) \| `null`\>
 
-Defined in: [index.ts:7420](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7420)
+Defined in: [index.ts:7557](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7557)
 
 Opens the folder dialog; resolves with the granted folder, or null when the writer cancels.
 Choosing a folder the plugin already has returns the existing grant.
@@ -54,7 +54,7 @@ if (own) console.log(`${own.name} belongs to this project`)
 
 > **folders**(): `Promise`\<[`SourceFolder`](SourceFolder.md)[]\>
 
-Defined in: [index.ts:7429](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7429)
+Defined in: [index.ts:7566](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7566)
 
 The folders this plugin was granted, plus (0.108.0) the ones the open project lists for it.
 A project folder this Mac has not allowed has `allowed: false`.
@@ -75,7 +75,7 @@ for (const folder of await api.sources.folders()) console.log(folder.name)
 
 > **remove**(`id`): `Promise`\<`void`\>
 
-Defined in: [index.ts:7438](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7438)
+Defined in: [index.ts:7575](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7575)
 
 Forgets a grant; the folder itself is untouched. An unknown ID is ignored.
 
@@ -102,7 +102,7 @@ await api.sources.remove(folderId)
 
 > **allow**(`id`): `Promise`\<`boolean`\>
 
-Defined in: [index.ts:7449](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7449)
+Defined in: [index.ts:7586](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7586)
 
 Asks the writer, in a question the kernel draws, whether this Mac may read a project folder
 the project lists. Resolves true when they pick Allow and false on Not now. The plugin never
@@ -131,7 +131,7 @@ for (const folder of waiting) if (await api.sources.allow(folder.id)) console.lo
 
 > **list**(`id`, `dir?`, `options?`): `Promise`\<[`SourceEntry`](SourceEntry.md)[]\>
 
-Defined in: [index.ts:7463](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7463)
+Defined in: [index.ts:7600](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7600)
 
 The folders and markdown or text files directly inside `dir` (the granted folder's top when
 left out), folders first, skipping `.obsidian`, `.git`, `.trash`, `node_modules`, and hidden
@@ -171,7 +171,7 @@ console.log(entries.map((e) => e.name))
 
 > **stat**(`id`, `path`): `Promise`\<[`SourceStat`](SourceStat.md)\>
 
-Defined in: [index.ts:7474](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7474)
+Defined in: [index.ts:7611](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7611)
 
 The kind, size, and modified time of one file or folder, such as a token file whose age a
 widget shows. Rejects `sources/out-of-scope` or `sources/not-found`. Added in 0.88.0.
@@ -204,7 +204,7 @@ console.log(info.modified)
 
 > **read**(`id`, `path`): `Promise`\<`string`\>
 
-Defined in: [index.ts:7485](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7485)
+Defined in: [index.ts:7622](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7622)
 
 One markdown or plain-text file's text, up to `MAX_SOURCE_READ_BYTES`. Rejects
 `sources/out-of-scope`, `sources/not-found`, or `sources/unreadable`.
@@ -237,7 +237,7 @@ console.log(text.length)
 
 > **search**(`id`, `query`, `options?`, `signal?`): `Promise`\<[`SourceHit`](SourceHit.md)[]\>
 
-Defined in: [index.ts:7499](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7499)
+Defined in: [index.ts:7636](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7636)
 
 Searches the folder's `.md` files for `query` (case-insensitive, literal) in their text and
 titles, skipping the folders `list` skips. It gives up after about two seconds per folder

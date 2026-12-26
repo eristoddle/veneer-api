@@ -1,6 +1,6 @@
 # Interface: ChecklistItem
 
-Defined in: [index.ts:3040](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L3040)
+Defined in: [index.ts:3168](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3168)
 
 One tick box of a `checklist` field (0.107.0).
 
@@ -10,7 +10,7 @@ One tick box of a `checklist` field (0.107.0).
 
 > **value**: `string`
 
-Defined in: [index.ts:3042](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L3042)
+Defined in: [index.ts:3170](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3170)
 
 What the field's value holds when this item is ticked. Unique within the field.
 
@@ -20,7 +20,7 @@ What the field's value holds when this item is ticked. Unique within the field.
 
 > **label**: `string`
 
-Defined in: [index.ts:3044](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L3044)
+Defined in: [index.ts:3172](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3172)
 
 The text beside the tick box.
 
@@ -30,7 +30,7 @@ The text beside the tick box.
 
 > `optional` **group?**: `string`
 
-Defined in: [index.ts:3049](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L3049)
+Defined in: [index.ts:3177](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3177)
 
 A heading to list this item under (a folder, a source). Items with no group come first, with
 no heading; each group has its own tick box that ticks or unticks all of its items.
@@ -41,6 +41,6 @@ no heading; each group has its own tick box that ticks or unticks all of its ite
 
 > `optional` **detail?**: `string`
 
-Defined in: [index.ts:3051](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L3051)
+Defined in: [index.ts:3179](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3179)
 
 A quiet second line in the caption type (a site, a size).

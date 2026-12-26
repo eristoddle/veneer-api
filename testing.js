@@ -3259,6 +3259,25 @@ export function createFakeHost(manifest, entry, options = {}) {
         api,
         history,
         modelRequests,
+        menuPlaces(projectType) {
+            const out = [];
+            for (const { id, title, projectMenu } of manifest.contributes.commands ?? []) {
+                const places = Array.isArray(projectMenu) ? projectMenu : projectMenu ? [projectMenu] : [];
+                const place = places.find((p) => (typeof p.projectType === 'string' ? [p.projectType] : p.projectType).includes(projectType));
+                if (place === undefined)
+                    continue;
+                const { group, order = 9000, panel = false, label } = place;
+                out.push({
+                    command: id,
+                    title,
+                    group,
+                    order,
+                    panel,
+                    ...(label === undefined ? {} : { label })
+                });
+            }
+            return out.sort((a, b) => a.order - b.order || a.command.localeCompare(b.command));
+        },
         imageRequests,
         get speechListens() {
             return speechListens;

@@ -2,7 +2,7 @@
 
 > **PluginContributions** = `object` & `Record`\<`string`, `unknown`\>
 
-Defined in: [index.ts:4119](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L4119)
+Defined in: [index.ts:4256](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L4256)
 
 ## Type Declaration
 

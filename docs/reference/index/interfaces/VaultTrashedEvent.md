@@ -1,6 +1,6 @@
 # Interface: VaultTrashedEvent
 
-Defined in: [index.ts:232](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L232)
+Defined in: [index.ts:232](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L232)
 
 Emitted after `api.vault.trash` moved something to the OS trash (FR-10).
 
@@ -14,7 +14,7 @@ Emitted after `api.vault.trash` moved something to the OS trash (FR-10).
 
 > `readonly` **type**: `"vault:trashed"`
 
-Defined in: [index.ts:233](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L233)
+Defined in: [index.ts:233](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L233)
 
 #### Overrides
 
@@ -26,7 +26,7 @@ Defined in: [index.ts:233](https://github.com/eristoddle/veneer/blob/eda187db598
 
 > `readonly` **path**: `string`
 
-Defined in: [index.ts:234](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L234)
+Defined in: [index.ts:234](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L234)
 
 ***
 
@@ -34,4 +34,4 @@ Defined in: [index.ts:234](https://github.com/eristoddle/veneer/blob/eda187db598
 
 > `readonly` **kind**: `"file"` \| `"folder"`
 
-Defined in: [index.ts:235](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L235)
+Defined in: [index.ts:235](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L235)

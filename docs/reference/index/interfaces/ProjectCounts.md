@@ -1,6 +1,6 @@
 # Interface: ProjectCounts
 
-Defined in: [index.ts:9939](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9939)
+Defined in: [index.ts:10076](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10076)
 
 The generic numbers every listed project shows (Epic 94): counted by main with the vault's walk
 rules, never by a plugin.
@@ -17,7 +17,7 @@ const counts: ProjectCounts = { documents: 12, words: 30400, lastEdited: 1767225
 
 > **documents**: `number`
 
-Defined in: [index.ts:9941](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9941)
+Defined in: [index.ts:10078](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10078)
 
 Markdown files.
 
@@ -27,7 +27,7 @@ Markdown files.
 
 > **words**: `number`
 
-Defined in: [index.ts:9942](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9942)
+Defined in: [index.ts:10079](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10079)
 
 ***
 
@@ -35,7 +35,7 @@ Defined in: [index.ts:9942](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > **lastEdited**: `number` \| `null`
 
-Defined in: [index.ts:9944](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9944)
+Defined in: [index.ts:10081](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10081)
 
 The newest file's modified time, ms since the epoch; null with no files.
 
@@ -45,6 +45,6 @@ The newest file's modified time, ms since the epoch; null with no files.
 
 > **capped**: `boolean`
 
-Defined in: [index.ts:9946](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9946)
+Defined in: [index.ts:10083](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10083)
 
 True when the walk stopped at `PROJECT_COUNT_CAP`: show "20,000+".

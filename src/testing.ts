@@ -552,6 +552,13 @@ export interface FakeHost {
   readonly asked: AskOptions[]
   /** Every `api.providers` request that was allowed through, in order. */
   readonly modelRequests: PluginCompletion[]
+  /**
+   * The places this plugin's commands ask for in the menu of a project of `projectType` (0.111.0):
+   * `host.menuPlaces('jekyll/blog')`, in menu order (`order`, then command ID).
+   */
+  menuPlaces(
+    projectType: string
+  ): { command: string; title: string; group: string; order: number; panel: boolean }[]
   /** With the `slowModel` option: lets every waiting `api.providers` call answer. */
   releaseModel(): void
   /** Every `api.providers.image` request that was allowed through, in order. */
@@ -4351,6 +4358,28 @@ export function createFakeHost(
     api,
     history,
     modelRequests,
+    menuPlaces(projectType) {
+      const out: ReturnType<FakeHost['menuPlaces']> = []
+      for (const { id, title, projectMenu } of manifest.contributes.commands ?? []) {
+        const places = Array.isArray(projectMenu) ? projectMenu : projectMenu ? [projectMenu] : []
+        const place = places.find((p) =>
+          (typeof p.projectType === 'string' ? [p.projectType] : p.projectType).includes(
+            projectType
+          )
+        )
+        if (place === undefined) continue
+        const { group, order = 9000, panel = false, label } = place
+        out.push({
+          command: id,
+          title,
+          group,
+          order,
+          panel,
+          ...(label === undefined ? {} : { label })
+        })
+      }
+      return out.sort((a, b) => a.order - b.order || a.command.localeCompare(b.command))
+    },
     imageRequests,
     get speechListens() {
       return speechListens

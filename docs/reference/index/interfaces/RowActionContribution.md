@@ -1,6 +1,6 @@
 # Interface: RowActionContribution
 
-Defined in: [index.ts:2674](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2674)
+Defined in: [index.ts:2802](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2802)
 
 A row action contribution (FR-10, AD-4, AD-5), declared in a surface's `rowActions`. `id` is
 `<pluginId>:<name>`; `title` labels it in the row's native right-click menu; `appliesTo`
@@ -20,7 +20,7 @@ is the confirmation hint's word (default `confirm`).
 
 > **id**: `string`
 
-Defined in: [index.ts:2675](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2675)
+Defined in: [index.ts:2803](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2803)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:2675](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > **title**: `string`
 
-Defined in: [index.ts:2676](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2676)
+Defined in: [index.ts:2804](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2804)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [index.ts:2676](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > **input**: [`RowActionInput`](../type-aliases/RowActionInput.md)
 
-Defined in: [index.ts:2677](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2677)
+Defined in: [index.ts:2805](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2805)
 
 ***
 
@@ -44,7 +44,7 @@ Defined in: [index.ts:2677](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > **appliesTo**: [`RowActionTarget`](../type-aliases/RowActionTarget.md)[]
 
-Defined in: [index.ts:2678](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2678)
+Defined in: [index.ts:2806](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2806)
 
 ***
 
@@ -52,7 +52,7 @@ Defined in: [index.ts:2678](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > `optional` **key?**: `string`
 
-Defined in: [index.ts:2679](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2679)
+Defined in: [index.ts:2807](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2807)
 
 ***
 
@@ -60,7 +60,7 @@ Defined in: [index.ts:2679](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > `optional` **prompt?**: `string`
 
-Defined in: [index.ts:2680](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2680)
+Defined in: [index.ts:2808](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2808)
 
 ***
 
@@ -68,7 +68,7 @@ Defined in: [index.ts:2680](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > `optional` **verb?**: `string`
 
-Defined in: [index.ts:2681](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2681)
+Defined in: [index.ts:2809](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2809)
 
 ***
 
@@ -76,7 +76,7 @@ Defined in: [index.ts:2681](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > `optional` **button?**: `object`
 
-Defined in: [index.ts:2688](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2688)
+Defined in: [index.ts:2816](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2816)
 
 Also draw this action as a small icon button at the right end of each row it applies to
 (Story 87.1). It shows while the pointer is over the row or the row is highlighted, never
@@ -93,7 +93,7 @@ row (a second declared one stays in the menu). `icon` is a Lucide name in kebab 
 
 > `optional` **contributedBy?**: `string`
 
-Defined in: [index.ts:2693](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2693)
+Defined in: [index.ts:2821](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2821)
 
 Set by the kernel, never in a manifest: the ID of the plugin that contributed this action to
 a surface it does not own (`contributes.rowActions`). Absent on the owner's own actions.

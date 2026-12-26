@@ -34,6 +34,7 @@ A plugin can offer **kinds of project** (a novel, a screenplay, a thesis) so oth
 | Field | What it does |
 |---|---|
 | `id`, `name`, `description` | The ID is `<pluginId>/<typeId>`. The name and description show in Settings. |
+| `menuName` | The short name of the project's menu in the menu bar, such as `Blog` or `Clients`, 1 to 24 characters. Without it the nearest parent's, then `name` (API 0.111.0). Commands get into that menu with `projectMenu`; see [manifests and contributions](manifests-and-contributions.md). |
 | `frontmatter` | The type's fields (below). Properties lists them for every document in the project, even one with no front matter yet. |
 | `settings` | Default values for declared settings while a project has this type. |
 | `extends` | A parent type. The child inherits fields, settings, home panel, templates, and folders. |

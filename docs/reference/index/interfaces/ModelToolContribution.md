@@ -1,6 +1,6 @@
 # Interface: ModelToolContribution
 
-Defined in: [index.ts:7270](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7270)
+Defined in: [index.ts:7407](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7407)
 
 One `contributes.modelTools` entry (Story 27.2, AD-5). `id` is `<pluginId>:<name>`; `name` is
 what the permission question shows ("Let the model use <plugin>: <name>?"); `description`
@@ -13,7 +13,7 @@ number properties).
 
 > **id**: `string`
 
-Defined in: [index.ts:7271](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7271)
+Defined in: [index.ts:7408](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7408)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [index.ts:7271](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > **name**: `string`
 
-Defined in: [index.ts:7272](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7272)
+Defined in: [index.ts:7409](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7409)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [index.ts:7272](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > **description**: `string`
 
-Defined in: [index.ts:7273](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7273)
+Defined in: [index.ts:7410](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7410)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [index.ts:7273](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > **parameters**: `object`
 
-Defined in: [index.ts:7274](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7274)
+Defined in: [index.ts:7411](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7411)
 
 #### type
 

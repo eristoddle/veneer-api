@@ -7,7 +7,7 @@
   "id": "word-goals",
   "name": "Word Goals",
   "version": "1.0.0",
-  "apiVersion": "^0.110.0",
+  "apiVersion": "^0.111.0",
   "main": "index.js",
   "contributes": {
     "commands": [{ "id": "word-goals:show", "title": "Show Word Goals" }],
@@ -196,6 +196,17 @@ Say which of your contributions use a model, in the manifest, so the kernel can 
 - `"menu": "export"` on a command (API 0.90.0): the command is also listed in File > Export, so a writer finds every export in one place. It shows there only while its plugin is on, and dimmed when its `extensions` do not match the open file.
 - `"projectType": "jekyll/blog"` on a command (API 0.93.0; a list of up to 8 IDs also works): the command is listed (palette and File > Export) only while the open project's type, or a type it extends, is one of them. Use it when one plugin works in two kinds of project and each kind wants its own wording. A command without it shows wherever the plugin is on.
 - `"agent": false`, `"effect"`, and `"args"` on a command (API 0.100.0): what the command says about itself, so the chat can run it. `agent: false` keeps it from the chat entirely. `effect` is `show` (only opens or shows something; the chat runs it at once), `write` (writes files), `settings` (changes a setting), `online` (sends text to a service), or `spend` (costs money), one name or a list; anything but `show` makes the chat show the writer a card first, and a command with no `effect` counts as `write`. `args` names the input it takes, up to 8 values as `{ "type": "string" | "number" | "boolean", "description"?, "required"?, "enum"? }`; a command that needs input and has no `args` is open to the chat only if it asks the writer itself.
+- `"projectMenu"` on a command (API 0.111.0): the command's place in the menu of a kind of project, and maybe a button on that project's panel. Unlike `projectType` it hides nothing, so a general command (a link checker, say) stays available everywhere and is also listed in a blog's menu. The types can be any plugin's; one that no plugin offers is ignored. One place, or a list of up to 8 when two kinds of project want it in different groups.
+
+```json
+{
+  "id": "my-plugin:check",
+  "title": "Check My Notes",
+  "projectMenu": { "projectType": ["jekyll/blog", "ghost/blog"], "group": "links", "order": 330, "panel": true }
+}
+```
+
+`group` is a lowercase-hyphen name that is never shown: entries of one group sit together, and a line divides groups. `order` (0 to 9999, 9000 when left out) sorts the menu, lowest first, and a group stands where its lowest entry does. Veneer's own blog groups start at 100 (writing), 200 (cross-posting), 300 (links), 400 (ideas), 500 (editing), 600 (images), and 700 (watched pages). `panel: true` asks for a button: a panel holds four at most, so when the menu has more entries than the buttons it shows the first three by order and a More button with the rest. A command of a plugin that is off, or one that uses AI while AI features are off, takes no place. A project type names its menu with `menuName` (see [project types](project-types.md)).
 - `"projectType"` on a setting (API 0.102.0): a project type ID like `my-plugin/board`, or a list of 1 to 8. At the Project level of Settings the setting shows only while the open project is of one of those types or a type that extends it, and a page left with no setting is hidden (search follows). The User level still lists it, so a default can be set before such a project is opened. Without it the setting shows in every project. The same field as on a command or a tool.
 - `"ai"` on the plugin: `"none"` (nothing uses AI), `"optional"` (some contributions do; they are hidden while AI is off), or `"required"` (the plugin is useless without AI; it does not load while AI is off and none of it shows). When you leave `ai` out it is derived: `optional` if anything uses AI or a tool needs a provider, otherwise `none`. `"ai": "none"` beside an AI contribution is rejected.
 

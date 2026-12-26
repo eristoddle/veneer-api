@@ -1,6 +1,6 @@
 # Interface: DocumentTypeDeclaration
 
-Defined in: [index.ts:4337](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L4337)
+Defined in: [index.ts:4474](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L4474)
 
 One file type a plugin declares in its manifest (see `PluginManifest.documentTypes`). Added in 0.69.0.
 
@@ -10,7 +10,7 @@ One file type a plugin declares in its manifest (see `PluginManifest.documentTyp
 
 > **extension**: `string`
 
-Defined in: [index.ts:4339](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L4339)
+Defined in: [index.ts:4476](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L4476)
 
 Lowercase letters and digits, 1 to 16, no dot; never `md`, `markdown`, an image, or code.
 
@@ -20,7 +20,7 @@ Lowercase letters and digits, 1 to 16, no dot; never `md`, `markdown`, an image,
 
 > **name**: `string`
 
-Defined in: [index.ts:4341](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L4341)
+Defined in: [index.ts:4478](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L4478)
 
 A short label for the type (up to 40 characters), such as `Screenplay`.
 
@@ -30,7 +30,7 @@ A short label for the type (up to 40 characters), such as `Screenplay`.
 
 > `optional` **markdown?**: `boolean`
 
-Defined in: [index.ts:4350](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L4350)
+Defined in: [index.ts:4487](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L4487)
 
 True to open the type as a markdown document (live preview, front matter, links, selection
 box) while the declaring plugin is on; it opens as plain text while the plugin is off.

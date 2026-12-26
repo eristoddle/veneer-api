@@ -1,6 +1,6 @@
 # Interface: SpeechApi
 
-Defined in: [index.ts:6492](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6492)
+Defined in: [index.ts:6629](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6629)
 
 Speech to text (Epic 50). The plugin never sees audio, the model, or the device. Added in 0.67.0.
 
@@ -10,7 +10,7 @@ Speech to text (Epic 50). The plugin never sees audio, the model, or the device.
 
 > **status**(): `Promise`\<[`SpeechStatus`](../type-aliases/SpeechStatus.md)\>
 
-Defined in: [index.ts:6504](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6504)
+Defined in: [index.ts:6641](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6641)
 
 Whether speech can run now: `ready`, `needs-model` (the first `listen` downloads the model
 after asking the writer), or `unavailable` (no speech build for this computer). Rejects
@@ -33,7 +33,7 @@ if (status === 'unavailable') api.notify({ message: 'Speech is not available on 
 
 > **listen**(`options?`): `Promise`\<[`SpeechResult`](SpeechResult.md) \| `null`\>
 
-Defined in: [index.ts:6516](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6516)
+Defined in: [index.ts:6653](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6653)
 
 Listens once. The kernel asks for the model and the microphone if needed, draws the listening
 chip, and resolves with the words when the writer finishes, or `null` when the writer (or
@@ -62,7 +62,7 @@ if (heard !== null && heard.text !== '') await api.editor.edit({ from: 0, to: 0,
 
 > **read**(`options`): `Promise`\<[`SpeechReadHandle`](SpeechReadHandle.md) \| `null`\>
 
-Defined in: [index.ts:6532](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6532)
+Defined in: [index.ts:6669](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6669)
 
 Reads the open document aloud from the writer's caret to the end, or only the selection. The
 kernel draws the highlight and the small player, speaks with the writer's reading voice, and
@@ -95,7 +95,7 @@ if (read === null) api.notify({ message: 'Nothing is being read.' })
 
 > **readStatus**(): `Promise`\<[`SpeechReadStatus`](SpeechReadStatus.md)\>
 
-Defined in: [index.ts:6544](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6544)
+Defined in: [index.ts:6681](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6681)
 
 Whether a read is under way, paused, or none, and its speed. It answers for any read in the
 window, including one the writer started another way. Needs the manifest's `speech.reads`.
@@ -118,7 +118,7 @@ if (status.state === 'idle') await api.speech.read({ from: 'caret' })
 
 > **onReadChanged**(`handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:6556](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6556)
+Defined in: [index.ts:6693](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6693)
 
 Calls `handler` whenever the read changes between idle, reading, and paused, or its speed
 changes. Dispose it to stop. Needs the manifest's `speech.reads`. Added in 0.79.0.
@@ -147,7 +147,7 @@ api.speech.onReadChanged((status) => {
 
 > **pronunciations**(): `Promise`\<`Record`\<`string`, `string`\>\>
 
-Defined in: [index.ts:6569](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6569)
+Defined in: [index.ts:6706](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6706)
 
 The words the writer taught the read-aloud voice in the open project, each with what it
 sounds like in plain spelling: `{ siobhan: 'shi vawn' }`. Keys are lowercase. Empty when no
@@ -171,7 +171,7 @@ const known = 'siobhan' in taught
 
 > **setPronunciation**(`word`, `soundsLike`): `Promise`\<`void`\>
 
-Defined in: [index.ts:6584](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6584)
+Defined in: [index.ts:6721](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6721)
 
 Teaches the voice how to say `word` in the open project: `soundsLike` is plain spelling such
 as `shi vawn`, which the voice looks up word by word. Pass `null` to take the word off the
@@ -207,7 +207,7 @@ await api.speech.setPronunciation('Nguyen', null)
 
 > **sayOnce**(`text`): `Promise`\<`void`\>
 
-Defined in: [index.ts:6595](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6595)
+Defined in: [index.ts:6732](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6732)
 
 Says a short phrase (at most 100 characters) once with the writer's current reading voice, so
 a form can offer a Play button. It does nothing while a read is under way. Needs the

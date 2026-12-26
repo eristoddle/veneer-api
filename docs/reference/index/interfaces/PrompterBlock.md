@@ -1,6 +1,6 @@
 # Interface: PrompterBlock
 
-Defined in: [index.ts:3211](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L3211)
+Defined in: [index.ts:3339](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3339)
 
 One stretch of a teleprompter script (`PrompterView.blocks`). Added in 0.86.0.
 
@@ -10,7 +10,7 @@ One stretch of a teleprompter script (`PrompterView.blocks`). Added in 0.86.0.
 
 > **id**: `string`
 
-Defined in: [index.ts:3213](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L3213)
+Defined in: [index.ts:3341](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3341)
 
 Unique within the view.
 
@@ -20,7 +20,7 @@ Unique within the view.
 
 > **text**: `string`
 
-Defined in: [index.ts:3215](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L3215)
+Defined in: [index.ts:3343](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3343)
 
 The words to read, as plain text (no markdown).
 
@@ -30,6 +30,6 @@ The words to read, as plain text (no markdown).
 
 > `optional` **label?**: `string`
 
-Defined in: [index.ts:3217](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L3217)
+Defined in: [index.ts:3345](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3345)
 
 A quiet line above the block, such as a section title or a speaker's name.

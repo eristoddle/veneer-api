@@ -2,7 +2,7 @@
 
 > `const` **PROGRAM\_ERROR**: `object`
 
-Defined in: [index.ts:6801](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L6801)
+Defined in: [index.ts:6938](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6938)
 
 Error codes `api.programs` rejects with (Epic 51). Added in 0.68.0.
 

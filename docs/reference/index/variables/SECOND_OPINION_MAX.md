@@ -2,7 +2,7 @@
 
 > `const` **SECOND\_OPINION\_MAX**: `object`
 
-Defined in: [index.ts:9257](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L9257)
+Defined in: [index.ts:9394](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L9394)
 
 The most text of an offer's work, ask, and context.
 

@@ -378,6 +378,17 @@ export interface FakeHost {
     readonly asked: AskOptions[];
     /** Every `api.providers` request that was allowed through, in order. */
     readonly modelRequests: PluginCompletion[];
+    /**
+     * The places this plugin's commands ask for in the menu of a project of `projectType` (0.111.0):
+     * `host.menuPlaces('jekyll/blog')`, in menu order (`order`, then command ID).
+     */
+    menuPlaces(projectType: string): {
+        command: string;
+        title: string;
+        group: string;
+        order: number;
+        panel: boolean;
+    }[];
     /** With the `slowModel` option: lets every waiting `api.providers` call answer. */
     releaseModel(): void;
     /** Every `api.providers.image` request that was allowed through, in order. */

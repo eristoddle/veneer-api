@@ -1,6 +1,6 @@
 # Interface: WorkspaceState
 
-Defined in: [index.ts:252](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L252)
+Defined in: [index.ts:252](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L252)
 
 What is open now (FR-10, AD-14).
 
@@ -10,7 +10,7 @@ What is open now (FR-10, AD-14).
 
 > **project**: [`WorkspaceProject`](WorkspaceProject.md) \| `null`
 
-Defined in: [index.ts:254](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L254)
+Defined in: [index.ts:254](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L254)
 
 The open project or loose file's folder, or null before anything opened.
 
@@ -20,6 +20,6 @@ The open project or loose file's folder, or null before anything opened.
 
 > **document**: `string` \| `null`
 
-Defined in: [index.ts:256](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L256)
+Defined in: [index.ts:256](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L256)
 
 The open document's API path, or null (none, or the untitled page before its first save).

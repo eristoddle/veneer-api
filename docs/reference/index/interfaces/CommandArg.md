@@ -1,6 +1,6 @@
 # Interface: CommandArg
 
-Defined in: [index.ts:2219](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2219)
+Defined in: [index.ts:2326](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2326)
 
 One named input of a command (`CommandContribution.args`, 0.100.0).
 
@@ -10,7 +10,7 @@ One named input of a command (`CommandContribution.args`, 0.100.0).
 
 > **type**: `"string"` \| `"number"` \| `"boolean"`
 
-Defined in: [index.ts:2220](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2220)
+Defined in: [index.ts:2327](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2327)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:2220](https://github.com/eristoddle/veneer/blob/eda187db59
 
 > `optional` **description?**: `string`
 
-Defined in: [index.ts:2222](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2222)
+Defined in: [index.ts:2329](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2329)
 
 One line for the chat, up to 200 characters.
 
@@ -28,7 +28,7 @@ One line for the chat, up to 200 characters.
 
 > `optional` **required?**: `boolean`
 
-Defined in: [index.ts:2224](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2224)
+Defined in: [index.ts:2331](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2331)
 
 True when the command cannot run without it.
 
@@ -38,6 +38,6 @@ True when the command cannot run without it.
 
 > `optional` **enum?**: `string`[]
 
-Defined in: [index.ts:2226](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2226)
+Defined in: [index.ts:2333](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2333)
 
 The only values allowed (1 to 20 strings), for a `string` input.

@@ -1,6 +1,6 @@
 # Interface: SnapshotsApi
 
-Defined in: [index.ts:7191](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7191)
+Defined in: [index.ts:7328](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7328)
 
 `api.snapshots`: the copies of a document Veneer keeps on its own (when it opens, and at most
 every five minutes while it changes), kept for seven days (Epic 128, 0.109.0). Read only: a
@@ -13,7 +13,7 @@ text is the writer's document text: do not log it.
 
 > **list**(`path`): `Promise`\<[`SnapshotInfo`](SnapshotInfo.md)[]\>
 
-Defined in: [index.ts:7202](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7202)
+Defined in: [index.ts:7339](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7339)
 
 The kept copies of `path`, newest first; an empty list when there are none. Rejects
 `vault/out-of-scope` for a path outside the open project.
@@ -42,7 +42,7 @@ if (newest) console.log(new Date(newest.at).toISOString())
 
 > **read**(`path`, `id`): `Promise`\<`string`\>
 
-Defined in: [index.ts:7212](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7212)
+Defined in: [index.ts:7349](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7349)
 
 The text of one kept copy. Rejects `vault/bad-snapshot` for an id that is not one of
 `path`'s copies and `vault/out-of-scope` for a path outside the open project.

@@ -2,7 +2,7 @@
 
 > **speakingSeconds**(`words`, `wpm?`): `number`
 
-Defined in: [index.ts:10483](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L10483)
+Defined in: [index.ts:10620](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10620)
 
 Seconds to say `words` aloud. The default, 150 words a minute, is the middle of the 130 to 170
 a minute that audiobook narration and conference talks settle at. A speed that is not a

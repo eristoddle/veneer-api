@@ -1,6 +1,6 @@
 # Interface: ContextRequest
 
-Defined in: [index.ts:7028](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7028)
+Defined in: [index.ts:7165](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7165)
 
 What the kernel asks a context provider.
 
@@ -10,7 +10,7 @@ What the kernel asks a context provider.
 
 > **kind**: `"selection"` \| `"chat"`
 
-Defined in: [index.ts:7030](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7030)
+Defined in: [index.ts:7167](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7167)
 
 Where the call is made: the selection box or the chat.
 
@@ -20,7 +20,7 @@ Where the call is made: the selection box or the chat.
 
 > **path**: `string` \| `null`
 
-Defined in: [index.ts:7032](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7032)
+Defined in: [index.ts:7169](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7169)
 
 The open document's project-relative path, or null with none open.
 
@@ -30,6 +30,6 @@ The open document's project-relative path, or null with none open.
 
 > **choice**: `string` \| `null`
 
-Defined in: [index.ts:7034](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L7034)
+Defined in: [index.ts:7171](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7171)
 
 What the writer picked on the chip (a `ContextChoice.id`); null for the default.

@@ -2,6 +2,6 @@
 
 > `const` **SYNTAX\_LOOKS**: readonly \[`"plain"`, `"chip"`, `"faint"`, `"superscript"`, `"above"`\]
 
-Defined in: [index.ts:2347](https://github.com/eristoddle/veneer/blob/eda187db598e1daebce509a56621e66c8fdb0ff3/packages/api/src/index.ts#L2347)
+Defined in: [index.ts:2454](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2454)
 
 The values `SyntaxContribution.look` and `SyntaxView.look` may take.
