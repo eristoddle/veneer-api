@@ -2,7 +2,7 @@
 
 > **wikiTargetFor**(`path`, `docPath`, `resolve`, `keepExtension?`): `string`
 
-Defined in: [index.ts:521](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L521)
+Defined in: [index.ts:521](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L521)
 
 What to write inside `[[ ]]` to link `path` from `docPath`: the bare name when it resolves
 back to that file, else the path. `.md` is left off unless `keepExtension`. Pure.

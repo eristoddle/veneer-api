@@ -1,6 +1,6 @@
 # Interface: PluginApi
 
-Defined in: [index.ts:5606](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5606)
+Defined in: [index.ts:5607](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5607)
 
 What a plugin receives in `onload`. Every method that registers returns a `Disposable`.
 
@@ -10,7 +10,7 @@ What a plugin receives in `onload`. Every method that registers returns a `Dispo
 
 > `readonly` **pluginId**: `string`
 
-Defined in: [index.ts:5607](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5607)
+Defined in: [index.ts:5608](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5608)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:5607](https://github.com/eristoddle/veneer/blob/a4c32a80ab
 
 > `readonly` **apiVersion**: `string`
 
-Defined in: [index.ts:5608](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5608)
+Defined in: [index.ts:5609](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5609)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [index.ts:5608](https://github.com/eristoddle/veneer/blob/a4c32a80ab
 
 > `readonly` **commands**: `object`
 
-Defined in: [index.ts:5609](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5609)
+Defined in: [index.ts:5610](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5610)
 
 #### handle()
 
@@ -93,7 +93,7 @@ await api.commands.run('veneer:typewriter-mode')
 
 > `readonly` **tools**: `object`
 
-Defined in: [index.ts:5640](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5640)
+Defined in: [index.ts:5641](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5641)
 
 #### handle()
 
@@ -135,7 +135,7 @@ api.tools.handle('my-plugin:shout', (input) => ({
 
 > `readonly` **events**: `object`
 
-Defined in: [index.ts:5659](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5659)
+Defined in: [index.ts:5660](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5660)
 
 #### on()
 
@@ -174,7 +174,7 @@ api.events.on('vault:saved', (event) => {
 
 > `readonly` **editor**: `object`
 
-Defined in: [index.ts:5675](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5675)
+Defined in: [index.ts:5676](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5676)
 
 #### registerHost()
 
@@ -754,7 +754,7 @@ api.editor.onMarkClick('my-plugin:notes', (markId) => {
 
 > `readonly` **vault**: `object`
 
-Defined in: [index.ts:5976](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5976)
+Defined in: [index.ts:5977](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5977)
 
 #### process()
 
@@ -1436,7 +1436,7 @@ const hasManualOrder = (orders['Manuscript'] ?? []).length > 0
 
 > `readonly` **workspace**: [`WorkspaceApi`](WorkspaceApi.md)
 
-Defined in: [index.ts:6342](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6342)
+Defined in: [index.ts:6343](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6343)
 
 The project and open document, and opening another (FR-10, AD-14).
 
@@ -1446,7 +1446,7 @@ The project and open document, and opening another (FR-10, AD-14).
 
 > `readonly` **palette**: [`PaletteApi`](PaletteApi.md)
 
-Defined in: [index.ts:6344](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6344)
+Defined in: [index.ts:6345](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6345)
 
 This plugin's declared palette providers (`contributes.paletteProviders`, FR-9).
 
@@ -1456,7 +1456,7 @@ This plugin's declared palette providers (`contributes.paletteProviders`, FR-9).
 
 > `readonly` **resources**: [`ResourcesApi`](ResourcesApi.md)
 
-Defined in: [index.ts:6345](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6345)
+Defined in: [index.ts:6346](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6346)
 
 ***
 
@@ -1464,7 +1464,7 @@ Defined in: [index.ts:6345](https://github.com/eristoddle/veneer/blob/a4c32a80ab
 
 > `readonly` **settings**: [`SettingsApi`](SettingsApi.md)
 
-Defined in: [index.ts:6347](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6347)
+Defined in: [index.ts:6348](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6348)
 
 This plugin's declared settings (`contributes.settings`, FR-44).
 
@@ -1474,7 +1474,7 @@ This plugin's declared settings (`contributes.settings`, FR-44).
 
 > `readonly` **surfaces**: [`SurfacesApi`](SurfacesApi.md)
 
-Defined in: [index.ts:6349](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6349)
+Defined in: [index.ts:6350](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6350)
 
 This plugin's declared side-panel surfaces (`contributes.surfaces`, FR-7).
 
@@ -1484,7 +1484,7 @@ This plugin's declared side-panel surfaces (`contributes.surfaces`, FR-7).
 
 > `readonly` **providers**: [`ProvidersApi`](ProvidersApi.md)
 
-Defined in: [index.ts:6351](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6351)
+Defined in: [index.ts:6352](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6352)
 
 The writer's models, for plugins that declare a provider tool (FR-34, AD-11).
 
@@ -1494,7 +1494,7 @@ The writer's models, for plugins that declare a provider tool (FR-34, AD-11).
 
 > `readonly` **ai**: [`AiApi`](AiApi.md)
 
-Defined in: [index.ts:6353](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6353)
+Defined in: [index.ts:6354](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6354)
 
 Whether the writer has AI features on, and changes to it (Epic 12).
 
@@ -1504,7 +1504,7 @@ Whether the writer has AI features on, and changes to it (Epic 12).
 
 > `readonly` **chat**: [`ChatApi`](ChatApi.md)
 
-Defined in: [index.ts:6364](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6364)
+Defined in: [index.ts:6365](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6365)
 
 The project chat panel (Epic 33): open it, optionally with a skill loaded, and hear when a
 session ends. A plugin cannot read the conversation or send turns; the writer is always the
@@ -1522,7 +1522,7 @@ api.commands.handle('my-plugin:interview', () => api.chat.open({ skill: 'my-plug
 
 > `readonly` **plugins**: [`PluginsApi`](PluginsApi.md)
 
-Defined in: [index.ts:6374](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6374)
+Defined in: [index.ts:6375](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6375)
 
 What is installed, read-only (Epic 35): summaries and validated manifests of every plugin and
 theme, never code or files. Added in 0.60.0.
@@ -1539,7 +1539,7 @@ const names = (await api.plugins.list()).map((plugin) => plugin.name)
 
 > `readonly` **speech**: [`SpeechApi`](SpeechApi.md)
 
-Defined in: [index.ts:6386](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6386)
+Defined in: [index.ts:6387](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6387)
 
 Speech to text on this Mac (Epic 50): the kernel draws the listening state, asks for the model
 and the microphone, and hands the plugin only the words. The manifest must declare `speech`.
@@ -1558,7 +1558,7 @@ if (heard !== null) console.log(heard.text)
 
 > `readonly` **programs**: [`ProgramsApi`](ProgramsApi.md)
 
-Defined in: [index.ts:6397](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6397)
+Defined in: [index.ts:6398](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6398)
 
 Run programs the writer has installed (Epic 51), with no shell, inside the project folder. The
 manifest must declare each program in `programs`. Added in 0.68.0.
@@ -1576,7 +1576,7 @@ if (found) console.log((await api.programs.run('git', ['status', '--short'])).st
 
 > `readonly` **compile**: [`CompileApi`](CompileApi.md)
 
-Defined in: [index.ts:6409](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6409)
+Defined in: [index.ts:6410](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6410)
 
 Join a project's documents into one text in the order the Files panel shows, and write that
 text as a Word file (Epic 54). The compile every book plugin shares: Fiction's Export
@@ -1595,7 +1595,7 @@ console.log(`${parts.length} chapters, ${markdown.length} characters`)
 
 > `readonly` **yaml**: [`YamlApi`](YamlApi.md)
 
-Defined in: [index.ts:6419](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6419)
+Defined in: [index.ts:6420](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6420)
 
 YAML for plugins that cannot import this module's `parseYaml` and `stringifyYaml`: the same
 functions. Added in 0.68.0.
@@ -1612,7 +1612,7 @@ const data = api.yaml.parse('tags: [a, b]\n')
 
 > `readonly` **markdown**: [`MarkdownApi`](MarkdownApi.md)
 
-Defined in: [index.ts:6429](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6429)
+Defined in: [index.ts:6430](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6430)
 
 Markdown to safe HTML for plugins that cannot import this module's `renderMarkdownHtml`: the
 same function. Added in 0.74.0.
@@ -1629,7 +1629,7 @@ const html = api.markdown.renderHtml('Hello *there*')
 
 > `readonly` **net**: [`NetApi`](NetApi.md)
 
-Defined in: [index.ts:6431](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6431)
+Defined in: [index.ts:6432](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6432)
 
 The network, behind the writer's first-time consent (FR-51, AD-6).
 
@@ -1639,7 +1639,7 @@ The network, behind the writer's first-time consent (FR-51, AD-6).
 
 > `readonly` **secrets**: [`SecretsApi`](SecretsApi.md)
 
-Defined in: [index.ts:6433](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6433)
+Defined in: [index.ts:6434](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6434)
 
 Secret storage scoped to this plugin (Story 9.8, AD-11).
 
@@ -1649,7 +1649,7 @@ Secret storage scoped to this plugin (Story 9.8, AD-11).
 
 > `readonly` **oauth**: [`OAuthApi`](OAuthApi.md)
 
-Defined in: [index.ts:6435](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6435)
+Defined in: [index.ts:6436](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6436)
 
 Sign in to a service through the browser; the tokens stay in main (0.78.0, AD-11).
 
@@ -1659,7 +1659,7 @@ Sign in to a service through the browser; the tokens stay in main (0.78.0, AD-11
 
 > `readonly` **web**: [`WebApi`](WebApi.md)
 
-Defined in: [index.ts:6437](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6437)
+Defined in: [index.ts:6438](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6438)
 
 Open a website the manifest declares in a window of its own, on a login Veneer keeps (0.82.0).
 
@@ -1669,7 +1669,7 @@ Open a website the manifest declares in a window of its own, on a login Veneer k
 
 > `readonly` **render**: [`RenderApi`](RenderApi.md)
 
-Defined in: [index.ts:6439](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6439)
+Defined in: [index.ts:6440](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6440)
 
 Draw things to pictures in main, such as a markdown table (0.82.0).
 
@@ -1679,7 +1679,7 @@ Draw things to pictures in main, such as a markdown table (0.82.0).
 
 > `readonly` **context**: [`ContextApi`](ContextApi.md)
 
-Defined in: [index.ts:6441](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6441)
+Defined in: [index.ts:6442](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6442)
 
 Add a block to selection-box and chat calls, reading only the files you declared (0.84.0).
 
@@ -1689,7 +1689,7 @@ Add a block to selection-box and chat calls, reading only the files you declared
 
 > `readonly` **sources**: [`SourcesApi`](SourcesApi.md)
 
-Defined in: [index.ts:6443](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6443)
+Defined in: [index.ts:6444](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6444)
 
 Read-only folders the writer grants this plugin, outside the project (Story 27.1).
 
@@ -1699,7 +1699,7 @@ Read-only folders the writer grants this plugin, outside the project (Story 27.1
 
 > `readonly` **widgets**: [`WidgetsApi`](WidgetsApi.md)
 
-Defined in: [index.ts:6445](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6445)
+Defined in: [index.ts:6446](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6446)
 
 Hand a widget's card its rows, refresh it, and tell the writer something changed (Epic 90, 0.88.0).
 
@@ -1709,7 +1709,7 @@ Hand a widget's card its rows, refresh it, and tell the writer something changed
 
 > `readonly` **projects**: [`ProjectsApi`](ProjectsApi.md)
 
-Defined in: [index.ts:6447](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6447)
+Defined in: [index.ts:6448](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6448)
 
 The writer's list of projects, and summaries of them across projects (Epic 94, 0.91.0).
 
@@ -1719,7 +1719,7 @@ The writer's list of projects, and summaries of them across projects (Epic 94, 0
 
 > `readonly` **export**: [`ExportApi`](ExportApi.md)
 
-Defined in: [index.ts:6449](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6449)
+Defined in: [index.ts:6450](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6450)
 
 Saving a produced file where the writer chooses (Story 9.8).
 
@@ -1729,7 +1729,7 @@ Saving a produced file where the writer chooses (Story 9.8).
 
 > `readonly` **clipboard**: [`ClipboardApi`](ClipboardApi.md)
 
-Defined in: [index.ts:6451](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6451)
+Defined in: [index.ts:6452](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6452)
 
 The system clipboard, read and written through the app (Story 11.2, AD-6).
 
@@ -1739,7 +1739,7 @@ The system clipboard, read and written through the app (Story 11.2, AD-6).
 
 > `readonly` **sound**: [`SoundApi`](SoundApi.md)
 
-Defined in: [index.ts:6453](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6453)
+Defined in: [index.ts:6454](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6454)
 
 Short sounds the plugin bundles (Story 28.2).
 
@@ -1749,7 +1749,7 @@ Short sounds the plugin bundles (Story 28.2).
 
 > `readonly` **history**: [`HistoryApi`](HistoryApi.md)
 
-Defined in: [index.ts:6455](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6455)
+Defined in: [index.ts:6456](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6456)
 
 Save points and history for the open project, kept as plain git (Story 9.13, AD-20).
 
@@ -1759,7 +1759,7 @@ Save points and history for the open project, kept as plain git (Story 9.13, AD-
 
 > `readonly` **projectData**: [`ProjectDataApi`](ProjectDataApi.md)
 
-Defined in: [index.ts:6457](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6457)
+Defined in: [index.ts:6458](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6458)
 
 Structured data kept in the open project, per plugin (Story 9.26).
 
@@ -1769,7 +1769,7 @@ Structured data kept in the open project, per plugin (Story 9.26).
 
 > `readonly` **projectFolder**: [`ProjectFolderApi`](ProjectFolderApi.md)
 
-Defined in: [index.ts:6459](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6459)
+Defined in: [index.ts:6460](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6460)
 
 The plugin's own folder under `.veneer/`, with nested JSON files (Epic 122, 0.103.0).
 
@@ -1779,7 +1779,7 @@ The plugin's own folder under `.veneer/`, with nested JSON files (Epic 122, 0.10
 
 > `readonly` **reports**: [`ReportsApi`](ReportsApi.md)
 
-Defined in: [index.ts:6461](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6461)
+Defined in: [index.ts:6462](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6462)
 
 A plugin's saved reports, a history per document, kept in the open project (Epic 104, 0.94.0).
 
@@ -1789,7 +1789,7 @@ A plugin's saved reports, a history per document, kept in the open project (Epic
 
 > `readonly` **voiceEdits**: [`VoiceEditsApi`](VoiceEditsApi.md)
 
-Defined in: [index.ts:6463](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6463)
+Defined in: [index.ts:6464](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6464)
 
 The edits the writer kept to AI text in a voice, read-only (Epic 112, 0.97.0).
 
@@ -1799,7 +1799,7 @@ The edits the writer kept to AI text in a voice, read-only (Epic 112, 0.97.0).
 
 > `readonly` **snapshots**: [`SnapshotsApi`](SnapshotsApi.md)
 
-Defined in: [index.ts:6465](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6465)
+Defined in: [index.ts:6466](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6466)
 
 A document's kept copies from the last seven days, read only (Epic 128, 0.109.0).
 
@@ -1809,7 +1809,7 @@ A document's kept copies from the last seven days, read only (Epic 128, 0.109.0)
 
 > **notify**(`notice`): `void`
 
-Defined in: [index.ts:6484](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6484)
+Defined in: [index.ts:6485](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6485)
 
 Tells the writer that a long job finished or failed, in a notice the kernel draws and
 names after this plugin (Story 9.20, AD-21). One plain sentence, no modal, no focus taken,

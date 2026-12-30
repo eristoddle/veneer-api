@@ -2,7 +2,7 @@
 
 > `const` **WIDGET\_ERROR**: `object`
 
-Defined in: [index.ts:7437](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7437)
+Defined in: [index.ts:7444](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L7444)
 
 Error codes for `api.widgets` and a widget package (Epic 90, 0.88.0).
 

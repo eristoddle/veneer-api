@@ -1,6 +1,6 @@
 # Interface: ProjectDue
 
-Defined in: [index.ts:10039](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10039)
+Defined in: [index.ts:10046](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L10046)
 
 One dated item in a summary: an assignment that is due.
 
@@ -10,7 +10,7 @@ One dated item in a summary: an assignment that is due.
 
 > **title**: `string`
 
-Defined in: [index.ts:10040](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10040)
+Defined in: [index.ts:10047](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L10047)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:10040](https://github.com/eristoddle/veneer/blob/a4c32a80a
 
 > **due**: `string`
 
-Defined in: [index.ts:10042](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10042)
+Defined in: [index.ts:10049](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L10049)
 
 `YYYY-MM-DD`.
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:10042](https://github.com/eristoddle/veneer/blob/a4c32a80a
 
 > `optional` **group?**: `string`
 
-Defined in: [index.ts:10044](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10044)
+Defined in: [index.ts:10051](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L10051)
 
 A sub-group such as an end client.
 
@@ -38,6 +38,6 @@ A sub-group such as an end client.
 
 > **open**: `string`
 
-Defined in: [index.ts:10046](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10046)
+Defined in: [index.ts:10053](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L10053)
 
 A path in that project to open.

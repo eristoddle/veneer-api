@@ -2,6 +2,6 @@
 
 > **SpeechStatus** = `"ready"` \| `"needs-model"` \| `"unavailable"`
 
-Defined in: [index.ts:6614](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6614)
+Defined in: [index.ts:6615](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6615)
 
 Whether speech can run now (see `SpeechApi.status`). Added in 0.67.0.

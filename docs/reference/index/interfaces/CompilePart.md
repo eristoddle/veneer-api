@@ -1,6 +1,6 @@
 # Interface: CompilePart
 
-Defined in: [index.ts:808](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L808)
+Defined in: [index.ts:808](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L808)
 
 One document `api.compile.join` joined. Added in 0.71.0.
 
@@ -10,7 +10,7 @@ One document `api.compile.join` joined. Added in 0.71.0.
 
 > **path**: `string`
 
-Defined in: [index.ts:809](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L809)
+Defined in: [index.ts:809](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L809)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:809](https://github.com/eristoddle/veneer/blob/a4c32a80ab2
 
 > **title**: `string`
 
-Defined in: [index.ts:811](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L811)
+Defined in: [index.ts:811](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L811)
 
 Its front matter `title`, else its file name without `.md`.
 
@@ -28,6 +28,6 @@ Its front matter `title`, else its file name without `.md`.
 
 > **words**: `number`
 
-Defined in: [index.ts:813](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L813)
+Defined in: [index.ts:813](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L813)
 
 Words in what was joined (headings not counted).

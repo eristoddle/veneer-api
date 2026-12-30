@@ -1,7 +1,7 @@
 # Variable: API\_VERSION
 
-> `const` **API\_VERSION**: `"0.111.0"` = `'0.111.0'`
+> `const` **API\_VERSION**: `"0.112.0"` = `'0.112.0'`
 
-Defined in: [index.ts:43](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L43)
+Defined in: [index.ts:43](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L43)
 
 The running API version. A manifest's `apiVersion` must accept it (AD-5: Compatibility).

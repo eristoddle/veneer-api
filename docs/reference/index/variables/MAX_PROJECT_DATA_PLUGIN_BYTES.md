@@ -2,6 +2,6 @@
 
 > `const` **MAX\_PROJECT\_DATA\_PLUGIN\_BYTES**: `20000000` = `20_000_000`
 
-Defined in: [index.ts:7942](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7942)
+Defined in: [index.ts:7949](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L7949)
 
 The most serialized bytes one plugin's project data holds in a project.

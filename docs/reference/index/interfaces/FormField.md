@@ -1,6 +1,6 @@
 # Interface: FormField
 
-Defined in: [index.ts:3183](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3183)
+Defined in: [index.ts:3184](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3184)
 
 One typed field of a `FormView`.
 
@@ -10,7 +10,7 @@ One typed field of a `FormView`.
 
 > **id**: `string`
 
-Defined in: [index.ts:3185](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3185)
+Defined in: [index.ts:3186](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3186)
 
 Unique within the form; reaches `onFormChange` and the submit values.
 
@@ -20,7 +20,7 @@ Unique within the form; reaches `onFormChange` and the submit values.
 
 > **type**: [`FormFieldType`](../type-aliases/FormFieldType.md)
 
-Defined in: [index.ts:3186](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3186)
+Defined in: [index.ts:3187](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3187)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [index.ts:3186](https://github.com/eristoddle/veneer/blob/a4c32a80ab
 
 > **label**: `string`
 
-Defined in: [index.ts:3187](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3187)
+Defined in: [index.ts:3188](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3188)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [index.ts:3187](https://github.com/eristoddle/veneer/blob/a4c32a80ab
 
 > `optional` **hint?**: `string`
 
-Defined in: [index.ts:3189](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3189)
+Defined in: [index.ts:3190](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3190)
 
 A line under the field in the caption type.
 
@@ -46,7 +46,7 @@ A line under the field in the caption type.
 
 > `optional` **hintAction?**: `string`
 
-Defined in: [index.ts:3194](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3194)
+Defined in: [index.ts:3195](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3195)
 
 Makes the hint a link: clicking it reaches `api.surfaces.onAction` with this action ID (Story
 13.3). Ignored without a `hint`.
@@ -57,7 +57,7 @@ Makes the hint a link: clicking it reaches `api.surfaces.onAction` with this act
 
 > **value**: [`FormValue`](../type-aliases/FormValue.md)
 
-Defined in: [index.ts:3195](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3195)
+Defined in: [index.ts:3196](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3196)
 
 ***
 
@@ -65,7 +65,7 @@ Defined in: [index.ts:3195](https://github.com/eristoddle/veneer/blob/a4c32a80ab
 
 > `optional` **error?**: `string`
 
-Defined in: [index.ts:3197](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3197)
+Defined in: [index.ts:3198](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3198)
 
 Shown under the field in the emphasis color; the plugin sets and clears it.
 
@@ -75,7 +75,7 @@ Shown under the field in the emphasis color; the plugin sets and clears it.
 
 > `optional` **options?**: `object`[]
 
-Defined in: [index.ts:3199](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3199)
+Defined in: [index.ts:3200](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3200)
 
 The choices of a `choice` field.
 
@@ -93,7 +93,7 @@ The choices of a `choice` field.
 
 > `optional` **placeholder?**: `string`
 
-Defined in: [index.ts:3200](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3200)
+Defined in: [index.ts:3201](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3201)
 
 ***
 
@@ -101,7 +101,7 @@ Defined in: [index.ts:3200](https://github.com/eristoddle/veneer/blob/a4c32a80ab
 
 > `optional` **suggestions?**: `string`[]
 
-Defined in: [index.ts:3205](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3205)
+Defined in: [index.ts:3206](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3206)
 
 Values offered as the writer types in a `text` or `tags` field. The field still takes any
 value. Added in 0.68.0.
@@ -112,7 +112,7 @@ value. Added in 0.68.0.
 
 > `optional` **items?**: [`ChecklistItem`](ChecklistItem.md)[]
 
-Defined in: [index.ts:3227](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3227)
+Defined in: [index.ts:3228](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3228)
 
 The tick boxes of a `checklist` field, drawn in the order given under one heading per
 `group`. Each heading shows "n of m" ticked and opens and closes. With more than 12 items a
@@ -141,7 +141,7 @@ const field: FormField = {
 
 > `optional` **open?**: `string`[]
 
-Defined in: [index.ts:3232](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3232)
+Defined in: [index.ts:3233](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3233)
 
 The `group`s a `checklist` draws open at first. A group holding a ticked item is always open.
 Added in 0.107.0.
@@ -152,7 +152,7 @@ Added in 0.107.0.
 
 > `optional` **action?**: `object`
 
-Defined in: [index.ts:3251](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L3251)
+Defined in: [index.ts:3252](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3252)
 
 A small button the kernel draws under the field, after its hint, for something the field is
 about, such as "Add a folder" under a list of files. Pressing it reaches

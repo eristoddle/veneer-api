@@ -1,6 +1,6 @@
 # Interface: FakeSavedImage
 
-Defined in: [testing.ts:433](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/testing.ts#L433)
+Defined in: [testing.ts:433](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/testing.ts#L433)
 
 One `api.vault.saveImage` call, as the fake host recorded it.
 
@@ -10,7 +10,7 @@ One `api.vault.saveImage` call, as the fake host recorded it.
 
 > **bytes**: `Uint8Array`
 
-Defined in: [testing.ts:434](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/testing.ts#L434)
+Defined in: [testing.ts:434](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/testing.ts#L434)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [testing.ts:434](https://github.com/eristoddle/veneer/blob/a4c32a80a
 
 > **name**: `string` \| `undefined`
 
-Defined in: [testing.ts:436](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/testing.ts#L436)
+Defined in: [testing.ts:436](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/testing.ts#L436)
 
 The dropped file's name; undefined for a paste.
 
@@ -28,6 +28,6 @@ The dropped file's name; undefined for a paste.
 
 > **link**: `string` \| `null`
 
-Defined in: [testing.ts:438](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/testing.ts#L438)
+Defined in: [testing.ts:438](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/testing.ts#L438)
 
 The link the fake returned, or null when the call was made to fail.

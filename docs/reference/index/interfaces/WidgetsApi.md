@@ -1,6 +1,6 @@
 # Interface: WidgetsApi
 
-Defined in: [index.ts:9191](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L9191)
+Defined in: [index.ts:9198](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L9198)
 
 The widget side of the API (Epic 90): hand the card its rows, answer a refresh, answer a
 button, and say something changed. The kernel decides when to refresh; a widget keeps no timers.
@@ -12,7 +12,7 @@ Rows are `ViewItem`s only, never a `DomView`.
 
 > **setView**(`id`, `rows`): `void`
 
-Defined in: [index.ts:9200](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L9200)
+Defined in: [index.ts:9207](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L9207)
 
 Replaces the card's rows. A `DomView` or a malformed row throws `widget/bad-view`; an id the
 manifest does not declare throws `widget/undeclared`.
@@ -43,7 +43,7 @@ api.widgets.setView('slots:board', [{ id: 'h', label: 'Next 14 days', role: 'hea
 
 > **onRefresh**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:9211](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L9211)
+Defined in: [index.ts:9218](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L9218)
 
 Called when the kernel wants fresh rows: the panel opened, the writer pressed Refresh, a
 `file` widget's document changed, or the widget's `minutes` passed. Returns a Disposable.
@@ -76,7 +76,7 @@ api.widgets.onRefresh('slots:board', async ({ document }) => {
 
 > **onAction**(`id`, `handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:9224](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L9224)
+Defined in: [index.ts:9231](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L9231)
 
 Called with the id of a button row the writer pressed on the card. Returns a Disposable.
 
@@ -108,7 +108,7 @@ api.widgets.onAction('slots:board', (actionId) => {
 
 > **notify**(`id`, `message`): `void`
 
-Defined in: [index.ts:9234](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L9234)
+Defined in: [index.ts:9241](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L9241)
 
 Tells the writer one plain sentence changed: the kernel draws an in-app notice naming the
 widget with a Show button, and puts a dot on the Widgets tab until the panel is opened. Shares

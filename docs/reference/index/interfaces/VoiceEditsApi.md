@@ -1,6 +1,6 @@
 # Interface: VoiceEditsApi
 
-Defined in: [index.ts:7295](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7295)
+Defined in: [index.ts:7296](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L7296)
 
 The edits the writer made to text a model wrote in one voice, kept in the open project
 (Epic 112, 0.97.0). Only the kernel writes them; a plugin reads the ones for the voice id it
@@ -13,7 +13,7 @@ The text is the writer's document text: do not log it.
 
 > **count**(`voiceId`, `since?`): `Promise`\<`number`\>
 
-Defined in: [index.ts:7304](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7304)
+Defined in: [index.ts:7305](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L7305)
 
 How many edits are kept for `voiceId`, optionally only those kept after `since`.
 
@@ -44,7 +44,7 @@ if (kept >= 5) console.log(`${kept} edits to learn from`)
 
 > **list**(`voiceId`, `options?`): `Promise`\<[`VoiceEdit`](VoiceEdit.md)[]\>
 
-Defined in: [index.ts:7313](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L7313)
+Defined in: [index.ts:7314](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L7314)
 
 The edits kept for `voiceId`, newest first.
 

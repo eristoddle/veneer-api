@@ -7,7 +7,7 @@
   "id": "word-goals",
   "name": "Word Goals",
   "version": "1.0.0",
-  "apiVersion": "^0.111.0",
+  "apiVersion": "^0.112.0",
   "main": "index.js",
   "contributes": {
     "commands": [{ "id": "word-goals:show", "title": "Show Word Goals" }],
@@ -64,7 +64,7 @@ Contribution IDs are `<pluginId>:<name>`: `word-goals:show`. Each ID is declared
 - **`rowActions`**: `{ surface, id, title, input, appliesTo, key?, prompt?, verb? }`: right-click items you add to a surface another plugin owns, such as the Files panel (`surface: "files:tree"`). `input` is `"confirm"` or `"none"` (runs at once). The items show after the owner's, and you handle them with `api.surfaces.onRowAction(surface, handler)`; the handler gets the row's ID (for the Files panel, the project-relative path). Turning your plugin off removes them.
 - **`rewriteMarks`**: `{ "label": "Typical AI phrasing" }` (label 1 to 40 characters; one per plugin): the plugin marks words in the selection box's rewrite options with `api.ai.onRewriteMarks`. See the "Marks on options" section of [Tools and results](tools-and-results.md).
 - **`imageDestination`**: `true`: the plugin chooses where pasted and dropped images are saved, with `api.vault.onImageDestination`. It is asked with the document, the file name, and whether a site root is set; it returns `{ folder, base: 'project' | 'site' }` or `undefined` for the default. See `shelf/plugins/image-year-folder`.
-- **`help`** (API 0.57.0): `{ "file": "HELP.md", "title": "My plugin" }`: your plugin's chapter in the in-app Help. `file` is a markdown file in your plugin folder (no leading `/`, no `..`, ending in `.md`); `title` defaults to your plugin's `name`. Veneer reads it only when the writer opens the chapter, so no plugin code runs and it works for a plugin that never activated. The chapter is listed under **Core plugins** or **Plugins**, found in the palette as "Help: <title>", and linked from your plugin's Settings page. A link `[New note](command:my-plugin:new-note)` renders as a button that closes Help and runs that command, with its current key after it; a command that is unknown or off shows as plain text. Only `command:` and `https:` links are live; the chapter is text only (no image paths). A theme-only package may declare it too.
+- **`help`** (API 0.57.0): `{ "file": "HELP.md", "title": "My plugin" }`: your plugin's chapter in the in-app Help. `file` is a markdown file in your plugin folder (no leading `/`, no `..`, ending in `.md`); `title` defaults to your plugin's `name`. Veneer reads it only when the writer opens the chapter, so no plugin code runs and it works for a plugin that never activated. The chapter is listed under **Core plugins** or **Plugins**, found in the palette as "Help: <title>", and linked from your plugin's Settings page. A link `[New note](command:my-plugin:new-note)` renders as a button that closes Help and runs that command, with its current key after it; a command that is unknown or off shows as plain text. Only `command:` and `https:` links are live. The chapter may show the plugin's own pictures (API 0.112.0; see [Help for your plugin](#help-for-your-plugin)). A theme-only package may declare it too.
 - **`tips`** (API 0.99.0): `[{ "id": "my-plugin:edge", "text": "Move the pointer to the left edge and the sidebar slides out.", "command"?, "setting"?, "projectType"? }]`: one-line tips about small things a new writer would miss, up to 40. `id` is `<pluginId>:<name>`; `text` is one plain sentence (one line, up to 200 characters). `command` names the command that does or shows the thing (a button beside the tip runs it); `setting` names a setting the tip depends on (the tip says so when it is off, with a button that opens it); `projectType` (an ID like `novel/novel`, or a list) limits the tip to those project types. A `command` or `setting` that carries your own plugin id must be declared in the same manifest, or the manifest is refused. Nothing runs from a tip: Veneer reads them from the manifest to show in Show Me, Help, and the palette.
 - **`paletteProviders`**: `{ id, title }`: a list of items you feed to the palette; see [views](views.md).
 - **`editingModes`, `editorHost`**: for plugins that supply the editor or an editing mode. Advanced; see `api.editor`.
@@ -101,9 +101,13 @@ If your plugin has anything a writer would not find from the menus, the palette,
 "contributes": { "help": { "file": "HELP.md" } }
 ```
 
-Write it in plain markdown, text only. Say what the plugin is for, how to reach each feature, and what it does not do; for a project type, say what assigning it adds and what it expects on disk. One paragraph is one line. To let the writer try a feature from the chapter, link to the command: `[New note](command:my-plugin:new-note)` becomes a button that closes Help and runs the command. Only commands your manifest declares (or the app's own) should be linked; the example plugin [`daily-notes-type`](../../../examples/plugins/daily-notes-type) shows the pattern.
+Write it in plain markdown. Say what the plugin is for, how to reach each feature, and what it does not do; for a project type, say what assigning it adds and what it expects on disk. One paragraph is one line. To let the writer try a feature from the chapter, link to the command: `[New note](command:my-plugin:new-note)` becomes a button that closes Help and runs the command. Only commands your manifest declares (or the app's own) should be linked; the example plugin [`daily-notes-type`](../../../examples/plugins/daily-notes-type) shows the pattern.
 
-`HELP.md` ships in your package like any other file. The publish script warns, without refusing, when a package that contributes commands, surfaces, project types, row actions, model tools, tools, or syntax has no help.
+**Pictures** (API 0.112.0). `![What it shows](images/name.png)` shows `images/name.png` from your plugin folder, and `images/name-dark.png` in the dark theme when it is there. Only PNG files directly in `images/`, named with letters, digits, `_`, and `-`, up to 1 MB each (aim under 150 KB). Web addresses, other folders, links (symlinks), and other plugins' files are never read, and a picture that cannot be shown leaves nothing behind. The description in the square brackets is what the chat reads instead of the picture, so say what it shows, and make sure the words around it still make sense without it.
+
+`HELP.md` and `images/` ship in your package like any other file. The publish script warns, without refusing, about a named picture that will not show.
+
+The publish script also warns, without refusing, when a package that contributes commands, surfaces, project types, row actions, model tools, tools, or syntax has no help.
 
 ## Seeing what is installed (API 0.60.0)
 

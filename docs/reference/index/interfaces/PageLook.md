@@ -1,6 +1,6 @@
 # Interface: PageLook
 
-Defined in: [index.ts:8717](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L8717)
+Defined in: [index.ts:8724](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L8724)
 
 A look for the page set with `api.workspace.setPageLook` (Story 28.3).
 
@@ -10,7 +10,7 @@ A look for the page set with `api.workspace.setPageLook` (Story 28.3).
 
 > `optional` **font?**: `string`
 
-Defined in: [index.ts:8719](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L8719)
+Defined in: [index.ts:8726](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L8726)
 
 A family from this plugin's `contributes.fonts`; applies to the page's body text only.
 
@@ -20,7 +20,7 @@ A family from this plugin's `contributes.fonts`; applies to the page's body text
 
 > `optional` **tint?**: `string`
 
-Defined in: [index.ts:8721](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L8721)
+Defined in: [index.ts:8728](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L8728)
 
 A color blended over the page at a fixed 12%, so text contrast stays the theme's.
 
@@ -30,6 +30,6 @@ A color blended over the page at a fixed 12%, so text contrast stays the theme's
 
 > `optional` **transitionMs?**: `number`
 
-Defined in: [index.ts:8723](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L8723)
+Defined in: [index.ts:8730](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L8730)
 
 How long the tint takes to change, in milliseconds (0 to 20000, default 0).

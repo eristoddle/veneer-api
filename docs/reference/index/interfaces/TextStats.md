@@ -1,6 +1,6 @@
 # Interface: TextStats
 
-Defined in: [index.ts:10399](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10399)
+Defined in: [index.ts:10406](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L10406)
 
 The numbers `textStats` reads from a text.
 
@@ -10,7 +10,7 @@ The numbers `textStats` reads from a text.
 
 > **words**: `number`
 
-Defined in: [index.ts:10401](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10401)
+Defined in: [index.ts:10408](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L10408)
 
 Words (`countWords`), front matter left out.
 
@@ -20,7 +20,7 @@ Words (`countWords`), front matter left out.
 
 > **characters**: `number`
 
-Defined in: [index.ts:10403](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10403)
+Defined in: [index.ts:10410](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L10410)
 
 Characters of the text after front matter, spaces and line breaks included.
 
@@ -30,7 +30,7 @@ Characters of the text after front matter, spaces and line breaks included.
 
 > **charactersNoSpaces**: `number`
 
-Defined in: [index.ts:10405](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10405)
+Defined in: [index.ts:10412](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L10412)
 
 Characters of the text after front matter, whitespace left out.
 
@@ -40,7 +40,7 @@ Characters of the text after front matter, whitespace left out.
 
 > **sentences**: `number`
 
-Defined in: [index.ts:10407](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10407)
+Defined in: [index.ts:10414](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L10414)
 
 Sentences in prose, headings, and list items; code blocks are left out.
 
@@ -50,7 +50,7 @@ Sentences in prose, headings, and list items; code blocks are left out.
 
 > **paragraphs**: `number`
 
-Defined in: [index.ts:10409](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10409)
+Defined in: [index.ts:10416](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L10416)
 
 Paragraphs: blocks of prose between blank lines (headings, lists, and code are not).
 
@@ -60,7 +60,7 @@ Paragraphs: blocks of prose between blank lines (headings, lists, and code are n
 
 > **averageSentenceWords**: `number`
 
-Defined in: [index.ts:10411](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10411)
+Defined in: [index.ts:10418](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L10418)
 
 Words in a sentence on average, to one decimal place; 0 when there are no sentences.
 
@@ -70,6 +70,6 @@ Words in a sentence on average, to one decimal place; 0 when there are no senten
 
 > **longestSentence**: [`LongestSentence`](LongestSentence.md) \| `null`
 
-Defined in: [index.ts:10413](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L10413)
+Defined in: [index.ts:10420](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L10420)
 
 The longest sentence, or null when there are no sentences. Offsets are in the given text.

@@ -1,6 +1,6 @@
 # Interface: CommandContribution
 
-Defined in: [index.ts:2217](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2217)
+Defined in: [index.ts:2217](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L2217)
 
 A command contribution. `id` is the full contribution ID, `<pluginId>:<name>`.
 
@@ -10,7 +10,7 @@ A command contribution. `id` is the full contribution ID, `<pluginId>:<name>`.
 
 > **id**: `string`
 
-Defined in: [index.ts:2218](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2218)
+Defined in: [index.ts:2218](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L2218)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:2218](https://github.com/eristoddle/veneer/blob/a4c32a80ab
 
 > **title**: `string`
 
-Defined in: [index.ts:2219](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2219)
+Defined in: [index.ts:2219](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L2219)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [index.ts:2219](https://github.com/eristoddle/veneer/blob/a4c32a80ab
 
 > `optional` **keywords?**: `string`[]
 
-Defined in: [index.ts:2224](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2224)
+Defined in: [index.ts:2224](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L2224)
 
 Extra words the command palette matches as if they were in the title (Story 18.4): at most
 `MAX_KEYWORDS` (10), each 1 to `MAX_KEYWORD_LENGTH` (40) characters. Added in 0.47.0.
@@ -37,7 +37,7 @@ Extra words the command palette matches as if they were in the title (Story 18.4
 
 > `optional` **extensions?**: `string`[]
 
-Defined in: [index.ts:2234](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2234)
+Defined in: [index.ts:2234](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L2234)
 
 List this command (in the palette and the menus) only while the open document's extension is
 one of these: 1 to 4 lowercase extensions, never `md` or `markdown`. With no document open
@@ -56,7 +56,7 @@ const command: CommandContribution = { id: 'script:export-pdf', title: 'Export P
 
 > `optional` **usesAI?**: `boolean`
 
-Defined in: [index.ts:2236](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2236)
+Defined in: [index.ts:2236](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L2236)
 
 True when this feature needs an AI model; hidden while AI features are off.
 
@@ -66,7 +66,7 @@ True when this feature needs an AI model; hidden while AI features are off.
 
 > `optional` **menu?**: `"export"` \| `"settings"`
 
-Defined in: [index.ts:2252](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2252)
+Defined in: [index.ts:2252](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L2252)
 
 `"export"` lists this command in the File > Export submenu as well as the palette, so a
 writer looking for ways to get a document out finds every plugin's export in one place. The
@@ -92,7 +92,7 @@ const command: CommandContribution = { id: 'research:manage-sources', title: 'Re
 
 > `optional` **shows?**: [`SettingsShows`](../type-aliases/SettingsShows.md)
 
-Defined in: [index.ts:2264](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2264)
+Defined in: [index.ts:2264](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L2264)
 
 What a `"settings"` command sets, so its Settings page shows the current state above the
 button. The app reads it; no secret value is ever shown. `secret`: a key in `api.secrets`
@@ -113,7 +113,7 @@ const command: CommandContribution = { id: 'freelance:set-payment', title: 'Set 
 
 > `optional` **projectType?**: `string` \| `string`[]
 
-Defined in: [index.ts:2275](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2275)
+Defined in: [index.ts:2275](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L2275)
 
 List this command (in the palette and the menus) only while the open project's type, or a type
 it extends, is one of these: a project type ID such as `jekyll/blog`, or a list of 1 to 8.
@@ -133,7 +133,7 @@ const command: CommandContribution = { id: 'notes:ideas', title: 'Article Ideas'
 
 > `optional` **projectMenu?**: [`ProjectMenuPlace`](ProjectMenuPlace.md) \| [`ProjectMenuPlace`](ProjectMenuPlace.md)[]
 
-Defined in: [index.ts:2287](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2287)
+Defined in: [index.ts:2287](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L2287)
 
 Lists this command in the menu of a kind of project, and maybe on its panel: one place, or up
 to 8 when different kinds want it in different groups (the place for the project's own type
@@ -154,7 +154,7 @@ const command: CommandContribution = { id: 'notes:check', title: 'Check My Notes
 
 > `optional` **agent?**: `false`
 
-Defined in: [index.ts:2297](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2297)
+Defined in: [index.ts:2297](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L2297)
 
 `false` keeps this command from the chat: the chat's command list never shows it and cannot
 run it. Without it the chat may run the command (a command that changes anything shows the
@@ -173,7 +173,7 @@ const command: CommandContribution = { id: 'notes:wipe', title: 'Wipe Notes', ag
 
 > `optional` **effect?**: [`CommandEffect`](../type-aliases/CommandEffect.md) \| [`CommandEffect`](../type-aliases/CommandEffect.md)[]
 
-Defined in: [index.ts:2309](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2309)
+Defined in: [index.ts:2309](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L2309)
 
 What running the command does, so the chat knows whether to ask first: `show` only opens or
 shows something (the chat runs it at once); `write` writes files; `settings` changes a
@@ -194,7 +194,7 @@ const command: CommandContribution = { id: 'notes:open-panel', title: 'Open Note
 
 > `optional` **args?**: `Record`\<`string`, [`CommandArg`](CommandArg.md)\>
 
-Defined in: [index.ts:2319](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L2319)
+Defined in: [index.ts:2319](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L2319)
 
 The input the command takes, as up to 8 named values the chat can fill in. A command that
 needs input and has no `args` is open to the chat only if it asks the writer itself. Added

@@ -2,7 +2,7 @@
 
 The `--vn-*` variables are the stable contract for Veneer's appearance (see [unstable](guides/unstable.md) for what is not). The catalog has its own semantic version, kept apart from the API's. It is the version in the first comment of `catalog.css`, the last entry of `tests/support/catalog-releases.json`, and the one named below; a test fails if any of them disagree with the variables the catalog really defines.
 
-**Current catalog version: 0.6.0**
+**Current catalog version: 0.8.0**
 
 ## What the catalog holds
 
@@ -18,6 +18,20 @@ Adding, renaming, or removing a `--vn-*` token changes the catalog's version, an
 - A token's *value* changing (a color adjusted) is a patch change and is not listed here.
 
 ## Versions
+
+### 0.8.0
+
+Adds Interface size (Story 148.3): `--vn-ui-scale` is 1 at 100% and runs from 0.9 to 1.5. While it is not 1, the app multiplies `--vn-unit`, the interface text sizes, the control and card padding, and the palette width by it, and draws the usual icon sizes at it, so a view built from those follows with no code. A view with its own pixel sizes can multiply them by `--vn-ui-scale`. The page's measure, margins, and text do not change.
+
+- Added: `--vn-ui-scale`.
+- Breaking changes: none.
+
+### 0.7.0
+
+Adds the panel and window look tokens (Story 148.2): the group block's background, padding, and gaps, the least row height and target size, the folder tree's indent and line, the button and field fills and ring, a small window's width, and a `ui-title` type style. A theme may set the colors; left alone they are mixed from its own text and surface colors. A plugin's own DOM view can use them to match the app.
+
+- Added: `--vn-group-background`, `--vn-group-pad`, `--vn-group-gap`, `--vn-heading-gap`, `--vn-row-min-height`, `--vn-target-min`, `--vn-tree-indent`, `--vn-tree-line`, `--vn-button-background`, `--vn-control-edge`, `--vn-field-background`, `--vn-window-width`, and the four `--vn-ui-title-*` tokens.
+- Breaking changes: none.
 
 ### 0.6.0
 
@@ -61,16 +75,23 @@ Earlier work added tokens one story at a time without a recorded version; 0.2.0 
 - `--vn-accent`
 - `--vn-accent-hover`
 - `--vn-accent-tint`
+- `--vn-button-background`
 - `--vn-card-pad-x`
 - `--vn-card-pad-y`
 - `--vn-chat-block-gap`
 - `--vn-chat-font-size`
 - `--vn-chat-line-height`
+- `--vn-control-edge`
 - `--vn-control-gap`
 - `--vn-divider`
 - `--vn-elevation-2`
 - `--vn-elevation-3`
+- `--vn-field-background`
 - `--vn-focus-ring`
+- `--vn-group-background`
+- `--vn-group-gap`
+- `--vn-group-pad`
+- `--vn-heading-gap`
 - `--vn-kbd-font-family`
 - `--vn-kbd-font-size`
 - `--vn-kind-change`
@@ -121,6 +142,7 @@ Earlier work added tokens one story at a time without a recorded version; 0.2.0 
 - `--vn-rounded-md`
 - `--vn-rounded-sm`
 - `--vn-rounded-xl`
+- `--vn-row-min-height`
 - `--vn-row-pad-x`
 - `--vn-row-pad-y`
 - `--vn-rule`
@@ -142,6 +164,7 @@ Earlier work added tokens one story at a time without a recorded version; 0.2.0 
 - `--vn-syntax-tag`
 - `--vn-syntax-type`
 - `--vn-syntax-variable`
+- `--vn-target-min`
 - `--vn-text`
 - `--vn-text-faint`
 - `--vn-text-muted`
@@ -150,6 +173,8 @@ Earlier work added tokens one story at a time without a recorded version; 0.2.0 
 - `--vn-text-subtle`
 - `--vn-top-bar-height`
 - `--vn-top-bar-pad-x`
+- `--vn-tree-indent`
+- `--vn-tree-line`
 - `--vn-ui-body-font-family`
 - `--vn-ui-body-font-size`
 - `--vn-ui-body-font-weight`
@@ -165,4 +190,10 @@ Earlier work added tokens one story at a time without a recorded version; 0.2.0 
 - `--vn-ui-micro-font-family`
 - `--vn-ui-micro-font-size`
 - `--vn-ui-micro-font-weight`
+- `--vn-ui-scale`
+- `--vn-ui-title-font-family`
+- `--vn-ui-title-font-size`
+- `--vn-ui-title-font-weight`
+- `--vn-ui-title-line-height`
 - `--vn-unit`
+- `--vn-window-width`

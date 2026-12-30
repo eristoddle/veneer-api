@@ -1,6 +1,6 @@
 # Interface: EditorInputHooks
 
-Defined in: [index.ts:5448](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5448)
+Defined in: [index.ts:5449](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5449)
 
 What the kernel hands the editor to ask a plugin's editing mode (Story 53.4, AD-4, AD-8): the
 plugin answers with data, the editor applies and draws it. Keys are asked only while a file of a
@@ -12,7 +12,7 @@ plugin's `documentTypes` is open; completion is asked in markdown too (Story 54.
 
 > **key**(`key`): [`KeyEdit`](KeyEdit.md) \| `null`
 
-Defined in: [index.ts:5450](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5450)
+Defined in: [index.ts:5451](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5451)
 
 The writer pressed `key`: an edit to apply as one transaction, or null for the key's normal job.
 
@@ -32,7 +32,7 @@ The writer pressed `key`: an edit to apply as one transaction, or null for the k
 
 > **complete**(`head`): [`CompletionList`](CompletionList.md) \| `null`
 
-Defined in: [index.ts:5452](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L5452)
+Defined in: [index.ts:5453](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5453)
 
 The caret is at `head` after a change: a list for the popup, or null.
 

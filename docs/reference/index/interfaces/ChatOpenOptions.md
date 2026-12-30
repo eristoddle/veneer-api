@@ -1,6 +1,6 @@
 # Interface: ChatOpenOptions
 
-Defined in: [index.ts:6523](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6523)
+Defined in: [index.ts:6524](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6524)
 
 Options for `api.chat.open` (Epic 33). Added in 0.59.0.
 
@@ -10,7 +10,7 @@ Options for `api.chat.open` (Epic 33). Added in 0.59.0.
 
 > `optional` **skill?**: `string`
 
-Defined in: [index.ts:6533](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6533)
+Defined in: [index.ts:6534](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6534)
 
 The skill to load into a new session: one this plugin bundles (`<pluginId>:<name>`) or one of
 the writer's own (`skill.user:<name>`, `skill.project:<name>`). Another plugin's skill is
@@ -29,7 +29,7 @@ await api.chat.open({ skill: 'my-plugin:interview' })
 
 > `optional` **prompt?**: `string`
 
-Defined in: [index.ts:6541](https://github.com/eristoddle/veneer/blob/a4c32a80ab2acadd46ca66270edc8dfb726f6442/packages/api/src/index.ts#L6541)
+Defined in: [index.ts:6542](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6542)
 
 Text placed in the message box for the writer to read and send; nothing is sent until they
 do. At most 2000 characters. Added in 0.59.0.
