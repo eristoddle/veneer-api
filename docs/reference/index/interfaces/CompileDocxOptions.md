@@ -1,6 +1,6 @@
 # Interface: CompileDocxOptions
 
-Defined in: [index.ts:832](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L832)
+Defined in: [index.ts:832](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L832)
 
 Options for `api.compile.toDocx`. Added in 0.71.0.
 
@@ -10,7 +10,7 @@ Options for `api.compile.toDocx`. Added in 0.71.0.
 
 > `optional` **title?**: `string`
 
-Defined in: [index.ts:834](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L834)
+Defined in: [index.ts:834](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L834)
 
 The document's title in Word's properties. Left out, none is written.
 
@@ -20,7 +20,7 @@ The document's title in Word's properties. Left out, none is written.
 
 > `optional` **separator?**: `string`
 
-Defined in: [index.ts:836](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L836)
+Defined in: [index.ts:836](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L836)
 
 A line that is exactly this becomes a centered scene break instead of reading as a list item.
 
@@ -30,7 +30,7 @@ A line that is exactly this becomes a centered scene break instead of reading as
 
 > `optional` **tracked?**: `object`
 
-Defined in: [index.ts:845](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L845)
+Defined in: [index.ts:845](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L845)
 
 Word tracked changes (0.109.0): the text is `markdown` as it is now, and `base` is the earlier
 version it is compared with. Every word only in `markdown` is written as a tracked insertion

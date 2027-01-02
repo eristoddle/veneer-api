@@ -1,6 +1,6 @@
 # Interface: ExportApi
 
-Defined in: [index.ts:8578](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L8578)
+Defined in: [index.ts:8578](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L8578)
 
 Saving a file the plugin produced, such as an exported EPUB (Story 9.8, AD-6). The writer
 chooses where in a save dialog, and main writes the bytes: a plugin never names a path.
@@ -11,7 +11,7 @@ chooses where in a save dialog, and main writes the bytes: a plugin never names 
 
 > **saveAs**(`file`): `Promise`\<\{ `saved`: `boolean`; `name?`: `string`; \}\>
 
-Defined in: [index.ts:8594](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L8594)
+Defined in: [index.ts:8594](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L8594)
 
 Opens the save dialog and writes the file where the writer chooses. Resolves `{ saved: false }`
 when the writer cancels. Rejects `export/too-large` or `export/write-failed`.
@@ -44,7 +44,7 @@ if (result.saved) console.log(`Saved ${result.name}`)
 
 > **exportPdf**(`request`): `Promise`\<\{ `saved`: `boolean`; `name?`: `string`; \}\>
 
-Defined in: [index.ts:8613](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L8613)
+Defined in: [index.ts:8613](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L8613)
 
 Draws a PDF from HTML and CSS the plugin built and saves it where the writer chooses (Story
 53.8, AD-6). Main renders the page in a hidden window with scripts off and no network, so

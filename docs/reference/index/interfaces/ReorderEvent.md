@@ -1,6 +1,6 @@
 # Interface: ReorderEvent
 
-Defined in: [index.ts:3115](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3115)
+Defined in: [index.ts:3115](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L3115)
 
 A row move asked for in a `reorderable` view. `beforeId` is the sibling the row now sits
 before, or null for the end of its siblings; `parentId` is the parent row's ID, or null at the
@@ -12,7 +12,7 @@ top level. A row only moves among its siblings.
 
 > **movedId**: `string`
 
-Defined in: [index.ts:3116](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3116)
+Defined in: [index.ts:3116](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L3116)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [index.ts:3116](https://github.com/eristoddle/veneer/blob/ea375fb6fc
 
 > **beforeId**: `string` \| `null`
 
-Defined in: [index.ts:3117](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3117)
+Defined in: [index.ts:3117](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L3117)
 
 ***
 
@@ -28,4 +28,4 @@ Defined in: [index.ts:3117](https://github.com/eristoddle/veneer/blob/ea375fb6fc
 
 > **parentId**: `string` \| `null`
 
-Defined in: [index.ts:3118](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L3118)
+Defined in: [index.ts:3118](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L3118)

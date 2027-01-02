@@ -1,6 +1,6 @@
 # Interface: ProjectDataApi
 
-Defined in: [index.ts:7968](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L7968)
+Defined in: [index.ts:7968](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L7968)
 
 Structured data that belongs to the open project (Story 9.26): a graph's node positions, a
 timeline's lane order, a book's chapter order. Each key is a JSON file at
@@ -15,7 +15,7 @@ loose file has no project: every call rejects `projectData/no-project`.
 
 > **read**(`key`): `Promise`\<`unknown`\>
 
-Defined in: [index.ts:7979](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L7979)
+Defined in: [index.ts:7979](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L7979)
 
 The value under `key`, or null when none is stored. Rejects `projectData/invalid` when the
 file on disk is not valid JSON, and `projectData/bad-key` for a key that is not allowed.
@@ -43,7 +43,7 @@ console.log(Object.keys(positions as object).length, 'nodes placed')
 
 > **write**(`key`, `value`): `Promise`\<`void`\>
 
-Defined in: [index.ts:7991](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L7991)
+Defined in: [index.ts:7991](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L7991)
 
 Stores `value` (anything `JSON.stringify` accepts) under `key`, replacing the old one.
 Keys are lowercase letters, digits, `.`, `_` and `-`, up to 64 characters, starting with a
@@ -76,7 +76,7 @@ await api.projectData.write('graph-positions', { 'chapters/one.md': { x: 120, y:
 
 > **delete**(`key`): `Promise`\<`void`\>
 
-Defined in: [index.ts:8000](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L8000)
+Defined in: [index.ts:8000](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L8000)
 
 Removes `key`; one that isn't stored is ignored.
 
@@ -102,7 +102,7 @@ await api.projectData.delete('graph-positions')
 
 > **keys**(): `Promise`\<`string`[]\>
 
-Defined in: [index.ts:8009](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L8009)
+Defined in: [index.ts:8009](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L8009)
 
 Every key this plugin has stored in the project, sorted.
 

@@ -1,6 +1,6 @@
 # Interface: ProjectReaderEntry
 
-Defined in: [index.ts:9976](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L9976)
+Defined in: [index.ts:9976](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L9976)
 
 A file or folder the project reader lists: files only, with `/` separators, relative to the project.
 
@@ -10,7 +10,7 @@ A file or folder the project reader lists: files only, with `/` separators, rela
 
 > **path**: `string`
 
-Defined in: [index.ts:9977](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L9977)
+Defined in: [index.ts:9977](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L9977)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:9977](https://github.com/eristoddle/veneer/blob/ea375fb6fc
 
 > **size**: `number`
 
-Defined in: [index.ts:9979](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L9979)
+Defined in: [index.ts:9979](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L9979)
 
 Size in bytes.
 
@@ -28,6 +28,6 @@ Size in bytes.
 
 > **modified**: `number`
 
-Defined in: [index.ts:9981](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L9981)
+Defined in: [index.ts:9981](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L9981)
 
 Modified time, ms since the epoch.

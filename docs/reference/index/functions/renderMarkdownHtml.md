@@ -2,7 +2,7 @@
 
 > **renderMarkdownHtml**(`markdown`, `options?`): `string`
 
-Defined in: [index.ts:678](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L678)
+Defined in: [index.ts:678](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L678)
 
 Markdown to HTML you can show or paste, with nothing in it that runs: the same GitHub-style
 markdown the Read view draws (headings, lists, quotes, code, tables, links, images), but any

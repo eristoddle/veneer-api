@@ -1,6 +1,6 @@
 # Interface: HelpContribution
 
-Defined in: [index.ts:7382](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L7382)
+Defined in: [index.ts:7382](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L7382)
 
 `contributes.help` (Story 31.1, AD-5): the plugin's Help chapter. `file` is a markdown file
 inside the plugin folder (no leading `/`, no `..`, ending in `.md`); `title` defaults to the
@@ -21,7 +21,7 @@ cannot be shown leaves nothing behind. The chat is given the description, not th
 
 > **file**: `string`
 
-Defined in: [index.ts:7383](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L7383)
+Defined in: [index.ts:7383](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L7383)
 
 ***
 
@@ -29,4 +29,4 @@ Defined in: [index.ts:7383](https://github.com/eristoddle/veneer/blob/ea375fb6fc
 
 > `optional` **title?**: `string`
 
-Defined in: [index.ts:7384](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L7384)
+Defined in: [index.ts:7384](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L7384)

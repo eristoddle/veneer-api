@@ -1,6 +1,6 @@
 # Interface: ResolvedProjectType
 
-Defined in: [index.ts:4011](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4011)
+Defined in: [index.ts:4011](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4011)
 
 A project type with everything it inherits applied, as the open project has it (FR-37).
 
@@ -10,7 +10,7 @@ A project type with everything it inherits applied, as the open project has it (
 
 > **id**: `string`
 
-Defined in: [index.ts:4012](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4012)
+Defined in: [index.ts:4012](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4012)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [index.ts:4012](https://github.com/eristoddle/veneer/blob/ea375fb6fc
 
 > **name**: `string`
 
-Defined in: [index.ts:4013](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4013)
+Defined in: [index.ts:4013](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4013)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [index.ts:4013](https://github.com/eristoddle/veneer/blob/ea375fb6fc
 
 > **chain**: `string`[]
 
-Defined in: [index.ts:4015](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4015)
+Defined in: [index.ts:4015](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4015)
 
 This type's ID first, then each parent it extends, nearest first.
 
@@ -36,7 +36,7 @@ This type's ID first, then each parent it extends, nearest first.
 
 > **frontmatter**: [`FrontmatterField`](FrontmatterField.md)[]
 
-Defined in: [index.ts:4017](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4017)
+Defined in: [index.ts:4017](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4017)
 
 The parent's fields first, a child's field replacing a parent's of the same key.
 
@@ -46,7 +46,7 @@ The parent's fields first, a child's field replacing a parent's of the same key.
 
 > **settings**: `Record`\<`string`, [`SettingValue`](../type-aliases/SettingValue.md)\>
 
-Defined in: [index.ts:4019](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4019)
+Defined in: [index.ts:4019](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4019)
 
 The parent's defaults, overridden by the child's.
 
@@ -56,7 +56,7 @@ The parent's defaults, overridden by the child's.
 
 > `optional` **homePanel?**: `string` \| `null`
 
-Defined in: [index.ts:4024](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4024)
+Defined in: [index.ts:4024](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4024)
 
 The home panel's surface ID, from the nearest type in the chain that names one, else null.
 The host always sets it; it is optional only so a test double need not.
@@ -67,7 +67,7 @@ The host always sets it; it is optional only so a test double need not.
 
 > `optional` **templates?**: [`DocumentTemplate`](DocumentTemplate.md)[]
 
-Defined in: [index.ts:4026](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4026)
+Defined in: [index.ts:4026](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4026)
 
 The parent's templates, a child's of the same ID replacing them. Set by the host.
 
@@ -77,7 +77,7 @@ The parent's templates, a child's of the same ID replacing them. Set by the host
 
 > `optional` **folders?**: `string`[]
 
-Defined in: [index.ts:4028](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4028)
+Defined in: [index.ts:4028](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4028)
 
 Expected folders, the parent's merged with the child's. Set by the host.
 
@@ -87,7 +87,7 @@ Expected folders, the parent's merged with the child's. Set by the host.
 
 > `optional` **detect?**: [`ProjectTypeDetect`](ProjectTypeDetect.md) \| `null`
 
-Defined in: [index.ts:4030](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4030)
+Defined in: [index.ts:4030](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4030)
 
 The nearest detect rule in the chain (a child's replaces its parent's), else null.
 
@@ -97,7 +97,7 @@ The nearest detect rule in the chain (a child's replaces its parent's), else nul
 
 > `optional` **cards?**: [`ProjectTypeCards`](ProjectTypeCards.md)
 
-Defined in: [index.ts:4032](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4032)
+Defined in: [index.ts:4032](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4032)
 
 The card slots, folders, and label colors, merged per key down the chain. Set by the host.
 
@@ -107,7 +107,7 @@ The card slots, folders, and label colors, merged per key down the chain. Set by
 
 > `optional` **chatTranscripts?**: [`ProjectTypeChatTranscripts`](ProjectTypeChatTranscripts.md) \| `null`
 
-Defined in: [index.ts:4040](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4040)
+Defined in: [index.ts:4040](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4040)
 
 How a saved chat becomes a document of this type, from the nearest type in the chain that
 declares it, else null. Set by the host. Added in 0.59.0.
@@ -124,7 +124,7 @@ const takesChats = api.workspace.projectType()?.chatTranscripts != null
 
 > `optional` **chatScope?**: [`ProjectTypeChatScope`](../type-aliases/ProjectTypeChatScope.md)
 
-Defined in: [index.ts:4048](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4048)
+Defined in: [index.ts:4048](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4048)
 
 The chat scope of the nearest type in the chain that declares one, else `'project'`. Set by
 the host. Added in 0.104.0.
@@ -141,7 +141,7 @@ const perDocument = api.workspace.projectType()?.chatScope === 'document'
 
 > `optional` **keepFromModels?**: [`ProjectTypeKeepRule`](ProjectTypeKeepRule.md)[]
 
-Defined in: [index.ts:4055](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4055)
+Defined in: [index.ts:4055](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4055)
 
 The keep-from-models rules of the whole chain, merged. Set by the host. Added in 0.66.0.
 

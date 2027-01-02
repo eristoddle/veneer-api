@@ -1,6 +1,6 @@
 # Interface: EditorHost
 
-Defined in: [index.ts:4824](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4824)
+Defined in: [index.ts:4824](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4824)
 
 The kernel's only route to the editor (AD-18). The editor plugin registers a factory; the
 kernel calls it once with the mount and talks to the result through these methods only.
@@ -12,7 +12,7 @@ Later stories add coordinates.
 
 > **getFind**(): [`EditorFindSnapshot`](EditorFindSnapshot.md)
 
-Defined in: [index.ts:4825](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4825)
+Defined in: [index.ts:4825](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4825)
 
 #### Returns
 
@@ -24,7 +24,7 @@ Defined in: [index.ts:4825](https://github.com/eristoddle/veneer/blob/ea375fb6fc
 
 > **onFindChanged**(`listener`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:4826](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4826)
+Defined in: [index.ts:4826](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4826)
 
 #### Parameters
 
@@ -42,7 +42,7 @@ Defined in: [index.ts:4826](https://github.com/eristoddle/veneer/blob/ea375fb6fc
 
 > **setFindQuery**(`query`): `void`
 
-Defined in: [index.ts:4828](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4828)
+Defined in: [index.ts:4828](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4828)
 
 Selects the first non-overlapping match at/after the caret, wrapping; origin `find`.
 
@@ -62,7 +62,7 @@ Selects the first non-overlapping match at/after the caret, wrapping; origin `fi
 
 > **findNext**(`backwards?`): `void`
 
-Defined in: [index.ts:4829](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4829)
+Defined in: [index.ts:4829](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4829)
 
 #### Parameters
 
@@ -80,7 +80,7 @@ Defined in: [index.ts:4829](https://github.com/eristoddle/veneer/blob/ea375fb6fc
 
 > **clearFind**(): `void`
 
-Defined in: [index.ts:4831](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4831)
+Defined in: [index.ts:4831](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4831)
 
 Removes highlights without changing text, selection, or undo history.
 
@@ -94,7 +94,7 @@ Removes highlights without changing text, selection, or undo history.
 
 > **replaceFind**(`text`): `void`
 
-Defined in: [index.ts:4833](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4833)
+Defined in: [index.ts:4833](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4833)
 
 One isolated undo step; refuses read-only writes. Current replacement skips inserted text.
 
@@ -114,7 +114,7 @@ One isolated undo step; refuses read-only writes. Current replacement skips inse
 
 > **replaceAllFind**(`text`): `void`
 
-Defined in: [index.ts:4834](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4834)
+Defined in: [index.ts:4834](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4834)
 
 #### Parameters
 
@@ -132,7 +132,7 @@ Defined in: [index.ts:4834](https://github.com/eristoddle/veneer/blob/ea375fb6fc
 
 > **setDocument**(`text`): `void`
 
-Defined in: [index.ts:4836](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4836)
+Defined in: [index.ts:4836](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4836)
 
 Replaces the whole document with `text` (`\n` line endings) and resets undo history.
 
@@ -152,7 +152,7 @@ Replaces the whole document with `text` (`\n` line endings) and resets undo hist
 
 > `optional` **setPlainText**(`on`): `void`
 
-Defined in: [index.ts:4847](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4847)
+Defined in: [index.ts:4847](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4847)
 
 Draws the open document as plain text, with none of the markdown typing help: no list or
 paragraph Enter, no smart quotes or dash substitutions, no `[[` link completion, and no front
@@ -182,7 +182,7 @@ host.setPlainText?.(true)
 
 > **getText**(): `string`
 
-Defined in: [index.ts:4848](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4848)
+Defined in: [index.ts:4848](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4848)
 
 #### Returns
 
@@ -194,7 +194,7 @@ Defined in: [index.ts:4848](https://github.com/eristoddle/veneer/blob/ea375fb6fc
 
 > **getSelection**(): [`EditorSelection`](EditorSelection.md)
 
-Defined in: [index.ts:4849](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4849)
+Defined in: [index.ts:4849](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4849)
 
 #### Returns
 
@@ -206,7 +206,7 @@ Defined in: [index.ts:4849](https://github.com/eristoddle/veneer/blob/ea375fb6fc
 
 > **select**(`from`, `to`): `void`
 
-Defined in: [index.ts:4855](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4855)
+Defined in: [index.ts:4855](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4855)
 
 Selects `from`..`to` (clamped to the text) with origin `find`, so the selection pill never
 rises, and scrolls it into view, revealing hidden source it touches like a find match
@@ -232,7 +232,7 @@ rises, and scrolls it into view, revealing hidden source it touches like a find 
 
 > **onSelectionChanged**(`listener`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:4856](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4856)
+Defined in: [index.ts:4856](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4856)
 
 #### Parameters
 
@@ -250,7 +250,7 @@ Defined in: [index.ts:4856](https://github.com/eristoddle/veneer/blob/ea375fb6fc
 
 > **coordsAtPos**(`pos`): \{ `left`: `number`; `top`: `number`; `bottom`: `number`; \} \| `null`
 
-Defined in: [index.ts:4862](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4862)
+Defined in: [index.ts:4862](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4862)
 
 Viewport pixel coordinates of the character edge at `pos` (clamped to the text): `left`, and
 the line's `top` and `bottom`. Null when the position is not rendered or the view is hidden.
@@ -272,7 +272,7 @@ The kernel places the selection pill with it (FR-14, UX-DR11).
 
 > **setHighlight**(`from`, `to`): `void`
 
-Defined in: [index.ts:4868](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4868)
+Defined in: [index.ts:4868](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4868)
 
 Marks `from`..`to` (clamped) with the selection tint whether or not the editor has focus,
 so a selection stays visible while the selection card holds focus (UX-DR12). The mark
@@ -298,7 +298,7 @@ follows edits; text, selection, and undo history are untouched.
 
 > **clearHighlight**(): `void`
 
-Defined in: [index.ts:4870](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4870)
+Defined in: [index.ts:4870](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4870)
 
 Removes the mark `setHighlight` made.
 
@@ -312,7 +312,7 @@ Removes the mark `setHighlight` made.
 
 > `optional` **readableSentences**(`from`, `to`, `skip?`): [`ReadableSentence`](ReadableSentence.md)[]
 
-Defined in: [index.ts:4880](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4880)
+Defined in: [index.ts:4880](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4880)
 
 The sentences of the document that overlap `from`..`to` (clamped), in order, as a listener
 would hear them (see `ReadableSentence`). The kernel's reader asks for them; a plugin has no
@@ -351,7 +351,7 @@ expect(Array.isArray(sentences)).toBe(true)
 
 > `optional` **setReading**(`range`): `void`
 
-Defined in: [index.ts:4895](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4895)
+Defined in: [index.ts:4895](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4895)
 
 Tints `range` as the sentence being read aloud and scrolls it into view, without moving the
 caret or the selection or touching the text and undo history. The tint follows edits. `null`
@@ -380,7 +380,7 @@ host.setReading?.(null)
 
 > `optional` **onChangedRanges**(`listener`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:4906](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4906)
+Defined in: [index.ts:4906](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4906)
 
 Fires after every document change from any source with where the text changed (see
 `ChangedRange`), so a position held across the change can follow it. Not fired by
@@ -410,7 +410,7 @@ sub?.dispose()
 
 > **onTyping**(`listener`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:4908](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4908)
+Defined in: [index.ts:4908](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4908)
 
 Fires when the writer changes the text (typing, deleting, pasting).
 
@@ -430,7 +430,7 @@ Fires when the writer changes the text (typing, deleting, pasting).
 
 > `optional` **onKeystroke**(`listener`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:4915](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4915)
+Defined in: [index.ts:4915](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4915)
 
 Fires for the writer's own keystrokes in the page, never with the text (Story 28.3): a
 character (or Space), Enter, or Backspace or Delete. Not for shortcuts, undo, paste, or an
@@ -453,7 +453,7 @@ applied result, and only while the page has focus. Optional: a host without it g
 
 > **onChanged**(`listener`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:4920](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4920)
+Defined in: [index.ts:4920](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4920)
 
 Fires after every document change from any source: typing, undo, paste, a plugin edit.
 Not fired by `setDocument`. The kernel's autosave hangs off this (AD-8).
@@ -474,7 +474,7 @@ Not fired by `setDocument`. The kernel's autosave hangs off this (AD-8).
 
 > **linkAtCaret**(): `string` \| `null`
 
-Defined in: [index.ts:4925](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4925)
+Defined in: [index.ts:4925](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4925)
 
 The destination of the link under the caret (`[text](dest)`, `[text][ref]` resolved through
 its definition, an autolink, or a bare URL), as written, or null. Story 9.1.
@@ -489,7 +489,7 @@ its definition, an autolink, or a bare URL), as written, or null. Story 9.1.
 
 > **onLinkFollowed**(`listener`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:4930](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4930)
+Defined in: [index.ts:4930](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4930)
 
 Fires with a link's destination when the writer Cmd/Ctrl-clicks it. A plain click only places
 the cursor and never fires this. The kernel decides what following means (Story 9.1).
@@ -510,7 +510,7 @@ the cursor and never fires this. The kernel decides what following means (Story 
 
 > **applyResult**(`changes`, `source`): `void`
 
-Defined in: [index.ts:4937](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4937)
+Defined in: [index.ts:4937](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4937)
 
 Applies `changes` (see `TextChange`; checked with `checkTextChanges`) as one transaction
 and exactly one undo step that never merges with the writer's typing before or after it,
@@ -537,7 +537,7 @@ tagged with `source` (e.g. `plugin:<id>`) (AD-8, AD-18). Fires `onChanged`, not
 
 > **setReadOnly**(`on`): `void`
 
-Defined in: [index.ts:4939](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4939)
+Defined in: [index.ts:4939](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4939)
 
 Turns read-only on or off: the editor still shows the text but takes no edits.
 
@@ -557,7 +557,7 @@ Turns read-only on or off: the editor still shows the text but takes no edits.
 
 > **setMode**(`extension`): `void`
 
-Defined in: [index.ts:4949](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4949)
+Defined in: [index.ts:4949](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4949)
 
 Draws the document with an editing mode's extension set (see `EditingModeExtension`),
 replacing the previous mode's (FR-12, AD-7). Only how the text is drawn changes: no new
@@ -583,7 +583,7 @@ providers. The kernel calls it; plugins use `api.editor.registerMode`.
 
 > **setBlockRenderers**(`entries`): `void`
 
-Defined in: [index.ts:4956](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4956)
+Defined in: [index.ts:4956](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4956)
 
 Replaces the available fenced-block renderers (Story 9.4, AD-19). The editor asks the one
 that best matches each top-level fenced block (see `BlockRendererContribution`) and draws its
@@ -606,7 +606,7 @@ registers or goes away, and when a host mounts.
 
 > **setSyntax**(`entries`): `void`
 
-Defined in: [index.ts:4963](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4963)
+Defined in: [index.ts:4963](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4963)
 
 Replaces the available syntax contributions (Story 22.4): the editor draws their patterns
 over the lines in view and asks the rendering ones for their views, without changing the
@@ -629,7 +629,7 @@ and when a host mounts.
 
 > **setMarks**(`owner`, `setId`, `marks`): `void`
 
-Defined in: [index.ts:4971](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4971)
+Defined in: [index.ts:4971](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4971)
 
 Draws a plugin's marks over the real text (Story 9.17): a tint and an underline per kind, no
 borders. `owner` is the plugin ID and `setId` the plugin's name for the set; setting a set
@@ -661,7 +661,7 @@ drops every mark.
 
 > **clearMarks**(`owner`): `void`
 
-Defined in: [index.ts:4973](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4973)
+Defined in: [index.ts:4973](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4973)
 
 Removes every mark of `owner`'s sets.
 
@@ -681,7 +681,7 @@ Removes every mark of `owner`'s sets.
 
 > `optional` **setTextStyles**(`owner`, `setId`, `styles`): `void`
 
-Defined in: [index.ts:4982](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4982)
+Defined in: [index.ts:4982](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4982)
 
 Draws a plugin's text styles over the real text (Story 53.3, AD-7): line layout (indent,
 width, alignment, typewriter face) and inline weight, capitals, and dimming from a closed
@@ -714,7 +714,7 @@ without it draws plain lines.
 
 > `optional` **clearTextStyles**(`owner`): `void`
 
-Defined in: [index.ts:4984](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4984)
+Defined in: [index.ts:4984](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4984)
 
 Removes every text style of `owner`'s sets. Optional like `setTextStyles`.
 
@@ -734,7 +734,7 @@ Removes every text style of `owner`'s sets. Optional like `setTextStyles`.
 
 > `optional` **setLineNotes**(`owner`, `setId`, `notes`): `void`
 
-Defined in: [index.ts:4990](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4990)
+Defined in: [index.ts:4990](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4990)
 
 Draws a plugin's line notes in the page margin (API 0.87.0): faint text at the right edge beside
 a line, or at the line's end when the window leaves no margin. Setting a set replaces it; an
@@ -764,7 +764,7 @@ empty list clears it. Notes follow edits and `setDocument` drops every set. Opti
 
 > `optional` **clearLineNotes**(`owner`): `void`
 
-Defined in: [index.ts:4992](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L4992)
+Defined in: [index.ts:4992](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L4992)
 
 Removes every line note of `owner`'s sets. Optional like `setLineNotes`.
 
@@ -784,7 +784,7 @@ Removes every line note of `owner`'s sets. Optional like `setLineNotes`.
 
 > `optional` **setInputHooks**(`hooks`): `void`
 
-Defined in: [index.ts:5000](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5000)
+Defined in: [index.ts:5000](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L5000)
 
 Hands the editor the hooks it asks while a plugin's own file type is open (Story 53.4): `key`
 when the writer presses Enter, Tab, or Shift-Tab (an answer is applied as one transaction and
@@ -808,7 +808,7 @@ it). `null` removes them. Optional (API 0.69.0): a host without it types as usua
 
 > **onMarkClick**(`listener`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:5002](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5002)
+Defined in: [index.ts:5002](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L5002)
 
 Fires when the writer plainly clicks a mark: the caret still moves.
 
@@ -828,7 +828,7 @@ Fires when the writer plainly clicks a mark: the caret still moves.
 
 > **focus**(): `void`
 
-Defined in: [index.ts:5003](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5003)
+Defined in: [index.ts:5003](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L5003)
 
 #### Returns
 
@@ -840,7 +840,7 @@ Defined in: [index.ts:5003](https://github.com/eristoddle/veneer/blob/ea375fb6fc
 
 > **destroy**(): `void`
 
-Defined in: [index.ts:5005](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L5005)
+Defined in: [index.ts:5005](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L5005)
 
 Tears the editor down and removes it from the mount.
 

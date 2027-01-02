@@ -1,6 +1,6 @@
 # Interface: ChatApi
 
-Defined in: [index.ts:6955](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6955)
+Defined in: [index.ts:6955](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L6955)
 
 The project chat (Epic 33). Added in 0.59.0.
 
@@ -10,7 +10,7 @@ The project chat (Epic 33). Added in 0.59.0.
 
 > **open**(`options?`): `Promise`\<`void`\>
 
-Defined in: [index.ts:6965](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6965)
+Defined in: [index.ts:6965](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L6965)
 
 Opens the chat panel. With a `skill` it always starts a new chat with that skill loaded and
 leaves the chat that was open in the writer's list of past chats (Epic 96.4). Rejects `plugin/unavailable` while AI features are off. Added in 0.59.0.
@@ -37,7 +37,7 @@ await api.chat.open({ skill: 'my-plugin:interview', prompt: 'Start with my main 
 
 > **onSessionEnded**(`handler`): [`Disposable`](Disposable.md)
 
-Defined in: [index.ts:6976](https://github.com/eristoddle/veneer/blob/ea375fb6fc8a3b62f734488a5a4a838de56b5d7a/packages/api/src/index.ts#L6976)
+Defined in: [index.ts:6976](https://github.com/eristoddle/veneer/blob/6a62900ef85e6fa11e12e70f8f86d79c148feb23/packages/api/src/index.ts#L6976)
 
 Calls `handler` when a chat is saved as markdown or deleted. It carries no text from the
 conversation. The subscription ends when you dispose it or the plugin unloads. Added in 0.59.0.
